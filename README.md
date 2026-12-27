@@ -1,42 +1,36 @@
-# ▶️ TizenTube
-<p align="center">
-    <img width="600px" src=".github/assets/TizenTube Standalone Banner.png">
-    <br>
-    <sub> TizenTube logo, banner and README by <a href="https://github.com/Zyborg777">@Zyborg777</a> </sub>
-</p>
+# TizenTube Enhanced
 
-**TizenTube** is a TizenBrew module that enhances your favourite streaming websites viewing experience by removing ads and adding support for Sponsorblock. **Now works as a standalone app!**
+[TizenTube Cobalt Enhanced](https://github.com/naoverse06/TizenTubeCobaltEnhanced) のテレビ画面と再生機能を担当する JavaScript です。[TizenTube](https://github.com/reisxd/TizenTube) を基にした Android TV・Google TV 向けの非公式フォークです。
 
-** **
-🤖 **Looking for an app for Android TVs?** Check out [TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt). It offers everything TizenTube has for Android TVs.
+**テレビにインストールする APK はまだ公開していません。** 公開後は [Android 側の Releases](https://github.com/naoverse06/TizenTubeCobaltEnhanced/releases) から入手できます。Samsung Tizen 向けの[インストール手順](docs/README.md)は本家版の資料です。
 
+## このリポジトリの役割
 
-<p align="left">
-    <a href="https://github.com/reisxd/TizenTubeCobalt/releases/latest">
-        <picture>
-            <img width="250px"
-                src=".github/assets/TizenTube_Cobalt_dl-button.png" />
-        </picture>
-    </a>
-</p>
+| 機能 | 実装 |
+| --- | --- |
+| 広告のフィルタリング、動画内の提供区間のスキップ | [広告](mods/features/adblock.js)・[SponsorBlock](mods/features/sponsorblock.js) |
+| リモコンでの操作と表示 | [設定画面](mods/ui/settings.js)・[再生速度](mods/ui/speedUI.js) |
+| アプリの更新通知 | [更新の確認](mods/features/updater.js)・[対象の版の選択](mods/features/releases.js) |
 
-## ❓ How to install
+アプリは GitHub Pages から JavaScript を読み込みます。公開前や取得失敗時には APK 同梱版を使います。アプリの設定で先行版（`dev`）を受け取るようにしても、JavaScript の配信先は共通です。
 
-Follow the guide in the [Installation Guide](./docs/README.md).
+## 開発と翻訳
 
-## ✨ Features
-- 📺 **Picture-in-Picture Mode**
-- 🛑 **Ad Blocker**: Enjoy your favourite streaming website without interruptions from ads.
-- ❗ **SponsorBlock Support**: Automatically skip sponsored segments in videos.
-- ⏭️ **Video Speed Control**: Adjust playback speed to your preference.
-- 🔺 **[DeArrow](https://dearrow.ajay.app/) Support**: Remove clickbait and misleading video titles.
-- ➕ **More to come!** Request features via [issues](https://github.com/reisxd/TizenTube/issues/new).
+画面や再生操作の変更は、対応する開発版 APK を使って再ビルドせずに試せます。
 
-## 🌐 Community and Support 
-| Links |
-| ------------- |
-| [r/TizenTube Subreddit](https://www.reddit.com/r/TizenTube/)  |
-| [Discord Server](https://discord.gg/m2P7v8Y2qR)  | 
-| [Telegram](https://t.me/tizentubeofficial)  |
-| [Matrix Space](https://matrix.to/#/!BLE5ubNYktI30e8K0j:matrix.6513006.xyz)  |
-| [Report Issues / Request Features](https://github.com/reisxd/TizenTube/issues)  |
+- [開発に参加する](CONTRIBUTING.md)・[変更するファイルとテストを探す](docs/development.md)
+- [Crowdin で翻訳する](docs/translations.md)・[コミットと変更履歴](docs/commits.md)
+- [JavaScript を配信する、前の版に戻す](docs/js-delivery.md)
+
+## クレジットとライセンス
+
+本家の [TizenTube](https://github.com/reisxd/TizenTube) とその貢献者に感謝します。元のロゴ、バナー、README は [@Zyborg777](https://github.com/Zyborg777) によるものです。ライセンスは [GNU GPL v3.0](LICENSE) です。
+
+<details>
+<summary>English</summary>
+
+TizenTube Enhanced provides ad filtering, SponsorBlock, playback controls, settings and update prompts for [TizenTube Cobalt Enhanced](https://github.com/naoverse06/TizenTubeCobaltEnhanced). **No APK has been released yet.** Future builds will appear in the [Android repository](https://github.com/naoverse06/TizenTubeCobaltEnhanced/releases).
+
+Both stable and preview builds use the same script from GitHub Pages, with a bundled copy for fallback. Local builds and changes on `dev` stay unpublished. See the [development guide](docs/development.md) and [delivery guide](docs/js-delivery.md).
+
+</details>
