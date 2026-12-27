@@ -2,6 +2,14 @@
 
 [TCE / Pages deployment](../.github/workflows/tce-pages.yml) で検証と公開を分けます。通常の push、タグ作成、`dev` の更新では配信しません。公開先は JS 側の GitHub Pages です。APK のビルドや署名鍵、npm の公開権限は使いません。
 
+## 安定版と同時に配信する
+
+両リポジトリで配布連携を有効化し、PC の監視を配布モードにすると、[配布ツール](https://github.com/naoverse06/TizenTubeCobaltEnhanced/blob/dev/tools/tce/release_worker.py) が安定版 APK の公開を確認した後に Pages を起動します。PC は両側の `TCE_RELEASE_ENABLED` を照合します。[初回の準備](https://github.com/naoverse06/TizenTubeCobaltEnhanced/blob/dev/docs/tce/releases.md#初回の準備と動作確認) で Variables の読み取り、JS 側の Actions の書き込みと両方の `dev` への同期権限を確認してください。
+
+自動配信では `revision`、`publish_sha256`、`stable_tag` を指定します。`main` の先端と最新の安定版タグを配信直前に照合し、JS の SHA-256 が APK 同梱版と同じ場合だけ公開します。配信後はテレビ用の URL も検査します。先行版は APK に同梱された JS で動作し、安定版の配信先には接続しません。
+
+APK が公開済みで Pages が失敗した場合は、実行ログを確認してから下記の手順で JS だけを配信できます。緊急修正や切り戻しを含む手動実行では `stable_tag` を空にします。
+
 ## PC で検証する
 
 Node.js と npm を用意し、リポジトリのルートから実行します。ワークフローの Node.js は 26.13.1 です。既に依存関係を導入済みでロックファイルに変更がなければ、`npm ci` は省略できます。
@@ -30,7 +38,7 @@ npm test
 
 初回はこのワークフローを既定ブランチ `main` に反映し、[Pages 設定](https://github.com/naoverse06/TizenTubeEnhanced/settings/pages) の配信元を **GitHub Actions** にします。公開する前に `github-pages` 環境のデプロイ対象を `main` に限定します。
 
-1. **検証**　[Actions の TCE / Pages deployment](https://github.com/naoverse06/TizenTubeEnhanced/actions/workflows/tce-pages.yml) で **Run workflow** と対象ブランチを選びます。入力を両方空にすると、配布物の作成とテストだけが走ります。`dev` でも検証できます。
+1. **検証**　[Actions の TCE / Pages deployment](https://github.com/naoverse06/TizenTubeEnhanced/actions/workflows/tce-pages.yml) で **Run workflow** と対象ブランチを選びます。入力欄をすべて空にすると、配布物の作成とテストだけが走ります。`dev` でも検証できます。
 2. **記録**　公開候補は `main` で検証します。実行結果のサマリーから 40 桁のコミット ID と 64 桁の SHA-256 を控え、配布物と対応する APK の版を記録します。直前の正常版の組も残します。
 3. **公開**　同じワークフローを `main` で再実行し、`revision` に控えたコミット ID、`publish_sha256` に SHA-256（小文字）を入力します。`main` の履歴にある版を作り直し、ハッシュが一致した場合だけ公開します。`publish_sha256` が空なら公開しません。
 4. **確認**　公開後の `verify` で、接続確認用 HEAD と時刻付き GET 両方の CORS、GET の応答形式・サイズ・SHA-256、配布情報のコミット ID を確認します。反映待ちで失敗した場合は、下記のコマンドで再確認できます。公開後の検証に失敗しても自動では元に戻りません。

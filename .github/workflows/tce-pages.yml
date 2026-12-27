@@ -13,6 +13,10 @@ on:
         description: 'Leave blank for a dry run. Enter the reviewed SHA-256 to publish from main.'
         required: false
         type: string
+      stable_tag:
+        description: 'Set by the APK release worker. Leave blank for manual deployments and rollbacks.'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -38,7 +42,12 @@ jobs:
         env:
           TARGET: ${{ inputs.revision || github.sha }}
           EXPECTED: ${{ inputs.publish_sha256 }}
+          TAG: ${{ inputs.stable_tag }}
         run: |
+          if [[ -n "$TAG" ]]; then
+            [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            [[ "$TARGET" == "$GITHUB_SHA" && -n "$EXPECTED" ]]
+          fi
           if [[ -n "$EXPECTED" ]]; then
             [[ "$GITHUB_REPOSITORY" == 'naoverse06/TizenTubeEnhanced' && "$GITHUB_REF" == 'refs/heads/main' ]]
             [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
@@ -83,12 +92,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check the current stable APK and main before automatic deployment
+        if: inputs.stable_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.stable_tag }}
+          REVISION: ${{ needs.build.outputs.commit }}
+          ENABLED: ${{ vars.TCE_RELEASE_ENABLED }}
+        run: |
+          set -euo pipefail
+          [[ "$ENABLED" == true && "$GITHUB_ACTOR" == 'naoverse06' ]]
+          [[ "$GITHUB_TRIGGERING_ACTOR" == "$GITHUB_ACTOR" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$REVISION" ]]
+          gh api repos/naoverse06/TizenTubeCobaltEnhanced/releases/latest |
+            jq -e --arg tag "$TAG" '.tag_name == $tag and .prerelease == false and .draft == false'
       - name: Publish the verified Pages artifact
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
