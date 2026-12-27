@@ -9,7 +9,6 @@
                 "qrCodeScanMessage": "Du kannst die {{name}}-Seite besuchen, indem du den untenstehenden QR-Code scannst.",
                 "announcements": "Anzeigen",
                 "group": "Gruppe",
-                "website": "Website",
                 "githubSponsors": "GitHub Sponsoren"
             },
             "adBlock": "Werbeblocker",
@@ -59,7 +58,7 @@
                     "longPress": "Aktionen bei langem Drücken aktivieren",
                     "shorts": "Shorts aktivieren",
                     "videoPreviews": "Videovorschauen aktivieren",
-                    "ttWelcomeMsg": "TT-Begrüßungsnachricht anzeigen",
+                    "ttWelcomeMsg": "Begrüßungsnachricht von TizenTube Cobalt Enhanced anzeigen",
                     "guestSignInReminder": "Gast-Anmeldeerinnerung anzeigen",
                     "reloadHomeOnStartup": "Startseite beim Start neu laden"
                 }
@@ -68,8 +67,7 @@
                 "title": "Untertitel-Einstellungen",
                 "options": {
                     "showLocalSubtitle": "Lokale Untertitel anzeigen",
-                    "showHiddenSubtitles": "Versteckte Untertitel anzeigen",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Versteckte Untertitel anzeigen"
                 }
             },
             "videoPlayer": {
@@ -106,8 +104,7 @@
                         "subtitle": "Lege fest, wie lange (in Sekunden) das Video pausiert wird, wenn die Bildrate angepasst wird"
                     },
                     "codecAny": "Beliebig",
-                    "qualityAuto": "Automatisch",
-                    "hideRelatedVideosPlayer": "Hide Related Videos"
+                    "qualityAuto": "Automatisch"
                 }
             },
             "time": {
@@ -151,7 +148,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Startseite beim Start",
-                        "subtitle": "Wähle die Standardseite, die TizenTube beim Start öffnet"
+                        "subtitle": "Wähle die Standardseite, die TizenTube Cobalt Enhanced beim Start öffnet"
                     },
                     "categories": {
                         "search": "Suchen",
@@ -159,14 +156,10 @@
                         "sports": "Sport",
                         "news": "Nachrichten",
                         "music": "Musik",
-                        "podcasts": "Podcasts",
                         "moviesAndTv": "Filme",
-                        "live": "Live",
-                        "gaming": "Gaming",
                         "subscriptions": "Abos",
                         "library": "Mediathek",
                         "more": "Mehr",
-                        "shorts": "Shorts",
                         "searchResults": "Suchergebnisse"
                     },
                     "sortSubscriptionsByAlphabet": "Abonnements alphabetisch sortieren",
@@ -177,31 +170,13 @@
                         "options": {
                             "enableClock": "Uhr aktivieren",
                             "isClock12HourFormat": "12-Stunden-Format",
-                            "clockShowSeconds": "Sekunden anzeigen",
-                            "clockHideWhenVideoPlaying": "Hide Clock While Video is Playing"
+                            "clockShowSeconds": "Sekunden anzeigen"
                         }
-                    },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails",
-                    "sortSidebarContents": {
-                        "title": "Sort Sidebar Contents",
-                        "subtitle": "Reorder sidebar contents to your preference",
-                        "moveUp": {
-                            "title": "Move Up",
-                            "subtitle": "Move this item up in the sidebar"
-                        },
-                        "moveDown": {
-                            "title": "Move Down",
-                            "subtitle": "Move this item down in the sidebar"
-                        },
-                        "addToSidebar": "Add Channel to Sidebar",
-                        "removeFromSidebar": "Remove Channel from Sidebar"
                     }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "TizenTube Cobalt Updates verwalten",
+                "menuSubtitle": "Updates für TizenTube Cobalt Enhanced verwalten",
                 "versionSubtitle": "Aktuelle Version: {{version}}",
                 "options": {
                     "checkForUpdates": "Nach Updates suchen",
@@ -209,7 +184,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update verfügbar",
-                    "subtitle": "Eine neue Version von TizenTube Cobalt ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
+                    "subtitle": "Eine neue Version von TizenTube Cobalt Enhanced ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
                 },
                 "releaseDate": "Veröffentlichungsdatum: {{date}}",
                 "updateNow": {
@@ -221,23 +196,23 @@
                     "subtitle": "Später nach Updates suchen."
                 },
                 "upToDate": {
-                    "title": "TizenTube ist auf dem neuesten Stand",
-                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von TizenTube Cobalt."
+                    "title": "TizenTube Cobalt Enhanced ist auf dem neuesten Stand",
+                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von TizenTube Cobalt Enhanced."
                 },
                 "checkFailed": {
-                    "title": "Überprüfung auf TizenTube-Updates fehlgeschlagen",
+                    "title": "Suche nach Updates für TizenTube Cobalt Enhanced fehlgeschlagen",
                     "subtitle": "Es konnten keine Updates gefunden werden."
                 },
                 "downloading": {
-                    "title": "TizenTube-Update",
+                    "title": "Update für TizenTube Cobalt Enhanced",
                     "subtitle": "Update wird heruntergeladen, bitte warten..."
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube-Einstellungen",
+            "title": "Einstellungen für TizenTube Cobalt Enhanced",
             "madeByText": "Erstellt von Reis Can (reisxd) mit ❤️",
-            "summary": "TizenTube-Einstellungen öffnen"
+            "summary": "Einstellungen für TizenTube Cobalt Enhanced öffnen"
         },
         "supportTT": {
             "title": "TizenTube unterstützen",
@@ -253,8 +228,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Willkommen bei TizenTube",
-        "subtitle": "Gehe zu den Einstellungen und klicke auf TizenTube-Einstellungen."
+        "title": "Willkommen bei TizenTube Cobalt Enhanced",
+        "subtitle": "Gehe zu den Einstellungen und klicke auf „Einstellungen für TizenTube Cobalt Enhanced“."
     },
     "sponsorblock": {
         "segments": {
@@ -285,48 +260,10 @@
         "pictureInPicture": "Bild-in-Bild",
         "previous": "Zurück",
         "next": "Weiter",
-        "withTizenTube": "mit TizenTube",
-        "share": {
-            "title": "Share",
-            "button": "Share",
-            "qrCodeScanMessage": "Scan the QR code below to share this video."
-        },
-        "screenOff": "Turn off screen",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
+        "withTizenTube": "mit TizenTube Cobalt Enhanced"
     },
     "toasts": {
         "videoAddedToQueue": "Video wurde zur Warteschlange hinzugefügt",
-        "videoQueueCleared": "Die Warteschlange wurde geleert.",
-        "sidebarContentsUpdated": {
-            "title": "Sidebar Contents Updated",
-            "subtitle": "The sidebar contents have been updated."
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
+        "videoQueueCleared": "Die Warteschlange wurde geleert."
     }
 }

@@ -6,11 +6,7 @@
         "options": {
             "socialMedia": {
                 "title": "Odkazy sociálních sítí",
-                "qrCodeScanMessage": "Můžete navštívit stránku {{name}} naskenováním QR kódu níže.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
+                "qrCodeScanMessage": "Můžete navštívit stránku {{name}} naskenováním QR kódu níže."
             },
             "adBlock": "Blokovač reklam",
             "sponsorblock": {
@@ -59,7 +55,7 @@
                     "longPress": "Povolit Akce Dlouhého Stisknutí",
                     "shorts": "Povolit Shorts",
                     "videoPreviews": "Povolit Náhledy Videí",
-                    "ttWelcomeMsg": "Zobrazovat Uvítací Zprávu TT",
+                    "ttWelcomeMsg": "Zobrazovat Uvítací Zprávu TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Zobrazovat Připomenutí Přihlášení Hosta",
                     "reloadHomeOnStartup": "Znovu Načíst Domovskou Stránku při Spuštění"
                 }
@@ -68,8 +64,7 @@
                 "title": "Nastavení Titulků",
                 "options": {
                     "showLocalSubtitle": "Zobrazovat Lokální Titulky",
-                    "showHiddenSubtitles": "Zobrazovat Skryté Titulky",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Zobrazovat Skryté Titulky"
                 }
             },
             "videoPlayer": {
@@ -84,8 +79,7 @@
                             "showSuperThxBtn": "Zobrazovat Tlačítko Super Thanks",
                             "showSpeedCtrlBtn": "Zobrazovat Tlačítko Ovládání Rychlosti",
                             "addMPBtn": "Zobrazovat Tlačítko Mini Přehrávače",
-                            "swapMPWithPIP": "Zaměnit Tlačítko Mini Přehrávače za Tlačítko PiP",
-                            "showAIAskBtn": "Show Ask Button"
+                            "swapMPWithPIP": "Zaměnit Tlačítko Mini Přehrávače za Tlačítko PiP"
                         }
                     },
                     "preferredVideoQuality": {
@@ -104,10 +98,7 @@
                     "afrPauseDuration": {
                         "title": "Doba Pauzy při Automatické Frekvenci Snímků",
                         "subtitle": "Nastavte dobu (v sekundách) pro pozastavení přehrávání videa při úpravě frekvence snímků"
-                    },
-                    "codecAny": "Any",
-                    "qualityAuto": "Auto",
-                    "hideRelatedVideosPlayer": "Hide Related Videos"
+                    }
                 }
             },
             "uiSettings": {
@@ -145,7 +136,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Spustit Na při Startu",
-                        "subtitle": "Zvolte výchozí stránku, na kterou TizenTube přejde při spuštění"
+                        "subtitle": "Zvolte výchozí stránku, na kterou TizenTube Cobalt Enhanced přejde při spuštění"
                     },
                     "sortSubscriptionsByAlphabet": "Seřadit Odběry Abecedně",
                     "disableChannelsOnSidebar": "Zakázat Kanály v Postranním Panelu",
@@ -155,89 +146,25 @@
                         "options": {
                             "enableClock": "Povolit hodiny",
                             "isClock12HourFormat": "Použít 12-ti hodinový formát hodin",
-                            "clockShowSeconds": "Zobrazovat sekundy na hodinách",
-                            "clockHideWhenVideoPlaying": "Hide Clock While Video is Playing"
+                            "clockShowSeconds": "Zobrazovat sekundy na hodinách"
                         }
-                    },
-                    "categories": {
-                        "search": "Search",
-                        "home": "Home",
-                        "sports": "Sports",
-                        "news": "News",
-                        "music": "Music",
-                        "podcasts": "Podcasts",
-                        "moviesAndTv": "Movies & TV",
-                        "live": "Live",
-                        "gaming": "Gaming",
-                        "subscriptions": "Subscriptions",
-                        "library": "Library",
-                        "more": "More",
-                        "shorts": "Shorts",
-                        "searchResults": "Search Results"
-                    },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails",
-                    "sortSidebarContents": {
-                        "title": "Sort Sidebar Contents",
-                        "subtitle": "Reorder sidebar contents to your preference",
-                        "moveUp": {
-                            "title": "Move Up",
-                            "subtitle": "Move this item up in the sidebar"
-                        },
-                        "moveDown": {
-                            "title": "Move Down",
-                            "subtitle": "Move this item down in the sidebar"
-                        },
-                        "addToSidebar": "Add Channel to Sidebar",
-                        "removeFromSidebar": "Remove Channel from Sidebar"
                     }
                 }
             },
             "updater": {
-                "title": "Aktualizátor TizenTube Cobalt",
-                "menuSubtitle": "Správa aktualizací TizenTube Cobalt",
+                "title": "Aktualizátor TizenTube Cobalt Enhanced",
+                "menuSubtitle": "Správa aktualizací TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Aktuální verze: {{version}}",
                 "options": {
                     "checkForUpdates": "Zkontrolovat aktualizace",
                     "checkForUpdatesOnStartup": "Zkontrolovat aktualizace při spuštění"
-                },
-                "updateAvailable": {
-                    "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
-                },
-                "releaseDate": "Release Date: {{date}}",
-                "updateNow": {
-                    "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
-                },
-                "remindLater": {
-                    "title": "Remind Me Later",
-                    "subtitle": "Check for updates later."
-                },
-                "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
-                },
-                "checkFailed": {
-                    "title": "TizenTube update check failed",
-                    "subtitle": "Could not check for updates."
-                },
-                "downloading": {
-                    "title": "TizenTube Update",
-                    "subtitle": "Downloading update, please wait..."
                 }
-            },
-            "time": {
-                "second": "{{count}} second",
-                "seconds": "{{count}} seconds",
-                "minute": "{{count}} minute",
-                "minutes": "{{count}} minutes"
             }
         },
         "ttSettings": {
-            "title": "Nastavení TizenTube",
+            "title": "Nastavení TizenTube Cobalt Enhanced",
             "madeByText": "Vytvořil Reis Can (reisxd) s ❤️",
-            "summary": "Otevřít TizenTube Nastavení"
+            "summary": "Otevřít TizenTube Cobalt Enhanced Nastavení"
         },
         "supportTT": {
             "title": "Podpořte TizenTube",
@@ -253,8 +180,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Vítejte v TizenTube",
-        "subtitle": "Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení TizenTube."
+        "title": "Vítejte v TizenTube Cobalt Enhanced",
+        "subtitle": "Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení TizenTube Cobalt Enhanced."
     },
     "sponsorblock": {
         "segments": {
@@ -274,59 +201,5 @@
             "skip": "Přeskočit přes {{segment}}",
             "skipToHighlight": "Přeskočit na zvýraznění"
         }
-    },
-    "player": {
-        "playbackSpeed": {
-            "title": "Playback Speed",
-            "button": "Speed Controls",
-            "fixStuttering": "Fix stuttering (1.0001x)"
-        },
-        "miniPlayer": "Mini Player",
-        "pictureInPicture": "Picture in Picture",
-        "previous": "Previous",
-        "next": "Next",
-        "withTizenTube": "with TizenTube",
-        "share": {
-            "title": "Share",
-            "button": "Share",
-            "qrCodeScanMessage": "Scan the QR code below to share this video."
-        },
-        "screenOff": "Turn off screen",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
-    },
-    "toasts": {
-        "videoAddedToQueue": "Video added to queue.",
-        "videoQueueCleared": "Video queue cleared.",
-        "sidebarContentsUpdated": {
-            "title": "Sidebar Contents Updated",
-            "subtitle": "The sidebar contents have been updated."
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
     }
 }

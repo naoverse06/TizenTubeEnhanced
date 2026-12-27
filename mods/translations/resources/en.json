@@ -62,7 +62,7 @@
                     "longPress": "Enable Long Press Actions",
                     "shorts": "Enable Shorts",
                     "videoPreviews": "Enable Video Previews",
-                    "ttWelcomeMsg": "Show TT Welcome Message",
+                    "ttWelcomeMsg": "Show welcome message on startup",
                     "guestSignInReminder": "Show Guest Sign In Reminder",
                     "reloadHomeOnStartup": "Reload Home on Startup"
                 }
@@ -168,7 +168,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Launch To on Startup",
-                        "subtitle": "Choose the default page TizenTube opens to on startup"
+                        "subtitle": "Choose the page TizenTube Cobalt Enhanced opens on startup"
                     },
                     "categories": {
                         "search": "Search",
@@ -203,47 +203,53 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "Manage TizenTube Cobalt updates",
+                "title": "TizenTube Cobalt Enhanced updates",
+                "menuSubtitle": "After you switch back to main, only stable versions newer than your current build will appear.",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
-                    "checkForUpdatesOnStartup": "Check for updates on startup"
+                    "checkForUpdatesOnStartup": "Check for updates on startup",
+                    "main": "When off, receive stable releases only (main)",
+                    "dev": "Receive beta updates"
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "TizenTube Cobalt Enhanced {{currentVersion}} → {{latestVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
-                    "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
+                    "title": "Download update",
+                    "subtitle": "Android will ask you to confirm installation after the download."
                 },
                 "remindLater": {
                     "title": "Remind Me Later",
-                    "subtitle": "Check for updates later."
+                    "subtitle": "Pause startup checks for 24 hours."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "No updates available",
+                    "subtitle": "No eligible release is newer than TizenTube Cobalt Enhanced {{version}}."
                 },
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
-                    "subtitle": "Could not check for updates."
+                    "title": "Could not check for updates",
+                    "subtitle": "Check your connection and release availability, then try again."
+                },
+                "downloadFailed": {
+                    "title": "Could not start the download",
+                    "subtitle": "Wait for any current download to finish and try again."
                 },
                 "downloading": {
-                    "title": "TizenTube Update",
-                    "subtitle": "Downloading update, please wait..."
+                    "title": "Downloading update",
+                    "subtitle": "Please wait while the file is verified."
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube Settings",
-            "madeByText": "Made by Reis Can (reisxd) with ❤️",
-            "summary": "Open TizenTube Settings"
+            "title": "TizenTube Cobalt Enhanced Settings",
+            "madeByText": "TizenTube Cobalt Enhanced · Original by Reis Can (reisxd)",
+            "summary": "Open TizenTube Cobalt Enhanced settings"
         },
         "supportTT": {
-            "title": "Support TizenTube",
+            "title": "Support the original TizenTube",
             "subtitle": "❤️ Show support for TizenTube and its development",
             "content": {
                 "1": "If you enjoy using TizenTube and would like to support its development, consider the following:",
@@ -256,8 +262,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Welcome to TizenTube",
-        "subtitle": "Go to settings and click on TizenTube Settings for settings."
+        "title": "Welcome to TizenTube Cobalt Enhanced",
+        "subtitle": "Open TizenTube Cobalt Enhanced Settings from the settings screen."
     },
     "sponsorblock": {
         "segments": {
@@ -288,7 +294,7 @@
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with TizenTube",
+        "withTizenTube": "with TizenTube Cobalt Enhanced",
         "share": {
             "title": "Share",
             "button": "Share",

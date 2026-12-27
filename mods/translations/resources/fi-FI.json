@@ -6,11 +6,7 @@
         "options": {
             "socialMedia": {
                 "title": "Sosiaalisen median linkit",
-                "qrCodeScanMessage": "Voit vierailla sivulla {{name}} skannaamalla alla olevan QR-koodin.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
+                "qrCodeScanMessage": "Voit vierailla sivulla {{name}} skannaamalla alla olevan QR-koodin."
             },
             "adBlock": "Mainosten esto",
             "sponsorblock": {
@@ -59,7 +55,7 @@
                     "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
                     "shorts": "Ota Shorts käyttöön",
                     "videoPreviews": "Ota videon esikatselut käyttöön",
-                    "ttWelcomeMsg": "Näytä TT-tervetuloviesti",
+                    "ttWelcomeMsg": "Näytä TizenTube Cobalt Enhanced -tervetuloviesti",
                     "guestSignInReminder": "Näytä vieraskirjautumisen muistutus",
                     "reloadHomeOnStartup": "Lataa etusivu uudelleen käynnistyksessä"
                 }
@@ -68,8 +64,7 @@
                 "title": "Tekstitysasetukset",
                 "options": {
                     "showLocalSubtitle": "Näytä paikallinen tekstitys",
-                    "showHiddenSubtitles": "Näytä piilotetut tekstitykset",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Näytä piilotetut tekstitykset"
                 }
             },
             "videoPlayer": {
@@ -82,10 +77,7 @@
                             "enableVPUIPatching": "Ota videosoittimen käyttöliittymän muokkaus käyttöön",
                             "previousNextBtns": "Ota Edellinen- ja Seuraava-painikkeet käyttöön",
                             "showSuperThxBtn": "Näytä Super Thanks -painike",
-                            "showSpeedCtrlBtn": "Näytä nopeudensäätöpainike",
-                            "showAIAskBtn": "Show Ask Button",
-                            "addMPBtn": "Show Mini Player Button",
-                            "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
+                            "showSpeedCtrlBtn": "Näytä nopeudensäätöpainike"
                         }
                     },
                     "preferredVideoQuality": {
@@ -104,10 +96,7 @@
                     "afrPauseDuration": {
                         "title": "Automaattisen kuvataajuuden tauon kesto",
                         "subtitle": "Aseta kesto (sekunteina), jonka ajaksi videon toisto keskeytetään kuvataajuutta säädettäessä"
-                    },
-                    "codecAny": "Any",
-                    "qualityAuto": "Auto",
-                    "hideRelatedVideosPlayer": "Hide Related Videos"
+                    }
                 }
             },
             "uiSettings": {
@@ -145,99 +134,15 @@
                     },
                     "launchToOnStartup": {
                         "title": "Aloitussivu käynnistyksessä",
-                        "subtitle": "Valitse oletussivu, johon TizenTube avautuu käynnistyksessä"
-                    },
-                    "categories": {
-                        "search": "Search",
-                        "home": "Home",
-                        "sports": "Sports",
-                        "news": "News",
-                        "music": "Music",
-                        "podcasts": "Podcasts",
-                        "moviesAndTv": "Movies & TV",
-                        "live": "Live",
-                        "gaming": "Gaming",
-                        "subscriptions": "Subscriptions",
-                        "library": "Library",
-                        "more": "More",
-                        "shorts": "Shorts",
-                        "searchResults": "Search Results"
-                    },
-                    "sortSubscriptionsByAlphabet": "Sort Subscriptions Alphabetically",
-                    "disableChannelsOnSidebar": "Disable Channels on Sidebar",
-                    "clock": {
-                        "title": "Clock",
-                        "subtitle": "Display a clock on the screen",
-                        "options": {
-                            "enableClock": "Enable Clock",
-                            "isClock12HourFormat": "Use 12-Hour Format for Clock",
-                            "clockShowSeconds": "Show Seconds on Clock",
-                            "clockHideWhenVideoPlaying": "Hide Clock While Video is Playing"
-                        }
-                    },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails",
-                    "sortSidebarContents": {
-                        "title": "Sort Sidebar Contents",
-                        "subtitle": "Reorder sidebar contents to your preference",
-                        "moveUp": {
-                            "title": "Move Up",
-                            "subtitle": "Move this item up in the sidebar"
-                        },
-                        "moveDown": {
-                            "title": "Move Down",
-                            "subtitle": "Move this item down in the sidebar"
-                        },
-                        "addToSidebar": "Add Channel to Sidebar",
-                        "removeFromSidebar": "Remove Channel from Sidebar"
+                        "subtitle": "Valitse oletussivu, johon TizenTube Cobalt Enhanced avautuu käynnistyksessä"
                     }
-                }
-            },
-            "time": {
-                "second": "{{count}} second",
-                "seconds": "{{count}} seconds",
-                "minute": "{{count}} minute",
-                "minutes": "{{count}} minutes"
-            },
-            "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "Manage TizenTube Cobalt updates",
-                "versionSubtitle": "Current version: {{version}}",
-                "options": {
-                    "checkForUpdates": "Check for updates",
-                    "checkForUpdatesOnStartup": "Check for updates on startup"
-                },
-                "updateAvailable": {
-                    "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
-                },
-                "releaseDate": "Release Date: {{date}}",
-                "updateNow": {
-                    "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
-                },
-                "remindLater": {
-                    "title": "Remind Me Later",
-                    "subtitle": "Check for updates later."
-                },
-                "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
-                },
-                "checkFailed": {
-                    "title": "TizenTube update check failed",
-                    "subtitle": "Could not check for updates."
-                },
-                "downloading": {
-                    "title": "TizenTube Update",
-                    "subtitle": "Downloading update, please wait..."
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube-asetukset",
+            "title": "TizenTube Cobalt Enhanced -asetukset",
             "madeByText": "Tekijä Reis Can (reisxd) ❤️",
-            "summary": "Avaa TizenTube-asetukset"
+            "summary": "Avaa TizenTube Cobalt Enhanced -asetukset"
         },
         "supportTT": {
             "title": "Tue TizenTubea",
@@ -247,20 +152,17 @@
                 "2": "1. Anna GitHub-repositorioon tähti, jotta sen näkyvyys kasvaa.",
                 "3": "2. Jaa TizenTubea muille.",
                 "4": "Jos haluat tukea taloudellisesti, harkitse lahjoittamista:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (mieluiten)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (mieluiten)"
             }
         }
     },
     "welcomeMsg": {
-        "title": "Tervetuloa TizenTubeen",
-        "subtitle": "Siirry asetuksiin ja avaa TizenTube-asetukset."
+        "title": "Tervetuloa käyttämään TizenTube Cobalt Enhanced -sovellusta",
+        "subtitle": "Siirry asetuksiin ja avaa TizenTube Cobalt Enhanced -asetukset."
     },
     "sponsorblock": {
         "segments": {
             "sponsor": "sponsoriosio",
-            "intro": "intro",
-            "outro": "outro",
             "interaction": "vuorovaikutusmuistutus",
             "selfpromo": "itsemainonta",
             "preview": "kertaus tai ennakko",
@@ -274,59 +176,5 @@
             "skip": "Ohita {{segment}}",
             "skipToHighlight": "Ohita kohokohtaan"
         }
-    },
-    "player": {
-        "playbackSpeed": {
-            "title": "Playback Speed",
-            "button": "Speed Controls",
-            "fixStuttering": "Fix stuttering (1.0001x)"
-        },
-        "miniPlayer": "Mini Player",
-        "pictureInPicture": "Picture in Picture",
-        "previous": "Previous",
-        "next": "Next",
-        "withTizenTube": "with TizenTube",
-        "share": {
-            "title": "Share",
-            "button": "Share",
-            "qrCodeScanMessage": "Scan the QR code below to share this video."
-        },
-        "screenOff": "Turn off screen",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
-    },
-    "toasts": {
-        "videoAddedToQueue": "Video added to queue.",
-        "videoQueueCleared": "Video queue cleared.",
-        "sidebarContentsUpdated": {
-            "title": "Sidebar Contents Updated",
-            "subtitle": "The sidebar contents have been updated."
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
     }
 }

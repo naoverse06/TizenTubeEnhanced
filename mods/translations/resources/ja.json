@@ -9,8 +9,7 @@
                 "qrCodeScanMessage": "以下の QR コードをスキャンすると {{name}} のページにアクセスできます。",
                 "announcements": "お知らせ",
                 "group": "グループ",
-                "website": "ウェブサイト",
-                "githubSponsors": "GitHub Sponsors"
+                "website": "ウェブサイト"
             },
             "adBlock": "広告をブロックする",
             "sponsorblock": {
@@ -59,7 +58,7 @@
                     "longPress": "長押し時のアクションを有効にする",
                     "shorts": "ショートを有効にする",
                     "videoPreviews": "動画のプレビューを有効にする",
-                    "ttWelcomeMsg": "TT のようこそメッセージを表示する",
+                    "ttWelcomeMsg": "起動時にようこそメッセージを表示する",
                     "guestSignInReminder": "ゲストログインのリマインダーを表示する",
                     "reloadHomeOnStartup": "起動時にホームを再読み込みする"
                 }
@@ -68,8 +67,7 @@
                 "title": "字幕の設定",
                 "options": {
                     "showLocalSubtitle": "ローカルの字幕を表示する",
-                    "showHiddenSubtitles": "非表示されている字幕を表示する",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "非表示されている字幕を表示する"
                 }
             },
             "videoPlayer": {
@@ -165,7 +163,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "起動時に開くページ",
-                        "subtitle": "TizenTube の起動時にデフォルトで表示するページを選択してください"
+                        "subtitle": "TizenTube Cobalt Enhanced の起動時に表示するページを選択してください"
                     },
                     "categories": {
                         "search": "検索",
@@ -200,61 +198,65 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt の更新",
-                "menuSubtitle": "TizenTube Cobalt の更新を管理します",
-                "versionSubtitle": "現在のバージョン: {{version}}",
+                "title": "TizenTube Cobalt Enhanced の更新",
+                "menuSubtitle": "先行版の使用中に main に戻すと、今より新しい正式版が更新対象になります。",
+                "versionSubtitle": "現在のバージョン {{version}}",
                 "options": {
                     "checkForUpdates": "更新を確認する",
-                    "checkForUpdatesOnStartup": "起動時に更新を確認する"
+                    "checkForUpdatesOnStartup": "起動時に更新を確認する",
+                    "main": "オフの場合は正式版のみ（main）",
+                    "dev": "先行版（dev）も受け取る"
                 },
                 "updateAvailable": {
-                    "title": "更新が利用可能です",
-                    "subtitle": "TizenTube Cobalt の新しいバージョンが利用可能です: {{latestVersion}}、現在: {{currentVersion}}"
+                    "title": "更新が利用可能です"
                 },
                 "releaseDate": "リリース日: {{date}}",
                 "updateNow": {
-                    "title": "今すぐ更新する",
-                    "subtitle": "クリックで最新のバージョンをダウンロードします。"
+                    "title": "更新をダウンロードする",
+                    "subtitle": "ダウンロード後に Android のインストール確認画面が開きます。"
                 },
                 "remindLater": {
                     "title": "後で確認する",
-                    "subtitle": "後で更新を確認します。"
+                    "subtitle": "起動時の更新確認を24時間停止します。"
                 },
                 "upToDate": {
-                    "title": "TizenTube は最新の状態です",
-                    "subtitle": "TizenTube Cobalt の最新のバージョン ({{version}}) を使用しています。"
+                    "title": "利用できる更新はありません",
+                    "subtitle": "現在のバージョンは TizenTube Cobalt Enhanced {{version}} です。"
                 },
                 "checkFailed": {
-                    "title": "TizenTube の更新の確認に失敗しました",
-                    "subtitle": "更新を確認できませんでした。"
+                    "title": "更新を確認できませんでした",
+                    "subtitle": "通信環境や配布状況を確認して、もう一度お試しください。"
+                },
+                "downloadFailed": {
+                    "title": "ダウンロードを開始できませんでした",
+                    "subtitle": "ほかの更新が終わってから、もう一度お試しください。"
                 },
                 "downloading": {
-                    "title": "TizenTube を更新",
-                    "subtitle": "更新をダウンロード中、しばらくお待ちください..."
+                    "title": "更新をダウンロードしています",
+                    "subtitle": "ファイルの確認が終わるまでお待ちください。"
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube の設定",
-            "madeByText": "Made by Reis Can (reisxd) with ❤️",
-            "summary": "TizenTube の設定を開きます"
+            "title": "TizenTube Cobalt Enhanced の設定",
+            "madeByText": "TizenTube Cobalt Enhanced・原作 Reis Can（reisxd）",
+            "summary": "TizenTube Cobalt Enhanced の設定を開きます"
         },
         "supportTT": {
-            "title": "TizenTube をサポート",
-            "subtitle": "❤️ TizenTube と開発をサポートしましょう",
+            "title": "本家 TizenTube をサポート",
+            "subtitle": "❤️ 本家 TizenTube の開発をサポートしましょう",
             "content": {
                 "1": "TizenTube を使用して気に入ったならば、以下をご検討ください:",
                 "2": "1. GitHub のリポジトリに Star を付けて、認知度の向上にご協力ください。",
                 "3": "2. TizenTube を他の人へ共有しましょう。",
                 "4": "金銭的なサポートをご希望の方は、寄付をご検討ください:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (可能であれば)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (可能であれば)"
             }
         }
     },
     "welcomeMsg": {
-        "title": "TizenTube へようこそ",
-        "subtitle": "設定画面から「TizenTube の設定」を選択して設定を行ってください。"
+        "title": "TizenTube Cobalt Enhanced へようこそ",
+        "subtitle": "設定画面から「TizenTube Cobalt Enhanced の設定」を選択してください。"
     },
     "sponsorblock": {
         "segments": {
@@ -285,26 +287,13 @@
         "pictureInPicture": "ピクチャーインピクチャー",
         "previous": "前へ",
         "next": "次へ",
-        "withTizenTube": "with TizenTube",
+        "withTizenTube": "TizenTube Cobalt Enhanced",
         "share": {
             "title": "共有",
             "button": "共有",
             "qrCodeScanMessage": "下の QR コードをスキャンして、この動画を共有します"
         },
-        "screenOff": "画面をオフにする",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
+        "screenOff": "画面をオフにする"
     },
     "toasts": {
         "videoAddedToQueue": "動画をキューに追加しました",
@@ -317,16 +306,6 @@
     },
     "videoMenu": {
         "notInterested": "興味がない",
-        "dontRecommendChannel": "このチャンネルをおすすめに表示しません",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
+        "dontRecommendChannel": "このチャンネルをおすすめに表示しません"
     }
 }

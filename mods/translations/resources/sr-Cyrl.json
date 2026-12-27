@@ -6,11 +6,7 @@
         "options": {
             "socialMedia": {
                 "title": "Линкови друштвених мрежа",
-                "qrCodeScanMessage": "Можете посетити {{name}} страницу скенирањем QР кода испод.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
+                "qrCodeScanMessage": "Можете посетити {{name}} страницу скенирањем QР кода испод."
             },
             "adBlock": "Блокатор реклама",
             "sponsorblock": {
@@ -59,7 +55,7 @@
                     "longPress": "Омогући радње на дуги притисак",
                     "shorts": "Омогући Схортс видео снимке",
                     "videoPreviews": "Омогући преглед видео снимака",
-                    "ttWelcomeMsg": "Прикажи ТТ поруку добродошлице",
+                    "ttWelcomeMsg": "Прикажи TizenTube Cobalt Enhanced поруку добродошлице",
                     "guestSignInReminder": "Прикажи подсетник за пријаву госта",
                     "reloadHomeOnStartup": "Освежи почетну страницу при покретању"
                 }
@@ -68,8 +64,7 @@
                 "title": "Подешавања титлова",
                 "options": {
                     "showLocalSubtitle": "Прикажи локалне титлове",
-                    "showHiddenSubtitles": "Прикажи скривене титлове",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Прикажи скривене титлове"
                 }
             },
             "videoPlayer": {
@@ -84,8 +79,7 @@
                             "showSuperThxBtn": "Прикажи дугме 'Super Thanks'",
                             "showSpeedCtrlBtn": "Прикажи контроле брзине",
                             "addMPBtn": "Прикажи дугме за мини плејер",
-                            "swapMPWithPIP": "Замени дугме мини плејера са ПиП дугметом",
-                            "showAIAskBtn": "Show Ask Button"
+                            "swapMPWithPIP": "Замени дугме мини плејера са ПиП дугметом"
                         }
                     },
                     "preferredVideoQuality": {
@@ -104,10 +98,7 @@
                     "afrPauseDuration": {
                         "title": "Трајање паузе за AFR",
                         "subtitle": "Поставите трајање паузе (у секундама) при прилагођавању брзине освежавања"
-                    },
-                    "codecAny": "Any",
-                    "qualityAuto": "Auto",
-                    "hideRelatedVideosPlayer": "Hide Related Videos"
+                    }
                 }
             },
             "uiSettings": {
@@ -145,7 +136,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Почетна страница при покретању",
-                        "subtitle": "Изаберите подразумевану страницу која се отвара при покретању ТизенТубе-а"
+                        "subtitle": "Изаберите подразумевану страницу која се отвара при покретању апликације TizenTube Cobalt Enhanced"
                     },
                     "sortSubscriptionsByAlphabet": "Сортирај претплате по азбуци",
                     "disableChannelsOnSidebar": "Онемогући канале на бочној траци",
@@ -155,89 +146,25 @@
                         "options": {
                             "enableClock": "Омогући сат",
                             "isClock12HourFormat": "Користи 12-часовни формат за сат",
-                            "clockShowSeconds": "Прикажи секунде на сату",
-                            "clockHideWhenVideoPlaying": "Hide Clock While Video is Playing"
+                            "clockShowSeconds": "Прикажи секунде на сату"
                         }
-                    },
-                    "categories": {
-                        "search": "Search",
-                        "home": "Home",
-                        "sports": "Sports",
-                        "news": "News",
-                        "music": "Music",
-                        "podcasts": "Podcasts",
-                        "moviesAndTv": "Movies & TV",
-                        "live": "Live",
-                        "gaming": "Gaming",
-                        "subscriptions": "Subscriptions",
-                        "library": "Library",
-                        "more": "More",
-                        "shorts": "Shorts",
-                        "searchResults": "Search Results"
-                    },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails",
-                    "sortSidebarContents": {
-                        "title": "Sort Sidebar Contents",
-                        "subtitle": "Reorder sidebar contents to your preference",
-                        "moveUp": {
-                            "title": "Move Up",
-                            "subtitle": "Move this item up in the sidebar"
-                        },
-                        "moveDown": {
-                            "title": "Move Down",
-                            "subtitle": "Move this item down in the sidebar"
-                        },
-                        "addToSidebar": "Add Channel to Sidebar",
-                        "removeFromSidebar": "Remove Channel from Sidebar"
                     }
                 }
             },
             "updater": {
-                "title": "ТизенТубе Цобалт ажурирање",
-                "menuSubtitle": "Управљајте ТизенТубе Цобалт ажурирањима",
+                "title": "TizenTube Cobalt Enhanced ажурирање",
+                "menuSubtitle": "Управљајте TizenTube Cobalt Enhanced ажурирањима",
                 "versionSubtitle": "Тренутна верзија: {{version}}",
                 "options": {
                     "checkForUpdates": "Провери ажурирања",
                     "checkForUpdatesOnStartup": "Провери ажурирања при покретању"
-                },
-                "updateAvailable": {
-                    "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
-                },
-                "releaseDate": "Release Date: {{date}}",
-                "updateNow": {
-                    "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
-                },
-                "remindLater": {
-                    "title": "Remind Me Later",
-                    "subtitle": "Check for updates later."
-                },
-                "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
-                },
-                "checkFailed": {
-                    "title": "TizenTube update check failed",
-                    "subtitle": "Could not check for updates."
-                },
-                "downloading": {
-                    "title": "TizenTube Update",
-                    "subtitle": "Downloading update, please wait..."
                 }
-            },
-            "time": {
-                "second": "{{count}} second",
-                "seconds": "{{count}} seconds",
-                "minute": "{{count}} minute",
-                "minutes": "{{count}} minutes"
             }
         },
         "ttSettings": {
-            "title": "ТизенТубе подешавања",
+            "title": "TizenTube Cobalt Enhanced подешавања",
             "madeByText": "Аутор: Реис Цан (reisxd) уз ❤️",
-            "summary": "Отвори ТизенТубе подешавања"
+            "summary": "Отвори TizenTube Cobalt Enhanced подешавања"
         },
         "supportTT": {
             "title": "Подржи ТизенТубе",
@@ -247,14 +174,13 @@
                 "2": "1. Означите репозиторијум звездицом (Стар) на ГитХуб-у ради боље видљивости.",
                 "3": "2. Поделите ТизенТубе са другима.",
                 "4": "Ако желите да помогнете финансијски, размотрите донацију:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (препоручено)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (препоручено)"
             }
         }
     },
     "welcomeMsg": {
-        "title": "Добродошли у ТизенТубе",
-        "subtitle": "Идите у подешавања и кликните на 'ТизенТубе подешавања' за конфигурацију."
+        "title": "Добродошли у TizenTube Cobalt Enhanced",
+        "subtitle": "Идите у подешавања и кликните на 'TizenTube Cobalt Enhanced подешавања' за конфигурацију."
     },
     "sponsorblock": {
         "segments": {
@@ -274,59 +200,5 @@
             "skip": "Прескочи {{segment}}",
             "skipToHighlight": "Прескочи на истакнути део"
         }
-    },
-    "player": {
-        "playbackSpeed": {
-            "title": "Playback Speed",
-            "button": "Speed Controls",
-            "fixStuttering": "Fix stuttering (1.0001x)"
-        },
-        "miniPlayer": "Mini Player",
-        "pictureInPicture": "Picture in Picture",
-        "previous": "Previous",
-        "next": "Next",
-        "withTizenTube": "with TizenTube",
-        "share": {
-            "title": "Share",
-            "button": "Share",
-            "qrCodeScanMessage": "Scan the QR code below to share this video."
-        },
-        "screenOff": "Turn off screen",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
-    },
-    "toasts": {
-        "videoAddedToQueue": "Video added to queue.",
-        "videoQueueCleared": "Video queue cleared.",
-        "sidebarContentsUpdated": {
-            "title": "Sidebar Contents Updated",
-            "subtitle": "The sidebar contents have been updated."
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
     }
 }

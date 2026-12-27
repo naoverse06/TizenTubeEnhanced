@@ -9,8 +9,7 @@
                 "qrCodeScanMessage": "Ви можете перейти на сторінку {{name}}, відсканувавши QR-код нижче.",
                 "announcements": "Оголошення",
                 "group": "Група",
-                "website": "Вебсайт",
-                "githubSponsors": "GitHub Sponsors"
+                "website": "Вебсайт"
             },
             "adBlock": "Блокування реклами",
             "sponsorblock": {
@@ -68,8 +67,7 @@
                 "title": "Субтитри",
                 "options": {
                     "showLocalSubtitle": "Локальні субтитри",
-                    "showHiddenSubtitles": "Приховані субтитри",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Приховані субтитри"
                 }
             },
             "videoPlayer": {
@@ -100,7 +98,6 @@
                         "title": "Відеокодек",
                         "subtitle": "Виберіть бажаний відеокодек"
                     },
-                    "afr": "Auto Frame Rate",
                     "afrPauseDuration": {
                         "title": "Пауза Auto Frame Rate",
                         "subtitle": "Встановіть тривалість паузи відтворення (у секундах) під час зміни частоти кадрів"
@@ -151,7 +148,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Сторінка запуску",
-                        "subtitle": "Виберіть сторінку, яка відкриватиметься під час запуску TizenTube"
+                        "subtitle": "Виберіть сторінку, яка відкриватиметься під час запуску TizenTube Cobalt Enhanced"
                     },
                     "categories": {
                         "search": "Пошук",
@@ -166,7 +163,6 @@
                         "subscriptions": "Підписки",
                         "library": "Бібліотека",
                         "more": "Більше",
-                        "shorts": "Shorts",
                         "searchResults": "Результати пошуку"
                     },
                     "sortSubscriptionsByAlphabet": "Сортувати підписки за алфавітом",
@@ -200,8 +196,8 @@
                 }
             },
             "updater": {
-                "title": "Оновлення TizenTube Cobalt",
-                "menuSubtitle": "Керування оновленнями TizenTube Cobalt",
+                "title": "Оновлення TizenTube Cobalt Enhanced",
+                "menuSubtitle": "Керування оновленнями TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Поточна версія: {{version}}",
                 "options": {
                     "checkForUpdates": "Перевірити оновлення",
@@ -209,7 +205,7 @@
                 },
                 "updateAvailable": {
                     "title": "Доступне оновлення",
-                    "subtitle": "Доступна нова версія TizenTube Cobalt: {{latestVersion}}, поточна версія: {{currentVersion}}"
+                    "subtitle": "Доступна нова версія TizenTube Cobalt Enhanced: {{latestVersion}}, поточна версія: {{currentVersion}}"
                 },
                 "releaseDate": "Дата випуску: {{date}}",
                 "updateNow": {
@@ -221,23 +217,23 @@
                     "subtitle": "Перевірити наявність оновлень пізніше."
                 },
                 "upToDate": {
-                    "title": "TizenTube оновлено",
-                    "subtitle": "Ви використовуєте найновішу версію TizenTube Cobalt ({{version}})."
+                    "title": "TizenTube Cobalt Enhanced оновлено",
+                    "subtitle": "Ви використовуєте найновішу версію TizenTube Cobalt Enhanced ({{version}})."
                 },
                 "checkFailed": {
-                    "title": "Не вдалося перевірити оновлення TizenTube",
+                    "title": "Не вдалося перевірити оновлення TizenTube Cobalt Enhanced",
                     "subtitle": "Не вдалося перевірити наявність оновлень."
                 },
                 "downloading": {
-                    "title": "Оновлення TizenTube",
+                    "title": "Оновлення TizenTube Cobalt Enhanced",
                     "subtitle": "Оновлення завантажується. Зачекайте..."
                 }
             }
         },
         "ttSettings": {
-            "title": "Налаштування TizenTube",
+            "title": "Налаштування TizenTube Cobalt Enhanced",
             "madeByText": "Створено Reis Can (reisxd) з ❤️",
-            "summary": "Відкрити налаштування TizenTube"
+            "summary": "Відкрити налаштування TizenTube Cobalt Enhanced"
         },
         "supportTT": {
             "title": "Підтримати TizenTube",
@@ -247,14 +243,13 @@
                 "2": "1. Поставте зірку репозиторію на GitHub, щоб підвищити його видимість.",
                 "3": "2. Поділіться TizenTube з іншими.",
                 "4": "Якщо ви хочете фінансово підтримати проєкт, можете зробити донат:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (бажано)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (бажано)"
             }
         }
     },
     "welcomeMsg": {
-        "title": "Ласкаво просимо до TizenTube",
-        "subtitle": "Перейдіть у налаштування та натисніть «Налаштування TizenTube»."
+        "title": "Ласкаво просимо до TizenTube Cobalt Enhanced",
+        "subtitle": "Перейдіть у налаштування та натисніть «Налаштування TizenTube Cobalt Enhanced»."
     },
     "sponsorblock": {
         "segments": {
@@ -285,26 +280,13 @@
         "pictureInPicture": "Картинка в картинці (PiP)",
         "previous": "Попереднє відео",
         "next": "Наступне відео",
-        "withTizenTube": "з TizenTube",
+        "withTizenTube": "з TizenTube Cobalt Enhanced",
         "share": {
             "title": "Поділитися",
             "button": "Поділитися",
             "qrCodeScanMessage": "Відскануйте QR-код нижче, щоб поділитися цим відео."
         },
-        "screenOff": "Вимкнути екран",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
+        "screenOff": "Вимкнути екран"
     },
     "toasts": {
         "videoAddedToQueue": "Додано до черги відтворення.",
@@ -317,16 +299,6 @@
     },
     "videoMenu": {
         "notInterested": "Не цікавить",
-        "dontRecommendChannel": "Не рекомендувати канал",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
+        "dontRecommendChannel": "Не рекомендувати канал"
     }
 }

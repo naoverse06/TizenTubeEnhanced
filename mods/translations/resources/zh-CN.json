@@ -9,8 +9,7 @@
                 "qrCodeScanMessage": "您可以扫描下方二维码访问 {{name}} 页面。",
                 "announcements": "公告",
                 "group": "群组",
-                "website": "网站",
-                "githubSponsors": "GitHub Sponsors"
+                "website": "网站"
             },
             "adBlock": "广告拦截",
             "sponsorblock": {
@@ -59,7 +58,7 @@
                     "longPress": "启用长按操作",
                     "shorts": "启用 Shorts",
                     "videoPreviews": "启用视频预览",
-                    "ttWelcomeMsg": "显示 TizenTube 欢迎消息",
+                    "ttWelcomeMsg": "显示 TizenTube Cobalt Enhanced 欢迎消息",
                     "guestSignInReminder": "显示访客登录提醒",
                     "reloadHomeOnStartup": "启动时重新加载首页"
                 }
@@ -68,8 +67,7 @@
                 "title": "字幕设置",
                 "options": {
                     "showLocalSubtitle": "显示本地字幕",
-                    "showHiddenSubtitles": "显示隐藏字幕",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "显示隐藏字幕"
                 }
             },
             "videoPlayer": {
@@ -165,7 +163,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "启动页面",
-                        "subtitle": "选择 TizenTube 启动时默认打开的页面"
+                        "subtitle": "选择 TizenTube Cobalt Enhanced 启动时默认打开的页面"
                     },
                     "categories": {
                         "search": "搜索",
@@ -180,7 +178,6 @@
                         "subscriptions": "订阅",
                         "library": "媒体库",
                         "more": "更多",
-                        "shorts": "Shorts",
                         "searchResults": "搜索结果"
                     },
                     "sortSubscriptionsByAlphabet": "按字母顺序排列订阅",
@@ -200,8 +197,8 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt 更新工具",
-                "menuSubtitle": "管理 TizenTube Cobalt 更新",
+                "title": "TizenTube Cobalt Enhanced 更新工具",
+                "menuSubtitle": "管理 TizenTube Cobalt Enhanced 更新",
                 "versionSubtitle": "当前版本：{{version}}",
                 "options": {
                     "checkForUpdates": "检查更新",
@@ -209,7 +206,7 @@
                 },
                 "updateAvailable": {
                     "title": "有可用更新",
-                    "subtitle": "TizenTube Cobalt 有新版本：{{latestVersion}}，当前版本：{{currentVersion}}"
+                    "subtitle": "TizenTube Cobalt Enhanced 有新版本：{{latestVersion}}，当前版本：{{currentVersion}}"
                 },
                 "releaseDate": "发布日期：{{date}}",
                 "updateNow": {
@@ -221,23 +218,23 @@
                     "subtitle": "稍后检查更新。"
                 },
                 "upToDate": {
-                    "title": "TizenTube 已是最新版本",
-                    "subtitle": "您正在使用最新版本的 TizenTube Cobalt（{{version}}）。"
+                    "title": "TizenTube Cobalt Enhanced 已是最新版本",
+                    "subtitle": "您正在使用最新版本的 TizenTube Cobalt Enhanced（{{version}}）。"
                 },
                 "checkFailed": {
-                    "title": "TizenTube 检查更新失败",
+                    "title": "TizenTube Cobalt Enhanced 检查更新失败",
                     "subtitle": "无法检查更新。"
                 },
                 "downloading": {
-                    "title": "TizenTube 更新",
+                    "title": "TizenTube Cobalt Enhanced 更新",
                     "subtitle": "正在下载更新，请稍候……"
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube 设置",
+            "title": "TizenTube Cobalt Enhanced 设置",
             "madeByText": "由 Reis Can（reisxd）用 ❤️ 制作",
-            "summary": "打开 TizenTube 设置"
+            "summary": "打开 TizenTube Cobalt Enhanced 设置"
         },
         "supportTT": {
             "title": "支持 TizenTube",
@@ -247,14 +244,13 @@
                 "2": "1. 为 GitHub 仓库点亮星标，帮助更多人发现它。",
                 "3": "2. 将 TizenTube 分享给其他人。",
                 "4": "如果您愿意提供资金支持，可以考虑捐赠：",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd （首选）",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd （首选）"
             }
         }
     },
     "welcomeMsg": {
-        "title": "欢迎使用 TizenTube",
-        "subtitle": "请前往设置，点击“TizenTube 设置”进行配置。"
+        "title": "欢迎使用 TizenTube Cobalt Enhanced",
+        "subtitle": "请前往设置，点击“TizenTube Cobalt Enhanced 设置”进行配置。"
     },
     "sponsorblock": {
         "segments": {
@@ -285,26 +281,13 @@
         "pictureInPicture": "画中画",
         "previous": "上一个",
         "next": "下一个",
-        "withTizenTube": "使用 TizenTube",
+        "withTizenTube": "使用 TizenTube Cobalt Enhanced",
         "share": {
             "title": "分享",
             "button": "分享",
             "qrCodeScanMessage": "扫描下方二维码分享此视频。"
         },
-        "screenOff": "关闭屏幕",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
+        "screenOff": "关闭屏幕"
     },
     "toasts": {
         "videoAddedToQueue": "视频已添加到播放队列。",
@@ -312,21 +295,6 @@
         "sidebarContentsUpdated": {
             "title": "侧边栏内容已更新",
             "subtitle": "侧边栏内容已完成更新。"
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
+        }
     }
 }

@@ -9,8 +9,7 @@
                 "qrCodeScanMessage": "Aşağıdakı QR kodunu oxudaraq {{name}} səhifəsinə keçə bilərsən.",
                 "announcements": "Elanlar",
                 "group": "Qrup",
-                "website": "Veb sayt",
-                "githubSponsors": "GitHub Sponsors"
+                "website": "Veb sayt"
             },
             "adBlock": "Reklamların bloklanması",
             "sponsorblock": {
@@ -59,7 +58,7 @@
                     "longPress": "Uzun basma əməliyyatlarını aktivləşdir",
                     "shorts": "Qısa videoları aktivləşdir",
                     "videoPreviews": "Video önbaxışlarını aktivləşdir",
-                    "ttWelcomeMsg": "TizenTube salamlama mesajını göstər",
+                    "ttWelcomeMsg": "TizenTube Cobalt Enhanced salamlama mesajını göstər",
                     "guestSignInReminder": "Qonağa giriş xatırlatmasını göstər",
                     "reloadHomeOnStartup": "Başlanğıcda əsas səhifəni yenidən yüklə"
                 }
@@ -68,8 +67,7 @@
                 "title": "Subtitr parametrləri",
                 "options": {
                     "showLocalSubtitle": "Yerli subtitri göstər",
-                    "showHiddenSubtitles": "Gizli subtitrləri göstər",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Gizli subtitrləri göstər"
                 }
             },
             "videoPlayer": {
@@ -165,7 +163,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Başlanğıc səhifəsi",
-                        "subtitle": "TizenTube başlayanda açılacaq standart səhifəni seç"
+                        "subtitle": "TizenTube Cobalt Enhanced başlayanda açılacaq standart səhifəni seç"
                     },
                     "categories": {
                         "search": "Axtarış",
@@ -200,8 +198,8 @@
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt yeniləyicisi",
-                "menuSubtitle": "TizenTube Cobalt yeniləmələrini idarə et",
+                "title": "TizenTube Cobalt Enhanced yeniləyicisi",
+                "menuSubtitle": "TizenTube Cobalt Enhanced yeniləmələrini idarə et",
                 "versionSubtitle": "Cari versiya: {{version}}",
                 "options": {
                     "checkForUpdates": "Yeniləmələri yoxla",
@@ -209,7 +207,7 @@
                 },
                 "updateAvailable": {
                     "title": "Yeniləmə mövcuddur",
-                    "subtitle": "TizenTube Cobalt üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
+                    "subtitle": "TizenTube Cobalt Enhanced üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
                 },
                 "releaseDate": "Buraxılış tarixi: {{date}}",
                 "updateNow": {
@@ -221,23 +219,23 @@
                     "subtitle": "Yeniləmələri sonra yoxla."
                 },
                 "upToDate": {
-                    "title": "TizenTube aktualdır",
-                    "subtitle": "TizenTube Cobalt tətbiqinin son versiyasından ({{version}}) istifadə edirsən."
+                    "title": "TizenTube Cobalt Enhanced aktualdır",
+                    "subtitle": "TizenTube Cobalt Enhanced tətbiqinin son versiyasından ({{version}}) istifadə edirsən."
                 },
                 "checkFailed": {
-                    "title": "TizenTube yeniləmələri yoxlanılmadı",
+                    "title": "TizenTube Cobalt Enhanced yeniləmələri yoxlanılmadı",
                     "subtitle": "Yeniləmələri yoxlamaq mümkün olmadı."
                 },
                 "downloading": {
-                    "title": "TizenTube yeniləməsi",
+                    "title": "TizenTube Cobalt Enhanced yeniləməsi",
                     "subtitle": "Yeniləmə yüklənir, gözlə..."
                 }
             }
         },
         "ttSettings": {
-            "title": "TizenTube parametrləri",
+            "title": "TizenTube Cobalt Enhanced parametrləri",
             "madeByText": "Reis Can (reisxd) tərəfindən ❤️ ilə hazırlanıb",
-            "summary": "TizenTube parametrlərini aç"
+            "summary": "TizenTube Cobalt Enhanced parametrlərini aç"
         },
         "supportTT": {
             "title": "TizenTube tətbiqinə dəstək ol",
@@ -247,14 +245,13 @@
                 "2": "1. Daha çox tanınması üçün GitHub repozitoriyasına ulduz ver.",
                 "3": "2. TizenTube tətbiqini başqaları ilə paylaş.",
                 "4": "Maddi dəstək üçün ianə edə bilərsən:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (üstün tutulur)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (üstün tutulur)"
             }
         }
     },
     "welcomeMsg": {
-        "title": "TizenTube tətbiqinə xoş gəlmisən",
-        "subtitle": "Parametrlərə keç və “TizenTube parametrləri” bölməsini seç."
+        "title": "TizenTube Cobalt Enhanced tətbiqinə xoş gəlmisən",
+        "subtitle": "Parametrlərə keç və “TizenTube Cobalt Enhanced parametrləri” bölməsini seç."
     },
     "sponsorblock": {
         "segments": {
@@ -285,26 +282,13 @@
         "pictureInPicture": "Şəkil içində şəkil",
         "previous": "Əvvəlkinə keç",
         "next": "Növbətiyə keç",
-        "withTizenTube": "TizenTube ilə",
+        "withTizenTube": "TizenTube Cobalt Enhanced ilə",
         "share": {
             "title": "Paylaşma",
             "button": "Paylaş",
             "qrCodeScanMessage": "Videonu paylaşmaq üçün aşağıdakı QR kodunu oxut."
         },
-        "screenOff": "Ekranı söndür",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
-        "queue": {
-            "title": "Queued Videos",
-            "clear": "Clear Queue"
-        },
-        "subtitles": {
-            "otherLanguages": "Other Languages"
-        }
+        "screenOff": "Ekranı söndür"
     },
     "toasts": {
         "videoAddedToQueue": "Video növbəyə əlavə edildi.",
@@ -312,21 +296,6 @@
         "sidebarContentsUpdated": {
             "title": "Yan panel bölmələri yeniləndi",
             "subtitle": "Yan panel bölmələri yeniləndi."
-        },
-        "feedbackSent": "Feedback sent."
-    },
-    "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
-    },
-    "common": {
-        "back": "Back"
+        }
     }
 }

@@ -12,8 +12,7 @@
                 "qrCodeScanMessage": "Vous pouvez visiter la page {{name}} en scannant le code QR ci-dessous.",
                 "announcements": "Annonces",
                 "group": "Groupe",
-                "website": "Site web",
-                "githubSponsors": "GitHub Sponsors"
+                "website": "Site web"
             },
             "adBlock": "Bloqueur de publicités",
             "sponsorblock": {
@@ -21,7 +20,6 @@
                 "options": {
                     "enableSB": "Activer SponsorBlock",
                     "manualSkip": "Passage manuel des segments SponsorBlock",
-                    "segments": "Segments",
                     "categories": {
                         "sponsor": "Passer les segments sponsorisés",
                         "intro": "Passer les segments d'introduction",
@@ -62,7 +60,7 @@
                     "longPress": "Activer les actions par appui long",
                     "shorts": "Activer les Shorts",
                     "videoPreviews": "Activer les aperçus vidéo",
-                    "ttWelcomeMsg": "Afficher le message de bienvenue TT",
+                    "ttWelcomeMsg": "Afficher le message de bienvenue TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Afficher le rappel de connexion invité",
                     "reloadHomeOnStartup": "Recharger l'accueil au démarrage"
                 }
@@ -71,8 +69,7 @@
                 "title": "Paramètres des sous-titres",
                 "options": {
                     "showLocalSubtitle": "Afficher les sous-titres locaux",
-                    "showHiddenSubtitles": "Afficher les sous-titres masqués",
-                    "persistCaptionStyle": "Remember Caption Style"
+                    "showHiddenSubtitles": "Afficher les sous-titres masqués"
                 }
             },
             "videoPlayer": {
@@ -109,15 +106,12 @@
                         "subtitle": "Définissez la durée (en secondes) de la pause de lecture vidéo lors de l'ajustement de la fréquence d'images"
                     },
                     "codecAny": "Tous",
-                    "qualityAuto": "Auto",
                     "hideRelatedVideosPlayer": "Masquer les vidéos associées"
                 }
             },
             "time": {
                 "second": "{{count}} seconde",
-                "seconds": "{{count}} secondes",
-                "minute": "{{count}} minute",
-                "minutes": "{{count}} minutes"
+                "seconds": "{{count}} secondes"
             },
             "uiSettings": {
                 "title": "Paramètres de l'interface utilisateur",
@@ -154,7 +148,7 @@
                     },
                     "launchToOnStartup": {
                         "title": "Page de lancement au démarrage",
-                        "subtitle": "Choisissez la page par défaut sur laquelle TizenTube s'ouvre au démarrage"
+                        "subtitle": "Choisissez la page par défaut sur laquelle TizenTube Cobalt Enhanced s'ouvre au démarrage"
                     },
                     "categories": {
                         "search": "Recherche",
@@ -162,14 +156,12 @@
                         "sports": "Sport",
                         "news": "Actualités",
                         "music": "Musique",
-                        "podcasts": "Podcasts",
                         "moviesAndTv": "Films et séries",
                         "live": "En direct",
                         "gaming": "Jeux vidéo",
                         "subscriptions": "Abonnements",
                         "library": "Bibliothèque",
                         "more": "Plus",
-                        "shorts": "Shorts",
                         "searchResults": "Résultats de recherche"
                     },
                     "sortSubscriptionsByAlphabet": "Trier les abonnements par ordre alphabétique",
@@ -203,8 +195,8 @@
                 }
             },
             "updater": {
-                "title": "Mises à jour de TizenTube Cobalt",
-                "menuSubtitle": "Gérez les mises à jour de TizenTube Cobalt",
+                "title": "Mises à jour de TizenTube Cobalt Enhanced",
+                "menuSubtitle": "Gérez les mises à jour de TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Version actuelle : {{version}}",
                 "options": {
                     "checkForUpdates": "Rechercher des mises à jour",
@@ -212,7 +204,7 @@
                 },
                 "updateAvailable": {
                     "title": "Mise à jour disponible",
-                    "subtitle": "Une nouvelle version de TizenTube Cobalt est disponible : {{latestVersion}}, version actuelle : {{currentVersion}}"
+                    "subtitle": "Une nouvelle version de TizenTube Cobalt Enhanced est disponible : {{latestVersion}}, version actuelle : {{currentVersion}}"
                 },
                 "releaseDate": "Date de publication : {{date}}",
                 "updateNow": {
@@ -224,23 +216,23 @@
                     "subtitle": "Rechercher les mises à jour plus tard."
                 },
                 "upToDate": {
-                    "title": "TizenTube est à jour",
-                    "subtitle": "Vous utilisez la dernière version ({{version}}) de TizenTube Cobalt."
+                    "title": "TizenTube Cobalt Enhanced est à jour",
+                    "subtitle": "Vous utilisez la dernière version ({{version}}) de TizenTube Cobalt Enhanced."
                 },
                 "checkFailed": {
-                    "title": "Échec de la recherche de mises à jour de TizenTube",
+                    "title": "Échec de la recherche de mises à jour de TizenTube Cobalt Enhanced",
                     "subtitle": "Impossible de rechercher les mises à jour."
                 },
                 "downloading": {
-                    "title": "Mise à jour de TizenTube",
+                    "title": "Mise à jour de TizenTube Cobalt Enhanced",
                     "subtitle": "Téléchargement de la mise à jour, veuillez patienter..."
                 }
             }
         },
         "ttSettings": {
-            "title": "Paramètres de TizenTube",
+            "title": "Paramètres de TizenTube Cobalt Enhanced",
             "madeByText": "Réalisé par Reis Can (reisxd) avec ❤️",
-            "summary": "Ouvrir les paramètres de TizenTube"
+            "summary": "Ouvrir les paramètres de TizenTube Cobalt Enhanced"
         },
         "supportTT": {
             "title": "Soutenir TizenTube",
@@ -256,8 +248,8 @@
         }
     },
     "welcomeMsg": {
-        "title": "Bienvenue dans TizenTube",
-        "subtitle": "Rendez-vous dans les paramètres et cliquez sur « Paramètres de TizenTube »."
+        "title": "Bienvenue dans TizenTube Cobalt Enhanced",
+        "subtitle": "Rendez-vous dans les paramètres et cliquez sur « Paramètres de TizenTube Cobalt Enhanced »."
     },
     "sponsorblock": {
         "segments": {
@@ -288,7 +280,7 @@
         "pictureInPicture": "Incrustation d'image",
         "previous": "Précédent",
         "next": "Suivant",
-        "withTizenTube": "avec TizenTube",
+        "withTizenTube": "avec TizenTube Cobalt Enhanced",
         "share": {
             "title": "Partager",
             "button": "Partager",
