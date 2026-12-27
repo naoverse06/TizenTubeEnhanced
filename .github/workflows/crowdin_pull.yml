@@ -1,21 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
-name: TCE / Crowdin sync
+name: Crowdin pull and merge
 
 on:
-  push:
-    branches: [dev]
-    paths: [mods/translations/resources/en.json]
   schedule:
     - cron: '17 */12 * * *'
   workflow_dispatch:
     inputs:
       operation:
-        description: Crowdin operation
+        description: Import approved translations into dev or only check them
         type: choice
         required: true
-        default: check
-        options: [check, upload-english, seed-translations, download-approved, import-dev]
+        default: import-dev
+        options: [import-dev, download-approved, check]
 
 permissions:
   contents: read
@@ -28,15 +25,12 @@ jobs:
   translations:
     if: >-
       github.repository == 'naoverse06/TizenTubeEnhanced' &&
-      (github.event_name == 'schedule' || github.ref == 'refs/heads/dev') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') &&
       (github.event_name == 'workflow_dispatch' || vars.CROWDIN_AUTO_SYNC == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OPERATION: >-
-        ${{ github.event_name == 'push' && 'upload-english' ||
-            github.event_name == 'schedule' && 'download-approved' ||
-            inputs.operation }}
+      OPERATION: ${{ github.event_name == 'schedule' && 'download-approved' || inputs.operation }}
     outputs:
       revision: ${{ steps.patch.outputs.revision }}
     defaults:
@@ -55,17 +49,13 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm run test:translations
-          if [[ "$OPERATION" == seed-translations ]]; then
-            node dev/crowdin.mjs seed
-          else
-            node dev/crowdin.mjs prepare
-          fi
+          node dev/crowdin.mjs prepare
       - name: Install the Crowdin CLI
         if: env.OPERATION != 'check'
         run: npm install --prefix "$RUNNER_TEMP/crowdin" --ignore-scripts --no-audit --no-fund @crowdin/cli@5.6.1
       - name: Run the requested Crowdin operation
         if: env.OPERATION != 'check'
-        working-directory: mods/dist/crowdin/${{ env.OPERATION == 'seed-translations' && 'seed' || 'approved' }}
+        working-directory: mods/dist/crowdin/approved
         env:
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -83,16 +73,9 @@ jobs:
             echo '{}' > "$1/en.json"
             (cd "$1" && "$cli" download sources)
           }
-          case "$OPERATION" in
-            upload-english) "$cli" upload sources ;;
-            seed-translations) "$cli" upload translations ;;
-            download-approved|import-dev)
-              download_source source-before
-              "$cli" download --skip-untranslated-strings --export-only-approved
-              download_source source-after
-              ;;
-            *) exit 1 ;;
-          esac
+          download_source source-before
+          "$cli" download --skip-untranslated-strings --export-only-approved
+          download_source source-after
       - name: Test approved translations against dev
         id: patch
         if: env.OPERATION == 'download-approved' || env.OPERATION == 'import-dev'
@@ -113,6 +96,8 @@ jobs:
   commit:
     needs: translations
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'import-dev')
+    outputs:
+      updated: ${{ steps.apply.outputs.updated }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -127,6 +112,7 @@ jobs:
           name: tce-translations
           path: ${{ runner.temp }}/crowdin
       - name: Save the preview on crowdin or apply a manual import to dev
+        id: apply
         shell: bash
         env:
           CHECKED_DEV: ${{ needs.translations.outputs.revision }}
@@ -169,3 +155,13 @@ jobs:
           fi
           commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "chore(translations): Update translations from Crowdin")
           git push origin "$commit:refs/heads/$branch"
+          echo "updated=$branch" >> "$GITHUB_OUTPUT"
+
+  # A push made with GITHUB_TOKEN does not trigger the usual dev workflow.
+  draft:
+    needs: commit
+    if: needs.commit.outputs.updated == 'dev'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/open_pull_request.yml

@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: Crowdin push from GitHub
+
+on:
+  push:
+    branches: [dev]
+    paths: [mods/translations/resources/en.json]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Upload English, check locally or seed existing translations once
+        type: choice
+        default: upload-english
+        required: true
+        options: [upload-english, check, seed-translations]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tce-crowdin
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    if: >-
+      github.repository == 'naoverse06/TizenTubeEnhanced' && github.ref == 'refs/heads/dev' &&
+      (github.event_name == 'workflow_dispatch' || vars.CROWDIN_AUTO_SYNC == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPERATION: ${{ github.event_name == 'push' && 'upload-english' || inputs.operation }}
+    defaults:
+      run:
+        working-directory: mods
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Check translations and remove contributor names from the upload copy
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:translations
+          if [[ "$OPERATION" == seed-translations ]]; then
+            node dev/crowdin.mjs seed
+          else
+            node dev/crowdin.mjs prepare
+          fi
+      - name: Install the Crowdin CLI
+        if: env.OPERATION != 'check'
+        run: npm install --prefix "$RUNNER_TEMP/crowdin" --ignore-scripts --no-audit --no-fund @crowdin/cli@5.6.1
+      - name: Upload the selected files to Crowdin
+        if: env.OPERATION != 'check'
+        working-directory: mods/dist/crowdin/${{ env.OPERATION == 'seed-translations' && 'seed' || 'approved' }}
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+        run: |
+          test -n "$CROWDIN_PROJECT_ID" && test -n "$CROWDIN_PERSONAL_TOKEN" || exit 1
+          cli="$RUNNER_TEMP/crowdin/node_modules/.bin/crowdin"
+          "$cli" config lint
+          case "$OPERATION" in
+            upload-english) "$cli" upload sources ;;
+            seed-translations) "$cli" upload translations ;;
+            *) exit 1 ;;
+          esac
