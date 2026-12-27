@@ -1,48 +1,55 @@
 import { configChangeEmitter, configRead } from '../config.js';
 
-configChangeEmitter.addEventListener('configChange', (event) => {
-    const { key, value } = event.detail;
-    if (key === 'enableWhoIsWatchingMenu') {
-        disableWhosWatching(value);
+const storageKey = 'yt.leanback.default::recurring_actions';
+const guestSelector = 'startup-screen-account-selector-with-guest';
+const profileActions = [
+    guestSelector,
+    'whos_watching_fullscreen_zero_accounts',
+    'startup-screen-signed-out-welcome-back'
+];
+let refreshTimer;
+
+function updateProfileActions(enabled, alwaysShow) {
+    // YouTube may add records between ticks. Never write back a cached snapshot.
+    let record;
+    try {
+        const saved = localStorage[storageKey];
+        if (!saved) return;
+        record = JSON.parse(saved);
+    } catch {
+        return;
     }
-});
+    const actions = record?.data?.data;
+    if (!actions) return;
 
-let interval;
-
-function disableWhosWatching(value) {
-    const LeanbackRecurringActions = JSON.parse(localStorage['yt.leanback.default::recurring_actions']);
-    const shouldPermanentlyEnable = configRead('permanentlyEnableWhoIsWatchingMenu');
     const date = new Date();
-    if (!value) {
-        // Setting it after 7 days should be enough, as it'll get executed every time the app launches.
-        date.setDate(date.getDate() + 7);
-        LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"] && 
-            (LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"].lastFired = date.getTime());
-        LeanbackRecurringActions.data.data.whos_watching_fullscreen_zero_accounts.lastFired = date.getTime();
-        LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"] && 
-            (LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"].lastFired = date.getTime());
-        localStorage['yt.leanback.default::recurring_actions'] = JSON.stringify(LeanbackRecurringActions);
-    } else {
-        // Do nothing if the last fired action is less than 2 hours ago.
-        if (date.getTime() - LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"]?.lastFired > 0 && date.getTime() - LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"]?.lastFired < 2 * 60 * 60 * 1000
-        && !shouldPermanentlyEnable) {
-            return;
-        }
-        function setActions() {
-            LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"] && 
-                (LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"].lastFired = date.getTime());
-            LeanbackRecurringActions.data.data.whos_watching_fullscreen_zero_accounts.lastFired = date.getTime();
-            LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"] &&
-                (LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"].lastFired = date.getTime());
-            localStorage['yt.leanback.default::recurring_actions'] = JSON.stringify(LeanbackRecurringActions);
-        }
-        setActions();
-        if (shouldPermanentlyEnable) {
-            date.setDate(date.getDate() - 7);
-            setActions();
-            interval = setInterval(setActions, 60 * 1000);
-        } else if (interval) clearInterval(interval);
+    const elapsed = date.getTime() - actions[guestSelector]?.lastFired;
+    if (enabled && !alwaysShow && elapsed > 0 && elapsed < 2 * 60 * 60 * 1000) return;
+
+    // YouTube uses lastFired to decide whether to offer the profile selector.
+    if (!enabled) date.setDate(date.getDate() + 7);
+    else if (alwaysShow) date.setDate(date.getDate() - 7);
+
+    for (const key of profileActions) {
+        if (actions[key]) actions[key].lastFired = date.getTime();
+    }
+    localStorage[storageKey] = JSON.stringify(record);
+}
+
+function applyProfileSettings() {
+    clearInterval(refreshTimer);
+    const enabled = configRead('enableWhoIsWatchingMenu');
+    const alwaysShow = enabled && configRead('permanentlyEnableWhoIsWatchingMenu');
+    updateProfileActions(enabled, alwaysShow);
+    if (alwaysShow) {
+        refreshTimer = setInterval(() => updateProfileActions(enabled, alwaysShow), 60000);
     }
 }
 
-disableWhosWatching(configRead('enableWhoIsWatchingMenu'));
+configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+    if (detail.key === 'enableWhoIsWatchingMenu' || detail.key === 'permanentlyEnableWhoIsWatchingMenu') {
+        applyProfileSettings();
+    }
+});
+
+applyProfileSettings();
