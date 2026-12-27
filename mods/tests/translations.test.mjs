@@ -25,23 +25,23 @@ test('Crowdin rejects seed data, old unmarked downloads and a changed English so
     await writeFile(en, '{"text":"Current"}');
     const seed = join(source, 'seed');
     const old = join(source, 'old');
-    const approved = join(source, 'approved');
+    const download = join(source, 'download');
     await prepare(source, seed, true);
     await mkdir(join(old, 'locales'), { recursive: true });
     await copyFile(en, join(old, 'en.json'));
-    await prepare(source, approved, false);
+    await prepare(source, download, false);
     await writeFile(en, '{"text":"Revised"}');
-    for (const folder of [seed, old, approved]) {
+    for (const folder of [seed, old, download]) {
         await writeFile(join(folder, 'locales/ja.json'), '{"text":"古い訳"}');
-        await assert.rejects(importTranslations(source, folder), /stale|approved/i);
+        await assert.rejects(importTranslations(source, folder), /missing or stale/i);
         assert.equal(await readFile(ja, 'utf8'), '{}');
     }
 });
 
-test('Crowdin must have the same English text before and after the approved download', async t => {
+test('Crowdin must have the same English text before and after downloading translations', async t => {
     const source = await mkdtemp(join(tmpdir(), 'tce-remote-'));
     t.after(() => rm(source, { recursive: true, force: true }));
-    const stage = join(source, 'approved');
+    const stage = join(source, 'download');
     const ja = join(source, 'ja.json');
     const current = '{"text":"Show {{name}}","other":"Keep"}';
     const stale = '{"text":"Hide {{name}}","other":"Keep"}';
@@ -61,7 +61,7 @@ test('Crowdin must have the same English text before and after the approved down
 test('Crowdin empty strings preserve existing translations and leave missing keys absent', async t => {
     const source = await mkdtemp(join(tmpdir(), 'tce-empty-'));
     t.after(() => rm(source, { recursive: true, force: true }));
-    const stage = join(source, 'approved');
+    const stage = join(source, 'download');
     const ar = join(source, 'ar.json');
     const current = { page: { title: 'Existing' } };
     await writeFile(ar, JSON.stringify(current));
@@ -118,9 +118,9 @@ test('Crowdin excludes credits, validates partial translations and keeps existin
         await assert.rejects(importTranslations(temp, stage), /Invalid translation|Unknown key/);
         assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
     }
-    await writeFile(incoming, '{"page":{"text":"新 {{name}}"}}');
+    await writeFile(incoming, '{"page":{"text":"新（{{name}}）"}}');
     assert.equal(await importTranslations(temp, stage), 1);
-    original.page.text = '新 {{name}}';
+    original.page.text = '新（{{name}}）';
     assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
     assert.equal(await importTranslations(temp, stage), 0);
 });

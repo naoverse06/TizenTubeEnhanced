@@ -22,10 +22,10 @@
 - Git の `dev` ブランチと、このPCの `mods/dev/` にある検証用ツールは別です。以下の `dev` と `test` は `mods/package.json` に該当スクリプトがあるときに使います。
 - TCE（`app.tizentube.cobalt.enhanced`）の先行版は APK 同梱 JS のみを使います。安定版と通常の開発版は `https://naoverse06.github.io/TizenTubeEnhanced/v1/userScript.js` を読み込み、読み込み失敗時や8秒以内に開始できないときは APK 同梱版を使います。起動済みの開発版を指定し、`npm.cmd run dev -- <ADBの端末名>` で手元のJSを試します。表示されたハッシュと目的の動作を確認してください。JSだけの修正でAPKを再ビルドする必要はありません。
 - `npm.cmd test` は配信用 JS を生成し、開発用の切り替え、翻訳、更新処理と配信データを検証します。生成済みの配布物は `npm.cmd run test:bundle` で再生成せずに検査できます。広告、再生、設定などの動作は、変更した機能に合わせて別途確認します。文書だけの変更は差分と参照先を確認します。
-- TV の文言は、日本語で表示例を指定された場合も `mods/translations/resources/en.json` の英語原文だけを編集します。日本語を含む各言語の訳は [Crowdin で管理](docs/translations.md) し、承認済みの訳を取り込みます。未翻訳の補完やテストのために `ja.json` などを直接編集したり、JS に訳を埋め込んだりしません。
+- TV の文言は、日本語で表示例を指定された場合も `mods/translations/resources/en.json` の英語原文だけを編集します。日本語を含む各言語の訳は [Crowdin で管理](docs/translations.md) し、未承認の訳も検査して取り込みます。未翻訳の補完やテストのために `ja.json` などを直接編集したり、JS に訳を埋め込んだりしません。
 - 文言の変更前後で、英語以外の言語ファイルと翻訳者名（`__contributors`）が変わっていないことを確認します。全言語を書き換える `translations/update-translations.js` は使いません。
 - `mods/` の `npm.cmd run test:translations` で確認します。日本語を含め未翻訳の項目は英語表示を許容します。短い見出しの未翻訳時は従来の見出しの訳を優先し、集計でもこの順序を使います。空の訳、原文にないキー、変数の不一致はエラーです。既存のキーや変数を変えるときは、古い訳への影響も確認します。
-- `crowdin` は定期取得の結果を確認する専用ブランチです。「Crowdin pull and merge」の既定操作 `import-dev` は `main` から起動した場合も最新の `dev` に対して承認済みの訳を再取得し、検証後に直接書き込みます。動作確認には `check` を使い、準備やテストのために送信・取り込みを実行しません。
+- `crowdin` は定期取得の結果を確認する専用ブランチです。「Crowdin pull and merge」の既定操作 `import-dev` は `main` から起動した場合も最新の `dev` に対して訳を再取得し、検証後に直接書き込みます。未翻訳の項目は既存の訳を保持します。動作確認には `check` を使い、準備やテストのために送信・取り込みを実行しません。
 - `mods/features/updater.js` が扱うAPKの更新とJSの配信は別です。JS の版はルートの `package.json` で確認します。準備や動作確認で公開・配信先の変更は行いません。
 
 ## 独自版の開発方針

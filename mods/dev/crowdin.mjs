@@ -11,7 +11,7 @@ const staging = fileURLToPath(new URL('../dist/crowdin/', import.meta.url));
 const config = new URL('../../crowdin.yml', import.meta.url);
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const encode = value => JSON.stringify(value, null, 4) + '\n';
-const marker = 'approved-source.txt';
+const marker = 'download-source.txt';
 
 function sourceId(english) {
     const { GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT } = process.env;
@@ -22,7 +22,7 @@ export async function prepare(source, stage, seed) {
     const locales = join(stage, 'locales');
     await mkdir(locales, { recursive: true });
     if ((await readdir(locales)).length) throw Error('Use an empty Crowdin staging folder');
-    if ((await readdir(stage)).includes(marker)) throw Error('Previous approved download is still pending');
+    if ((await readdir(stage)).includes(marker)) throw Error('Previous Crowdin download is still pending');
     await copyFile(config, join(stage, 'crowdin.yml'));
     for (const file of await readdir(source)) {
         if (!file.endsWith('.json') || (!seed && file !== 'en.json')) continue;
@@ -70,7 +70,7 @@ export async function importTranslations(source, stage) {
     const stamp = await readFile(join(stage, marker), 'utf8').catch(error => {
         if (error.code !== 'ENOENT') throw error;
     });
-    if (stamp !== sourceId(english)) throw Error('Missing or stale approved translation download');
+    if (stamp !== sourceId(english)) throw Error('Missing or stale Crowdin download');
     // Keys and variables can stay unchanged when the meaning of the English text changes.
     for (const folder of ['source-before', 'source-after']) {
         const remote = await read(join(stage, folder, 'en.json'));
@@ -102,6 +102,7 @@ export async function importTranslations(source, stage) {
 
 if (import.meta.main) {
     const mode = process.argv[2];
+    // The workflow on main runs this script from dev and expects the existing directory name.
     const stage = join(staging, mode === 'seed' ? 'seed' : 'approved');
     if (mode === 'prepare' || mode === 'seed') {
         await prepare(resources, stage, mode === 'seed');

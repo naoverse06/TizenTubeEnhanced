@@ -28,7 +28,7 @@ node .github/tce/changelog.mjs --apk ../TizenTubeCobalt
 
 ## 先行版から安定版まで
 
-[Open a PR to main](../.github/workflows/open_pull_request.yml) は `dev` の変更を一つの下書き PR にまとめます。リリース前には [Crowdin pull and merge](translations.md) を既定値のまま実行して `dev` に承認済みの訳を取り込み、先行版は APK 側の **Release → Run workflow → dev** で依頼します。変更履歴は配布対象の両コミットまでを集計します。
+[Open a PR to main](../.github/workflows/open_pull_request.yml) は `dev` の変更を一つの下書き PR にまとめます。リリース前には [Crowdin pull and merge](translations.md) を既定値のまま実行して、未承認の訳も含めて検査に通った翻訳を `dev` に取り込みます。先行版は APK 側の **Release → Run workflow → dev** で依頼します。変更履歴は配布対象の両コミットまでを集計します。
 
 安定版の準備ができたら、変更のあるリポジトリごとに **Ready for review → Create a merge commit** で `dev` を `main` に取り込みます。JS だけを変更したときも [Release](../.github/workflows/release.yml) が APK 側の共通処理を呼び出します。安定版 APK の公開確認後に [GitHub Pages への JS 配信](js-delivery.md) と、両リポジトリの `main` から `dev` への同期を行います。同期は公開済みの位置まで進められる場合だけ実行し、開発中の変更は上書きしません。連携は初期状態では無効です。[初回設定と PC 側の手順](https://github.com/naoverse06/TizenTubeCobaltEnhanced/blob/dev/docs/tce/releases.md) を確認してください。
 

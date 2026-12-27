@@ -25,7 +25,7 @@ if (release) {
 
 const { output, ...config } = buildConfig;
 // A Crowdin import can advance dev while the build PC stays on its own branch.
-// Read only the approved JSON data from Git. Keep build scripts and plugins local.
+// Read only translated JSON from Git. Keep build scripts and plugins local.
 const translations = process.env.TCE_TRANSLATIONS_REVISION;
 if (translations) {
     if (release || !/^[0-9a-f]{40}$/.test(translations)) throw Error('Invalid APK translation revision.');

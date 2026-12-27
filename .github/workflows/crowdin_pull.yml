@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Import approved translations into dev or only check them
+        description: Import translations into dev or preview them, including unapproved translations
         type: choice
         required: true
         default: import-dev
-        options: [import-dev, download-approved, check]
+        options: [import-dev, download-translations, check]
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OPERATION: ${{ github.event_name == 'schedule' && 'download-approved' || inputs.operation }}
+      OPERATION: ${{ github.event_name == 'schedule' && 'download-translations' || inputs.operation }}
     outputs:
       revision: ${{ steps.patch.outputs.revision }}
     defaults:
@@ -74,11 +74,13 @@ jobs:
             (cd "$1" && "$cli" download sources)
           }
           download_source source-before
-          "$cli" download --skip-untranslated-strings --export-only-approved
+          "$cli" download --skip-untranslated-strings --no-skip-untranslated-files --no-export-only-approved
           download_source source-after
-      - name: Test approved translations against dev
+          # A download with only empty values also produces an empty diff.
+          jq -sr '"Crowdin returned \([.. | strings | select(length > 0)] | length) non-empty translations in \(length) files"' locales/*.json
+      - name: Test downloaded translations against dev
         id: patch
-        if: env.OPERATION == 'download-approved' || env.OPERATION == 'import-dev'
+        if: env.OPERATION == 'download-translations' || env.OPERATION == 'import-dev'
         run: |
           node dev/crowdin.mjs import
           npm test
