@@ -3,12 +3,10 @@ import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
 import { configRead, configWrite } from '../config.js';
 import updateStyle from './theme.js';
-import { showToast } from './ytUI.js';
 import modernUI from './settings.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
-import { t } from 'i18next';
 
 // It just works, okay?
 const interval = setInterval(() => {
@@ -223,11 +221,6 @@ function execute_once_dom_loaded() {
   document.addEventListener('keydown', eventHandler, true);
   document.addEventListener('keypress', eventHandler, true);
   document.addEventListener('keyup', eventHandler, true);
-  if (configRead('showWelcomeToast')) {
-    setTimeout(() => {
-      showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle'));
-    }, 2000);
-  }
 
   if (configRead('reloadHomeOnStartup')) {
     if (configRead('launchToOnStartup')) {
