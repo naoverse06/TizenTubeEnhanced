@@ -58,6 +58,35 @@ test('Crowdin must have the same English text before and after the approved down
     }
 });
 
+test('Crowdin empty strings preserve existing translations and leave missing keys absent', async t => {
+    const source = await mkdtemp(join(tmpdir(), 'tce-empty-'));
+    t.after(() => rm(source, { recursive: true, force: true }));
+    const stage = join(source, 'approved');
+    const ar = join(source, 'ar.json');
+    const current = { page: { title: 'Existing' } };
+    await writeFile(ar, JSON.stringify(current));
+    await writeFile(join(source, 'en.json'), JSON.stringify({
+        common: { back: 'Back' }, page: { title: 'Title', message: 'Hi {{name}}' }
+    }));
+    await prepare(source, stage, false);
+    for (const folder of ['source-before', 'source-after']) {
+        await mkdir(join(stage, folder));
+        await copyFile(join(stage, 'en.json'), join(stage, folder, 'en.json'));
+    }
+    const incoming = join(stage, 'locales/ar.json');
+    const partial = { common: { back: '' }, page: { title: '', message: '' } };
+    await writeFile(incoming, JSON.stringify(partial));
+    assert.equal(await importTranslations(source, stage), 0);
+    assert.deepEqual(JSON.parse(await readFile(ar, 'utf8')), current);
+
+    partial.page.message = 'Hello {{name}}';
+    await writeFile(incoming, JSON.stringify(partial));
+    assert.equal(await importTranslations(source, stage), 1);
+    assert.deepEqual(JSON.parse(await readFile(ar, 'utf8')), {
+        page: { title: 'Existing', message: 'Hello {{name}}' }
+    });
+});
+
 test('Crowdin excludes credits, validates partial translations and keeps existing text', async t => {
     const temp = await mkdtemp(join(tmpdir(), 'tce-crowdin-'));
     t.after(() => rm(temp, { recursive: true, force: true }));
@@ -81,7 +110,10 @@ test('Crowdin excludes credits, validates partial translations and keeps existin
         await writeFile(join(stage, folder, 'en.json'), '{"page":{"other":"Keep","text":"Hi {{name}}"}}');
     }
     const incoming = join(stage, 'locales/ja.json');
-    for (const invalid of [{ page: { text: 'missing' } }, { extra: 'x' }, { __contributors: 'x' }]) {
+    for (const invalid of [
+        { page: { text: 'missing' } }, { page: { other: ' ' } }, { page: { other: null } },
+        { page: '' }, { extra: '' }, { extra: 'x' }, { __contributors: 'x' }
+    ]) {
         await writeFile(incoming, JSON.stringify(invalid));
         await assert.rejects(importTranslations(temp, stage), /Invalid translation|Unknown key/);
         assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);

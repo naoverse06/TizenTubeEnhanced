@@ -38,6 +38,8 @@ export async function prepare(source, stage, seed) {
 
 function merge(reference, current, incoming, path) {
     if (typeof reference === 'string') {
+        // Crowdin keeps untranslated i18next keys as "" even with --skip-untranslated-strings.
+        if (incoming === '') return current;
         const vars = value => [...value.matchAll(/{{([^{}]+)}}/g)].map(m => m[1].trim()).sort();
         if (typeof incoming !== 'string' || !incoming.trim() ||
             /{{|}}/.test(incoming.replace(/{{[^{}]+}}/g, '')) ||
@@ -49,14 +51,16 @@ function merge(reference, current, incoming, path) {
     if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
         throw Error('Invalid translation group at ' + path);
     }
-    const result = { ...current };
+    const updates = {};
     for (const [key, value] of Object.entries(incoming)) {
         if (!Object.hasOwn(reference, key) || key === '__contributors' || key === '__proto__') {
             throw Error('Unknown key at ' + path + '.' + key);
         }
-        result[key] = merge(reference[key], current?.[key], value, path + '.' + key);
+        const previous = current?.[key];
+        const translated = merge(reference[key], previous, value, path + '.' + key);
+        if (translated !== previous) updates[key] = translated;
     }
-    return result;
+    return Object.keys(updates).length ? { ...current, ...updates } : current;
 }
 
 // Validate the entire download before writing any language file.
@@ -86,7 +90,7 @@ export async function importTranslations(source, stage) {
         const original = await readFile(path, 'utf8');
         const current = JSON.parse(original);
         const merged = merge(english, current, await read(join(locales, name)), name);
-        if (JSON.stringify(current) !== JSON.stringify(merged)) {
+        if (merged !== current) {
             const indent = original.match(/\n([ \t]+)"/)?.[1] || '    ';
             const text = JSON.stringify(merged, null, indent) + (original.endsWith('\n') ? '\n' : '');
             pending.push([path, original.includes('\r\n') ? text.replaceAll('\n', '\r\n') : text]);
