@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: TCE / JavaScript checks
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tce-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Test the userscript, TV settings and translations
+        working-directory: mods
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Test commit rules and offline changelog generation
+        working-directory: .github/tce
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Check the latest work branch commit
+        if: github.event_name == 'push' && github.ref_name != 'main' && github.ref_name != 'dev' && !startsWith(github.ref_name, 'chore/sync-upstream')
+        run: |
+          [[ $(git show -s --format=%p HEAD) != *" "* ]] || exit 0
+          node .github/tce/changelog.mjs --message="$(git show -s --format=%B HEAD)" > /dev/null
