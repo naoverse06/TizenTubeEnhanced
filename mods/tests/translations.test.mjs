@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+import assert from 'node:assert/strict';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import json from '@rollup/plugin-json';
+import { createInstance } from 'i18next';
+import { rollup } from 'rollup';
+import { importTranslations, prepare } from '../dev/crowdin.mjs';
+
+const root = new URL('../translations/resources/', import.meta.url);
+const files = (await readdir(root)).filter(file => file.endsWith('.json')).sort();
+const appName = 'TizenTube Cobalt Enhanced';
+
+test('Crowdin rejects seed data, old unmarked downloads and a changed English source', async t => {
+    const source = await mkdtemp(join(tmpdir(), 'tce-stale-'));
+    t.after(() => rm(source, { recursive: true, force: true }));
+    const ja = join(source, 'ja.json');
+    const en = join(source, 'en.json');
+    await writeFile(ja, '{}');
+    await writeFile(en, '{"text":"Current"}');
+    const seed = join(source, 'seed');
+    const old = join(source, 'old');
+    const approved = join(source, 'approved');
+    await prepare(source, seed, true);
+    await mkdir(join(old, 'locales'), { recursive: true });
+    await copyFile(en, join(old, 'en.json'));
+    await prepare(source, approved, false);
+    await writeFile(en, '{"text":"Revised"}');
+    for (const folder of [seed, old, approved]) {
+        await writeFile(join(folder, 'locales/ja.json'), '{"text":"古い訳"}');
+        await assert.rejects(importTranslations(source, folder), /stale|approved/i);
+        assert.equal(await readFile(ja, 'utf8'), '{}');
+    }
+});
+
+test('Crowdin must have the same English text before and after the approved download', async t => {
+    const source = await mkdtemp(join(tmpdir(), 'tce-remote-'));
+    t.after(() => rm(source, { recursive: true, force: true }));
+    const stage = join(source, 'approved');
+    const ja = join(source, 'ja.json');
+    const current = '{"text":"Show {{name}}","other":"Keep"}';
+    const stale = '{"text":"Hide {{name}}","other":"Keep"}';
+    await writeFile(join(source, 'en.json'), current);
+    await writeFile(ja, '{}');
+    await prepare(source, stage, false);
+    await writeFile(join(stage, 'locales/ja.json'), '{"text":"{{name}}を隠す"}');
+    for (const folder of ['source-before', 'source-after']) await mkdir(join(stage, folder));
+    for (const [before, after] of [[stale, current], [current, stale], [current, '{}']]) {
+        await writeFile(join(stage, 'source-before/en.json'), before);
+        await writeFile(join(stage, 'source-after/en.json'), after);
+        await assert.rejects(importTranslations(source, stage), /Crowdin English/);
+        assert.equal(await readFile(ja, 'utf8'), '{}');
+    }
+});
+
+test('Crowdin excludes credits, validates partial translations and keeps existing text', async t => {
+    const temp = await mkdtemp(join(tmpdir(), 'tce-crowdin-'));
+    t.after(() => rm(temp, { recursive: true, force: true }));
+    const seed = join(temp, 'seed');
+    await prepare(fileURLToPath(root), seed, true);
+    const targets = files.filter(name => name !== 'en.json');
+    assert.deepEqual((await readdir(join(seed, 'locales'))).sort(), targets);
+    for (const name of files) {
+        const copy = await readFile(join(seed, name === 'en.json' ? '' : 'locales', name), 'utf8');
+        assert.ok(!('__contributors' in JSON.parse(copy)));
+    }
+    const original = { __contributors: ['credit'], page: { text: '旧 {{name}}', other: '保持' } };
+    const ja = join(temp, 'ja.json');
+    await writeFile(ja, JSON.stringify(original));
+    await writeFile(join(temp, 'en.json'), '{"__contributors":["credit"],"page":{"text":"Hi {{name}}","other":"Keep"}}');
+    const stage = join(temp, 'download');
+    await prepare(temp, stage, false);
+    assert.deepEqual(await readdir(join(stage, 'locales')), []);
+    for (const folder of ['source-before', 'source-after']) {
+        await mkdir(join(stage, folder));
+        await writeFile(join(stage, folder, 'en.json'), '{"page":{"other":"Keep","text":"Hi {{name}}"}}');
+    }
+    const incoming = join(stage, 'locales/ja.json');
+    for (const invalid of [{ page: { text: 'missing' } }, { extra: 'x' }, { __contributors: 'x' }]) {
+        await writeFile(incoming, JSON.stringify(invalid));
+        await assert.rejects(importTranslations(temp, stage), /Invalid translation|Unknown key/);
+        assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
+    }
+    await writeFile(incoming, '{"page":{"text":"新 {{name}}"}}');
+    assert.equal(await importTranslations(temp, stage), 1);
+    original.page.text = '新 {{name}}';
+    assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
+    assert.equal(await importTranslations(temp, stage), 0);
+});
+
+async function messages(file) {
+    const result = new Map();
+    function visit(value, path) {
+        if (typeof value === 'string') {
+            assert.ok(value.trim(), file + ' empty string at ' + path);
+            assert.doesNotMatch(value, /\b(?:TCE|TT)\b|ТТ/, 'Abbreviated app name at ' + path);
+            // The support page links to the original project and its author.
+            if (!path.startsWith('settings.supportTT.')) {
+                assert.doesNotMatch(value.replaceAll(appName, ''), /TizenTube|ТизенТубе/i,
+                    'Unexpected app name at ' + path);
+            }
+            if (path === 'settings.ttSettings.title' || path === 'settings.options.updater.title' ||
+                path === 'settings.options.updater.updateAvailable.subtitle') {
+                assert.ok(value.includes(appName), 'Missing app name at ' + path);
+            }
+            const variables = [...value.matchAll(/{{([^{}]+)}}/g)].map(m => m[1].trim()).sort();
+            assert.doesNotMatch(value.replace(/{{[^{}]+}}/g, ''), /{{|}}/, file + ' invalid variable at ' + path);
+            assert.ok(!result.has(path), file + ' conflicting key ' + path);
+            result.set(path, variables);
+            return;
+        }
+        assert.ok(value && typeof value === 'object' && !Array.isArray(value), file + ' invalid value at ' + path);
+        for (const [key, child] of Object.entries(value)) {
+            if (!path && key === '__contributors') continue;
+            visit(child, path ? path + '.' + key : key);
+        }
+    }
+    visit(JSON.parse(await readFile(new URL(file, root), 'utf8')), '');
+    return result;
+}
+
+function reportFallbacks(t, i18next, reference) {
+    // Use the registered languages (e.g. da for dk.json) and the TV's actual lookup order.
+    const languages = Object.keys(i18next.options.resources);
+    assert.equal(languages.length, files.length);
+    const englishByKey = new Map();
+    let direct = 0;
+    let english = 0;
+    let regional = 0;
+    for (const lng of languages) {
+        if (lng === 'en') continue;
+        for (const key of reference.keys()) {
+            const { usedLng } = i18next.t(key, { lng, returnDetails: true });
+            assert.equal(typeof i18next.getResource(usedLng, 'translation', key), 'string', lng + ' ' + key);
+            if (usedLng === lng) {
+                direct++;
+            } else if (usedLng === 'en') {
+                english++;
+                englishByKey.set(key, (englishByKey.get(key) ?? 0) + 1);
+            } else {
+                regional++;
+                t.diagnostic('Language fallback ' + lng + ' -> ' + usedLng + ' for ' + key);
+            }
+        }
+    }
+    t.diagnostic(languages.length + ' languages, ' + reference.size + ' messages');
+    t.diagnostic(`Translations by source (direct ${direct}, parent language ${regional}, English ${english})`);
+    for (const [key, count] of englishByKey) t.diagnostic(`English fallback count for ${key} = ${count}`);
+}
+
+test('the TV loads all languages and shows new English strings until Japanese is available', async t => {
+    const bundle = await rollup({
+        input: fileURLToPath(new URL('../translations/index.js', import.meta.url)),
+        external: ['i18next'],
+        plugins: [json()]
+    });
+    try {
+        const imports = new Set(bundle.watchFiles);
+        for (const file of files) {
+            assert.ok(imports.has(fileURLToPath(new URL(file, root))), 'Not imported: ' + file);
+        }
+        const { output: [script] } = await bundle.generate({
+            format: 'iife', name: 'tvTranslations', globals: { i18next: 'i18next' }
+        });
+        const i18next = createInstance();
+        runInNewContext(script.code, { i18next, window: { yt: { config_: { HL: 'ja' } } } });
+        reportFallbacks(t, i18next, await messages('en.json'));
+        i18next.addResource('en', 'translation', 'newMessage', 'New message');
+        assert.equal(i18next.t('newMessage'), 'New message');
+        i18next.addResource('ja', 'translation', 'newMessage', '新しいメッセージ');
+        assert.equal(i18next.t('newMessage'), '新しいメッセージ');
+    } finally {
+        await bundle.close();
+    }
+});
+
+test('translated strings preserve the English keys and variables', async () => {
+    const reference = await messages('en.json');
+    assert.ok(reference.size && files.includes('ja.json'));
+    const problems = [];
+    for (const file of files) {
+        if (file === 'en.json') continue;
+        let localized;
+        try {
+            localized = await messages(file);
+        } catch (error) {
+            problems.push(file + ' ' + error.message);
+            continue;
+        }
+        for (const [key, variables] of localized) {
+            const expected = reference.get(key);
+            if (!expected) problems.push(file + ' unknown key ' + key);
+            else if (JSON.stringify(variables) !== JSON.stringify(expected)) {
+                problems.push(file + ' variables at ' + key + ' [' + variables + '] / en [' + expected + ']');
+            }
+        }
+    }
+    assert.equal(problems.length, 0, problems.join('\n'));
+});

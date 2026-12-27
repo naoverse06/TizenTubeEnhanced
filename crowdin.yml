@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+# mods/dev/crowdin.mjs copies this file into the staging directory.
+# Paths below refer to that copy, where en.json excludes translator credits.
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+base_path: .
+files:
+  - source: /en.json
+    translation: /locales/%two_letters_code%.json
+    type: i18next_json
+    languages_mapping:
+      two_letters_code:
+        da: dk
+        fi: fi-FI
+        sr: sr-Cyrl
+        sr-CS: sr-Latn
+        pt-PT: pt-PT
+        pt-BR: pt-BR
+        es-419: es-419
+        zh-CN: zh-CN
+        zh-TW: zh-TW

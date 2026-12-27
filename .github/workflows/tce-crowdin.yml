@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: TCE / Crowdin sync
+
+on:
+  push:
+    branches: [dev]
+    paths: [mods/translations/resources/en.json]
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Crowdin operation
+        type: choice
+        required: true
+        default: check
+        options: [check, upload-english, seed-translations, download-approved, import-dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tce-crowdin
+  cancel-in-progress: false
+
+jobs:
+  translations:
+    if: >-
+      github.repository == 'naoverse06/TizenTubeEnhanced' &&
+      (github.event_name == 'schedule' || github.ref == 'refs/heads/dev') &&
+      (github.event_name == 'workflow_dispatch' || vars.CROWDIN_AUTO_SYNC == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPERATION: >-
+        ${{ github.event_name == 'push' && 'upload-english' ||
+            github.event_name == 'schedule' && 'download-approved' ||
+            inputs.operation }}
+    outputs:
+      revision: ${{ steps.patch.outputs.revision }}
+    defaults:
+      run:
+        working-directory: mods
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Check translations and stage a copy without contributor names
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:translations
+          if [[ "$OPERATION" == seed-translations ]]; then
+            node dev/crowdin.mjs seed
+          else
+            node dev/crowdin.mjs prepare
+          fi
+      - name: Install the Crowdin CLI
+        if: env.OPERATION != 'check'
+        run: npm install --prefix "$RUNNER_TEMP/crowdin" --ignore-scripts --no-audit --no-fund @crowdin/cli@5.6.1
+      - name: Run the requested Crowdin operation
+        if: env.OPERATION != 'check'
+        working-directory: mods/dist/crowdin/${{ env.OPERATION == 'seed-translations' && 'seed' || 'approved' }}
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+        run: |
+          if [[ -z "$CROWDIN_PROJECT_ID" || -z "$CROWDIN_PERSONAL_TOKEN" ]]; then
+            echo "::error::Configure CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN first."
+            exit 1
+          fi
+          cli="$RUNNER_TEMP/crowdin/node_modules/.bin/crowdin"
+          "$cli" config lint
+          download_source() {
+            # The CLI expects a matching file. A skipped download must never look like dev.
+            mkdir "$1"
+            cp crowdin.yml "$1/"
+            echo '{}' > "$1/en.json"
+            (cd "$1" && "$cli" download sources)
+          }
+          case "$OPERATION" in
+            upload-english) "$cli" upload sources ;;
+            seed-translations) "$cli" upload translations ;;
+            download-approved|import-dev)
+              download_source source-before
+              "$cli" download --skip-untranslated-strings --export-only-approved
+              download_source source-after
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Test approved translations against dev
+        id: patch
+        if: env.OPERATION == 'download-approved' || env.OPERATION == 'import-dev'
+        run: |
+          node dev/crowdin.mjs import
+          npm test
+          git diff --check -- translations/resources
+          git diff --binary -- ':(glob)translations/resources/*.json' ':(exclude)translations/resources/en.json' > dist/translations.patch
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: steps.patch.outcome == 'success'
+        with:
+          name: tce-translations
+          path: mods/dist/translations.patch
+          retention-days: 7
+          if-no-files-found: error
+
+  commit:
+    needs: translations
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'import-dev')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tce-translations
+          path: ${{ runner.temp }}/crowdin
+      - name: Save the preview on crowdin or apply a manual import to dev
+        shell: bash
+        env:
+          CHECKED_DEV: ${{ needs.translations.outputs.revision }}
+        run: |
+          if [[ "$(git rev-parse HEAD)" != "$CHECKED_DEV" ]]; then
+            echo "::error::dev changed during translation checks. Run the workflow again."
+            exit 1
+          fi
+          patch="$RUNNER_TEMP/crowdin/translations.patch"
+          test -f "$patch"
+          if [[ -s "$patch" ]]; then
+            git apply --cached --whitespace=error \
+              --exclude=mods/translations/resources/en.json \
+              --include='mods/translations/resources/*.json' "$patch"
+          fi
+
+          git config user.name "Crowdin Bot"
+          git config user.email "support+bot@crowdin.com"
+          branch=dev
+          compare=HEAD
+          parents=(-p HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            branch=crowdin
+            if git show-ref --verify --quiet refs/remotes/origin/crowdin; then
+              compare=refs/remotes/origin/crowdin
+            fi
+          fi
+          if git diff --cached --quiet "$compare" -- mods/translations/resources; then
+            echo "No translation changes for $branch."
+            exit 0
+          fi
+
+          # Preserve preview history, but build each snapshot from the tested dev tree.
+          if ! git merge-base --is-ancestor "$compare" HEAD; then
+            if [[ "$(git log -1 --format=%ce "$compare")" != "$(git config user.email)" ]]; then
+              echo "::error::crowdin contains a manual commit. Inspect it before syncing."
+              exit 1
+            fi
+            parents+=(-p "$compare")
+          fi
+          commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "chore(translations): Update translations from Crowdin")
+          git push origin "$commit:refs/heads/$branch"

@@ -1,10 +1,12 @@
-// This must be ran every time a new key is added to the
-// English translation file. It'll add the missing keys to
-// all other translation files.
-
-// Note: must be ran from the /mods folder
+// Legacy upstream tool. TCE uses Crowdin and English fallback.
+// Running this from mods/ fills missing translations with English and deletes unknown keys.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+
+if (process.argv[2] !== '--legacy-upstream') {
+    console.error('TizenTube Cobalt Enhanced では Crowdin を使用します。全言語の書き換えを中止しました。');
+    process.exit(1);
+}
 
 const files = readdirSync('translations/resources');
 
@@ -52,4 +54,3 @@ files.forEach(file => {
     writeFileSync(`translations/resources/${file}`, updatedTranslationFile);
     console.log(`Updated ${file} with missing keys.`);
 });
-        
