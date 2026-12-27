@@ -124,6 +124,16 @@ async function messages(file) {
     return result;
 }
 
+function displayedMessage(i18next, key, lng) {
+    // sectionTitles in ui/settings.js keeps the translated title until the
+    // shorter label exists in this language or its parent.
+    if (/^settings\.options\.[^.]+\.label$/.test(key) &&
+        !i18next.exists(key, { lng, fallbackLng: false })) {
+        key = key.replace(/\.label$/, '.title');
+    }
+    return i18next.t(key, { lng, returnDetails: true });
+}
+
 function reportFallbacks(t, i18next, reference) {
     // Use the registered languages (e.g. da for dk.json) and the TV's actual lookup order.
     const languages = Object.keys(i18next.options.resources);
@@ -135,8 +145,8 @@ function reportFallbacks(t, i18next, reference) {
     for (const lng of languages) {
         if (lng === 'en') continue;
         for (const key of reference.keys()) {
-            const { usedLng } = i18next.t(key, { lng, returnDetails: true });
-            assert.equal(typeof i18next.getResource(usedLng, 'translation', key), 'string', lng + ' ' + key);
+            const { usedLng, usedKey } = displayedMessage(i18next, key, lng);
+            assert.equal(typeof i18next.getResource(usedLng, 'translation', usedKey), 'string', lng + ' ' + key);
             if (usedLng === lng) {
                 direct++;
             } else if (usedLng === 'en') {
@@ -152,6 +162,29 @@ function reportFallbacks(t, i18next, reference) {
     t.diagnostic(`Translations by source (direct ${direct}, parent language ${regional}, English ${english})`);
     for (const [key, count] of englishByKey) t.diagnostic(`English fallback count for ${key} = ${count}`);
 }
+
+test('menu counts use the translated title before English and prefer a new short label', async () => {
+    const i18next = createInstance();
+    await i18next.init({ lng: 'es-419', fallbackLng: 'en', resources: {} });
+    const section = 'settings.options.sample';
+    const label = section + '.label';
+    const title = section + '.title';
+    i18next.addResource('en', 'translation', label, 'Short');
+    i18next.addResource('en', 'translation', title, 'Full title');
+    const check = (language, key) => {
+        const result = displayedMessage(i18next, label, 'es-419');
+        assert.equal(result.usedLng, language);
+        assert.equal(result.usedKey, key);
+        assert.equal(result.res, i18next.t(label, { fallbackLng: false, defaultValue: i18next.t(title) }));
+    };
+    check('en', title);
+    i18next.addResource('es', 'translation', title, 'Título completo');
+    check('es', title);
+    i18next.addResource('es', 'translation', label, 'Corto');
+    check('es', label);
+    i18next.addResource('es-419', 'translation', label, 'Breve');
+    check('es-419', label);
+});
 
 test('the TV loads all languages and shows new English strings until Japanese is available', async t => {
     const bundle = await rollup({
