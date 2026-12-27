@@ -1,0 +1,17 @@
+{
+  "name": "tce-changelog",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.13"
+  },
+  "scripts": {
+    "test": "node --test",
+    "changelog": "node changelog.mjs"
+  },
+  "devDependencies": {
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "conventional-changelog-conventionalcommits": "10.4.3"
+  }
+}

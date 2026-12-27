@@ -4,3 +4,8 @@ service
 standalone
 docs
 .github
+.idea
+AGENTS.md
+CONTRIBUTING.md
+crowdin.yml
+release.config.mjs
