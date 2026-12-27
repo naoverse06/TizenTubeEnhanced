@@ -8,7 +8,6 @@
                 "title": "Közösségi Média Linkek",
                 "qrCodeScanMessage": "Nyisd meg a(z) {{name}} oldalt a QR kód szkennelésével!"
             },
-            "adBlock": "Hirdetésblokkolás",
             "sponsorblock": {
                 "title": "SponsorBlock beállítások",
                 "options": {

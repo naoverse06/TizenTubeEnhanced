@@ -8,7 +8,6 @@
                 "title": "Sociālo mēdiju saites",
                 "qrCodeScanMessage": "Jūs varat apmeklēt {{name}} lapu, noskenējot zemāk redzamo QR kodu."
             },
-            "adBlock": "Reklāmu bloķētājs",
             "sponsorblock": {
                 "title": "SponsorBlock iestatījumi",
                 "options": {
@@ -140,7 +139,6 @@
             },
             "updater": {
                 "title": "TizenTube Cobalt Enhanced atjauninātājs",
-                "menuSubtitle": "Pārvaldīt TizenTube Cobalt Enhanced atjauninājumus",
                 "versionSubtitle": "Pašreizējā versija: {{version}}",
                 "options": {
                     "checkForUpdates": "Pārbaudīt atjauninājumus",

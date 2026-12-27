@@ -8,7 +8,6 @@
                 "title": "Odkazy sociálních sítí",
                 "qrCodeScanMessage": "Můžete navštívit stránku {{name}} naskenováním QR kódu níže."
             },
-            "adBlock": "Blokovač reklam",
             "sponsorblock": {
                 "title": "Nastavení SponsorBlock",
                 "options": {
@@ -153,7 +152,6 @@
             },
             "updater": {
                 "title": "Aktualizátor TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Správa aktualizací TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Aktuální verze: {{version}}",
                 "options": {
                     "checkForUpdates": "Zkontrolovat aktualizace",

@@ -140,7 +140,6 @@
             },
             "updater": {
                 "title": "Aggiorna TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Gestisci gli aggiornamenti di TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Versione attuale: {{version}}",
                 "options": {
                     "checkForUpdates": "Controlla aggiornamenti",

@@ -8,7 +8,6 @@
                 "title": "Redes Sociais",
                 "qrCodeScanMessage": "Você pode acessar a página {{name}} lendo o QR Code abaixo."
             },
-            "adBlock": "Bloqueador de Anúncios",
             "sponsorblock": {
                 "title": "Configurações do SponsorBlock",
                 "options": {
@@ -140,7 +139,6 @@
             },
             "updater": {
                 "title": "Atualizador do TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Gerenciar Atualizações do TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Versão Atual: {{version}}",
                 "options": {
                     "checkForUpdates": "Verificar Atualizações",

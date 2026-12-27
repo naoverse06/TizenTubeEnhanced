@@ -11,7 +11,6 @@
                 "group": "Gruppe",
                 "githubSponsors": "GitHub Sponsoren"
             },
-            "adBlock": "Werbeblocker",
             "sponsorblock": {
                 "title": "SponsorBlock-Einstellungen",
                 "options": {
@@ -176,7 +175,6 @@
                 }
             },
             "updater": {
-                "menuSubtitle": "Updates für TizenTube Cobalt Enhanced verwalten",
                 "versionSubtitle": "Aktuelle Version: {{version}}",
                 "options": {
                     "checkForUpdates": "Nach Updates suchen",
@@ -187,25 +185,11 @@
                     "subtitle": "Eine neue Version von TizenTube Cobalt Enhanced ist verfügbar: {{latestVersion}}, installiert: {{currentVersion}}"
                 },
                 "releaseDate": "Veröffentlichungsdatum: {{date}}",
-                "updateNow": {
-                    "title": "Jetzt aktualisieren",
-                    "subtitle": "Klicken Sie hier, um die neueste Version herunterzuladen"
-                },
                 "remindLater": {
-                    "title": "Später daran erinnern",
-                    "subtitle": "Später nach Updates suchen."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced ist auf dem neuesten Stand",
-                    "subtitle": "Sie verwenden die neueste Version ({{version}}) von TizenTube Cobalt Enhanced."
+                    "title": "Später daran erinnern"
                 },
                 "checkFailed": {
-                    "title": "Suche nach Updates für TizenTube Cobalt Enhanced fehlgeschlagen",
-                    "subtitle": "Es konnten keine Updates gefunden werden."
-                },
-                "downloading": {
-                    "title": "Update für TizenTube Cobalt Enhanced",
-                    "subtitle": "Update wird heruntergeladen, bitte warten..."
+                    "title": "Suche nach Updates für TizenTube Cobalt Enhanced fehlgeschlagen"
                 }
             }
         },

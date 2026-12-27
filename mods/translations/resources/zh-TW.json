@@ -8,7 +8,6 @@
                 "title": "社群連結",
                 "qrCodeScanMessage": "您可以掃描下方 QR Code 前往 {{name}} 頁面"
             },
-            "adBlock": "廣告攔截器",
             "sponsorblock": {
                 "title": "SponsorBlock(贊助商阻擋) 設定",
                 "options": {
@@ -141,7 +140,6 @@
             },
             "updater": {
                 "title": "TizenTube Cobalt Enhanced 更新工具",
-                "menuSubtitle": "管理 TizenTube Cobalt Enhanced 更新",
                 "versionSubtitle": "目前版本:{{version}}",
                 "options": {
                     "checkForUpdates": "檢查更新",
@@ -184,7 +182,6 @@
         },
         "toasts": {
             "skipping": "正在略過 {{segment}}",
-            "notSkipping": "未成功略過 {{segment}} (已略過{{count}}次)",
             "skip": "略過{{segment}}",
             "skipToHighlight": "跳至精華片段"
         }

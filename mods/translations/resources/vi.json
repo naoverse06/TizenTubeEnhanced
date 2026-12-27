@@ -13,7 +13,6 @@
                 "website": "Trang chủ",
                 "githubSponsors": "Tài trợ ở GitHub"
             },
-            "adBlock": "Chặn quảng cáo",
             "sponsorblock": {
                 "title": "Cài đặt SponsorBlock",
                 "options": {
@@ -193,7 +192,6 @@
             },
             "updater": {
                 "title": "Trình cập nhật TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Quản lý các bản cập nhật TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Phiên bản hiện tại: {{version}}",
                 "options": {
                     "checkForUpdates": "Kiểm tra cập nhật",
@@ -204,25 +202,8 @@
                     "subtitle": "Có một phiên bản mới của TizenTube Cobalt Enhanced là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"
                 },
                 "releaseDate": "Ra mắt vào ngày: {{date}}",
-                "updateNow": {
-                    "title": "Cập nhật ngay",
-                    "subtitle": "Bấm vào để tải phiên bản mới nhất."
-                },
                 "remindLater": {
-                    "title": "Nhắc tôi sau",
-                    "subtitle": "Tôi biết rồi, tôi sẽ quay lại cập nhật sau."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced đang ở phiên bản mới nhất",
-                    "subtitle": "Bạn đang sử dụng phiên bản ({{version}}) của TizenTube Cobalt Enhanced."
-                },
-                "checkFailed": {
-                    "title": "TizenTube Cobalt Enhanced không thể cập nhật được",
-                    "subtitle": "Không thể kiểm tra phiên bản mới nhất."
-                },
-                "downloading": {
-                    "title": "TizenTube Cobalt Enhanced đang cập nhật",
-                    "subtitle": "Đang tải phiên bản mới về, chờ tí xíu nhé..."
+                    "title": "Nhắc tôi sau"
                 }
             },
             "time": {
@@ -275,8 +256,7 @@
     "player": {
         "playbackSpeed": {
             "title": "Tốc độ phát video",
-            "button": "Điều chỉnh tốc độ",
-            "fixStuttering": "Sửa lỗi xé ảnh (1.0001x)"
+            "button": "Điều chỉnh tốc độ"
         },
         "miniPlayer": "Trình phát nhỏ",
         "pictureInPicture": "Picture-in-Picture",

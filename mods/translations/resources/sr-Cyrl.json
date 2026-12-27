@@ -8,7 +8,6 @@
                 "title": "Линкови друштвених мрежа",
                 "qrCodeScanMessage": "Можете посетити {{name}} страницу скенирањем QР кода испод."
             },
-            "adBlock": "Блокатор реклама",
             "sponsorblock": {
                 "title": "СпонсорБлоцк подешавања",
                 "options": {
@@ -153,7 +152,6 @@
             },
             "updater": {
                 "title": "TizenTube Cobalt Enhanced ажурирање",
-                "menuSubtitle": "Управљајте TizenTube Cobalt Enhanced ажурирањима",
                 "versionSubtitle": "Тренутна верзија: {{version}}",
                 "options": {
                     "checkForUpdates": "Провери ажурирања",

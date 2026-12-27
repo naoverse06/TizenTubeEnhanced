@@ -8,7 +8,6 @@
                 "title": "Socialinių tinklų nuorodos",
                 "qrCodeScanMessage": "Galite apsilankyti puslapyje „{{name}}“ nuskenavę žemiau pateiktą QR kodą."
             },
-            "adBlock": "Reklamų blokavimas",
             "sponsorblock": {
                 "title": "„SponsorBlock“ nustatymai",
                 "options": {
@@ -141,7 +140,6 @@
             },
             "updater": {
                 "title": "„TizenTube Cobalt Enhanced“ naujinimo įrankis",
-                "menuSubtitle": "Valdykite „TizenTube Cobalt Enhanced“ naujinimus",
                 "versionSubtitle": "Dabartinė versija: {{version}}",
                 "options": {
                     "checkForUpdates": "Tikrinti ar yra naujinimų",

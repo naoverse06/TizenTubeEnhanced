@@ -14,7 +14,6 @@
                 "group": "Groupe",
                 "website": "Site web"
             },
-            "adBlock": "Bloqueur de publicités",
             "sponsorblock": {
                 "title": "Paramètres SponsorBlock",
                 "options": {
@@ -196,7 +195,6 @@
             },
             "updater": {
                 "title": "Mises à jour de TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Gérez les mises à jour de TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Version actuelle : {{version}}",
                 "options": {
                     "checkForUpdates": "Rechercher des mises à jour",
@@ -207,25 +205,11 @@
                     "subtitle": "Une nouvelle version de TizenTube Cobalt Enhanced est disponible : {{latestVersion}}, version actuelle : {{currentVersion}}"
                 },
                 "releaseDate": "Date de publication : {{date}}",
-                "updateNow": {
-                    "title": "Mettre à jour maintenant",
-                    "subtitle": "Cliquez pour télécharger la dernière version."
-                },
                 "remindLater": {
-                    "title": "Me le rappeler plus tard",
-                    "subtitle": "Rechercher les mises à jour plus tard."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced est à jour",
-                    "subtitle": "Vous utilisez la dernière version ({{version}}) de TizenTube Cobalt Enhanced."
+                    "title": "Me le rappeler plus tard"
                 },
                 "checkFailed": {
-                    "title": "Échec de la recherche de mises à jour de TizenTube Cobalt Enhanced",
-                    "subtitle": "Impossible de rechercher les mises à jour."
-                },
-                "downloading": {
-                    "title": "Mise à jour de TizenTube Cobalt Enhanced",
-                    "subtitle": "Téléchargement de la mise à jour, veuillez patienter..."
+                    "title": "Échec de la recherche de mises à jour de TizenTube Cobalt Enhanced"
                 }
             }
         },

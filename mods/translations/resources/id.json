@@ -8,7 +8,6 @@
                 "title": "Tautan Media Sosial",
                 "qrCodeScanMessage": "Anda dapat mengunjungi halaman {{name}} dengan memindai kode QR di bawah ini."
             },
-            "adBlock": "Pemblokir Iklan",
             "sponsorblock": {
                 "title": "Pengaturan SponsorBlock",
                 "options": {
@@ -140,7 +139,6 @@
             },
             "updater": {
                 "title": "Pembaruan TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Kelola pembaruan TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Versi saat ini: {{version}}",
                 "options": {
                     "checkForUpdates": "Periksa pembaruan",

@@ -10,7 +10,6 @@
                 "title": "Link-uri pentru rețelele de socializare",
                 "qrCodeScanMessage": "Poți vizita pagina {{name}} scanând codul QR de mai jos."
             },
-            "adBlock": "AdBlock",
             "sponsorblock": {
                 "title": "Setări SponsorBlock",
                 "options": {
@@ -43,7 +42,7 @@
                 "options": {
                     "endScreenCards": "Ascunde cardurile de la final",
                     "youThereRenderer": "Activează mesajul 'Încă te uiți?'",
-                    "paidPromoOverlay": "Activează suprapunerea 'Include promovare plătită' ",
+                    "paidPromoOverlay": "Activează suprapunerea 'Include promovare plătită'",
                     "whosWatching": {
                         "title": "Meniul 'Cine se uită'",
                         "options": {
@@ -154,7 +153,6 @@
             },
             "updater": {
                 "title": "Actualizator TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Gestionează actualizările TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Versiunea actuală: {{version}}",
                 "options": {
                     "checkForUpdates": "Verifică dacă există actualizări noi",

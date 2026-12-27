@@ -11,7 +11,6 @@
                 "group": "Grupa",
                 "website": "Strona internetowa"
             },
-            "adBlock": "Blokada reklam",
             "sponsorblock": {
                 "title": "Ustawienia SponsorBlock",
                 "options": {
@@ -180,7 +179,6 @@
             },
             "updater": {
                 "title": "Aktualizacje TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Zarządzaj aktualizacjami TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Zainstalowana wersja: {{version}}",
                 "options": {
                     "checkForUpdates": "Sprawdź dostępność aktualizacji",
@@ -191,21 +189,8 @@
                     "subtitle": "Nowa wersja TizenTube Cobalt Enhanced jest dostępna: {{latestVersion}}, zainstalowana: {{currentVersion}}"
                 },
                 "releaseDate": "Wydana: {{date}}",
-                "updateNow": {
-                    "title": "Aktualizuj teraz",
-                    "subtitle": "Naciśnij, aby pobrać najnowszą wersję"
-                },
                 "remindLater": {
-                    "title": "Przypomnij mi później",
-                    "subtitle": "Sprawdź dostępność aktualizacji później"
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced jest aktualne",
-                    "subtitle": "Używasz już najnowszej wersji ({{version}}) TizenTube Cobalt Enhanced."
-                },
-                "downloading": {
-                    "title": "Aktualizacja TizenTube Cobalt Enhanced",
-                    "subtitle": "Pobieranie aktualizacji, proszę czekać..."
+                    "title": "Przypomnij mi później"
                 }
             }
         },

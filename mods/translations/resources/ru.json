@@ -12,7 +12,6 @@
                 "website": "Вебсайт",
                 "githubSponsors": "Спонсоры GitHub"
             },
-            "adBlock": "Блокировка рекламы",
             "sponsorblock": {
                 "title": "Настройки SponsorBlock",
                 "options": {
@@ -193,7 +192,6 @@
             },
             "updater": {
                 "title": "Обновление TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Управление обновлениями TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Текущая версия: {{version}}",
                 "options": {
                     "checkForUpdates": "Проверить обновления",
@@ -204,25 +202,11 @@
                     "subtitle": "Доступна новая версия TizenTube Cobalt Enhanced: {{latestVersion}}, текущая: {{currentVersion}}"
                 },
                 "releaseDate": "Дата выпуска: {{date}}",
-                "updateNow": {
-                    "title": "Обновить сейчас",
-                    "subtitle": "Нажмите, чтобы скачать последнюю версию."
-                },
                 "remindLater": {
-                    "title": "Напомнить позже",
-                    "subtitle": "Проверить обновления позже."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced обновлён до последней версии",
-                    "subtitle": "Вы используете последнюю версию TizenTube Cobalt Enhanced. ({{version}})"
+                    "title": "Напомнить позже"
                 },
                 "checkFailed": {
-                    "title": "Не удалось проверить обновления TizenTube Cobalt Enhanced",
-                    "subtitle": "Не удалось проверить наличие обновлений."
-                },
-                "downloading": {
-                    "title": "Обновление TizenTube Cobalt Enhanced",
-                    "subtitle": "Загрузка обновления, пожалуйста, подождите..."
+                    "title": "Не удалось проверить обновления TizenTube Cobalt Enhanced"
                 }
             },
             "time": {

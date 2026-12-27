@@ -11,7 +11,6 @@
                 "group": "Qrup",
                 "website": "Veb sayt"
             },
-            "adBlock": "Reklamların bloklanması",
             "sponsorblock": {
                 "title": "SponsorBlock parametrləri",
                 "options": {
@@ -199,7 +198,6 @@
             },
             "updater": {
                 "title": "TizenTube Cobalt Enhanced yeniləyicisi",
-                "menuSubtitle": "TizenTube Cobalt Enhanced yeniləmələrini idarə et",
                 "versionSubtitle": "Cari versiya: {{version}}",
                 "options": {
                     "checkForUpdates": "Yeniləmələri yoxla",
@@ -210,25 +208,11 @@
                     "subtitle": "TizenTube Cobalt Enhanced üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
                 },
                 "releaseDate": "Buraxılış tarixi: {{date}}",
-                "updateNow": {
-                    "title": "İndi yenilə",
-                    "subtitle": "Son versiyanı yükləmək üçün bas."
-                },
                 "remindLater": {
-                    "title": "Sonra xatırlat",
-                    "subtitle": "Yeniləmələri sonra yoxla."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced aktualdır",
-                    "subtitle": "TizenTube Cobalt Enhanced tətbiqinin son versiyasından ({{version}}) istifadə edirsən."
+                    "title": "Sonra xatırlat"
                 },
                 "checkFailed": {
-                    "title": "TizenTube Cobalt Enhanced yeniləmələri yoxlanılmadı",
-                    "subtitle": "Yeniləmələri yoxlamaq mümkün olmadı."
-                },
-                "downloading": {
-                    "title": "TizenTube Cobalt Enhanced yeniləməsi",
-                    "subtitle": "Yeniləmə yüklənir, gözlə..."
+                    "title": "TizenTube Cobalt Enhanced yeniləmələri yoxlanılmadı"
                 }
             }
         },

@@ -8,7 +8,6 @@
                 "title": "روابط وسائل التواصل الاجتماعي",
                 "qrCodeScanMessage": "يمكنك زيارة صفحة {{name}} عبر مسح رمز QR أدناه."
             },
-            "adBlock": "حجب الإعلانات",
             "sponsorblock": {
                 "title": "إعدادات SponsorBlock",
                 "options": {
@@ -109,8 +108,7 @@
                         "options": {
                             "enableHideWatchedVideos": "تمكين إخفاء الفيديوهات المُشاهدة",
                             "watchedVideosThreshold": {
-                                "title": "حد الفيديوهات المُشاهدة",
-                                "subtitle": "تحديد الصفحات لإخفاء الفيديوهات المُشاهدة"
+                                "title": "حد الفيديوهات المُشاهدة"
                             },
                             "setPagesToHideWatchedVideos": "تحديد الصفحات لإخفاء الفيديوهات المُشاهدة"
                         }
@@ -152,7 +150,6 @@
             },
             "updater": {
                 "title": "أداة تحديث TizenTube Cobalt Enhanced",
-                "menuSubtitle": "إدارة تحديثات TizenTube Cobalt Enhanced",
                 "versionSubtitle": "الإصدار الحالي: {{version}}",
                 "options": {
                     "checkForUpdates": "التحقق من التحديثات",

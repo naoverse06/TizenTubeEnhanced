@@ -11,7 +11,6 @@
                 "group": "Група",
                 "website": "Вебсайт"
             },
-            "adBlock": "Блокування реклами",
             "sponsorblock": {
                 "title": "Налаштування SponsorBlock",
                 "options": {
@@ -197,7 +196,6 @@
             },
             "updater": {
                 "title": "Оновлення TizenTube Cobalt Enhanced",
-                "menuSubtitle": "Керування оновленнями TizenTube Cobalt Enhanced",
                 "versionSubtitle": "Поточна версія: {{version}}",
                 "options": {
                     "checkForUpdates": "Перевірити оновлення",
@@ -208,25 +206,11 @@
                     "subtitle": "Доступна нова версія TizenTube Cobalt Enhanced: {{latestVersion}}, поточна версія: {{currentVersion}}"
                 },
                 "releaseDate": "Дата випуску: {{date}}",
-                "updateNow": {
-                    "title": "Оновити зараз",
-                    "subtitle": "Натисніть, щоб завантажити найновішу версію."
-                },
                 "remindLater": {
-                    "title": "Нагадати пізніше",
-                    "subtitle": "Перевірити наявність оновлень пізніше."
-                },
-                "upToDate": {
-                    "title": "TizenTube Cobalt Enhanced оновлено",
-                    "subtitle": "Ви використовуєте найновішу версію TizenTube Cobalt Enhanced ({{version}})."
+                    "title": "Нагадати пізніше"
                 },
                 "checkFailed": {
-                    "title": "Не вдалося перевірити оновлення TizenTube Cobalt Enhanced",
-                    "subtitle": "Не вдалося перевірити наявність оновлень."
-                },
-                "downloading": {
-                    "title": "Оновлення TizenTube Cobalt Enhanced",
-                    "subtitle": "Оновлення завантажується. Зачекайте..."
+                    "title": "Не вдалося перевірити оновлення TizenTube Cobalt Enhanced"
                 }
             }
         },

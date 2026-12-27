@@ -8,7 +8,6 @@
                 "title": "tayqeq ghom",
                 "qrCodeScanMessage": "{{name}} mI' yIbej QR meryaq yImej."
             },
-            "adBlock": "reH lI' vI'ogh",
             "sponsorblock": {
                 "title": "Sponsor ghompu' mev choHtaHghach",
                 "options": {
@@ -151,7 +150,6 @@
             },
             "updater": {
                 "title": "TizenTube Cobalt Enhanced chu'ghach",
-                "menuSubtitle": "chu'ghach yInuqlI'",
                 "versionSubtitle": "Version: {{version}}",
                 "options": {
                     "checkForUpdates": "chu'ghach yISam",
