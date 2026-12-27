@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: TCE / Pages deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: 'Optional full commit SHA from the selected branch, e.g. for rollback'
+        required: false
+        type: string
+      publish_sha256:
+        description: 'Leave blank for a dry run. Enter the reviewed SHA-256 to publish from main.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tce-js-${{ inputs.publish_sha256 && 'pages' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.package.outputs.commit }}
+      digest: ${{ steps.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select a revision from this branch
+        env:
+          TARGET: ${{ inputs.revision || github.sha }}
+          EXPECTED: ${{ inputs.publish_sha256 }}
+        run: |
+          if [[ -n "$EXPECTED" ]]; then
+            [[ "$GITHUB_REPOSITORY" == 'naoverse06/TizenTubeEnhanced' && "$GITHUB_REF" == 'refs/heads/main' ]]
+            [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          fi
+          [[ "$TARGET" =~ ^[a-f0-9]{40}$ ]]
+          git merge-base --is-ancestor "$TARGET" "$GITHUB_SHA"
+          git checkout --detach "$TARGET"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+
+      - name: Build and test the Pages bundle
+        id: package
+        working-directory: mods
+        env:
+          EXPECTED: ${{ inputs.publish_sha256 }}
+        run: |
+          npm ci --ignore-scripts
+          node delivery/build.mjs --release
+          npm run test:bundle
+          commit=$(git rev-parse HEAD)
+          digest=$(sha256sum dist/tce-pages/v1/userScript.js | cut -d' ' -f1)
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Commit \`$commit\`  " >> "$GITHUB_STEP_SUMMARY"
+          echo "SHA-256 \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$EXPECTED" && "$EXPECTED" != "$digest" ]]; then
+            echo '::error::JS does not match the reviewed SHA-256. Nothing was deployed.'
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: mods/dist/tce-pages
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.repository == 'naoverse06/TizenTubeEnhanced' && github.ref == 'refs/heads/main' && inputs.publish_sha256 != '' && inputs.publish_sha256 == needs.build.outputs.digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Verify the public TV endpoint
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: node mods/delivery/verify.mjs "$DIGEST" "$COMMIT"

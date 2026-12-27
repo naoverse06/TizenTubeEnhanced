@@ -5,7 +5,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "rollup -c rollup.config.js"
+    "build": "rollup -c rollup.config.js",
+    "test": "node delivery/build.mjs && npm run test:bundle",
+    "test:bundle": "node --test tests/*.test.mjs"
   },
   "keywords": [],
   "author": "Reis Can, YouTube WebOs contributors",

@@ -8,6 +8,8 @@ on:
 
 jobs:
   build:
+    # The Android TV fork uses a separate, manually reviewed Pages workflow.
+    if: github.repository == 'reisxd/TizenTube'
     runs-on: ubuntu-latest
     steps:
       - name: Clone repo with full history and tags
@@ -89,7 +91,7 @@ jobs:
             path: standalone/release/*
       
       - name: Release TizenTube Build Results
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_VERSION }}
           target_commitish: ${{ github.sha }}

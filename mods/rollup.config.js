@@ -11,6 +11,8 @@ export default {
     output: {
         file: "../dist/userScript.js",
         format: "iife",
+        // A slow Pages response can arrive after the APK fallback has already started.
+        intro: "if (window.__tceStarted) return; window.__tceStarted = true;",
     },
     plugins: [
         // Keep embedded text assets byte-identical in Windows and Pages builds.
