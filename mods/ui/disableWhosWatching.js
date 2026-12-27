@@ -7,7 +7,31 @@ const profileActions = [
     'whos_watching_fullscreen_zero_accounts',
     'startup-screen-signed-out-welcome-back'
 ];
+const accountCooldowns = [
+    'whosWatchingMultiAccountCooldownInMinutes',
+    'whosWatchingGuestCooldownInMinutes'
+];
+let savedCooldowns;
 let refreshTimer;
+
+function updateAccountCooldowns(enabled) {
+    const switches = window.tectonicConfig?.featureSwitches;
+    if (!switches || Object.isFrozen(switches)) return;
+
+    // On resume YouTube uses its cached visit times. A negative cooldown disables
+    // automatic selection prompts without disabling the separate parent code check.
+    if (enabled) {
+        if (savedCooldowns?.switches === switches) Object.assign(switches, savedCooldowns.values);
+        savedCooldowns = undefined;
+        return;
+    }
+    if (savedCooldowns?.switches !== switches) savedCooldowns = { switches, values: {} };
+    for (const key of accountCooldowns) {
+        if (switches[key] === -1) continue;
+        savedCooldowns.values[key] = switches[key];
+        switches[key] = -1;
+    }
+}
 
 function updateProfileActions(enabled, alwaysShow) {
     // YouTube may add records between ticks. Never write back a cached snapshot.
@@ -40,6 +64,7 @@ function applyProfileSettings() {
     clearInterval(refreshTimer);
     const enabled = configRead('enableWhoIsWatchingMenu');
     const alwaysShow = enabled && configRead('permanentlyEnableWhoIsWatchingMenu');
+    updateAccountCooldowns(enabled);
     updateProfileActions(enabled, alwaysShow);
     if (alwaysShow) {
         refreshTimer = setInterval(() => updateProfileActions(enabled, alwaysShow), 60000);
@@ -51,5 +76,9 @@ configChangeEmitter.addEventListener('configChange', ({ detail }) => {
         applyProfileSettings();
     }
 });
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateAccountCooldowns(configRead('enableWhoIsWatchingMenu'));
+}, true);
 
 applyProfileSettings();
