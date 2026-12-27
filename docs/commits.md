@@ -26,10 +26,16 @@ node .github/tce/changelog.mjs --apk ../TizenTubeCobalt
 
 `--json` を付けると、変更幅と本文を JSON で返します。APK 側の `tools/tce/plan_release.py` が両リポジトリの結果をまとめます。APK 側のルートで `python -B tools/tce/plan_release.py --demo` を実行すると、先行版と正式版の例をビルドせずに確認できます。JS 単独の配信には APK の採番は不要です。
 
+## 先行版から安定版まで
+
+[Open a PR to main](../.github/workflows/open_pull_request.yml) は `dev` の変更を一つの下書き PR にまとめます。リリース前には [Crowdin pull and merge](translations.md) を既定値のまま実行して `dev` に承認済みの訳を取り込み、先行版は APK 側の **Release → Run workflow → dev** で依頼します。変更履歴は配布対象の両コミットまでを集計します。
+
+安定版の準備ができたら、変更のあるリポジトリごとに **Ready for review → Create a merge commit** で `dev` を `main` に取り込みます。JS だけを変更したときも [Release](../.github/workflows/release.yml) が APK 側の共通処理を呼び出します。安定版 APK の公開確認後に [GitHub Pages への JS 配信](js-delivery.md) と、両リポジトリの `main` から `dev` への同期を行います。同期は公開済みの位置まで進められる場合だけ実行し、開発中の変更は上書きしません。連携は初期状態では無効です。[初回設定と PC 側の手順](https://github.com/naoverse06/TizenTubeCobaltEnhanced/blob/dev/docs/tce/releases.md) を確認してください。
+
 ## 件名を検査する
 
 両リポジトリの `.git/hooks/commit-msg` に [件名の検査](../.github/tce/commit-message.cjs)を設定できます。マージ中のコミットは除きます。フックはリポジトリごとにローカルで管理し、Node.js だけで動作します。初回導入時は既存のフックと `core.hooksPath` の設定を確認してください。標準の保存先が空いている場合は、このファイルを各リポジトリの `.git/hooks/commit-msg` に LF 改行でコピーします。検査ルールを変更したときはコピーも更新します。
 
-[TCE / JavaScript checks](../.github/workflows/tce-checks.yml) と APK 側の TCE / APK checks は、ブランチ更新時にテストを実行します。作業ブランチへの push では先頭のコミットの件名も確認します。`main`、`dev`、`chore/sync-upstream` で始まる同期ブランチ、マージコミットは件名の検査対象から外します。
+両リポジトリの [Test pull request](../.github/workflows/tce-checks.yml) は、ブランチ更新時にテストを実行します。作業ブランチへの push では先頭のコミットの件名も確認します。`main`、`dev`、`chore/sync-upstream` で始まる同期ブランチ、マージコミットは件名の検査対象から外します。
 
 変更履歴ツールのテストはリポジトリのルートで `npm --prefix .github/tce test` を実行します。テレビ用の JS を作り直す必要はありません。
