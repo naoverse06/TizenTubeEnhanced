@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { rollup } from 'rollup';
@@ -23,6 +24,26 @@ if (release) {
 }
 
 const { output, ...config } = buildConfig;
+// A Crowdin import can advance dev while the build PC stays on its own branch.
+// Read only the approved JSON data from Git. Keep build scripts and plugins local.
+const translations = process.env.TCE_TRANSLATIONS_REVISION;
+if (translations) {
+    if (release || !/^[0-9a-f]{40}$/.test(translations)) throw Error('Invalid APK translation revision.');
+    const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+    const changed = new Set(git('diff', '--relative', '--name-only', '-z', 'HEAD', translations,
+        '--', 'translations/resources').split('\0').filter(Boolean));
+    config.plugins = [{
+        name: 'apk-translations',
+        load(id) {
+            const file = relative(process.cwd(), id).split(sep).join('/');
+            if (!changed.has(file)) return null;
+            if (!/^translations\/resources\/(?!en\.json$)[A-Za-z0-9-]+\.json$/.test(file)) {
+                throw Error('Only translated resources may be supplied by Crowdin.');
+            }
+            return git('show', translations + ':mods/' + file);
+        }
+    }, ...config.plugins];
+}
 const bundle = await rollup(config);
 let script;
 try {
