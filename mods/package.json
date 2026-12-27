@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "rollup -c rollup.config.js",
+    "dev": "node dev/cobalt.mjs",
     "test": "node delivery/build.mjs && npm run test:bundle",
     "test:bundle": "node --test tests/*.test.mjs"
   },
