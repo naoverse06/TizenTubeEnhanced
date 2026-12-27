@@ -24,7 +24,7 @@
 
 ## PC でビルドとテストを行う
 
-[`mods/package.json`](../mods/package.json) のコマンドはすべて `mods/` で実行します。[TCE / JavaScript checks](../.github/workflows/tce-checks.yml) も同じテストを使います。
+[`mods/package.json`](../mods/package.json) のコマンドはすべて `mods/` で実行します。[Test pull request](../.github/workflows/tce-checks.yml) も同じテストを使います。
 
 | 目的 | コマンド | 結果 |
 | --- | --- | --- |

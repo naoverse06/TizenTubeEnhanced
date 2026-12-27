@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
-name: TCE / JavaScript checks
+name: Test pull request
 
 on:
   push:
