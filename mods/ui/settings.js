@@ -1,108 +1,29 @@
 import { configRead } from '../config.js';
-import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
-import qrcode from 'qrcode-npm';
+import { APP_NAME, showModal, buttonItem, overlayPanelItemListRenderer } from './ytUI.js';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
 import { installedApp } from '../features/updater.js';
 
-const qrcodes = {};
+function sectionTitles(section) {
+    const key = `settings.options.${section}`;
+    // Keep the translated title until a shorter menu label is available in this language.
+    const name = t(`${key}.label`, { fallbackLng: false, defaultValue: t(`${key}.title`) });
+    return { name, menuHeader: name };
+}
 
 export default function modernUI(update, parameters) {
     const app = installedApp();
     const settings = [
-        {
-            name: t('settings.supportTT.title'),
-            icon: 'MONEY_HEART',
-            value: null,
-            options: {
-                title: t('settings.supportTT.title'),
-                subtitle: t('settings.supportTT.subtitle'),
-                content: scrollPaneRenderer([
-                    overlayMessageRenderer(t('settings.supportTT.content.1')),
-                    overlayMessageRenderer(t('settings.supportTT.content.2')),
-                    overlayMessageRenderer(t('settings.supportTT.content.3')),
-                    overlayMessageRenderer(t('settings.supportTT.content.4')),
-                    overlayMessageRenderer(t('settings.supportTT.content.5')),
-                    overlayMessageRenderer(t('settings.supportTT.content.6'))
-                ])
-            }
-        },
-        {
-            name: t('settings.options.socialMedia.title'),
-            icon: 'PRIVACY_UNLISTED',
-            value: null,
-            options: [
-                {
-                    name: 'GitHub',
-                    link: 'https://github.com/reisxd/TizenTube',
-                },
-                {
-                    name: 'YouTube',
-                    link: 'https://www.youtube.com/@tizenbrew',
-                },
-                {
-                    name: 'Discord',
-                    link: 'https://discord.gg/m2P7v8Y2qR',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.announcements')})`,
-                    link: 'https://t.me/tizentubecobaltofficial',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.group')})`,
-                    link: 'https://t.me/tizentubeofficial',
-                },
-                {
-                    name: t('settings.options.socialMedia.website'),
-                    link: 'https://tizentube.6513006.xyz',
-                },
-                {
-                    name: 'Buy Me A Coffee',
-                    link: 'https://www.buymeacoffee.com/reisxd',
-                },
-                {
-                    name: t('settings.options.socialMedia.githubSponsors'),
-                    link: 'https://github.com/sponsors/reisxd',
-                }
-            ].map((option) => {
-                if (!qrcodes[option.name]) {
-                    const qr = qrcode.qrcode(6, 'H');
-                    qr.addData(option.link);
-                    qr.make();
-
-                    const qrDataImgTag = qr.createImgTag(8, 8);
-                    const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-                    qrcodes[option.name] = qrDataUrl;
-                }
-                return {
-                    name: option.name,
-                    icon: 'OPEN_IN_NEW',
-                    value: null,
-                    options: {
-                        title: option.name,
-                        subtitle: option.link,
-                        content: overlayPanelItemListRenderer([
-                            overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
-                            QrCodeRenderer(qrcodes[option.name])
-                        ])
-                    }
-                }
-            })
-        },
         {
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
             value: 'enableAdBlock'
         },
         {
-            name: t('settings.options.sponsorblock.title'),
+            ...sectionTitles('sponsorblock'),
             icon: 'MONEY_HAND',
             value: null,
             menuId: 'tt-sponsorblock-settings',
-            menuHeader: {
-                title: t('settings.options.sponsorblock.title'),
-                subtitle: 'https://sponsor.ajay.app/'
-            },
             options: [
                 {
                     name: t('settings.options.sponsorblock.options.enableSB'),
@@ -206,13 +127,9 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
-            name: t('settings.options.dearrow.title'),
+            ...sectionTitles('dearrow'),
             icon: 'VISIBILITY_OFF',
             value: null,
-            menuHeader: {
-                title: t('settings.options.dearrow.title'),
-                subtitle: 'https://dearrow.ajay.app/'
-            },
             options: [
                 {
                     name: t('settings.options.dearrow.options.enableDA'),
@@ -228,7 +145,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
-            name: t('settings.options.misc.title'),
+            ...sectionTitles('misc'),
             icon: 'SETTINGS',
             value: null,
             options: [
@@ -307,7 +224,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
-            name: t('settings.options.subtitles.title'),
+            ...sectionTitles('subtitles'),
             icon: 'TRANSLATE',
             value: null,
             options: [
@@ -326,13 +243,9 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
-            name: t('settings.options.videoPlayer.title'),
+            ...sectionTitles('videoPlayer'),
             icon: 'VIDEO_YOUTUBE',
             value: null,
-            menuHeader: {
-                title: t('settings.options.videoPlayer.title'),
-                subtitle: t('settings.options.videoPlayer.subtitle')
-            },
             options: [
                 {
                     name: t('settings.options.videoPlayer.options.patching.title'),
@@ -460,13 +373,9 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
-            name: t('settings.options.uiSettings.title'),
+            ...sectionTitles('uiSettings'),
             icon: 'SETTINGS',
             value: null,
-            menuHeader: {
-                title: t('settings.options.uiSettings.title'),
-                subtitle: t('settings.options.uiSettings.subtitle')
-            },
             options: [
                 {
                     name: t('settings.options.uiSettings.options.hideWatchedVideos.title'),
@@ -766,13 +675,9 @@ export default function modernUI(update, parameters) {
         },
         app ?
             {
-                name: t('settings.options.updater.title'),
+                ...sectionTitles('updater'),
                 icon: 'SYSTEM_UPDATE',
                 value: null,
-                menuHeader: {
-                    title: t('settings.options.updater.title'),
-                    subtitle: t('settings.options.updater.menuSubtitle')
-                },
                 subtitle: t('settings.options.updater.versionSubtitle', { version: app.version }),
                 options: [
                     buttonItem(
@@ -845,10 +750,7 @@ export default function modernUI(update, parameters) {
     }
 
     showModal(
-        {
-            title: t('settings.ttSettings.title'),
-            subtitle: t('settings.ttSettings.madeByText')
-        },
+        APP_NAME,
         overlayPanelItemListRenderer(buttons, parameters && parameters.length > 0 ? parameters[0] : 0),
         'tt-settings',
         update
@@ -862,7 +764,7 @@ function showOptionsCommand(menu, selectedIndex, update) {
             parameters: {
                 options: menu.options,
                 selectedIndex,
-                update: menu.options?.title ? 'customUI' : update,
+                update,
                 menuId: menu.menuId,
                 arrayToEdit: menu.arrayToEdit,
                 menuHeader: menu.menuHeader,
@@ -901,19 +803,6 @@ function optionButton(option, menu, index) {
 }
 
 export function optionShow(parameters, update) {
-    if (update === 'customUI') {
-        const option = parameters.options;
-        showModal(
-            {
-                title: option.title,
-                subtitle: option.subtitle
-            },
-            option.content,
-            'tt-settings-support',
-            false
-        );
-        return;
-    }
     const buttons = [];
 
     // Check if this is the legacy sponsorBlockManualSkips (array-based) or new boolean-based options
@@ -972,5 +861,10 @@ export function optionShow(parameters, update) {
         }
     }
 
-    showModal(parameters.menuHeader ? parameters.menuHeader : t('settings.ttSettings.title'), overlayPanelItemListRenderer(buttons, parameters.selectedIndex), parameters.menuId || 'tt-settings-options', update);
+    showModal(
+        parameters.menuHeader || APP_NAME,
+        overlayPanelItemListRenderer(buttons, parameters.selectedIndex),
+        parameters.menuId || 'tt-settings-options',
+        update
+    );
 }

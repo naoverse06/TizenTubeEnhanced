@@ -1,6 +1,8 @@
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
 
+const APP_NAME = 'TizenTube Cobalt Enhanced';
+
 function showToast(title, subtitle, thumbnails) {
     const toastCmd = {
         openPopupAction: {
@@ -323,10 +325,11 @@ function SettingsCategory(categoryId, items, title) {
     return category;
 }
 
-function SettingActionRenderer(title, itemId, serviceEndpoint, summary, thumbnail) {
+function SettingActionRenderer(tabTitle, title, actionLabel, itemId, serviceEndpoint, thumbnail) {
     return {
         settingActionRenderer: {
-            title: {
+            title: { runs: [{ text: tabTitle }] },
+            secondaryTitle: {
                 runs: [
                     {
                         text: title
@@ -334,21 +337,8 @@ function SettingActionRenderer(title, itemId, serviceEndpoint, summary, thumbnai
                 ]
             },
             serviceEndpoint,
-            summary: {
-                runs: [
-                    {
-                        text: summary
-                    }
-                ]
-            },
             trackingParams: "null",
-            actionLabel: {
-                runs: [
-                    {
-                        text: title
-                    }
-                ]
-            },
+            actionLabel: { runs: [{ text: actionLabel }] },
             itemId,
             thumbnail: {
                 thumbnails: [
@@ -357,22 +347,6 @@ function SettingActionRenderer(title, itemId, serviceEndpoint, summary, thumbnai
                     }
                 ]
             }
-        }
-    }
-}
-
-function scrollPaneRenderer(items) {
-    return {
-        scrollPaneRenderer: {
-            content: scrollPaneItemListRenderer(items)
-        }
-    }
-}
-
-function scrollPaneItemListRenderer(items) {
-    return {
-        scrollPaneItemListRenderer: {
-            items
         }
     }
 }
@@ -489,6 +463,7 @@ function GuideEntryRenderer(simpleText, navigationEndpoint, icon, thumbnail) {
 }
 
 export {
+    APP_NAME,
     showToast,
     Modal,
     OverlayPanelHeaderRenderer,
@@ -497,8 +472,6 @@ export {
     overlayPanelItemListRenderer,
     overlayMessageRenderer,
     timelyAction,
-    scrollPaneRenderer,
-    scrollPaneItemListRenderer,
     longPressData,
     MenuServiceItemRenderer,
     SettingsCategory,

@@ -120,7 +120,7 @@ function startTV(t, settings = {}) {
     const press = button => player.resolveCommand(button.compactLinkRenderer.serviceEndpoint);
     function openSettings() {
         run('TT_SETTINGS_SHOW');
-        press(buttons().find(button => button.compactLinkRenderer.title.simpleText === en.settings.options.updater.title));
+        press(buttons().find(button => button.compactLinkRenderer.title.simpleText === en.settings.options.updater.label));
     }
     const saved = () => JSON.parse(localStorage['ytaf-configuration']);
     async function startup() {
@@ -130,9 +130,49 @@ function startTV(t, settings = {}) {
     return { window, popups, downloads, request, saved, run, panel, buttons, press, openSettings, startup };
 }
 
+test('the settings menu starts with the saved ad switch and ends with updates', t => {
+    const tv = startTV(t, { enableAdBlock: false, apkUpdateChannel: 'dev' });
+    tv.run('TT_SETTINGS_SHOW');
+    const header = tv.panel().header.overlayPanelHeaderRenderer;
+    assert.equal(header.title.simpleText, 'TizenTube Cobalt Enhanced');
+    assert.equal(header.subtitle, undefined);
+
+    const options = en.settings.options;
+    assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
+        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.misc.label,
+        options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label
+    ]);
+    const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(adSwitch(), 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(tv.buttons()[0]);
+    assert.equal(tv.saved().enableAdBlock, true);
+    assert.equal(tv.saved().apkUpdateChannel, 'dev');
+    assert.equal(adSwitch(), 'CHECK_BOX');
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 0);
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-settings');
+});
+
+test('each section repeats its menu label as its only heading', t => {
+    const tv = startTV(t);
+    tv.run('TT_SETTINGS_SHOW');
+    const menu = tv.buttons();
+    const { sponsorblock, dearrow, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
+    const sections = [sponsorblock, dearrow, misc, subtitles, videoPlayer, uiSettings, updater];
+    for (const [index, section] of sections.entries()) {
+        tv.press(menu[index + 1]);
+        const header = tv.panel().header.overlayPanelHeaderRenderer;
+        assert.equal(header.title.simpleText, section.label);
+        assert.equal(header.subtitle, undefined, section.label);
+    }
+});
+
 test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
+    tv.run('TT_SETTINGS_SHOW');
+    assert.equal(tv.buttons().length, 7);
+    assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.uiSettings.label);
     await tv.startup();
     tv.run('CHECK_FOR_UPDATES');
     assert.equal(tv.request.mock.callCount(), 0);

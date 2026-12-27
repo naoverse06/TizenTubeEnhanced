@@ -3,6 +3,7 @@ import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
 import { configRead, configWrite } from '../config.js';
 import updateStyle from './theme.js';
+import { APP_NAME } from './ytUI.js';
 import modernUI from './settings.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
@@ -121,7 +122,7 @@ function execute_once_dom_loaded() {
 
   try {
     uiContainer.innerHTML = `
-<h1>TizenTube Theme Configuration</h1>
+<h1>${APP_NAME} Theme Configuration</h1>
 <label for="__barColor">Navigation Bar Color: <input type="text" id="__barColor"/></label>
 <label for="__routeColor">Main Content Color: <input type="text" id="__routeColor"/></label>
 <div><small>Sponsor segments skipping - https://sponsor.ajay.app</small></div>

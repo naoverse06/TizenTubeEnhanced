@@ -96,6 +96,11 @@ div[idomkey="shadow"] {
   white-space: pre-wrap !important;
 }
 
+/* YouTube reserves space for several lines of description even without a summary. */
+ytlr-setting-action-renderer > [style*="#tce-settings"] + div {
+  min-height: 0 !important;
+}
+
 /* Fixes SponsorBlock segments overlapping with the playhead */
 
 .ytLrProgressBarPlayhead {

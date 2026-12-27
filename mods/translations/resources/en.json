@@ -15,8 +15,9 @@
                 "website": "Website",
                 "githubSponsors": "GitHub Sponsors"
             },
-            "adBlock": "Ad Block",
+            "adBlock": "Hide ads",
             "sponsorblock": {
+                "label": "SponsorBlock",
                 "title": "SponsorBlock Settings",
                 "options": {
                     "enableSB": "Enable SponsorBlock",
@@ -37,6 +38,7 @@
                 }
             },
             "dearrow": {
+                "label": "DeArrow",
                 "title": "DeArrow Settings",
                 "options": {
                     "enableDA": "Enable DeArrow",
@@ -44,6 +46,7 @@
                 }
             },
             "misc": {
+                "label": "Other",
                 "title": "Miscellaneous Settings",
                 "options": {
                     "endScreenCards": "Hide End Screen Cards",
@@ -68,6 +71,7 @@
                 }
             },
             "subtitles": {
+                "label": "Subtitles",
                 "title": "Subtitle Settings",
                 "options": {
                     "showLocalSubtitle": "Show Local Subtitle",
@@ -76,6 +80,7 @@
                 }
             },
             "videoPlayer": {
+                "label": "Player",
                 "title": "Video Player Settings",
                 "subtitle": "Customize video player features",
                 "options": {
@@ -120,6 +125,7 @@
                 "minutes": "{{count}} minutes"
             },
             "uiSettings": {
+                "label": "Interface",
                 "title": "User Interface Settings",
                 "subtitle": "Customize the UI to your liking",
                 "options": {
@@ -203,6 +209,7 @@
                 }
             },
             "updater": {
+                "label": "Updates",
                 "title": "TizenTube Cobalt Enhanced updates",
                 "menuSubtitle": "After you switch back to main, only stable versions newer than your current build will appear.",
                 "versionSubtitle": "Current version: {{version}}",
@@ -244,6 +251,7 @@
             }
         },
         "ttSettings": {
+            "open": "Open settings",
             "title": "TizenTube Cobalt Enhanced Settings",
             "madeByText": "TizenTube Cobalt Enhanced · Original by Reis Can (reisxd)",
             "summary": "Open TizenTube Cobalt Enhanced settings"

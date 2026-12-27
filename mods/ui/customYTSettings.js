@@ -1,9 +1,14 @@
-import { SettingActionRenderer, SettingsCategory } from './ytUI.js';
+import { APP_NAME, SettingActionRenderer, SettingsCategory } from './ytUI.js';
 import { t } from 'i18next';
+import tceIcon from './tceIcon.svg';
+
+const settingsIcon = 'data:image/svg+xml,' + encodeURIComponent(tceIcon) + '#tce-settings';
 
 function PatchSettings(settingsObject) {
     const tizentubeOpenAction = SettingActionRenderer(
-        t('settings.ttSettings.title'),
+        'TizenTube Enhanced',
+        APP_NAME,
+        t('settings.ttSettings.open'),
         'tizentube_open_action',
         {
             customAction: {
@@ -11,8 +16,7 @@ function PatchSettings(settingsObject) {
                 parameters: []
             }
         },
-        t('settings.ttSettings.summary'),
-        'https://www.gstatic.com/ytlr/img/parent_code.png'
+        settingsIcon
     )
 
     const tizenTubeCategory = SettingsCategory(

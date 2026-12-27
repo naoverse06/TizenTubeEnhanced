@@ -8,11 +8,21 @@ import json from '@rollup/plugin-json';
 
 export default {
     input: "userScript.js",
-    output: { file: "../dist/userScript.js", format: "iife" },
+    output: {
+        file: "../dist/userScript.js",
+        format: "iife",
+    },
     plugins: [
+        // Keep embedded text assets byte-identical in Windows and Pages builds.
+        {
+            name: 'normalize-asset-line-endings',
+            transform(code, id) {
+                if (id.endsWith('.css') || id.endsWith('.svg')) return code.replace(/\r\n/g, '\n');
+            }
+        },
         json(),
         string({
-            include: "**/*.css",
+            include: ['**/*.css', '**/*.svg'],
         }),
         nodeResolve({
             browser: true,
