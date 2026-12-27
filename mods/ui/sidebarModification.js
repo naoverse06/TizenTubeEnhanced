@@ -3,6 +3,13 @@ import { configRead, configWrite } from '../config.js';
 import { ButtonRenderer, showToast, buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
 import { t } from 'i18next';
 
+export function sidebarVisibilityKey(entry) {
+    const endpoint = entry.navigationEndpoint;
+    if (endpoint?.browseEndpoint?.browseId) return endpoint.browseEndpoint.browseId;
+    if (endpoint?.searchEndpoint) return 'search';
+    if (endpoint?.reelWatchEndpoint) return 'shorts';
+}
+
 function showSetting(settingType, parameters) {
     if (settingType === 'MOVE_GUIDE_BUTTON') {
         const order = configRead('sidebarContentsOrder');
@@ -108,9 +115,12 @@ function showSetting(settingType, parameters) {
         const guideItems = guide.items[0].guideSectionRenderer.originalItems
             || guide.items[0].guideSectionRenderer.items;
         for (const item of guideItems) {
-            const title = item.guideEntryRenderer.formattedTitle.simpleText;
-            const icon = item.guideEntryRenderer.icon?.iconType;
-            const browseId = item.guideEntryRenderer.navigationEndpoint?.browseEndpoint ? item.guideEntryRenderer.navigationEndpoint.browseEndpoint.browseId : 'search';
+            const entry = item.guideEntryRenderer;
+            if (!entry) continue;
+            const key = sidebarVisibilityKey(entry);
+            if (settingType === 'disabledSidebarContents' && !key) continue;
+            const title = entry.formattedTitle.simpleText;
+            const icon = entry.icon?.iconType;
 
             buttons.push(
                 buttonItem(
@@ -120,7 +130,7 @@ function showSetting(settingType, parameters) {
                     {
                         icon,
                         secondaryIcon: settingType === 'disabledSidebarContents' ?
-                            configRead(settingType)?.includes(browseId) ?
+                            configRead(settingType)?.includes(key) ?
                                 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK'
                             : null
                     },
@@ -133,7 +143,7 @@ function showSetting(settingType, parameters) {
                                             clientSettingEnum: {
                                                 item: 'disabledSidebarContents'
                                             },
-                                            arrayValue: browseId
+                                            arrayValue: key
                                         }
                                     ]
                                 }

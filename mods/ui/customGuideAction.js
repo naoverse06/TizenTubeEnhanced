@@ -1,5 +1,6 @@
 import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
+import { sidebarVisibilityKey } from "./sidebarModification.js";
 import { GuideEntryRenderer } from "./ytUI.js";
 
 const origParse = JSON.parse;
@@ -94,10 +95,7 @@ JSON.parse = function () {
             for (let j = 0; j < section.items.length; j++) {
                 const item = section.items[j].guideEntryRenderer;
                 if (!item) continue;
-                if ((disabledSidebarContents?.length &&
-                    disabledSidebarContents.includes(item.navigationEndpoint?.browseEndpoint ?
-                        item.navigationEndpoint.browseEndpoint.browseId :
-                        'search'))
+                if ((disabledSidebarContents?.length && disabledSidebarContents.includes(sidebarVisibilityKey(item)))
                     || (disableChannelsOnSidebar && item?.thumbnail)) {
                     section.items.splice(j, 1);
                     j--;
