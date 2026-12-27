@@ -3,10 +3,12 @@ import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer
 import qrcode from 'qrcode-npm';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
+import { installedApp } from '../features/updater.js';
 
 const qrcodes = {};
 
 export default function modernUI(update, parameters) {
+    const app = installedApp();
     const settings = [
         {
             name: t('settings.supportTT.title'),
@@ -766,7 +768,7 @@ export default function modernUI(update, parameters) {
                 }
             ]
         },
-        window.h5vcc && window.h5vcc.tizentube ?
+        app ?
             {
                 name: t('settings.options.updater.title'),
                 icon: 'SYSTEM_UPDATE',
@@ -775,7 +777,7 @@ export default function modernUI(update, parameters) {
                     title: t('settings.options.updater.title'),
                     subtitle: t('settings.options.updater.menuSubtitle')
                 },
-                subtitle:  t('settings.options.updater.versionSubtitle', { version: window.h5vcc.tizentube.GetVersion() }),
+                subtitle: t('settings.options.updater.versionSubtitle', { version: app.version }),
                 options: [
                     buttonItem(
                         { title: t('settings.options.updater.options.checkForUpdates') },
@@ -792,6 +794,14 @@ export default function modernUI(update, parameters) {
                         name: t('settings.options.updater.options.checkForUpdatesOnStartup'),
                         icon: 'SYSTEM_UPDATE',
                         value: 'enableUpdater'
+                    },
+                    // Some TV clients repaint only the focused row, leaving two radio choices marked.
+                    {
+                        name: t('settings.options.updater.options.dev'),
+                        icon: 'SYSTEM_UPDATE',
+                        key: 'apkUpdateChannel',
+                        value: 'dev',
+                        offValue: 'main'
                     }
                 ]
             } : null
@@ -820,7 +830,7 @@ export default function modernUI(update, parameters) {
                                         clientSettingEnum: {
                                             item: setting.value
                                         },
-                                        boolValue: !configRead(setting.value)
+                                        boolValue: !currentVal
                                     }
                                 ]
                             }
@@ -832,22 +842,7 @@ export default function modernUI(update, parameters) {
                             }
                         }
                     ]
-                    : [
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: setting.options,
-                                    selectedIndex: 0,
-                                    update: setting.options?.title ? 'customUI' : false,
-                                    menuId: setting.menuId,
-                                    arrayToEdit: setting.arrayToEdit,
-                                    menuHeader: setting.menuHeader,
-                                    action: setting.action
-                                }
-                            }
-                        }
-                    ]
+                    : [showOptionsCommand(setting, 0, false)]
             )
         );
         index++;
@@ -862,6 +857,51 @@ export default function modernUI(update, parameters) {
         'tt-settings',
         update
     );
+}
+
+function showOptionsCommand(menu, selectedIndex, update) {
+    return {
+        customAction: {
+            action: 'OPTIONS_SHOW',
+            parameters: {
+                options: menu.options,
+                selectedIndex,
+                update: menu.options?.title ? 'customUI' : update,
+                menuId: menu.menuId,
+                arrayToEdit: menu.arrayToEdit,
+                menuHeader: menu.menuHeader,
+                action: menu.action
+            }
+        }
+    };
+}
+
+function optionButton(option, menu, index) {
+    const label = { title: option.name, subtitle: option.subtitle };
+    const icon = option.icon || 'CHEVRON_DOWN';
+    if (option.value === null) {
+        return buttonItem(label, { icon, secondaryIcon: 'CHEVRON_RIGHT' }, [showOptionsCommand(option, 0, false)]);
+    }
+
+    const hasKey = option.key != null;
+    const item = hasKey ? option.key : option.value;
+    const current = configRead(item);
+    const checked = hasKey ? current === option.value : current;
+    const setting = { clientSettingEnum: { item } };
+    let secondaryIcon;
+    if (hasKey && option.offValue === undefined) {
+        secondaryIcon = checked ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
+        setting.stringValue = option.value;
+    } else {
+        secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+        if (hasKey) setting.stringValue = checked ? option.offValue : option.value;
+        else setting.boolValue = !checked;
+    }
+
+    return buttonItem(label, { icon, secondaryIcon }, [
+        { setClientSettingEndpoint: { settingDatas: [setting] } },
+        showOptionsCommand(menu, index, true)
+    ]);
 }
 
 export function optionShow(parameters, update) {
@@ -930,97 +970,9 @@ export function optionShow(parameters, update) {
             );
         }
     } else {
-        // New handling for boolean-based options (like subtitle localization)
-        let index = 0;
         for (const option of parameters.options) {
             if (!option) continue;
-            if (option.compactLinkRenderer) {
-                buttons.push(option);
-                index++;
-                continue;
-            }
-            const isRadioChoice = option.key !== null && option.key !== undefined;
-            const currentVal = option.value === null ? undefined : configRead(isRadioChoice ? option.key : option.value);
-            buttons.push(
-                buttonItem(
-                    { title: option.name, subtitle: option.subtitle },
-                    {
-                        icon: option.icon ? option.icon : 'CHEVRON_DOWN',
-                        secondaryIcon: isRadioChoice ? currentVal === option.value ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED' : option.value === null ? 'CHEVRON_RIGHT' : currentVal ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK'
-                    },
-                    option.value === null ? [
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: option.options,
-                                    selectedIndex: 0,
-                                    update: option.options?.title ? 'customUI' : false,
-                                    menuId: option.menuId,
-                                    arrayToEdit: option.arrayToEdit,
-                                    menuHeader: option.menuHeader,
-                                    action: option.action
-                                }
-                            }
-                        }
-                    ] : option.key !== null && option.key !== undefined ? [
-                        {
-                            setClientSettingEndpoint: {
-                                settingDatas: [
-                                    {
-                                        clientSettingEnum: {
-                                            item: option.key
-                                        },
-                                        stringValue: option.value
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: parameters.options,
-                                    selectedIndex: index,
-                                    update: parameters.options?.title ? 'customUI' : true,
-                                    menuId: parameters.menuId,
-                                    arrayToEdit: parameters.arrayToEdit,
-                                    menuHeader: parameters.menuHeader,
-                                    action: parameters.action
-                                }
-                            }
-                        }
-                    ] : [
-                        {
-                            setClientSettingEndpoint: {
-                                settingDatas: [
-                                    {
-                                        clientSettingEnum: {
-                                            item: option.value
-                                        },
-                                        boolValue: !currentVal
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: parameters.options,
-                                    selectedIndex: index,
-                                    update: parameters.options?.title ? 'customUI' : true,
-                                    menuId: parameters.menuId,
-                                    arrayToEdit: parameters.arrayToEdit,
-                                    menuHeader: parameters.menuHeader,
-                                    action: parameters.action
-                                }
-                            }
-                        }
-                    ]
-                )
-            );
-            index++;
+            buttons.push(option.compactLinkRenderer ? option : optionButton(option, parameters, buttons.length));
         }
     }
 

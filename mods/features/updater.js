@@ -1,119 +1,137 @@
-// TizenTube Cobalt Update Checker
-
-import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
-import { configRead } from '../config.js';
+import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
+import { configRead, configWrite, configChangeEmitter } from '../config.js';
+import { fetchReleases, selectUpdate } from './releases.js';
 import { t } from 'i18next';
 
-// If TizenTube is not running on Cobalt, do nothing
-// Add a timeout since reloading the home page while the updater pop up is shown causes the pop up to instantly disappear.
-setTimeout(() => {
-    if (window.h5vcc && window.h5vcc.tizentube && configRead('enableUpdater')) {
-        const currentEpoch = Math.floor(Date.now() / 1000);
-        if (configRead('dontCheckUpdateUntil') > currentEpoch) {
-            console.info('Skipping update check until', new Date(configRead('dontCheckUpdateUntil') * 1000).toLocaleString());
-        } else checkForUpdates();
+const key = 'settings.options.updater.';
+let checking;
+let pending;
+let manuallyChecked = false;
+
+export function installedApp() {
+    const app = window.h5vcc?.tizentube;
+    const updater = window.TceUpdater;
+    if (typeof updater?.getVersionCode !== 'function' || typeof updater.download !== 'function' ||
+        typeof app?.GetVersion !== 'function' || typeof app.GetArchitecture !== 'function') return null;
+    try {
+        return { version: app.GetVersion(), code: updater.getVersionCode(), abi: app.GetArchitecture() };
+    } catch {
+        return null;
     }
+}
+
+function channel() {
+    return configRead('apkUpdateChannel') === 'dev' ? 'dev' : 'main';
+}
+
+configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+    if (detail.key === 'apkUpdateChannel') {
+        checking?.controller?.abort();
+        pending = checking = null;
+        configWrite('dontCheckUpdateUntil', 0);
+    }
+});
+
+// Wait until the initial home page reload has finished before opening a dialog.
+setTimeout(() => {
+    if (manuallyChecked || !configRead('enableUpdater')) return;
+    if (configRead('dontCheckUpdateUntil') > Date.now() / 1000) return;
+    checkForUpdates();
 }, 2500);
 
-function getLatestRelease() {
-    return fetch('https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        });
+function toast(name, params) {
+    showToast(t(key + name + '.title'), t(key + name + '.subtitle', params));
 }
 
-function checkForUpdates(showNoUpdateToast) {
-    const currentAppVersion = window.h5vcc.tizentube.GetVersion();
-    const currentEpoch = Math.floor(Date.now() / 1000);
-
-    getLatestRelease()
-        .then(release => {
-            const latestVersion = release.tag_name.replace('v', '');
-            const releaseDate = new Date(release.published_at).getTime() / 1000;
-
-            let architecture;
-            let downloadUrl;
-
-            if (window.h5vcc.tizentube.GetArchitecture) {
-                architecture = window.h5vcc.tizentube.GetArchitecture();
-            }
-
-            if (architecture) {
-                if (architecture === 'arm64-v8a') {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm64.apk')).browser_download_url;
-                } else {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm.apk')).browser_download_url;
-                }
-            } else downloadUrl = release.assets[0].browser_download_url;
-
-            if (latestVersion !== currentAppVersion) {
-                console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
-                const msg = `${t('settings.options.updater.releaseDate', { date: new Date(releaseDate * 1000).toLocaleString() })}\n${release.body}`.replace(/#/g, '').replace(/\*/g, '').trim();
-
-                const buttons = [
-                    buttonItem(
-                        { title: t('settings.options.updater.updateNow.title'), subtitle: t('settings.options.updater.updateNow.subtitle') },
-                        { icon: 'DOWN_ARROW' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'UPDATE_DOWNLOAD',
-                                    parameters: downloadUrl
-                                }
-                            },
-                            {
-                                signalAction: {
-                                    signal: 'POPUP_BACK'
-                                }
-                            }
-                        ]
-                    ),
-                    buttonItem(
-                        { title: t('settings.options.updater.remindLater.title'), subtitle: t('settings.options.updater.remindLater.subtitle') },
-                        { icon: 'SEARCH_HISTORY' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'UPDATE_REMIND_LATER',
-                                    parameters: currentEpoch + 86400
-                                }
-                            },
-                            {
-                                signalAction: {
-                                    signal: 'POPUP_BACK'
-                                }
-                            }
-                        ]
-                    )
-                ];
-
-                // Add an empty message so the CSS doesn't get screwed after user input
-                buttons.push(overlayMessageRenderer(' '));
-                buttons.push(overlayMessageRenderer(msg));
-
-                showModal(
-                    {
-                        title: t('settings.options.updater.updateAvailable.title'),
-                        subtitle: t('settings.options.updater.updateAvailable.subtitle', { latestVersion, currentVersion: currentAppVersion })
-                    },
-                    overlayPanelItemListRenderer(buttons),
-                    'tt-update-modal',
-                    false
-                )
-            } else {
-                console.info('You are using the latest version of TizenTube.');
-                if (showNoUpdateToast) {
-                    showToast(t('settings.options.updater.upToDate.title'), t('settings.options.updater.upToDate.subtitle', { version: currentAppVersion }), null);
-                }
-            }
-        })
-        .catch(error => {
-            console.error('Error fetching the latest release:', error);
-            showToast(t('settings.options.updater.checkFailed.title'), t('settings.options.updater.checkFailed.subtitle'), null);
-        });
+function offerUpdate(current, update) {
+    const option = (name, icon, action) => buttonItem(
+        { title: t(key + name + '.title'), subtitle: t(key + name + '.subtitle') },
+        { icon },
+        [
+            { customAction: { action, parameters: update.code } },
+            { signalAction: { signal: 'POPUP_BACK' } }
+        ]
+    );
+    const date = new Date(update.date);
+    const notes = [
+        Number.isFinite(date.getTime()) ? t(key + 'releaseDate', { date: date.toLocaleString() }) : '',
+        update.notes.replace(/[#*]/g, '').trim().slice(0, 4000)
+    ].filter(Boolean).join('\n');
+    const buttons = [
+        option('updateNow', 'DOWN_ARROW', 'UPDATE_DOWNLOAD'),
+        option('remindLater', 'SEARCH_HISTORY', 'UPDATE_REMIND_LATER'),
+        // Keep the existing spacer to preserve the TV overlay layout after input.
+        overlayMessageRenderer(' ')
+    ];
+    if (notes) buttons.push(overlayMessageRenderer(notes));
+    showModal(
+        {
+            title: t(key + 'updateAvailable.title'),
+            subtitle: t(key + 'updateAvailable.subtitle', {
+                latestVersion: update.version, currentVersion: current.version
+            })
+        },
+        overlayPanelItemListRenderer(buttons),
+        'tt-update-modal',
+        false
+    );
 }
 
-export default checkForUpdates;
+export default async function checkForUpdates(manual = false) {
+    const current = installedApp();
+    if (!current) return;
+    if (manual) manuallyChecked = true;
+    if (checking) {
+        if (manual) checking.manual = true;
+        return;
+    }
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const request = { channel: channel(), manual, controller };
+    checking = request;
+    pending = null;
+    let timer;
+    try {
+        const releases = await Promise.race([
+            fetchReleases(controller?.signal),
+            new Promise((_, reject) => {
+                timer = setTimeout(() => {
+                    controller?.abort();
+                    reject(Error('GitHub Releases timeout'));
+                }, 15000);
+            })
+        ]);
+        if (checking !== request || channel() !== request.channel ||
+            (!request.manual && !configRead('enableUpdater'))) return;
+        const update = selectUpdate(releases, current, request.channel);
+        if (update) {
+            pending = { update, channel: request.channel };
+            offerUpdate(current, update);
+        } else if (request.manual) toast('upToDate', { version: current.version });
+    } catch (error) {
+        if (checking !== request) return;
+        pending = null;
+        console.warn('TCE update check failed', error);
+        if (request.manual) toast('checkFailed');
+    } finally {
+        clearTimeout(timer);
+        if (checking === request) checking = null;
+    }
+}
+
+// The TV command carries only the displayed version code, never an arbitrary download URL.
+export function respondToUpdate(code, download) {
+    if (!pending || pending.update.code !== code || pending.channel !== channel()) return;
+    const { update } = pending;
+    pending = null;
+    if (!download) {
+        configWrite('dontCheckUpdateUntil', Math.floor(Date.now() / 1000) + 86400);
+        return;
+    }
+    try {
+        const accepted = window.TceUpdater.download(update.version, update.code, update.sha256);
+        if (accepted === true) return toast('downloading');
+    } catch (error) {
+        console.warn('TCE download request failed', error);
+    }
+    toast('downloadFailed');
+}

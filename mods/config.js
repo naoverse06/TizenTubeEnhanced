@@ -60,6 +60,7 @@ const defaultConfig = {
   sidebarContentsOrder: [],
   disableChannelsOnSidebar: false,
   enableUpdater: true,
+  apkUpdateChannel: 'main',
   autoFrameRate: false,
   autoFrameRatePauseVideoFor: 0,
   enableSigninReminder: false,

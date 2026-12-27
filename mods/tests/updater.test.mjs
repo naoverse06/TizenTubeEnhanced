@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
+import { rollup } from 'rollup';
+import { fetchReleases, selectUpdate } from '../features/releases.js';
+
+const installed = { version: '1.9.0', code: 40, abi: 'armeabi-v7a' };
+const repo = 'naoverse06/TizenTubeCobaltEnhanced';
+const hash = 'ab'.repeat(32);
+function release(version, code) {
+    return {
+        tag_name: 'v' + version, draft: false, prerelease: version.includes('-dev.'),
+        published_at: '2026-12-01T00:00:00Z', body: '## Notes',
+        assets: ['arm64-v8a', 'armeabi-v7a'].map(abi => {
+            const name = `TCE-${code}-${abi}.apk`;
+            return {
+                name, size: 1024, state: 'uploaded', digest: 'sha256:' + (abi === installed.abi ? hash : 'cd'.repeat(32)),
+                browser_download_url: `https://github.com/${repo}/releases/download/v${version}/${name}`
+            };
+        })
+    };
+}
+const stable = release('1.10.0', 41);
+const preview = release('1.11.0-dev.10', 43);
+
+test('main receives stable releases, dev also receives newer previews, in numeric version order', () => {
+    const list = [preview, release('1.11.0-dev.2', 42), stable, release('1.8.9', 39),
+        { ...release('3.0.0', 51), draft: true }, { ...release('4.0.0', 52), prerelease: true },
+        { ...release('5.0.0-dev.1', 53), prerelease: false }, release('6.0.0-beta', 54), null];
+    assert.equal(selectUpdate(list, installed, 'main').version, '1.10.0');
+    assert.equal(selectUpdate(list, installed, 'unknown').version, '1.10.0');
+    assert.equal(selectUpdate(list, installed, 'dev').version, '1.11.0-dev.10');
+    const dev = { ...installed, version: '1.11.0-dev.10', code: 43 };
+    for (const channel of ['main', 'dev']) {
+        assert.equal(selectUpdate(list, dev, channel), null);
+        assert.equal(selectUpdate([...list, release('1.11.0', 44)], dev, channel).code, 44);
+    }
+    assert.equal(selectUpdate([release('1.9.0', 45)], installed, 'main'), null);
+    assert.equal(selectUpdate([], installed, 'dev'), null);
+    assert.throws(() => selectUpdate([release('2.0.0', 40)], installed, 'main'));
+    assert.throws(() => selectUpdate([stable], { ...installed, version: 'unknown' }, 'main'));
+});
+
+test('only a single matching, complete APK from the exact repository is eligible', () => {
+    assert.equal(selectUpdate([stable], installed, 'main').sha256, hash);
+    assert.equal(selectUpdate([stable], { ...installed, abi: 'arm64-v8a' }, 'main').sha256, 'cd'.repeat(32));
+    assert.throws(() => selectUpdate([stable], { ...installed, abi: 'x86' }, 'main'));
+    const [other, apk] = stable.assets;
+    for (const assets of [[], [other], [apk, apk], [{ ...apk, name: 'other-arm.apk' }],
+        [{ ...apk, digest: null }], [{ ...apk, size: 0 }], [{ ...apk, state: 'new' }],
+        [{ ...apk, browser_download_url: apk.browser_download_url + '?redirect' }],
+        [{ ...apk, browser_download_url: apk.browser_download_url.replace(repo, 'reisxd/TizenTubeCobalt') }]]) {
+        assert.throws(() => selectUpdate([{ ...stable, assets }], installed, 'main'));
+    }
+});
+
+test('pagination uses only the TCE API and reports network and response failures', async t => {
+    const urls = [];
+    const request = t.mock.method(globalThis, 'fetch', async (url, options) => {
+        urls.push(url);
+        assert.equal(options.redirect, 'error');
+        return urls.length === 1
+            ? Response.json(Array(100).fill(preview), { headers: { link: '<https://example.org/>; rel="next"' } })
+            : Response.json([stable]);
+    });
+    assert.equal(selectUpdate(await fetchReleases(), installed, 'main').code, 41);
+    assert.deepEqual(urls, [1, 2].map(page => `https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`));
+    request.mock.mockImplementation(async () => new Response(null, { status: 403 }));
+    await assert.rejects(fetchReleases(), /403/);
+    request.mock.mockImplementation(async () => Response.json({}));
+    await assert.rejects(fetchReleases(), /Invalid/);
+});
+
+// Compile the real TV command graph once. Each test starts with fresh module state.
+const require = createRequire(import.meta.url);
+const en = JSON.parse(await readFile(new URL('../translations/resources/en.json', import.meta.url)));
+await require('i18next').init({ lng: 'en', resources: { en: { translation: en } } });
+const bundle = await rollup({
+    input: fileURLToPath(new URL('../resolveCommand.js', import.meta.url)),
+    external: ['i18next', 'qrcode-npm'],
+    onwarn(warning, warn) {
+        if (warning.code !== 'CIRCULAR_DEPENDENCY') warn(warning);
+    }
+});
+const { output: [commands] } = await bundle.generate({ format: 'cjs', exports: 'named' });
+await bundle.close();
+const tvCommands = new Script(commands.code, { filename: 'tv-commands.js' });
+
+function startTV(t, settings = {}) {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const popups = [];
+    const downloads = [];
+    const player = { resolveCommand(cmd) { if (cmd.openPopupAction) popups.push(cmd.openPopupAction); } };
+    const localStorage = { 'ytaf-configuration': JSON.stringify({ enableUpdater: true, ...settings }) };
+    const window = {
+        addEventListener() {}, localStorage, _yttv: { test: { instance: player } },
+        h5vcc: { tizentube: { GetVersion: () => installed.version, GetArchitecture: () => installed.abi } },
+        TceUpdater: {
+            getVersionCode: () => installed.code,
+            download(...args) { downloads.push(args); return true; }
+        }
+    };
+    const request = t.mock.fn(async () => Response.json([stable, preview]));
+    const exports = {};
+    tvCommands.runInNewContext({
+        exports, require, window, localStorage, document: {}, CustomEvent, AbortController,
+        fetch: request, setTimeout, clearTimeout, setInterval() {}, MutationObserver: class { observe() {} }
+    });
+    exports.patchResolveCommand();
+    const run = (action, parameters) => player.resolveCommand({ customAction: { action, parameters } });
+    const panel = () => popups.at(-1).popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer
+        .actionPanel.overlayPanelRenderer;
+    const buttons = () => panel().content.overlayPanelItemListRenderer.items;
+    const press = button => player.resolveCommand(button.compactLinkRenderer.serviceEndpoint);
+    function openSettings() {
+        run('TT_SETTINGS_SHOW');
+        press(buttons().find(button => button.compactLinkRenderer.title.simpleText === en.settings.options.updater.title));
+    }
+    const saved = () => JSON.parse(localStorage['ytaf-configuration']);
+    async function startup() {
+        t.mock.timers.tick(2500);
+        await setImmediate();
+    }
+    return { window, popups, downloads, request, saved, run, panel, buttons, press, openSettings, startup };
+}
+
+test('an old APK with no TCE installer never checks for updates', async t => {
+    const tv = startTV(t);
+    delete tv.window.TceUpdater;
+    await tv.startup();
+    tv.run('CHECK_FOR_UPDATES');
+    assert.equal(tv.request.mock.callCount(), 0);
+});
+
+test('startup checks only for stable releases by default and waits for confirmation', async t => {
+    const tv = startTV(t);
+    await tv.startup();
+    assert.equal(tv.popups.at(-1).uniqueId, 'tt-update-modal');
+    assert.deepEqual(tv.downloads, []);
+    tv.press(tv.buttons()[0]);
+    assert.deepEqual(tv.downloads, [['1.10.0', 41, hash]]);
+});
+
+test('disabled startup checks make no request even on the first launch', async t => {
+    const tv = startTV(t, { enableUpdater: false });
+    await tv.startup();
+    assert.equal(tv.request.mock.callCount(), 0);
+    assert.equal(tv.popups.length, 0);
+});
+
+test('manual check works when automatic checks are off and does not repeat at startup', async t => {
+    const tv = startTV(t, { enableUpdater: false });
+    tv.run('CHECK_FOR_UPDATES');
+    await setImmediate();
+    assert.equal(tv.popups.at(-1).uniqueId, 'tt-update-modal');
+    tv.openSettings();
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.saved().enableUpdater, true);
+    await tv.startup();
+    assert.equal(tv.request.mock.callCount(), 1);
+});
+
+test('remind later pauses startup checks for 24 hours', async t => {
+    const tv = startTV(t);
+    await tv.startup();
+    const tomorrow = Math.floor(Date.now() / 1000) + 86400;
+    tv.press(tv.buttons()[1]);
+    assert.ok(Math.abs(tv.saved().dontCheckUpdateUntil - tomorrow) <= 1);
+});
+
+test('a saved delay blocks automatic checks but permits manual checks', async t => {
+    const tv = startTV(t, { dontCheckUpdateUntil: Math.floor(Date.now() / 1000) + 3600 });
+    await tv.startup();
+    assert.equal(tv.request.mock.callCount(), 0);
+    tv.run('CHECK_FOR_UPDATES');
+    await setImmediate();
+    assert.equal(tv.popups.at(-1).uniqueId, 'tt-update-modal');
+});
+
+test('switching channels saves the choice, clears the delay and discards an in-flight result', async t => {
+    const tv = startTV(t, { dontCheckUpdateUntil: 123 });
+    tv.openSettings();
+    const previewSwitch = () => tv.buttons()[2].compactLinkRenderer;
+    assert.equal(tv.buttons().length, 3);
+    assert.equal(previewSwitch().title.simpleText, en.settings.options.updater.options.dev);
+    assert.equal(previewSwitch().subtitle, undefined);
+    assert.equal(previewSwitch().secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(tv.buttons()[2]);
+    assert.equal(tv.saved().apkUpdateChannel, 'dev');
+    assert.equal(tv.saved().dontCheckUpdateUntil, 0);
+    assert.equal(previewSwitch().subtitle, undefined);
+    assert.equal(previewSwitch().secondaryIcon.iconType, 'CHECK_BOX');
+    tv.run('CHECK_FOR_UPDATES');
+    tv.press(tv.buttons()[2]);
+    assert.equal(tv.saved().apkUpdateChannel, 'main');
+    assert.equal(previewSwitch().secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    await setImmediate();
+    assert.ok(!tv.popups.some(popup => popup.uniqueId === 'tt-update-modal'));
+});
+
+test('nested TV settings retain radio choices alongside the update switches', t => {
+    const tv = startTV(t, { preferredVideoQuality: 'auto' });
+    const options = [
+        { key: 'preferredVideoQuality', name: 'Auto', value: 'auto' },
+        { key: 'preferredVideoQuality', name: 'HD', value: 'hd' }
+    ];
+    tv.run('OPTIONS_SHOW', { options: [{ name: 'Video', value: null, options }] });
+    const icon = index => tv.buttons()[index].compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(icon(0), 'CHEVRON_RIGHT');
+    tv.press(tv.buttons()[0]);
+    assert.equal(icon(0), 'RADIO_BUTTON_CHECKED');
+    assert.equal(icon(1), 'RADIO_BUTTON_UNCHECKED');
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.saved().preferredVideoQuality, 'hd');
+    assert.equal(icon(0), 'RADIO_BUTTON_UNCHECKED');
+    assert.equal(icon(1), 'RADIO_BUTTON_CHECKED');
+});
+
+test('only the selected preview can be downloaded and only once', async t => {
+    const tv = startTV(t, { apkUpdateChannel: 'dev' });
+    await tv.startup();
+    tv.run('UPDATE_DOWNLOAD', 'https://example.org/bad.apk');
+    assert.deepEqual(tv.downloads, []);
+    const download = tv.buttons()[0];
+    tv.press(download);
+    tv.press(download);
+    assert.deepEqual(tv.downloads, [['1.11.0-dev.10', 43, hash]]);
+});
+
+test('manual checks report an empty release list', async t => {
+    const tv = startTV(t);
+    tv.request.mock.mockImplementation(async () => Response.json([]));
+    tv.run('CHECK_FOR_UPDATES');
+    await setImmediate();
+    assert.equal(tv.popups.at(-1).popup.overlayToastRenderer.title.simpleText, en.settings.options.updater.upToDate.title);
+});
+
+test('manual checks cancel the request and report a timeout', async t => {
+    const tv = startTV(t);
+    tv.request.mock.mockImplementation(() => new Promise(() => {}));
+    tv.run('CHECK_FOR_UPDATES');
+    const signal = tv.request.mock.calls[0].arguments[1].signal;
+    t.mock.timers.tick(15000);
+    await setImmediate();
+    assert.equal(tv.popups.at(-1).popup.overlayToastRenderer.title.simpleText, en.settings.options.updater.checkFailed.title);
+    assert.ok(signal.aborted);
+});

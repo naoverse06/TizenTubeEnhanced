@@ -3,7 +3,7 @@ import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
-import checkForUpdates from './features/updater.js';
+import checkForUpdates, { respondToUpdate } from './features/updater.js';
 import { t } from 'i18next';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-npm';
@@ -219,11 +219,8 @@ function customAction(action, parameters) {
             speedSettings();
             break;
         case 'UPDATE_REMIND_LATER':
-            configWrite('dontCheckUpdateUntil', parameters);
-            break;
         case 'UPDATE_DOWNLOAD':
-            window.h5vcc.tizentube.InstallAppFromURL(parameters);
-            showToast(t('settings.options.updater.downloading.title'), t('settings.options.updater.downloading.subtitle'));
+            respondToUpdate(parameters, action === 'UPDATE_DOWNLOAD');
             break;
         case 'SET_PLAYER_SPEED':
             const speed = Number(parameters);
