@@ -3,7 +3,7 @@ window.queuedVideos = {
     lastVideoId: null
 };
 
-import resolveCommand from '../resolveCommand.js';
+import { sendCommand } from '../youtube/sendCommand.js';
 
 function addListener() {
     const videoPlayer = document.querySelector('.html5-video-player');
@@ -20,7 +20,7 @@ function addListener() {
             );
             if (index !== -1) {
                 if (index + 1 >= window.queuedVideos.videos.length) {
-                    resolveCommand({
+                    sendCommand({
                         customAction: {
                             action: 'CLEAR_QUEUE'
                         }
@@ -29,7 +29,7 @@ function addListener() {
                 }
                 const element = window.queuedVideos.videos[index + 1];
                 const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
+                setTimeout(() => sendCommand(videoWatchEndpoint), 500);
             } else if (window.queuedVideos.lastVideoId) {
                 const lastIndex = window.queuedVideos.videos.findIndex(v =>
                     v.tileRenderer?.contentId === window.queuedVideos.lastVideoId ||
@@ -38,9 +38,9 @@ function addListener() {
                 if (lastIndex !== -1 && lastIndex + 1 < window.queuedVideos.videos.length) {
                     const element = window.queuedVideos.videos[lastIndex + 1];
                     const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                    setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
+                    setTimeout(() => sendCommand(videoWatchEndpoint), 500);
                 } else {
-                    resolveCommand({
+                    sendCommand({
                         customAction: {
                             action: 'CLEAR_QUEUE'
                         }
@@ -50,7 +50,7 @@ function addListener() {
             } else {
                 const element = window.queuedVideos.videos[0];
                 const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
+                setTimeout(() => sendCommand(videoWatchEndpoint), 500);
             }
         } else if (playerStateObject.isPlaying) {
             document.getElementById('container').style.setProperty('opacity', '1', 'important');

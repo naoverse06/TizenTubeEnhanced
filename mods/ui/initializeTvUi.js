@@ -4,19 +4,17 @@ import css from './ui.css';
 import { configRead, configWrite } from '../config.js';
 import updateStyle from './theme.js';
 import { APP_NAME } from './ytUI.js';
-import modernUI from './settings.js';
-import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
+import { showSettingsMenu } from './settings/settingsMenu.js';
+import { sendCommand } from '../youtube/sendCommand.js';
+import { installCommandHandler } from '../youtube/commandHandler.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
 
-// It just works, okay?
 const interval = setInterval(() => {
-  const videoElement = document.querySelector('video');
-  if (videoElement) {
-    execute_once_dom_loaded();
-    patchResolveCommand();
-    clearInterval(interval);
-  }
+  if (!document.querySelector('video')) return;
+  initializeTvUi();
+  installCommandHandler();
+  clearInterval(interval);
 }, 250);
 
 let keyTimeout = null;
@@ -34,10 +32,17 @@ const keys = {
   48: 0
 };
 
-function execute_once_dom_loaded() {
+function initializeTvUi() {
+  installStyles();
+  enableTvAnimations();
+  const themePanel = createThemePanel();
+  listenForRemoteKeys(themePanel);
+  openStartupPage();
+  refreshSidebar();
+  watchAppQuality();
+}
 
-  // Add CSS to head.
-
+function installStyles() {
   const existingStyle = document.querySelector('style[nonce]');
   if (existingStyle) {
     existingStyle.textContent += css;
@@ -46,8 +51,9 @@ function execute_once_dom_loaded() {
     style.textContent = css;
     document.head.appendChild(style);
   }
+}
 
-  // Fix UI issues.
+function enableTvAnimations() {
   const ui = configRead('enableFixedUI');
   if (ui) {
     try {
@@ -60,13 +66,15 @@ function execute_once_dom_loaded() {
       window.tectonicConfig.featureSwitches.enableCaptionsPersistence = true;
     } catch (e) { }
   }
+}
 
+function createThemePanel() {
   // We handle key events ourselves.
   window.__spatialNavigation__.keyMode = 'NONE';
 
-  var ARROW_KEY_CODE = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
+  const ARROW_KEY_CODE = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
 
-  var uiContainer = document.createElement('div');
+  const uiContainer = document.createElement('div');
   uiContainer.classList.add('ytaf-ui-container');
   uiContainer.style['display'] = 'none';
   uiContainer.setAttribute('tabindex', 0);
@@ -108,7 +116,6 @@ function execute_once_dom_loaded() {
           focusedElement.value = focusedElement.value.slice(0, -1);
         }
 
-
         if (evt.key === 'Enter' || evt.Uc?.key === 'Enter') {
           // If the focused element is a text input, emit a change event.
           if (document.querySelector(':focus').type === 'text') {
@@ -141,9 +148,11 @@ function execute_once_dom_loaded() {
       updateStyle();
     });
   } catch (e) { }
+  return uiContainer;
+}
 
-  var eventHandler = (evt) => {
-    // We handle key events ourselves.
+function listenForRemoteKeys(uiContainer) {
+  function eventHandler(evt) {
     console.info(
       'Key event:',
       evt.type,
@@ -201,7 +210,7 @@ function execute_once_dom_loaded() {
       return false;
     } else if (evt.keyCode == 404) {
       if (evt.type === 'keydown') {
-        modernUI();
+        showSettingsMenu();
       }
     } else if (evt.keyCode == 39) {
       // Right key, for PiP
@@ -222,26 +231,30 @@ function execute_once_dom_loaded() {
   document.addEventListener('keydown', eventHandler, true);
   document.addEventListener('keypress', eventHandler, true);
   document.addEventListener('keyup', eventHandler, true);
+}
 
+function openStartupPage() {
   if (configRead('reloadHomeOnStartup')) {
     if (configRead('launchToOnStartup')) {
-      resolveCommand(JSON.parse(configRead('launchToOnStartup')));
+      sendCommand(JSON.parse(configRead('launchToOnStartup')));
     } else {
-      resolveCommand({
+      sendCommand({
         signalAction: {
           signal: 'SOFT_RELOAD_PAGE'
         }
       });
     }
   }
+}
 
+function refreshSidebar() {
   const commandExecutor = getCommandExecutor();
   if (commandExecutor) {
     commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
   }
+}
 
-  // Fix UI issues, again. Love, Googol.
-
+function watchAppQuality() {
   if (configRead('enableFixedUI')) {
     try {
       const observer = new MutationObserver((_, _2) => {

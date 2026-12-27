@@ -9,7 +9,7 @@
 | 機能 | 実装 |
 | --- | --- |
 | 広告のフィルタリング、動画内の提供区間のスキップ | [広告](mods/features/adblock.js)・[SponsorBlock](mods/features/sponsorblock.js) |
-| リモコンでの操作と表示 | [設定画面](mods/ui/settings.js)・[再生速度](mods/ui/speedUI.js) |
+| リモコンでの操作と表示 | [リモコン](mods/ui/initializeTvUi.js)・[設定画面](mods/ui/settings/settingsMenu.js)・[再生速度](mods/ui/speedUI.js) |
 | アプリの更新通知 | [更新の確認](mods/features/updater.js)・[対象の版の選択](mods/features/releases.js) |
 
 アプリは GitHub Pages から JavaScript を読み込みます。公開前や取得失敗時には APK 同梱版を使います。アプリの設定で先行版（`dev`）を受け取るようにしても、JavaScript の配信先は共通です。

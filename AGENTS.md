@@ -17,7 +17,8 @@
 [機能別の早見表と命名規則](docs/development.md) に沿って変更します。JS のテストは `mods/tests/`、翻訳と履歴の設定はルートの `crowdin.yml` と `release.config.mjs` です。履歴ツールと専用テストは `.github/tce/` にあります。
 
 - `mods/userScript.js` が入口です。`mods/rollup.config.js` はChrome 47向けに変換し、1つのファイルにまとめます。読み込み順や共有処理に注意します。
-- 広告は `mods/features/adblock.js`、SponsorBlockは `mods/features/sponsorblock.js`、設定は `mods/ui/customYTSettings.js`、`mods/ui/settings.js`、`mods/config.js` から追います。既存の設定値やリモコン操作を維持してください。
+- `mods/youtube/jsonHooks.js` が応答を受け取り、広告は `mods/features/adblock.js`、動画一覧は `mods/features/videoLists.js`、長押しは `mods/ui/videoMenu.js` で処理します。SponsorBlock は `mods/features/sponsorblock.js` と `mods/ui/sponsorBlockButtons.js` です。
+- 設定は `mods/ui/settings/youtubeSettingsEntry.js`、`mods/ui/settings/settingsMenu.js`、`mods/config.js` から追います。リモコン入力は `mods/ui/initializeTvUi.js`、操作の振り分けは `mods/youtube/commandHandler.js` です。既存の設定値と操作を維持してください。
 - コマンドは `mods` で実行します。初回・ロックファイル変更時は `npm.cmd ci --ignore-scripts`、通常は `npm.cmd run build` で `../dist/userScript.js` を作ります。生成物は編集・コミットしません。
 - Git の `dev` ブランチと、このPCの `mods/dev/` にある検証用ツールは別です。以下の `dev` と `test` は `mods/package.json` に該当スクリプトがあるときに使います。
 - TCE（`app.tizentube.cobalt.enhanced`）の先行版は APK 同梱 JS のみを使います。安定版と通常の開発版は `https://naoverse06.github.io/TizenTubeEnhanced/v1/userScript.js` を読み込み、読み込み失敗時や8秒以内に開始できないときは APK 同梱版を使います。起動済みの開発版を指定し、`npm.cmd run dev -- <ADBの端末名>` で手元のJSを試します。表示されたハッシュと目的の動作を確認してください。JSだけの修正でAPKを再ビルドする必要はありません。

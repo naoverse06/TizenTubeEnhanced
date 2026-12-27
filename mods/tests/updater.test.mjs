@@ -82,10 +82,11 @@ const require = createRequire(import.meta.url);
 const en = JSON.parse(await readFile(new URL('../translations/resources/en.json', import.meta.url)));
 await require('i18next').init({ lng: 'en', resources: { en: { translation: en } } });
 const bundle = await rollup({
-    input: fileURLToPath(new URL('../resolveCommand.js', import.meta.url)),
+    input: fileURLToPath(new URL('../youtube/commandHandler.js', import.meta.url)),
     external: ['i18next', 'qrcode-npm'],
     onwarn(warning, warn) {
-        if (warning.code !== 'CIRCULAR_DEPENDENCY') warn(warning);
+        if (warning.code === 'CIRCULAR_DEPENDENCY') throw new Error(warning.message);
+        warn(warning);
     }
 });
 const { output: [commands] } = await bundle.generate({ format: 'cjs', exports: 'named' });
@@ -112,7 +113,7 @@ function startTV(t, settings = {}) {
         exports, require, window, localStorage, document: {}, CustomEvent, AbortController,
         fetch: request, setTimeout, clearTimeout, setInterval() {}, MutationObserver: class { observe() {} }
     });
-    exports.patchResolveCommand();
+    exports.installCommandHandler();
     const run = (action, parameters) => player.resolveCommand({ customAction: { action, parameters } });
     const panel = () => popups.at(-1).popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer
         .actionPanel.overlayPanelRenderer;
@@ -242,6 +243,46 @@ test('switching channels saves the choice, clears the delay and discards an in-f
     assert.equal(previewSwitch().secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
     await setImmediate();
     assert.ok(!tv.popups.some(popup => popup.uniqueId === 'tt-update-modal'));
+});
+
+test('playback controls open the TCE speed menu and insert picture-in-picture only when supported', t => {
+    const tv = startTV(t);
+    const openMenu = () => {
+        tv.run('TT_SETTINGS_SHOW');
+        const popup = tv.popups.at(-1);
+        popup.uniqueId = 'playback-settings';
+        tv.buttons()[0].compactLinkRenderer.icon.iconType = 'SPEEDOMETER';
+        tv.window._yttv.test.instance.resolveCommand({ openPopupAction: popup });
+        const first = tv.buttons()[0].compactLinkRenderer;
+        assert.equal(first.serviceEndpoint.signalAction.customAction.action, 'TT_SPEED_SETTINGS_SHOW');
+        return Array.from(tv.buttons().slice(2, 6), button =>
+            button.compactLinkRenderer.serviceEndpoint.commandExecutorCommand.commands[0].customAction?.action);
+    };
+
+    assert.deepEqual(openMenu().slice(0, 3), ['ENTER_MP', 'SCREEN_OFF', 'SHARE']);
+    tv.window.h5vcc.tizentube.HasSystemFeature = () => true;
+    assert.deepEqual(openMenu(), ['ENTER_MP', 'ENTER_PIP', 'SCREEN_OFF', 'SHARE']);
+});
+
+test('manual SponsorBlock categories retain multiple selections and focus after reopening', t => {
+    const tv = startTV(t, { sponsorBlockManualSkips: ['intro', 'outro'] });
+    function openManualSkips() {
+        tv.run('TT_SETTINGS_SHOW');
+        tv.press(tv.buttons()[1]);
+        tv.press(tv.buttons()[1]);
+        assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-manual-segment-skip');
+    }
+
+    openManualSkips();
+    tv.press(tv.buttons()[1]);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro']);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+
+    tv.press(tv.buttons()[0]);
+    openManualSkips();
+    const icons = Array.from(tv.buttons(), button => button.compactLinkRenderer.secondaryIcon.iconType);
+    assert.deepEqual(icons.slice(0, 3), ['CHECK_BOX', 'CHECK_BOX_OUTLINE_BLANK', 'CHECK_BOX']);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro', 'sponsor']);
 });
 
 test('nested TV settings retain radio choices alongside the update switches', t => {

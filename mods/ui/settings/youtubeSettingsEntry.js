@@ -1,10 +1,10 @@
-import { APP_NAME, SettingActionRenderer, SettingsCategory } from './ytUI.js';
+import { APP_NAME, SettingActionRenderer, SettingsCategory } from '../ytUI.js';
 import { t } from 'i18next';
-import tceIcon from './tceIcon.svg';
+import tceIcon from '../tceIcon.svg';
 
 const settingsIcon = 'data:image/svg+xml,' + encodeURIComponent(tceIcon) + '#tce-settings';
 
-function PatchSettings(settingsObject) {
+export function addTceSettingsEntry(settings) {
     const tizentubeOpenAction = SettingActionRenderer(
         'TizenTube Enhanced',
         APP_NAME,
@@ -17,17 +17,11 @@ function PatchSettings(settingsObject) {
             }
         },
         settingsIcon
-    )
+    );
 
     const tizenTubeCategory = SettingsCategory(
         'tizentube_category',
         [tizentubeOpenAction]
     );
-    // Add it as the first item in the settings object
-    settingsObject.items.unshift(tizenTubeCategory);
-
-}
-
-export {
-    PatchSettings
+    settings.items.unshift(tizenTubeCategory);
 }

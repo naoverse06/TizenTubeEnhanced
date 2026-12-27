@@ -1,6 +1,6 @@
 import { getGuide } from '../utils/innerTubeCalls.js';
 import { configRead, configWrite } from '../config.js';
-import { buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
+import { ButtonRenderer, showToast, buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
 import { t } from 'i18next';
 
 function showSetting(settingType, parameters) {
@@ -177,3 +177,35 @@ function showSetting(settingType, parameters) {
 }
 
 export default showSetting;
+
+export function toggleSidebarChannel({ browseId, title }) {
+    const channels = configRead('sidebarContentsOrder');
+    const index = channels.findIndex(item => item.browseId === browseId);
+    if (index === -1) channels.push({ browseId, title });
+    else channels.splice(index, 1);
+
+    configWrite('sidebarContentsOrder', channels);
+    showToast(t('toasts.sidebarContentsUpdated.title'), t('toasts.sidebarContentsUpdated.subtitle'));
+}
+
+export function addSidebarButton(channel, responseContext) {
+    const title = channel.title.simpleText;
+    let browseId = null;
+    for (const service of responseContext.serviceTrackingParams) {
+        const parameter = service.params.find(param => param.key === 'browse_id');
+        if (parameter) browseId = parameter.value;
+        if (browseId) break;
+    }
+
+    const inSidebar = configRead('sidebarContentsOrder')?.some(item =>
+        (typeof item === 'object' ? item.browseId : item) === browseId);
+    const label = inSidebar
+        ? t('settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar')
+        : t('settings.options.uiSettings.options.sortSidebarContents.addToSidebar');
+
+    channel.buttons.push({
+        buttonRenderer: ButtonRenderer(false, label, inSidebar ? 'REMOVE' : 'ADD', {
+            customAction: { action: 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR', parameters: { browseId, title } }
+        })
+    });
+}

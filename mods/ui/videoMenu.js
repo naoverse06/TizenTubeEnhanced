@@ -1,0 +1,176 @@
+import { t } from 'i18next';
+import {
+  APP_NAME, showToast, showModal, buttonItem, overlayPanelItemListRenderer, longPressData, MenuServiceItemRenderer
+} from './ytUI.js';
+import { findFeedbackToken, getFeedbackPanelTokens, sendFeedbackToken } from '../utils/innerTubeCalls.js';
+import { configRead } from '../config.js';
+import { sendCommand } from '../youtube/sendCommand.js';
+
+export function addVideoMenu(items) {
+  for (const item of items) {
+    const tile = item.tileRenderer;
+    const video = item.lockupViewModel;
+    if (tile?.style !== 'TILE_STYLE_YTLR_DEFAULT' && video?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
+
+    const commands = video?.rendererContext?.commandContext;
+    const longPress = tile ? tile.onLongPressCommand : commands?.onLongPress?.innertubeCommand;
+    const existingItems = longPress?.showMenuCommand?.menu?.menuRenderer?.items;
+    if (existingItems) {
+      existingItems.push(queueButton(item));
+      restoreFeedbackMenuItems(item, existingItems);
+      continue;
+    }
+
+    if (!configRead('enableLongPress')) continue;
+    if (!tile?.metadata?.tileMetadataRenderer && !video?.metadata?.lockupMetadataViewModel) continue;
+    if (!tile?.header?.tileHeaderRenderer?.thumbnail?.thumbnails && !video?.contentImage?.thumbnailViewModel?.image?.sources) continue;
+    if (!tile?.onSelectCommand?.watchEndpoint && !commands?.onTap?.innertubeCommand?.watchEndpoint) continue;
+
+    const menu = buildVideoMenu(JSON.parse(JSON.stringify(item)));
+    if (!menu) continue;
+    restoreFeedbackMenuItems(item, menu.showMenuCommand.menu.menuRenderer.items);
+    if (tile) tile.onLongPressCommand = menu;
+    else commands.onLongPress = { innertubeCommand: menu };
+  }
+}
+
+function queueButton(item) {
+  // The action needs a copy without its own menu entry.
+  const copy = JSON.parse(JSON.stringify(item));
+  return MenuServiceItemRenderer(t('videoMenu.addToQueue'), {
+    clickTrackingParams: null,
+    playlistEditEndpoint: {
+      customAction: { action: 'ADD_TO_QUEUE', parameters: copy }
+    }
+  });
+}
+
+function buildVideoMenu(item) {
+  const tile = item.tileRenderer;
+  const video = item.lockupViewModel;
+  const metadata = tile?.metadata?.tileMetadataRenderer;
+  const videoMetadata = video?.metadata?.lockupMetadataViewModel;
+  const thumbnails = tile?.header?.tileHeaderRenderer?.thumbnail?.thumbnails
+    || video?.contentImage?.thumbnailViewModel?.image?.sources;
+  const watchEndpoint = tile?.onSelectCommand?.watchEndpoint
+    || video?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
+
+  const subtitle = tile
+    ? metadata?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text
+    : videoMetadata?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content;
+  if (!subtitle) return;
+
+  return longPressData({
+    videoId: tile?.contentId || video?.contentId,
+    thumbnails,
+    title: metadata?.title?.simpleText || videoMetadata?.title?.content,
+    subtitle: subtitle.length > 0 ? subtitle : subtitle.runs ? subtitle.runs[0].text : subtitle.simpleText,
+    watchEndpointData: watchEndpoint,
+    item
+  });
+}
+
+// Newer menus point to a panel. Its feedback tokens are only needed when a user selects an action.
+function getFeedbackPanel(item) {
+  const onLongPress = item?.tileRenderer
+    ? item.tileRenderer.onLongPressCommand
+    : item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress;
+  const endpoint = onLongPress?.showEngagementPanelEndpoint
+    ?? onLongPress?.innertubeCommand?.showEngagementPanelEndpoint;
+  if (endpoint?.identifier?.tag && endpoint?.globalConfiguration?.params) {
+    return {
+      panelId: endpoint.identifier.tag,
+      params: endpoint.globalConfiguration.params
+    };
+  }
+  return null;
+}
+
+function restoreFeedbackMenuItems(item, menuItems) {
+  const panel = getFeedbackPanel(item);
+  if (!panel || menuHasFeedbackItems(menuItems)) return;
+  for (const feedbackItem of feedbackMenuItems(panel)) {
+    menuItems.push(feedbackItem);
+  }
+}
+
+function menuHasFeedbackItems(menuItems) {
+  // Only look at the endpoints of the menu items themselves, not their
+  // parameters (which may embed a full copy of the video item).
+  return menuItems?.some((menuItem) =>
+    !!findFeedbackToken(menuItem?.menuServiceItemRenderer?.serviceEndpoint)
+      || !!findFeedbackToken(menuItem?.menuNavigationItemRenderer?.navigationEndpoint));
+}
+
+function feedbackMenuItems(panel) {
+  return [
+    MenuServiceItemRenderer(t('videoMenu.notInterested'), {
+      clickTrackingParams: null,
+      customAction: {
+        action: 'NOT_INTERESTED',
+        parameters: panel
+      }
+    }),
+    MenuServiceItemRenderer(t('videoMenu.dontRecommendChannel'), {
+      clickTrackingParams: null,
+      customAction: {
+        action: 'DONT_RECOMMEND_CHANNEL',
+        parameters: panel
+      }
+    })
+  ];
+}
+
+// The feedback panel supplies token 0 for "Not interested" and token 1 for "Don't recommend channel".
+export async function markFeedback(parameters, tokenIndex, showReasons) {
+  try {
+    const tokens = await getFeedbackPanelTokens(parameters.panelId, parameters.params);
+    const token = tokens[tokenIndex];
+    if (!token) return;
+
+    const response = await sendFeedbackToken(token);
+    if (!showReasons) return;
+
+    const dismissal = response?.feedbackResponses?.[0]?.followUpDialog?.dismissalFollowUpRenderer;
+    const reasons = dismissal?.reasons;
+    if (!Array.isArray(reasons) || !reasons.length) return;
+
+    const buttons = reasons.map((reason) => buttonItem(
+      { title: extractText(reason.title) },
+      null,
+      [
+        {
+          signalAction: {
+            signal: 'POPUP_BACK'
+          }
+        },
+        {
+          customAction: {
+            action: 'FEEDBACK_REASON',
+            parameters: { token: reason.token }
+          }
+        }
+      ]
+    ));
+    showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
+  } catch (err) {
+    console.error('TizenTube: failed to mark feedback:', err);
+  }
+}
+
+function extractText(text) {
+  if (!text) return '';
+  if (text.simpleText) return text.simpleText;
+  if (text.content) return text.content;
+  if (Array.isArray(text.runs)) return text.runs.map((run) => run?.text ?? '').join('');
+  return String(text);
+}
+
+export function submitFeedbackReason(token) {
+  sendFeedbackToken(token)
+    .then(() => {
+      sendCommand({ signalAction: { signal: 'POPUP_BACK' } });
+      showToast(APP_NAME, t('toasts.feedbackSent'));
+    })
+    .catch(err => console.error('TizenTube: failed to send feedback:', err));
+}

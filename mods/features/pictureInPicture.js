@@ -1,6 +1,6 @@
 // Picture in Picture Mode for TizenTube
 
-import resolveCommand from "../resolveCommand.js";
+import { sendCommand } from '../youtube/sendCommand.js';
 
 window.isPipPlaying = false;
 let PlayerService = null;
@@ -77,7 +77,7 @@ function enablePip() {
     observer.observe(ytlrPlayer, { attributes: true });
 
     // Exit from the current video player
-    resolveCommand({
+    sendCommand({
         signalAction: {
             signal: "HISTORY_BACK"
         }
@@ -92,7 +92,7 @@ function pipToFullscreen() {
         commandMetadata,
         watchEndpoint
     };
-    resolveCommand(command);
+    sendCommand(command);
     window.isPipPlaying = false;
 };
 

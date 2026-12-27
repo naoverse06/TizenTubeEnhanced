@@ -1,5 +1,5 @@
 import { t } from 'i18next';
-import resolveCommand from '../resolveCommand.js';
+import { sendCommand } from '../youtube/sendCommand.js';
 
 const APP_NAME = 'TizenTube Cobalt Enhanced';
 
@@ -23,7 +23,7 @@ function showToast(title, subtitle, thumbnails) {
     if (thumbnails) {
         toastCmd.openPopupAction.popup.overlayToastRenderer.image.thumbnails = thumbnails;
     }
-    resolveCommand(toastCmd);
+    sendCommand(toastCmd);
 }
 
 function OverlayPanelHeaderRenderer(title, subtitle, thumbnails) {
@@ -109,7 +109,7 @@ function Modal(header, content, id, update) {
 function showModal(header, content, id, update) {
     const modalCmd = Modal(header, content, id, update);
 
-    resolveCommand(modalCmd);
+    sendCommand(modalCmd);
 }
 
 function overlayPanelItemListRenderer(items, selectedIndex) {

@@ -157,7 +157,7 @@ async function messages(file) {
 }
 
 function displayedMessage(i18next, key, lng) {
-    // sectionTitles in ui/settings.js keeps the translated title until the
+    // sectionTitles in ui/settings/settingsMenu.js keeps the translated title until the
     // shorter label exists in this language or its parent.
     if (/^settings\.options\.[^.]+\.label$/.test(key) &&
         !i18next.exists(key, { lng, fallbackLng: false })) {

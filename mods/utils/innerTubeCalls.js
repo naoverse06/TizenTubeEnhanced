@@ -1,4 +1,4 @@
-import resolveCommand from '../resolveCommand.js';
+import { sendCommand } from '../youtube/sendCommand.js';
 
 function requestNextAndNavigateChannel(params) {
     const mappings = Object.values(window._yttv).find(a => a && a.mappings);
@@ -41,7 +41,7 @@ function requestNextAndNavigateChannel(params) {
                 const videoMetadataRenderer = itemSectionRenderer?.itemSectionRenderer?.contents?.find(item => item.videoMetadataRenderer);
                 if (videoMetadataRenderer) {
                     const navigation = videoMetadataRenderer.videoMetadataRenderer?.owner?.videoOwnerRenderer?.navigationEndpoint;
-                    if (navigation) resolveCommand(navigation);
+                    if (navigation) sendCommand(navigation);
                 }
             }
         });
@@ -110,7 +110,7 @@ function getFeedbackPanelTokens(panelId, params) {
 
 // Send a feedback token (e.g. "Not interested" / "Don't recommend channel") to YouTube.
 // The response may contain a followUpDialog with dismissal reasons that should be
-// presented to the user (see markFeedback in resolveCommand.js).
+// presented to the user (see markFeedback in ui/videoMenu.js).
 function sendFeedbackToken(feedbackToken) {
     const mappings = Object.values(window._yttv).find(a => a && a.mappings);
     const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');

@@ -1,49 +1,47 @@
-// Custom UI for video player
-
 import { extractAssignedFunctions } from "../utils/ASTParser.js";
 import { configRead } from "../config.js";
 import { ButtonRenderer } from "./ytUI.js";
 import { t } from 'i18next';
 
-function applyPatches() {
-    if (!window._yttv) return setTimeout(applyPatches, 250);
-    if (!document.querySelector('video')) return setTimeout(applyPatches, 250);
+function installPlayerButtons() {
+    if (!window._yttv) return setTimeout(installPlayerButtons, 250);
+    if (!document.querySelector('video')) return setTimeout(installPlayerButtons, 250);
     const methods = Object.keys(window._yttv).filter(key => {
         return typeof window._yttv[key] === 'function' && window._yttv[key].toString().includes('TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION');
     });
 
     if (methods.length === 0) {
-        setTimeout(applyPatches, 250);
+        setTimeout(installPlayerButtons, 250);
         return;
     }
 
-    const origMethod = window._yttv[methods[0]];
+    const originalConstructor = window._yttv[methods[0]];
 
     function YtlrPlayerActionsContainer() {
         const args = Array.prototype.slice.call(arguments);
-        const isClass = /^class\s/.test(origMethod.toString());
+        const isClass = /^class\s/.test(originalConstructor.toString());
 
         function constructAsNew(ctor, argsList) {
             if (typeof Reflect !== 'undefined' && typeof Reflect.construct === 'function') {
                 return Reflect.construct(ctor, argsList, YtlrPlayerActionsContainer);
             }
-            return new origMethod(...argsList);
+            return new originalConstructor(...argsList);
         }
 
         if (!(this instanceof YtlrPlayerActionsContainer)) {
-            if (isClass) return constructAsNew(origMethod, args);
-            return origMethod.apply(this, args);
+            if (isClass) return constructAsNew(originalConstructor, args);
+            return originalConstructor.apply(this, args);
         }
 
-        let inst;
+        let instance;
         if (isClass) {
-            inst = constructAsNew(origMethod, args);
+            instance = constructAsNew(originalConstructor, args);
         } else {
-            origMethod.apply(this, args);
-            inst = this;
+            originalConstructor.apply(this, args);
+            instance = this;
         }
 
-        const functions = extractAssignedFunctions(origMethod.toString());
+        const functions = extractAssignedFunctions(originalConstructor.toString());
 
         const pipCommand = {
             "type": "TRANSPORT_CONTROLS_BUTTON_TYPE_PIP",
@@ -65,11 +63,11 @@ function applyPatches() {
             return func.rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
         }).left.split('.')[1];
 
-        if (!settingActionGroup) return inst;
+        if (!settingActionGroup) return instance;
 
-        const origSettingActionGroup = inst[settingActionGroup];
+        const origSettingActionGroup = instance[settingActionGroup];
         if (configRead('enableMPButton')) {
-            inst[settingActionGroup] = function () {
+            instance[settingActionGroup] = function () {
                 const res = origSettingActionGroup.apply(this, arguments);
                 const idx = res.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
                 res.find(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP') || res.splice(idx, 0, pipCommand);
@@ -99,53 +97,11 @@ function applyPatches() {
 
         const engagementActionButton = functions.find(func => func.rhs.includes('props.data.engagementActions')).left.split('.')[1];
 
-        if (engagementActionButton && configRead('enableSpeedControlsButton')) {
-            const origEngagementActionButton = inst[engagementActionButton];
-            inst[engagementActionButton] = function () {
-                const res = origEngagementActionButton.apply(this, arguments);
-                res.find(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED') || res.push({
-                    type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
-                    button: {
-                        buttonRenderer: ButtonRenderer(
-                            false,
-                            t('player.playbackSpeed.button'),
-                            'SPEEDOMETER',
-                            {
-                                customAction:
-                                {
-                                    action: 'TT_SPEED_SETTINGS_SHOW',
-                                }
-                            }
-                        )
-                    }
-                });
-                return res;
-            }
-        }
-
-        if (!configRead('enableSuperThanksButton')) {
-            const origEngagementActionButton = inst[engagementActionButton];
-            inst[engagementActionButton] = function () {
-                const res = origEngagementActionButton.apply(this, arguments);
-                const superThanksFiltered = res.filter(item => item.type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS');
-                const shoppingFiltered = superThanksFiltered.filter(item => item.type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING');
-                return shoppingFiltered;
-            }
-        }
-        
-        if (!configRead('enableAIAskButton')) {
-            const origEngagementActionButton = inst[engagementActionButton];
-            inst[engagementActionButton] = function () {
-                const res = origEngagementActionButton.apply(this, arguments);
-                const superThanksFiltered = res.filter(item => item.type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON');
-                const shoppingFiltered = superThanksFiltered.filter(item => item.type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON');
-                return shoppingFiltered;
-            }
-        }
+        configureEngagementButtons(instance, engagementActionButton);
 
         if (configRead('enablePreviousNextButtons')) {
-            if (!previousButtonName || !nextButtonName) return inst;
-            inst[previousButtonName] = function () {
+            if (!previousButtonName || !nextButtonName) return instance;
+            instance[previousButtonName] = function () {
                 return ButtonRenderer(
                     false,
                     t('player.previous'),
@@ -158,7 +114,7 @@ function applyPatches() {
                 )
             }
 
-            inst[nextButtonName] = function () {
+            instance[nextButtonName] = function () {
                 return ButtonRenderer(
                     false,
                     t('player.next'),
@@ -173,18 +129,45 @@ function applyPatches() {
 
         }
 
-        return inst;
+        return instance;
     }
 
     if (configRead('enablePatchingVideoPlayer')) {
-        YtlrPlayerActionsContainer.prototype = origMethod.prototype;
+        YtlrPlayerActionsContainer.prototype = originalConstructor.prototype;
         window._yttv[methods[0]] = YtlrPlayerActionsContainer;
     }
 }
 
+function configureEngagementButtons(instance, method) {
+    const addSpeed = method && configRead('enableSpeedControlsButton');
+    const showThanks = configRead('enableSuperThanksButton');
+    const showAsk = configRead('enableAIAskButton');
+    if (!addSpeed && showThanks && showAsk) return;
+
+    const original = instance[method];
+    instance[method] = function () {
+        const buttons = original.apply(this, arguments);
+        if (addSpeed && !buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
+            buttons.push({
+                type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
+                button: {
+                    buttonRenderer: ButtonRenderer(false, t('player.playbackSpeed.button'), 'SPEEDOMETER', {
+                        customAction: { action: 'TT_SPEED_SETTINGS_SHOW' }
+                    })
+                }
+            });
+        }
+        if (showThanks && showAsk) return buttons;
+        return buttons.filter(({ type }) => {
+            if (!showThanks && (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS'
+                || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
+            return showAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
+        });
+    };
+}
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    applyPatches();
+    installPlayerButtons();
 } else {
-    window.addEventListener('DOMContentLoaded', applyPatches);
+    window.addEventListener('DOMContentLoaded', installPlayerButtons);
 }
