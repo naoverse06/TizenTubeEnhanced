@@ -218,7 +218,7 @@ test('menu counts use the translated title before English and prefer a new short
     check('es-419', label);
 });
 
-test('the TV loads all languages and shows new English strings until Japanese is available', async t => {
+test('the TV uses the YouTube or device language and falls back to English for missing messages', async t => {
     const bundle = await rollup({
         input: fileURLToPath(new URL('../translations/index.js', import.meta.url)),
         external: ['i18next'],
@@ -233,12 +233,22 @@ test('the TV loads all languages and shows new English strings until Japanese is
             format: 'iife', name: 'tvTranslations', globals: { i18next: 'i18next' }
         });
         const i18next = createInstance();
-        runInNewContext(script.code, { i18next, window: { yt: { config_: { HL: 'ja' } } } });
+        runInNewContext(script.code, {
+            i18next, window: { yt: { config_: { HL: 'ja' } } }, navigator: { language: 'zh-HK' }
+        });
         reportFallbacks(t, i18next, await messages('en.json'));
         i18next.addResource('en', 'translation', 'newMessage', 'New message');
         assert.equal(i18next.t('newMessage'), 'New message');
         i18next.addResource('ja', 'translation', 'newMessage', '新しいメッセージ');
         assert.equal(i18next.t('newMessage'), '新しいメッセージ');
+
+        for (const [language, locale] of [['hi-IN', 'hi'], ['zh-HK', 'zh-HK']]) {
+            const tv = createInstance();
+            runInNewContext(script.code, { i18next: tv, window: {}, navigator: { language } });
+            assert.ok(tv.hasResourceBundle(locale, 'translation'));
+            tv.addResource(locale, 'translation', 'newMessage', locale);
+            assert.equal(tv.t('newMessage'), locale);
+        }
     } finally {
         await bundle.close();
     }
