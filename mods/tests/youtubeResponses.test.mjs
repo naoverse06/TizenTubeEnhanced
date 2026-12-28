@@ -49,6 +49,32 @@ test('the ad switch controls player ads without changing normal replies or inlin
     }
 });
 
+test('Shorts hide only Ask when player customization is enabled and Ask is off', () => {
+    function panelButton(tag) {
+        const showEngagementPanelEndpoint = { identifier: { surface: 'ENGAGEMENT_PANEL_SURFACE_SHORTS', tag } };
+        const buttonViewModel = { onTap: { innertubeCommand: { showEngagementPanelEndpoint } } };
+        return { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel } } };
+    }
+    const like = { reelActionBarButtonViewModel: { buttonViewModel: { likeButtonViewModel: {} } } };
+    const comments = panelButton('shorts-comments-panel');
+    const ask = panelButton('PAyouchat');
+    const remix = panelButton('engagement-panel-shorts-remix-handoff');
+    const buttons = [like, comments, ask, remix];
+    const buttonBar = { reelActionBarViewModel: { buttonViewModels: buttons } };
+    const response = { overlay: { reelPlayerOverlayRenderer: { buttonBar } } };
+
+    for (const [settings, expected] of [
+        [{}, [like, comments, remix]],
+        [{ enableAdBlock: false }, [like, comments, remix]],
+        [{ enableAIAskButton: true }, buttons],
+        [{ enablePatchingVideoPlayer: false }, buttons]
+    ]) {
+        const { parse } = startTV(settings);
+        const result = parse(response).overlay.reelPlayerOverlayRenderer.buttonBar;
+        assert.equal(JSON.stringify(result.reelActionBarViewModel.buttonViewModels), JSON.stringify(expected));
+    }
+});
+
 test('manual skips target the segment end and highlights target the start, even without ad blocking', () => {
     const { tv, parse } = startTV({ enableAdBlock: false, sponsorBlockManualSkips: ['intro'] });
     tv.sponsorblock = { segments: [

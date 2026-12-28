@@ -34,6 +34,15 @@ function updateResponse(response) {
   if (response.title?.runs) addTceSettingsEntry(response);
   updateVideoLists(response, showSignInReminder);
 
+  const shortsBar = response.overlay?.reelPlayerOverlayRenderer?.buttonBar?.reelActionBarViewModel;
+  if (Array.isArray(shortsBar?.buttonViewModels) &&
+      configRead('enablePatchingVideoPlayer') && !configRead('enableAIAskButton')) {
+    shortsBar.buttonViewModels = shortsBar.buttonViewModels.filter(item => {
+      const button = item?.reelActionBarButtonViewModel?.buttonViewModel?.buttonViewModel;
+      return button?.onTap?.innertubeCommand?.showEngagementPanelEndpoint?.identifier?.tag !== 'PAyouchat';
+    });
+  }
+
   const overlay = response.playerOverlays?.playerOverlayRenderer;
   if (overlay) removePromotedActions(overlay);
   addSponsorBlockButtons(overlay, response.transportControls?.transportControlsRenderer?.promotedActions);
