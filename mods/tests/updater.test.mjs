@@ -264,6 +264,49 @@ test('playback controls open the TCE speed menu and insert picture-in-picture on
     assert.deepEqual(openMenu(), ['ENTER_MP', 'ENTER_PIP', 'SCREEN_OFF', 'SHARE']);
 });
 
+test('video feedback shows selectable reasons and channel feedback sends only its own token', async t => {
+    const tv = startTV(t);
+    const feedback = feedbackToken => ({ feedbackEndpoint: { feedbackToken } });
+    const listItems = [
+        { listItemViewModel: { onTap: { innertubeCommand: feedback('video') } } },
+        { listItemViewModel: { onTap: { innertubeCommand: { openPopupAction: { popup: feedback('channel') } } } } }
+    ];
+    const panel = { content: { engagementPanelSectionListRenderer: { content: { listViewModel: { listItems } } } } };
+    const reasons = [
+        { dismissalReasonTextRenderer: { text: { simpleText: 'Already watched' }, feedback: feedback('watched') } },
+        { title: { runs: [{ text: 'Other' }] }, token: 'other' },
+        { dismissalReasonTextRenderer: { text: { simpleText: 'No token' } } }
+    ];
+    const reply = { feedbackResponses: [{ followUpDialog: { dismissalFollowUpRenderer: { reasons } } }] };
+    const sent = [];
+    const client = { fetch({ path, payload }) {
+        if (path === '/youtubei/v1/get_panel') return { subscribe: next => next(panel) };
+        sent.push(...payload.feedbackTokens);
+        return { subscribe: next => next(reply) };
+    } };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    const select = async action => {
+        const customAction = { action, parameters: { panelId: 'PAcontext_menu', params: 'video-params' } };
+        tv.window._yttv.test.instance.resolveCommand({ playlistEditEndpoint: { customAction } });
+        await setImmediate();
+    };
+    await select('DONT_RECOMMEND_CHANNEL');
+    assert.deepEqual(sent, ['channel']);
+    assert.equal(tv.popups.length, 0);
+    await select('NOT_INTERESTED');
+    assert.deepEqual(Array.from(tv.buttons(), b => b.compactLinkRenderer.title.simpleText), ['Already watched', 'Other']);
+    tv.press(tv.buttons()[0]);
+    await setImmediate();
+    assert.deepEqual(sent, ['channel', 'video', 'watched']);
+
+    // Signed-out panels can offer playback and navigation without any feedback tokens.
+    listItems.length = 0;
+    await select('NOT_INTERESTED');
+    assert.deepEqual(sent, ['channel', 'video', 'watched']);
+    const toast = tv.popups.at(-1).popup.overlayToastRenderer;
+    assert.equal(toast.subtitle.simpleText, en.toasts.feedbackUnavailable);
+});
+
 test('manual SponsorBlock categories retain multiple selections and focus after reopening', t => {
     const tv = startTV(t, { sponsorBlockManualSkips: ['intro', 'outro'] });
     function openManualSkips() {

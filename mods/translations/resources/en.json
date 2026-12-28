@@ -345,6 +345,7 @@
         "videoAddedToQueue": "Video added to queue.",
         "videoQueueCleared": "Video queue cleared.",
         "feedbackSent": "Feedback sent.",
+        "feedbackUnavailable": "YouTube doesn't offer this option for this video.",
         "sidebarContentsUpdated": {
             "title": "Sidebar Contents Updated",
             "subtitle": "The sidebar contents have been updated."

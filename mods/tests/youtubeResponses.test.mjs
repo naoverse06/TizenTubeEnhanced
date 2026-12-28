@@ -125,6 +125,55 @@ test('additional rows keep the original menus and add queue actions to both vide
     }
 });
 
+test('long presses on both video formats expose both feedback actions to the TV menu', () => {
+    const { parse } = startTV();
+    const panel = params => ({ showEngagementPanelEndpoint: {
+        identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params }
+    } });
+    const items = [
+        { tileRenderer: {
+            style: 'TILE_STYLE_YTLR_DEFAULT', contentId: 'tile',
+            metadata: { tileMetadataRenderer: {
+                lines: [{ lineRenderer: { items: [{ lineItemRenderer: { text: { simpleText: 'Channel' } } }] } }]
+            } },
+            header: { tileHeaderRenderer: { thumbnail: { thumbnails: [] } } },
+            onSelectCommand: { watchEndpoint: { videoId: 'tile' } },
+            onLongPressCommand: panel('tile-params')
+        } },
+        { lockupViewModel: {
+            contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'lockup',
+            metadata: { lockupMetadataViewModel: { metadata: { contentMetadataViewModel: {
+                metadataRows: [{ metadataParts: [{ text: { content: 'Channel' } }] }]
+            } } } },
+            contentImage: { thumbnailViewModel: { image: { sources: [] } } },
+            rendererContext: { commandContext: {
+                onTap: { innertubeCommand: { watchEndpoint: { videoId: 'lockup' } } },
+                onLongPress: { innertubeCommand: panel('lockup-params') }
+            } }
+        } }
+    ];
+    const data = parse({ contents: { sectionListRenderer: { contents: [
+        { shelfRenderer: { content: { horizontalListRenderer: { items } } } }
+    ] } } });
+    const [tile, lockup] = data.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items;
+    for (const [command, params] of [
+        [tile.tileRenderer.onLongPressCommand, 'tile-params'],
+        [lockup.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand, 'lockup-params']
+    ]) {
+        // Android TV skips service items with only a top-level customAction.
+        const actions = Array.from(command.showMenuCommand.menu.menuRenderer.items, item => {
+            const service = item.menuServiceItemRenderer;
+            const custom = service?.serviceEndpoint?.playlistEditEndpoint?.customAction;
+            if (!custom?.parameters?.panelId) return;
+            return [service.text.runs[0].text, custom.action, custom.parameters.panelId, custom.parameters.params];
+        }).filter(Boolean);
+        assert.deepEqual(actions, [
+            ['videoMenu.notInterested', 'NOT_INTERESTED', 'PAcontext_menu', params],
+            ['videoMenu.dontRecommendChannel', 'DONT_RECOMMEND_CHANNEL', 'PAcontext_menu', params]
+        ]);
+    }
+});
+
 test('browse rows preserve incomplete tiles and filter ads without removing normal videos', () => {
     for (const enableAdBlock of [false, true]) {
         const { parse } = startTV({ enableAdBlock, enablePreviews: false });

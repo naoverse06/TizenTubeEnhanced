@@ -16,7 +16,9 @@ export function addVideoMenu(items) {
     const longPress = tile ? tile.onLongPressCommand : commands?.onLongPress?.innertubeCommand;
     const existingItems = longPress?.showMenuCommand?.menu?.menuRenderer?.items;
     if (existingItems) {
-      existingItems.push(queueButton(item));
+      // The queue needs a copy without its own menu entry.
+      const copy = JSON.parse(JSON.stringify(item));
+      existingItems.push(videoMenuAction(t('videoMenu.addToQueue'), 'ADD_TO_QUEUE', copy));
       restoreFeedbackMenuItems(item, existingItems);
       continue;
     }
@@ -34,13 +36,12 @@ export function addVideoMenu(items) {
   }
 }
 
-function queueButton(item) {
-  // The action needs a copy without its own menu entry.
-  const copy = JSON.parse(JSON.stringify(item));
-  return MenuServiceItemRenderer(t('videoMenu.addToQueue'), {
+// Android TV skips menu items with a bare customAction. Use the same endpoint as Add to Queue.
+function videoMenuAction(text, action, parameters) {
+  return MenuServiceItemRenderer(text, {
     clickTrackingParams: null,
     playlistEditEndpoint: {
-      customAction: { action: 'ADD_TO_QUEUE', parameters: copy }
+      customAction: { action, parameters }
     }
   });
 }
@@ -89,9 +90,10 @@ function getFeedbackPanel(item) {
 function restoreFeedbackMenuItems(item, menuItems) {
   const panel = getFeedbackPanel(item);
   if (!panel || menuHasFeedbackItems(menuItems)) return;
-  for (const feedbackItem of feedbackMenuItems(panel)) {
-    menuItems.push(feedbackItem);
-  }
+  menuItems.push(
+    videoMenuAction(t('videoMenu.notInterested'), 'NOT_INTERESTED', panel),
+    videoMenuAction(t('videoMenu.dontRecommendChannel'), 'DONT_RECOMMEND_CHANNEL', panel)
+  );
 }
 
 function menuHasFeedbackItems(menuItems) {
@@ -102,31 +104,15 @@ function menuHasFeedbackItems(menuItems) {
       || !!findFeedbackToken(menuItem?.menuNavigationItemRenderer?.navigationEndpoint));
 }
 
-function feedbackMenuItems(panel) {
-  return [
-    MenuServiceItemRenderer(t('videoMenu.notInterested'), {
-      clickTrackingParams: null,
-      customAction: {
-        action: 'NOT_INTERESTED',
-        parameters: panel
-      }
-    }),
-    MenuServiceItemRenderer(t('videoMenu.dontRecommendChannel'), {
-      clickTrackingParams: null,
-      customAction: {
-        action: 'DONT_RECOMMEND_CHANNEL',
-        parameters: panel
-      }
-    })
-  ];
-}
-
 // The feedback panel supplies token 0 for "Not interested" and token 1 for "Don't recommend channel".
 export async function markFeedback(parameters, tokenIndex, showReasons) {
   try {
     const tokens = await getFeedbackPanelTokens(parameters.panelId, parameters.params);
     const token = tokens[tokenIndex];
-    if (!token) return;
+    if (!token) {
+      showToast(APP_NAME, t('toasts.feedbackUnavailable'));
+      return;
+    }
 
     const response = await sendFeedbackToken(token);
     if (!showReasons) return;
@@ -135,23 +121,18 @@ export async function markFeedback(parameters, tokenIndex, showReasons) {
     const reasons = dismissal?.reasons;
     if (!Array.isArray(reasons) || !reasons.length) return;
 
-    const buttons = reasons.map((reason) => buttonItem(
-      { title: extractText(reason.title) },
-      null,
-      [
-        {
-          signalAction: {
-            signal: 'POPUP_BACK'
-          }
-        },
-        {
-          customAction: {
-            action: 'FEEDBACK_REASON',
-            parameters: { token: reason.token }
-          }
-        }
-      ]
-    ));
+    const buttons = [];
+    for (const entry of reasons) {
+      const reason = entry?.dismissalReasonTextRenderer ?? entry;
+      const title = extractText(reason?.text ?? reason?.title);
+      const reasonToken = reason?.feedback?.feedbackEndpoint?.feedbackToken ?? reason?.token;
+      if (!title || !reasonToken) continue;
+      buttons.push(buttonItem({ title }, null, [
+        { signalAction: { signal: 'POPUP_BACK' } },
+        { customAction: { action: 'FEEDBACK_REASON', parameters: { token: reasonToken } } }
+      ]));
+    }
+    if (!buttons.length) return;
     showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
   } catch (err) {
     console.error('TizenTube: failed to mark feedback:', err);
