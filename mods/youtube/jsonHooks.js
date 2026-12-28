@@ -1,6 +1,7 @@
 import { configRead } from '../config.js';
 import { removePlayerAds, removeBrowseAds, removeShortsAds, removePromotedActions } from '../features/adblock.js';
 import { updateBrowseContent, updateVideoLists } from '../features/videoLists.js';
+import { filterAiChannels } from '../features/aiChannelFilter.js';
 import { addTceSettingsEntry } from '../ui/settings/youtubeSettingsEntry.js';
 import { addSponsorBlockButtons } from '../ui/sponsorBlockButtons.js';
 import { configureShortsButtons } from '../ui/shortsButtons.js';
@@ -24,6 +25,10 @@ function updateResponse(response) {
   if (blockAds) removeBrowseAds(sections, response);
   if (!showSignInReminder && sections?.contents) {
     sections.contents = sections.contents.filter(item => !item?.feedNudgeRenderer);
+  }
+  // Filter server cards before menus and previews are built or the user's queue is inserted.
+  if (response.contents || response.continuationContents || response.onResponseReceivedActions || response.videoDetails) {
+    filterAiChannels(response);
   }
   updateBrowseContent(surface?.content);
 

@@ -2,6 +2,7 @@ import { configRead, configWrite } from '../config.js';
 import { enablePip } from '../features/pictureInPicture.js';
 import { showSettingsMenu } from '../ui/settings/settingsMenu.js';
 import { showOptionMenu } from '../ui/settings/optionMenu.js';
+import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { speedSettings } from '../ui/speedUI.js';
 import { APP_NAME, showToast } from '../ui/ytUI.js';
 import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
@@ -100,6 +101,9 @@ function runAction(action, parameters) {
             break;
         case 'OPTIONS_SHOW':
             showOptionMenu(parameters, parameters.update);
+            break;
+        case 'AI_CHANNEL_PANEL':
+            showAiChannelPanel(parameters);
             break;
         case 'SKIP':
             const backEvent = document.createEvent('Event');

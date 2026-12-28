@@ -1,6 +1,15 @@
 const CONFIG_KEY = 'ytaf-configuration';
 const defaultConfig = {
   enableAdBlock: true,
+  enableAiChannelFilter: false,
+  aiChannelIncludeWarnlist: false,
+  aiChannelHome: true,
+  aiChannelSearch: true,
+  aiChannelSuggestions: true,
+  aiChannelWarnHome: true,
+  aiChannelWarnSearch: true,
+  aiChannelWarnSuggestions: true,
+  aiAllowedUploaders: [],
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
   sponsorBlockManualSkips: ['intro', 'outro', 'filler'],

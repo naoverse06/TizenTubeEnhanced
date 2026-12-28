@@ -6,6 +6,7 @@ import { showOptionsCommand } from './optionMenu.js';
 import { sponsorBlockSettings } from './sponsorBlockSettings.js';
 import { playbackSettings } from './playbackSettings.js';
 import { interfaceSettings } from './interfaceSettings.js';
+import { aiChannelSettings } from './aiChannelSettings.js';
 
 export function showSettingsMenu(update, parameters) {
     const app = installedApp();
@@ -14,6 +15,7 @@ export function showSettingsMenu(update, parameters) {
         { ...sectionTitles('sponsorblock'), ...sponsorBlockSettings() },
         deArrowSettings(),
         returnYouTubeDislikeSettings(),
+        { ...sectionTitles('aiChannelFilter'), ...aiChannelSettings() },
         generalSettings(),
         subtitleSettings(),
         { ...sectionTitles('videoPlayer'), ...playbackSettings() },

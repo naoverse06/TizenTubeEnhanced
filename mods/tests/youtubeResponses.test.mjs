@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext, Script } from 'node:vm';
 import { rollup } from 'rollup';
@@ -16,13 +17,14 @@ const { output: [hooks] } = await bundle.generate({ format: 'cjs' });
 await bundle.close();
 const script = new Script(hooks.code, { filename: 'youtube-json.js' });
 
-function startTV(settings = {}) {
+function startTV(settings = {}, globals = {}) {
     // The hooks replace JSON methods. Keep each TV's globals isolated from Node and other tests.
     const client = { JSON: { parse: JSON.parse } };
     const tv = {
-        _yttv: { client },
         localStorage: { 'ytaf-configuration': JSON.stringify(settings) },
-        require: () => ({ t: key => key })
+        require: () => ({ t: key => key }),
+        ...globals,
+        _yttv: { client, ...globals._yttv }
     };
     tv.window = tv;
     tv.JSON = runInNewContext('JSON');
@@ -30,6 +32,52 @@ function startTV(settings = {}) {
     const parse = data => client.JSON.parse(JSON.stringify(data));
     return { tv, parse };
 }
+
+test('AiSList filters before the queue is added and respects per-page switches and continuations', async t => {
+    const high = 'UC' + 'a'.repeat(22);
+    const moderate = 'UC' + 'b'.repeat(22);
+    const tile = channelId => ({ tileRenderer: { channelId, contentId: 'a-b_1234567' } });
+    const queue = { videos: [tile(high)] };
+    const items = [tile(high), tile(moderate), { continuationItemRenderer: { token: 'more' } }];
+    const location = { hash: '#/search?q=private' };
+    const fetch = t.mock.fn(async url => {
+        const id = url.includes('warnlist') ? moderate : high;
+        return new Response(url.includes('channelids') ? id : '@example');
+    });
+    const globals = { location, fetch, queuedVideos: queue, setTimeout: () => 0, clearTimeout() {} };
+    const more = { continuationContents: { gridContinuation: { items, selectedIndex: 2 } } };
+    assert.equal(startTV({}, globals).parse(more).continuationContents.gridContinuation.items.length, 3);
+    assert.equal(fetch.mock.callCount(), 0);
+    const { parse } = startTV({
+        enableAiChannelFilter: true, aiChannelIncludeWarnlist: true, aiChannelWarnSearch: false,
+        enableAdBlock: false, enablePreviews: false
+    }, globals);
+    await setImmediate();
+    const grid = parse(more).continuationContents.gridContinuation;
+    assert.equal(JSON.stringify(grid.items), JSON.stringify(items.slice(1)));
+    assert.equal(grid.selectedIndex, 0);
+    location.hash = '#/browse?c=FEsubscriptions';
+    assert.equal(parse(more).continuationContents.gridContinuation.items.length, 3);
+    location.hash = '#/browse?c=FEwhat_to_watch';
+    const append = { appendContinuationItemsAction: { continuationItems: items } };
+    const [filtered] = parse({ onResponseReceivedActions: [append] }).onResponseReceivedActions;
+    assert.equal(filtered.appendContinuationItemsAction.continuationItems[0].continuationItemRenderer.token, 'more');
+    location.hash = '#/watch?v=a-b_1234567';
+    const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [tile(high)] } } } };
+    const watch = { pivot: { sectionListRenderer: { contents: [shelf] } }, playlist: { contents: [tile(high)] } };
+    const results = parse({ contents: { singleColumnWatchNextResults: watch } }).contents.singleColumnWatchNextResults;
+    assert.equal(results.playlist.contents.length, 1);
+    const rows = results.pivot.sectionListRenderer.contents;
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].shelfRenderer.content.horizontalListRenderer.items[1].tileRenderer.channelId, high);
+    assert.equal(fetch.mock.callCount(), 4);
+    for (const { arguments: [url, options] } of fetch.mock.calls) {
+        assert.match(url, /^https:\/\/raw\.githubusercontent\.com\/Override92\/AiSList\/main\/AiSList\/aislist_(block|warn)list(_channelids)?\.txt$/);
+        assert.equal(options.credentials, 'omit');
+        assert.equal(options.redirect, 'error');
+        assert.equal(options.referrerPolicy, 'no-referrer');
+    }
+});
 
 test('the ad switch controls player ads without changing normal replies or inline playback', () => {
     for (const enableAdBlock of [false, true]) {
@@ -238,4 +286,80 @@ test('loading more videos in a Home row removes consecutive ad slots and keeps t
     const data = parse({ continuationContents: { horizontalListContinuation: { items, continuations } } });
     const row = data.continuationContents.horizontalListContinuation;
     assert.equal(JSON.stringify(row), JSON.stringify({ items: [video], continuations }));
+});
+
+test('Home resolves missing uploaders once, waits at most 1.5 seconds and skips unrelated pages', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const tile = contentId => ({ tileRenderer: { contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId } });
+    const page = (...ids) => ({ contents: { gridRenderer: { items: ids.map(tile) } } });
+    const shown = response => response.contents.gridRenderer.items.map(row => row.tileRenderer.contentId);
+    const sent = [];
+    let finish;
+    const fetch = async (url, options) => {
+        if (url.includes('raw.githubusercontent.com')) return new Response(url.includes('channelids') ? 'UC' + 'a'.repeat(22) : '@Listed\n@Allowed');
+        const target = new URL(url);
+        const videoId = new URL(target.searchParams.get('url')).searchParams.get('v');
+        sent.push([target.origin + target.pathname, videoId, options.credentials, options.referrerPolicy]);
+        if (videoId === 'slowvideo01') await new Promise(resolve => { finish = resolve; });
+        if (videoId === 'missing0001') return new Response('', { status: 404 });
+        if (videoId === 'limited0001') return new Response('', { status: 429 });
+        const handle = videoId === 'allowed0001' ? '@Allowed' : '@Listed';
+        return Response.json({ author_url: 'https://www.youtube.com/' + handle, author_name: 'Sample' });
+    };
+    const client = {
+        fetch({ response }) {
+            return { subscribe(observer) {
+                observer.next(response);
+                observer.complete();
+                return { unsubscribe() {} };
+            } };
+        }
+    };
+    const early = page('earlyvid001', 'missing0001');
+    const pendingEarlyBrowse = Promise.resolve({ response: early });
+    const location = { hash: '#/' };
+    const { tv, parse } = startTV({
+        enableAiChannelFilter: true, aiAllowedUploaders: [{ key: '@allowed', label: 'Allowed' }]
+    }, {
+        fetch, location, setTimeout, clearTimeout, pendingEarlyBrowse, CustomEvent,
+        _yttv: { app: { mappings: new Map([['KabukiInnerTubeClient', { value: client }]]) } }
+    });
+    function browse(...ids) {
+        const events = [];
+        client.fetch({ path: '/youtubei/v1/browse', response: page(...ids) }).subscribe({
+            next: response => events.push(...shown(response)),
+            complete: () => events.push('complete')
+        });
+        return events;
+    }
+    await tv.pendingEarlyBrowse;
+    assert.deepEqual(shown(early), ['missing0001']);
+    assert.deepEqual(sent[0], ['https://www.youtube.com/oembed', 'earlyvid001', 'omit', 'no-referrer']);
+    const events = browse('earlyvid001', 'missing0001', 'slowvideo01');
+    await setImmediate();
+    assert.deepEqual(events, []);
+    t.mock.timers.tick(1500);
+    await setImmediate();
+    assert.deepEqual(events, ['missing0001', 'slowvideo01', 'complete']);
+    finish();
+    await setImmediate();
+    assert.deepEqual(browse('slowvideo01'), ['complete']);
+    assert.equal(sent.length, 3);
+    const allowed = browse('allowed0001');
+    await setImmediate();
+    assert.deepEqual(allowed, ['allowed0001', 'complete']);
+    location.hash = '#/search';
+    const search = page('allowed0001');
+    const channelId = 'UC' + 'a'.repeat(22);
+    search.contents.gridRenderer.items[0].tileRenderer.channelId = channelId;
+    assert.deepEqual(Array.from(shown(parse(search))), ['allowed0001']);
+    assert.equal(JSON.parse(tv.localStorage['ytaf-configuration']).aiAllowedUploaders[0].alias, channelId);
+    location.hash = '#/browse?c=FEsubscriptions';
+    assert.deepEqual(browse('unasked0001'), ['unasked0001', 'complete']);
+    location.hash = '#/';
+    browse('limited0001');
+    await setImmediate();
+    browse('unasked0002');
+    await setImmediate();
+    assert.equal(sent.length, 5);
 });

@@ -146,7 +146,8 @@ test('the settings menu starts with the saved ad switch and ends with updates an
 
     const options = en.settings.options;
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
-        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.ryd.label, options.misc.label,
+        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.ryd.label,
+        options.aiChannelFilter.label, options.misc.label,
         options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label,
         options.restart.title
     ]);
@@ -165,8 +166,8 @@ test('each section repeats its menu label as its only heading', t => {
     const tv = startTV(t);
     tv.run('TT_SETTINGS_SHOW');
     const menu = tv.buttons();
-    const { sponsorblock, dearrow, ryd, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
-    const sections = [sponsorblock, dearrow, ryd, misc, subtitles, videoPlayer, uiSettings, updater];
+    const { sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
+    const sections = [sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater];
     for (const [index, section] of sections.entries()) {
         tv.press(menu[index + 1]);
         const header = tv.panel().header.overlayPanelHeaderRenderer;
@@ -194,6 +195,43 @@ test('Return YouTube Dislike has two opt-in display settings and remembers the s
     assert.deepEqual(icons(), ['CHECK_BOX', 'CHECK_BOX']);
 });
 
+test('AiSList starts off and lets viewers choose scope, refresh lists and remove an exception', async t => {
+    const tv = startTV(t, { aiAllowedUploaders: [{ key: '@example', label: 'Example' }] });
+    tv.request.mock.mockImplementation(async url =>
+        new Response(url.includes('channelids') ? 'UC' + 'a'.repeat(22) : '@example'));
+    tv.run('TT_SETTINGS_SHOW');
+    const find = title => tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title);
+    const section = find('AiSList');
+    assert.ok(section);
+    tv.press(section);
+    const labels = en.settings.options.aiChannelFilter;
+    assert.equal(find(labels.enable).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(find(labels.warnlist));
+    tv.press(find(labels.home));
+    tv.press(find(labels.locations));
+    tv.press(find(labels.search));
+    assert.equal(tv.saved().aiChannelWarnSearch, false);
+    assert.equal(tv.saved().aiChannelHome, false);
+    assert.equal(tv.request.mock.callCount(), 0);
+    tv.press(section);
+    tv.press(find(labels.enable));
+    await setImmediate();
+    assert.equal(tv.request.mock.callCount(), 4);
+    assert.equal(tv.saved().enableAiChannelFilter, true);
+    tv.press(find(labels.lists));
+    assert.ok(find(labels.ready));
+    tv.press(find(labels.refresh));
+    await setImmediate();
+    assert.equal(tv.request.mock.callCount(), 8);
+    assert.ok(find(labels.ready));
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+    tv.press(section);
+    tv.press(find(labels.exceptions));
+    tv.press(tv.buttons()[0]);
+    assert.deepEqual(tv.saved().aiAllowedUploaders, []);
+    assert.ok(find(labels.empty));
+});
+
 test('restart defaults to Back and only reloads the app after confirmation, keeping saved settings', t => {
     const tv = startTV(t, { enableLongPress: false });
     const saved = tv.saved();
@@ -217,7 +255,7 @@ test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
     tv.run('TT_SETTINGS_SHOW');
-    assert.equal(tv.buttons().length, 9);
+    assert.equal(tv.buttons().length, 10);
     assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.restart.title);
     await tv.startup();
     tv.run('CHECK_FOR_UPDATES');
