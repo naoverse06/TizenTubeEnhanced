@@ -3,6 +3,7 @@ import { removePlayerAds, removeBrowseAds, removeShortsAds, removePromotedAction
 import { updateBrowseContent, updateVideoLists } from '../features/videoLists.js';
 import { addTceSettingsEntry } from '../ui/settings/youtubeSettingsEntry.js';
 import { addSponsorBlockButtons } from '../ui/sponsorBlockButtons.js';
+import { configureShortsButtons } from '../ui/shortsButtons.js';
 import { addSidebarButton } from '../ui/sidebarModification.js';
 
 const originalParse = JSON.parse;
@@ -34,14 +35,7 @@ function updateResponse(response) {
   if (response.title?.runs) addTceSettingsEntry(response);
   updateVideoLists(response, showSignInReminder);
 
-  const shortsBar = response.overlay?.reelPlayerOverlayRenderer?.buttonBar?.reelActionBarViewModel;
-  if (Array.isArray(shortsBar?.buttonViewModels) &&
-      configRead('enablePatchingVideoPlayer') && !configRead('enableAIAskButton')) {
-    shortsBar.buttonViewModels = shortsBar.buttonViewModels.filter(item => {
-      const button = item?.reelActionBarButtonViewModel?.buttonViewModel?.buttonViewModel;
-      return button?.onTap?.innertubeCommand?.showEngagementPanelEndpoint?.identifier?.tag !== 'PAyouchat';
-    });
-  }
+  configureShortsButtons(response.overlay?.reelPlayerOverlayRenderer?.buttonBar?.reelActionBarViewModel);
 
   const overlay = response.playerOverlays?.playerOverlayRenderer;
   if (overlay) removePromotedActions(overlay);

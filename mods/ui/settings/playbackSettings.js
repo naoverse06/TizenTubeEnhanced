@@ -43,6 +43,16 @@ function playerButtonSettings() {
                 value: 'enablePreviousNextButtons'
             },
             {
+                name: t('settings.options.videoPlayer.options.patching.options.hideLikeButton'),
+                icon: 'LIKE',
+                value: 'hideLikeButton'
+            },
+            {
+                name: t('settings.options.videoPlayer.options.patching.options.hideDislikeButton'),
+                icon: 'DISLIKE',
+                value: 'hideDislikeButton'
+            },
+            {
                 name: t('settings.options.videoPlayer.options.patching.options.showSuperThxBtn'),
                 icon: 'MONEY_HEART',
                 value: 'enableSuperThanksButton'

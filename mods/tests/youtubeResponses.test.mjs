@@ -49,25 +49,29 @@ test('the ad switch controls player ads without changing normal replies or inlin
     }
 });
 
-test('Shorts hide only Ask when player customization is enabled and Ask is off', () => {
+test('Shorts respect the Like, Dislike and Ask settings independently', () => {
     function panelButton(tag) {
         const showEngagementPanelEndpoint = { identifier: { surface: 'ENGAGEMENT_PANEL_SURFACE_SHORTS', tag } };
         const buttonViewModel = { onTap: { innertubeCommand: { showEngagementPanelEndpoint } } };
         return { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel } } };
     }
     const like = { reelActionBarButtonViewModel: { buttonViewModel: { likeButtonViewModel: {} } } };
+    const dislike = { reelActionBarButtonViewModel: { buttonViewModel: { dislikeButtonViewModel: {} } } };
     const comments = panelButton('shorts-comments-panel');
     const ask = panelButton('PAyouchat');
     const remix = panelButton('engagement-panel-shorts-remix-handoff');
-    const buttons = [like, comments, ask, remix];
+    const buttons = [like, dislike, comments, ask, remix];
     const buttonBar = { reelActionBarViewModel: { buttonViewModels: buttons } };
     const response = { overlay: { reelPlayerOverlayRenderer: { buttonBar } } };
 
     for (const [settings, expected] of [
-        [{}, [like, comments, remix]],
-        [{ enableAdBlock: false }, [like, comments, remix]],
+        [{}, [like, dislike, comments, remix]],
+        [{ enableAdBlock: false }, [like, dislike, comments, remix]],
         [{ enableAIAskButton: true }, buttons],
-        [{ enablePatchingVideoPlayer: false }, buttons]
+        [{ hideLikeButton: true }, [dislike, comments, remix]],
+        [{ hideDislikeButton: true, enableAIAskButton: true }, [like, comments, ask, remix]],
+        [{ hideLikeButton: true, hideDislikeButton: true }, [comments, remix]],
+        [{ enablePatchingVideoPlayer: false, hideLikeButton: true, hideDislikeButton: true }, buttons]
     ]) {
         const { parse } = startTV(settings);
         const result = parse(response).overlay.reelPlayerOverlayRenderer.buttonBar;

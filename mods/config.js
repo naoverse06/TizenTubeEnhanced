@@ -34,6 +34,8 @@ const defaultConfig = {
   captionStyleSettings: null,
   captionRawKeyBackups: {},
   enablePreviousNextButtons: true,
+  hideLikeButton: false,
+  hideDislikeButton: false,
   enableSuperThanksButton: false,
   enableAIAskButton: false,
   enableSpeedControlsButton: true,

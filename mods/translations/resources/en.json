@@ -89,6 +89,8 @@
                         "options": {
                             "enableVPUIPatching": "Enable Video Player UI Patching",
                             "previousNextBtns": "Enable Previous and Next Buttons",
+                            "hideLikeButton": "Hide Like Button",
+                            "hideDislikeButton": "Hide Dislike Button",
                             "showSuperThxBtn": "Show Super Thanks Button",
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
