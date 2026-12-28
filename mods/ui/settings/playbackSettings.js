@@ -9,6 +9,7 @@ export function playbackSettings() {
             playerButtonSettings(),
             qualitySettings(),
             speedIncrementSettings(),
+            seekIntervalSettings(),
             {
                 name: t('settings.options.videoPlayer.options.hideRelatedVideosPlayer'),
                 icon: 'VISIBILITY_OFF',
@@ -118,6 +119,25 @@ function speedIncrementSettings() {
                 value: increment
             }
         })
+    };
+}
+
+function seekIntervalSettings() {
+    const title = t('settings.options.videoPlayer.options.seekInterval.title');
+    return {
+        name: title,
+        icon: 'TIMER',
+        value: null,
+        menuId: 'tt-seek-interval',
+        menuHeader: {
+            title,
+            subtitle: t('settings.options.videoPlayer.options.seekInterval.subtitle')
+        },
+        options: [5, 10, 15].map(seconds => ({
+            name: t('settings.options.time.seconds', { count: seconds }),
+            key: 'seekInterval',
+            value: seconds
+        }))
     };
 }
 

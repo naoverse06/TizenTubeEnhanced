@@ -8,6 +8,7 @@ import { showSettingsMenu } from './settings/settingsMenu.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { installCommandHandler } from '../youtube/commandHandler.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
+import { handleSeekKey } from '../features/seekInterval.js';
 import getCommandExecutor from './customCommandExecution.js';
 
 const interval = setInterval(() => {
@@ -161,6 +162,7 @@ function listenForRemoteKeys(uiContainer) {
       evt.defaultPrevented
     );
 
+    handleSeekKey(evt);
     if (evt.keyCode in keys) {
       const percentage = keys[evt.keyCode] * 10;
       const video = document.querySelector('video');
