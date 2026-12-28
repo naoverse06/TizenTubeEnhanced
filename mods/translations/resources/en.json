@@ -45,6 +45,15 @@
                     "enableDAThumbnails": "Enable DeArrow Thumbnails"
                 }
             },
+            "ryd": {
+                "label": "Return YouTube Dislike",
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Likes and estimated dislikes",
+                    "privacy": "Sends the video ID to Return YouTube Dislike.",
+                    "full": "Show full numbers"
+                }
+            },
             "misc": {
                 "label": "Other",
                 "title": "Miscellaneous Settings",
@@ -301,6 +310,7 @@
         }
     },
     "player": {
+        "like": "Like",
         "playbackSpeed": {
             "title": "Playback Speed",
             "button": "Speed Controls",

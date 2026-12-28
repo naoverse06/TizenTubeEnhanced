@@ -18,3 +18,4 @@ For the original Samsung Tizen app, see the [Installation Guide](./docs/README.m
 - **[SponsorBlock](https://sponsor.ajay.app/) Support**: Automatically skip sponsored segments in videos.
 - **Video Speed Control**: Adjust playback speed to your preference.
 - **[DeArrow](https://dearrow.ajay.app/) Support**: Remove clickbait and misleading video titles.
+- **[Return YouTube Dislike](https://returnyoutubedislike.com/)** shows likes and estimated dislikes on the player buttons. This option is off by default. Enabling it sends the video ID to the service. Your votes stay on YouTube.

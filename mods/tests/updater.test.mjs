@@ -140,7 +140,7 @@ test('the settings menu starts with the saved ad switch and ends with updates', 
 
     const options = en.settings.options;
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
-        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.misc.label,
+        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.ryd.label, options.misc.label,
         options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label
     ]);
     const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
@@ -158,8 +158,8 @@ test('each section repeats its menu label as its only heading', t => {
     const tv = startTV(t);
     tv.run('TT_SETTINGS_SHOW');
     const menu = tv.buttons();
-    const { sponsorblock, dearrow, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
-    const sections = [sponsorblock, dearrow, misc, subtitles, videoPlayer, uiSettings, updater];
+    const { sponsorblock, dearrow, ryd, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
+    const sections = [sponsorblock, dearrow, ryd, misc, subtitles, videoPlayer, uiSettings, updater];
     for (const [index, section] of sections.entries()) {
         tv.press(menu[index + 1]);
         const header = tv.panel().header.overlayPanelHeaderRenderer;
@@ -168,11 +168,30 @@ test('each section repeats its menu label as its only heading', t => {
     }
 });
 
+test('Return YouTube Dislike has two opt-in display settings and remembers the selection', t => {
+    const tv = startTV(t);
+    tv.run('TT_SETTINGS_SHOW');
+    const section = tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === 'Return YouTube Dislike');
+    assert.ok(section);
+    tv.press(section);
+    const icons = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.secondaryIcon.iconType);
+    assert.deepEqual(icons(), ['CHECK_BOX_OUTLINE_BLANK', 'CHECK_BOX_OUTLINE_BLANK']);
+    assert.match(tv.buttons()[0].compactLinkRenderer.subtitle.simpleText, /video ID/);
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.saved().fullDislikeCount, true);
+    assert.equal(tv.saved().enableReturnYouTubeDislike, false);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+    tv.press(tv.buttons()[0]);
+    assert.equal(tv.saved().enableReturnYouTubeDislike, true);
+    tv.press(section);
+    assert.deepEqual(icons(), ['CHECK_BOX', 'CHECK_BOX']);
+});
+
 test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
     tv.run('TT_SETTINGS_SHOW');
-    assert.equal(tv.buttons().length, 7);
+    assert.equal(tv.buttons().length, 8);
     assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.uiSettings.label);
     await tv.startup();
     tv.run('CHECK_FOR_UPDATES');

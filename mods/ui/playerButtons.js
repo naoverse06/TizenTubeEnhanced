@@ -3,6 +3,9 @@ import { configChangeEmitter, configRead } from "../config.js";
 import { ButtonRenderer, refreshComponents } from "./ytUI.js";
 import { t } from 'i18next';
 
+// Button patches stay installed until reload. Counts must use the same decision.
+export const playerButtonPatchingEnabled = configRead('enablePatchingVideoPlayer');
+
 function installPlayerButtons() {
     if (!window._yttv) return setTimeout(installPlayerButtons, 250);
     if (!document.querySelector('video')) return setTimeout(installPlayerButtons, 250);
@@ -17,7 +20,7 @@ function installPlayerButtons() {
         return;
     }
 
-    if (!configRead('enablePatchingVideoPlayer')) return;
+    if (!playerButtonPatchingEnabled) return;
     let functions;
     try {
         functions = extractAssignedFunctions(originalConstructor.toString());

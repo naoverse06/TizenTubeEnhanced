@@ -160,3 +160,47 @@ ytlr-setting-action-renderer > [style*="#tce-settings"] + div {
 .ytContribIconHost::before {
     font-family: "YouTube Icons Outlined";
 }
+
+/* Keep YouTube's own buttons, focus and rating state. */
+yt-button-container[data-tce-count] {
+  width: auto !important;
+  padding: 0 .65rem !important;
+  box-sizing: border-box;
+}
+
+yt-button-container[data-tce-count] > div {
+  width: auto !important;
+}
+
+yt-button-container[data-tce-count]::after {
+  content: attr(data-tce-count);
+  margin-inline-start: .4rem;
+  font: 500 1rem/1 "Roboto", sans-serif;
+  color: inherit;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+yt-button-container[data-tce-full-count] {
+  padding: 0 .5rem !important;
+}
+
+yt-button-container[data-tce-full-count]::after {
+  font-size: .9rem;
+}
+
+/* Keep playback centered until long counts need some of the opposite group's space. */
+ytlr-player-actions-container:has(> div:nth-child(3):last-child [data-tce-count]) {
+  display: flex !important;
+  align-items: center;
+}
+
+ytlr-player-actions-container:has(> div:nth-child(3):last-child [data-tce-count]) > div {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
+ytlr-player-actions-container:has(> div:nth-child(3):last-child [data-tce-count]) > div:nth-child(2) {
+  flex: none;
+  margin: 0 .5rem;
+}

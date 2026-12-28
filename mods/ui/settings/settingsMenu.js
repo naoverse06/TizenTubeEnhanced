@@ -13,6 +13,7 @@ export function showSettingsMenu(update, parameters) {
         { name: t('settings.options.adBlock'), icon: 'DOLLAR_SIGN', value: 'enableAdBlock' },
         { ...sectionTitles('sponsorblock'), ...sponsorBlockSettings() },
         deArrowSettings(),
+        returnYouTubeDislikeSettings(),
         generalSettings(),
         subtitleSettings(),
         { ...sectionTitles('videoPlayer'), ...playbackSettings() },
@@ -64,6 +65,27 @@ function deArrowSettings() {
                 name: t('settings.options.dearrow.options.enableDAThumbnails'),
                 icon: 'TV',
                 value: 'enableDeArrowThumbnails'
+            }
+        ]
+    };
+}
+
+function returnYouTubeDislikeSettings() {
+    return {
+        ...sectionTitles('ryd'),
+        icon: 'DISLIKE',
+        value: null,
+        options: [
+            {
+                name: t('settings.options.ryd.options.enable'),
+                subtitle: t('settings.options.ryd.options.privacy'),
+                icon: 'DISLIKE',
+                value: 'enableReturnYouTubeDislike'
+            },
+            {
+                name: t('settings.options.ryd.options.full'),
+                icon: 'DISLIKE',
+                value: 'fullDislikeCount'
             }
         ]
     };
