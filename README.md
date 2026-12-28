@@ -1,8 +1,6 @@
 # TizenTube Enhanced
 <p align="center">
     <img width="600px" src=".github/assets/tce-banner.png" alt="TizenTube Cobalt Enhanced">
-    <br>
-    <sub> Original TizenTube logo, banner and README by <a href="https://github.com/Zyborg777">@Zyborg777</a> </sub>
 </p>
 
 **TizenTube Enhanced** is an unofficial fork of [TizenTube](https://github.com/reisxd/TizenTube). It provides the JavaScript for [TizenTube Cobalt Enhanced](https://github.com/naoverse06/TizenTubeCobaltEnhanced) on Android TV and Google TV.
