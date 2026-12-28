@@ -20,9 +20,9 @@ function updateResponse(response) {
 
   const surface = response.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer;
   const sections = surface?.content?.sectionListRenderer;
-  if (sections?.contents) {
-    if (!showSignInReminder) sections.contents = sections.contents.filter(item => !item.feedNudgeRenderer);
-    if (blockAds) sections.contents = removeBrowseAds(sections.contents);
+  if (blockAds) removeBrowseAds(sections, response);
+  if (!showSignInReminder && sections?.contents) {
+    sections.contents = sections.contents.filter(item => !item?.feedNudgeRenderer);
   }
   updateBrowseContent(surface?.content);
 

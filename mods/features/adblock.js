@@ -11,13 +11,23 @@ export function removePlayerAds(response) {
   if (response.adSlots) response.adSlots = [];
 }
 
-export function removeBrowseAds(shelves) {
-  const content = shelves.filter(shelf => !shelf.adSlotRenderer);
-  for (const shelf of content) {
-    const list = shelf.shelfRenderer?.content?.horizontalListRenderer;
-    if (list?.items) list.items = list.items.filter(item => !item.adSlotRenderer);
+export function removeBrowseAds(surfaceSections, { contents, continuationContents }) {
+  removeSectionAds(surfaceSections);
+  removeSectionAds(contents?.sectionListRenderer);
+  removeSectionAds(continuationContents?.sectionListContinuation);
+  removeRowAds(continuationContents?.horizontalListContinuation);
+}
+
+function removeSectionAds(sections) {
+  if (!Array.isArray(sections?.contents)) return;
+  sections.contents = sections.contents.filter(entry => !entry?.adSlotRenderer);
+  for (const entry of sections.contents) {
+    removeRowAds(entry?.shelfRenderer?.content?.horizontalListRenderer);
   }
-  return content;
+}
+
+function removeRowAds(list) {
+  if (Array.isArray(list?.items)) list.items = list.items.filter(item => !item?.adSlotRenderer);
 }
 
 export function removeShortsAds(response) {

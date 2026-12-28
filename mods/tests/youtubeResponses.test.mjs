@@ -112,3 +112,35 @@ test('browse rows preserve incomplete tiles and filter ads without removing norm
         assert.equal(JSON.stringify(items), JSON.stringify([video]));
     }
 });
+
+test('Home refreshes and additional sections keep the same ad filtering as the initial page', () => {
+    const ad = { adSlotRenderer: {} };
+    const video = { tileRenderer: { contentId: 'regular' } };
+    const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [ad, ad, video] } } } };
+    const refresh = { buttonRenderer: { text: 'Refresh' } };
+    const contents = [ad, shelf, ad, ad, refresh];
+    for (const enableAdBlock of [false, true]) {
+        const { parse } = startTV({ enableAdBlock, enablePreviews: false });
+        const direct = parse({ contents: { sectionListRenderer: { contents } } });
+        const more = parse({ continuationContents: { sectionListContinuation: { contents } } });
+        for (const rows of [more.continuationContents.sectionListContinuation, direct.contents.sectionListRenderer]) {
+            assert.deepEqual(Array.from(rows.contents, row => Object.keys(row)[0]), enableAdBlock
+                ? ['shelfRenderer', 'buttonRenderer']
+                : ['adSlotRenderer', 'shelfRenderer', 'adSlotRenderer', 'adSlotRenderer', 'buttonRenderer']);
+            if (enableAdBlock) {
+                const list = rows.contents[0].shelfRenderer.content.horizontalListRenderer;
+                assert.equal(JSON.stringify(list.items), JSON.stringify([video]));
+            }
+        }
+    }
+});
+
+test('loading more videos in a Home row removes consecutive ad slots and keeps the next page', () => {
+    const { parse } = startTV();
+    const video = { tileRenderer: { contentId: 'regular' } };
+    const items = [{ adSlotRenderer: {} }, { adSlotRenderer: {} }, video];
+    const continuations = [{ nextContinuationData: { continuation: 'next' } }];
+    const data = parse({ continuationContents: { horizontalListContinuation: { items, continuations } } });
+    const row = data.continuationContents.horizontalListContinuation;
+    assert.equal(JSON.stringify(row), JSON.stringify({ items: [video], continuations }));
+});
