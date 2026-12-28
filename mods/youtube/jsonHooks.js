@@ -35,7 +35,7 @@ function updateResponse(response) {
   if (response.title?.runs) addTceSettingsEntry(response);
   updateVideoLists(response, showSignInReminder);
 
-  configureShortsButtons(response.overlay?.reelPlayerOverlayRenderer?.buttonBar?.reelActionBarViewModel);
+  configureShortsButtons(response.overlay?.reelPlayerOverlayRenderer);
 
   const overlay = response.playerOverlays?.playerOverlayRenderer;
   if (overlay) removePromotedActions(overlay);

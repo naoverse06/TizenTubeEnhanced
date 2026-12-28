@@ -3,9 +3,23 @@ import { refreshComponents } from './ytUI.js';
 
 // A Short can stay open behind Settings. Keep its unfiltered actions until YouTube releases it.
 const originalButtons = new WeakMap();
+const hiddenSubscribeButtons = new WeakMap();
 
-export function configureShortsButtons(bar) {
-    if (!Array.isArray(bar?.buttonViewModels) || !configRead('enablePatchingVideoPlayer')) return;
+export function configureShortsButtons(overlay, currentSubscription) {
+    if (!overlay || !configRead('enablePatchingVideoPlayer')) return;
+    const subscribe = overlay.subscribeButtonRenderer;
+    if (configRead('hideSubscribeButton')) {
+        if (subscribe && (currentSubscription ?? subscribe.subscribeButtonRenderer?.subscribed) === false) {
+            hiddenSubscribeButtons.set(overlay, subscribe);
+            delete overlay.subscribeButtonRenderer;
+        }
+    } else if (hiddenSubscribeButtons.has(overlay)) {
+        overlay.subscribeButtonRenderer = hiddenSubscribeButtons.get(overlay);
+        hiddenSubscribeButtons.delete(overlay);
+    }
+
+    const bar = overlay.buttonBar?.reelActionBarViewModel;
+    if (!Array.isArray(bar?.buttonViewModels)) return;
     if (!originalButtons.has(bar)) originalButtons.set(bar, bar.buttonViewModels);
 
     const showAsk = configRead('enableAIAskButton');
@@ -25,19 +39,32 @@ function updateShortsFocus(overlay, previous, buttons) {
     const current = focus.selectedIndex;
     const target = buttons.indexOf(previous[current]);
     const next = target < 0 ? Math.min(current, buttons.length - 1) : target;
-    if (next === current) return;
+    selectIndex(row, focus, next);
+}
 
+function selectIndex(row, focus, next) {
+    if (next === focus.selectedIndex) return;
     // YouTube renames the selection callback, but passes it from the row to its focus container.
     const select = Object.values(focus).find(value => typeof value === 'function' && Object.values(row.__instance).includes(value));
     if (select) select(next);
 }
 
 configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-    if (detail.key !== 'hideLikeButton' && detail.key !== 'hideDislikeButton') return;
+    if (detail.key !== 'hideSubscribeButton' && detail.key !== 'hideLikeButton' && detail.key !== 'hideDislikeButton') return;
     for (const overlay of document.querySelectorAll('ytlr-reel-player-overlay-renderer')) {
-        const bar = overlay.__instance?.props?.data?.buttonBar?.reelActionBarViewModel;
+        const data = overlay.__instance?.props?.data;
+        const subscribe = data?.subscribeButtonRenderer;
+        const bar = data?.buttonBar?.reelActionBarViewModel;
         const previous = bar?.buttonViewModels;
-        configureShortsButtons(bar);
+        const current = overlay.querySelector('ytlr-subscribe-button-renderer')?.__instance?.props?.data;
+        configureShortsButtons(data, current?.subscribed);
+        if (subscribe !== data?.subscribeButtonRenderer) {
+            // Subscribe sits between the channel header and the horizontal action bar.
+            const focus = overlay.querySelector('yt-focus-container')?.__instance?.props;
+            if (focus?.selectedIndex > 0) {
+                selectIndex(overlay, focus, focus.selectedIndex + (subscribe ? -1 : 1));
+            }
+        }
         if (previous && previous.length !== bar.buttonViewModels.length) {
             updateShortsFocus(overlay, previous, bar.buttonViewModels);
         }

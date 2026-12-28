@@ -70,6 +70,58 @@ test('a player without the optional navigation and settings groups still filters
     assert.deepEqual(new CompactPlayer().template(), [button('COMMENTS')]);
 });
 
+test('hiding Subscribe keeps the channel, description and subscribed controls on a reused player', async () => {
+    class Actions {
+        constructor(data) {
+            this.props = { data };
+            this.state = { selectedIndex: 3 };
+            this.subscription = {
+                getValue: () => (this.props.data.subscriptionStateEntity || {}).subscribed
+            };
+            this.promoted = () => this.props.data.promotedActions.map(item =>
+                item.type ? item : { type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION', button: item.button });
+        }
+
+        template() {
+            return this.promoted();
+        }
+
+        refresh() {
+            const update = { nextState: this.state };
+            this.view = this.template(this.props, update.nextState);
+            this.focused = [...this.view, button('PREVIOUS'), button('PLAY')][update.nextState.selectedIndex];
+        }
+    }
+    const mappings = new Map([['YtlrPlayerActionsContainer', { value: Actions }]]);
+    window._yttv = { registry: { mappings } };
+    await import('../ui/playerButtons.js?subscribe');
+
+    const channel = button('CHANNEL_BUTTON');
+    const about = button('ABOUT_BUTTON');
+    const subscribe = button('SUBSCRIBE');
+    subscribe.button.subscribeButtonRenderer = { subscribed: false, subscribedEntityKey: 'channel' };
+    const player = new Actions({ promotedActions: [channel, about, subscribe] });
+    document.querySelectorAll = selector => selector.includes('ytlr-player-actions-container') ? [{ __instance: player }] : [];
+    assert.deepEqual(player.template(), [channel, about, subscribe]);
+    configWrite('hideSubscribeButton', true);
+    assert.deepEqual(player.template(), [channel, about]);
+    assert.deepEqual(player.view, [channel, about]);
+    assert.deepEqual(player.focused, button('PREVIOUS'));
+
+    player.props.data.subscriptionStateEntity = { subscribed: true };
+    assert.deepEqual(player.template(), [channel, about, subscribe], 'a new subscription overrides the initial button data');
+
+    const subscribed = button('SUBSCRIBE');
+    subscribed.button.subscribeButtonRenderer = { subscribed: true, notificationPreferenceButton: {} };
+    player.props.data = { promotedActions: [channel, about, subscribed] };
+    assert.deepEqual(player.template(), [channel, about, subscribed]);
+    player.props.data = { promotedActions: [channel, about, subscribe] };
+    assert.deepEqual(player.template(), [channel, about]);
+    configWrite('hideSubscribeButton', false);
+    assert.deepEqual(player.view, [channel, about, subscribe]);
+    assert.deepEqual(player.focused, button('PREVIOUS'));
+});
+
 test('a shared rating control keeps only the requested native buttons and their focus', async () => {
     class Actions {
         constructor(data) {
@@ -130,6 +182,33 @@ test('a shared rating control keeps only the requested native buttons and their 
     assert.equal(render().idomKey, 'like-dislike-container');
 });
 
+test('an open Short keeps its action row selected when hiding and restoring Subscribe', async () => {
+    const { configureShortsButtons } = await import('../ui/shortsButtons.js');
+    const subscribe = { subscribeButtonRenderer: { subscribed: false } };
+    const data = { subscribeButtonRenderer: subscribe };
+    const current = { subscribed: false };
+    const focus = { selectedIndex: 2, onSelect: index => { focus.selectedIndex = index; } };
+    const overlay = {
+        __instance: { props: { data }, select: focus.onSelect },
+        querySelector: selector => selector === 'ytlr-subscribe-button-renderer'
+            ? { __instance: { props: { data: current } } }
+            : { __instance: { props: focus } }
+    };
+    document.querySelectorAll = selector => selector.includes('ytlr-reel-player-overlay-renderer') ? [overlay] : [];
+    configureShortsButtons(data);
+    configWrite('hideSubscribeButton', true);
+    assert.equal(data.subscribeButtonRenderer, undefined);
+    assert.equal(focus.selectedIndex, 1);
+    configWrite('hideSubscribeButton', false);
+    assert.equal(data.subscribeButtonRenderer, subscribe);
+    assert.equal(focus.selectedIndex, 2);
+    current.subscribed = true;
+    configWrite('hideSubscribeButton', true);
+    assert.equal(data.subscribeButtonRenderer, subscribe);
+    assert.equal(focus.selectedIndex, 2);
+    configWrite('hideSubscribeButton', false);
+});
+
 test('an open Short keeps Comments focused when hiding and restoring Like', async () => {
     const { configureShortsButtons } = await import('../ui/shortsButtons.js');
     const like = { reelActionBarButtonViewModel: { buttonViewModel: { likeButtonViewModel: {} } } };
@@ -145,7 +224,7 @@ test('an open Short keeps Comments focused when hiding and restoring Like', asyn
         querySelector: () => row
     };
     document.querySelectorAll = selector => selector.includes('ytlr-reel-player-overlay-renderer') ? [overlay] : [];
-    configureShortsButtons(bar);
+    configureShortsButtons(overlay.__instance.props.data);
     configWrite('hideLikeButton', true);
     assert.deepEqual(bar.buttonViewModels, [comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);

@@ -28,7 +28,10 @@ function installPlayerButtons() {
     const template = originalConstructor.prototype?.template;
     installRatingButtons(mappings?.get?.('YtlrLikeButtonRenderer')?.value?.prototype);
     configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-        if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
+        if (detail.key === 'hideSubscribeButton') {
+            updateSubscribeFocus(detail.value);
+            refreshComponents('ytlr-player-actions-container');
+        } else if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
             refreshComponents('ytlr-player-actions-container, ytlr-player-actions-container ytlr-like-button-renderer');
         }
     });
@@ -78,6 +81,12 @@ function installPlayerButtons() {
     window._yttv[methods[0]] = YtlrPlayerActionsContainer;
 
     function configureButtons(instance) {
+        const promoted = functions.find(func => func.rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION'))?.left?.split('.')[1];
+        if (promoted) {
+            const subscription = functions.find(func => func.rhs.includes('subscriptionStateEntity'))?.left?.split('.')[1];
+            configureSubscribeButton(instance, promoted, subscription);
+        }
+
         const engagementActionButton = functions.find(func => func.rhs.includes('props.data.engagementActions'))?.left?.split('.')[1];
         if (engagementActionButton) configureEngagementButtons(instance, engagementActionButton);
 
@@ -197,6 +206,41 @@ function installRatingButtons(prototype) {
             });
         }
     });
+}
+
+const subscribeIndexByPlayer = new WeakMap();
+
+function updateSubscribeFocus(hidden) {
+    // The player numbers all controls from the channel button, including Previous and Play.
+    for (const element of document.querySelectorAll('ytlr-player-actions-container')) {
+        const player = element.__instance;
+        const selected = player?.state?.selectedIndex;
+        if (!Number.isInteger(selected) || selected < 0) continue;
+        const index = subscribeIndexByPlayer.get(player)?.();
+        if (index >= 0 && selected >= index) {
+            player.state.selectedIndex = Math.max(0, selected + (hidden ? -1 : 1));
+        }
+    }
+}
+
+function configureSubscribeButton(instance, method, subscription) {
+    const original = instance[method];
+    if (typeof original !== 'function') return;
+
+    function isSubscribeButton({ type, button }) {
+        const renderer = button?.subscribeButtonRenderer;
+        if (type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUBSCRIBE' || !renderer) return false;
+        // The channel's subscription can change while the original video data is still in use.
+        const current = renderer.subscribedEntityKey ? instance[subscription]?.getValue?.() : undefined;
+        return (current ?? renderer.subscribed) === false;
+    }
+
+    subscribeIndexByPlayer.set(instance, () => original.call(instance)?.findIndex?.(isSubscribeButton));
+    instance[method] = function () {
+        const actions = original.apply(this, arguments);
+        if (!configRead('hideSubscribeButton') || !Array.isArray(actions)) return actions;
+        return actions.filter(action => !isSubscribeButton(action));
+    };
 }
 
 function configureEngagementButtons(instance, method) {

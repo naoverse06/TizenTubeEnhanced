@@ -49,6 +49,22 @@ test('the ad switch controls player ads without changing normal replies or inlin
     }
 });
 
+test('Shorts only hide the unsubscribed channel button when player patching is enabled', () => {
+    for (const [settings, subscribed, visible] of [
+        [{}, false, true],
+        [{ hideSubscribeButton: true }, false, false],
+        [{ hideSubscribeButton: true }, true, true],
+        [{ hideSubscribeButton: true }, undefined, true],
+        [{ hideSubscribeButton: true, enablePatchingVideoPlayer: false }, false, true]
+    ]) {
+        const { parse } = startTV(settings);
+        const subscribe = { subscribeButtonRenderer: { subscribed } };
+        const overlay = { reelPlayerOverlayRenderer: { subscribeButtonRenderer: subscribe } };
+        const result = parse({ overlay }).overlay.reelPlayerOverlayRenderer;
+        assert.equal(!!result.subscribeButtonRenderer, visible);
+    }
+});
+
 test('Shorts respect the Like, Dislike and Ask settings independently', () => {
     function panelButton(tag) {
         const showEngagementPanelEndpoint = { identifier: { surface: 'ENGAGEMENT_PANEL_SURFACE_SHORTS', tag } };

@@ -44,6 +44,11 @@ function playerButtonSettings() {
                 value: 'enablePreviousNextButtons'
             },
             {
+                name: t('settings.options.videoPlayer.options.patching.options.hideSubscribeButton'),
+                icon: 'SUBSCRIPTIONS',
+                value: 'hideSubscribeButton'
+            },
+            {
                 name: t('settings.options.videoPlayer.options.patching.options.hideLikeButton'),
                 icon: 'LIKE',
                 value: 'hideLikeButton'
