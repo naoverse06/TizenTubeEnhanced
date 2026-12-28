@@ -97,7 +97,13 @@ function startTV(t, settings = {}) {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const popups = [];
     const downloads = [];
-    const player = { resolveCommand(cmd) { if (cmd.openPopupAction) popups.push(cmd.openPopupAction); } };
+    const signals = [];
+    const player = {
+        resolveCommand(cmd) {
+            if (cmd.openPopupAction) popups.push(cmd.openPopupAction);
+            if (cmd.signalAction) signals.push(cmd.signalAction.signal);
+        }
+    };
     const localStorage = { 'ytaf-configuration': JSON.stringify({ enableUpdater: true, ...settings }) };
     const window = {
         addEventListener() {}, localStorage, _yttv: { test: { instance: player } },
@@ -128,10 +134,10 @@ function startTV(t, settings = {}) {
         t.mock.timers.tick(2500);
         await setImmediate();
     }
-    return { window, popups, downloads, request, saved, run, panel, buttons, press, openSettings, startup };
+    return { window, popups, signals, downloads, request, saved, run, panel, buttons, press, openSettings, startup };
 }
 
-test('the settings menu starts with the saved ad switch and ends with updates', t => {
+test('the settings menu starts with the saved ad switch and ends with updates and restart', t => {
     const tv = startTV(t, { enableAdBlock: false, apkUpdateChannel: 'dev' });
     tv.run('TT_SETTINGS_SHOW');
     const header = tv.panel().header.overlayPanelHeaderRenderer;
@@ -141,7 +147,8 @@ test('the settings menu starts with the saved ad switch and ends with updates', 
     const options = en.settings.options;
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
         options.adBlock, options.sponsorblock.label, options.dearrow.label, options.ryd.label, options.misc.label,
-        options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label
+        options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label,
+        options.restart.title
     ]);
     const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
     assert.equal(adSwitch(), 'CHECK_BOX_OUTLINE_BLANK');
@@ -187,12 +194,31 @@ test('Return YouTube Dislike has two opt-in display settings and remembers the s
     assert.deepEqual(icons(), ['CHECK_BOX', 'CHECK_BOX']);
 });
 
+test('restart defaults to Back and only reloads the app after confirmation, keeping saved settings', t => {
+    const tv = startTV(t, { enableLongPress: false });
+    const saved = tv.saved();
+    tv.run('TT_SETTINGS_SHOW');
+    const restart = tv.buttons().at(-1);
+    assert.equal(restart.compactLinkRenderer.title.simpleText, 'Restart');
+    tv.press(restart);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 0);
+    const [back, confirm] = tv.buttons();
+    assert.equal(back.compactLinkRenderer.title.simpleText, en.common.back);
+    assert.equal(confirm.compactLinkRenderer.title.simpleText, 'Restart');
+    tv.press(back);
+    assert.deepEqual(tv.signals, ['POPUP_BACK']);
+    tv.press(restart);
+    tv.press(tv.buttons()[1]);
+    assert.deepEqual(tv.signals, ['POPUP_BACK', 'RELOAD_PAGE']);
+    assert.deepEqual(tv.saved(), saved);
+});
+
 test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
     tv.run('TT_SETTINGS_SHOW');
-    assert.equal(tv.buttons().length, 8);
-    assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.uiSettings.label);
+    assert.equal(tv.buttons().length, 9);
+    assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.restart.title);
     await tv.startup();
     tv.run('CHECK_FOR_UPDATES');
     assert.equal(tv.request.mock.callCount(), 0);

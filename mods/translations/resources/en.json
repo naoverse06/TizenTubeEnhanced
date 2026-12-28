@@ -265,6 +265,10 @@
                     "title": "Downloading update",
                     "subtitle": "Please wait while the file is verified."
                 }
+            },
+            "restart": {
+                "title": "Restart",
+                "subtitle": "Playback will stop and the app will restart with your saved settings."
             }
         },
         "ttSettings": {

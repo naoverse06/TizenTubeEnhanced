@@ -20,6 +20,7 @@ export function showSettingsMenu(update, parameters) {
         { ...sectionTitles('uiSettings'), ...interfaceSettings() }
     ];
     if (app) settings.push(updateSettings(app));
+    settings.push(restartSettings());
 
     const buttons = settings.map(settingsButton);
     const selectedIndex = parameters?.length ? parameters[0] : 0;
@@ -214,6 +215,25 @@ function updateSettings(app) {
                 value: 'dev',
                 offValue: 'main'
             }
+        ]
+    };
+}
+
+function restartSettings() {
+    const name = t('settings.options.restart.title');
+    const icon = 'REPLAY';
+    return {
+        name,
+        icon,
+        menuId: 'tt-restart',
+        menuHeader: { title: name, subtitle: t('settings.options.restart.subtitle') },
+        options: [
+            buttonItem({ title: t('common.back') }, { icon: 'ARROW_BACK' }, [
+                { signalAction: { signal: 'POPUP_BACK' } }
+            ]),
+            buttonItem({ title: name }, { icon }, [
+                { signalAction: { signal: 'RELOAD_PAGE' } }
+            ])
         ]
     };
 }
