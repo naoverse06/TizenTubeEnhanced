@@ -15,7 +15,29 @@ function installPlayerButtons() {
         return;
     }
 
+    if (!configRead('enablePatchingVideoPlayer')) return;
     const originalConstructor = window._yttv[methods[0]];
+    let functions;
+    try {
+        functions = extractAssignedFunctions(originalConstructor.toString());
+    } catch {
+        // A new syntax unsupported by the parser must not interrupt TV startup.
+        return;
+    }
+    const template = originalConstructor.prototype?.template;
+
+    // YouTube may already have the constructor or a live player when TCE starts.
+    if (typeof template === 'function') {
+        const configured = new WeakSet();
+        originalConstructor.prototype.template = function () {
+            if (!configured.has(this)) {
+                configured.add(this);
+                configureButtons(this);
+            }
+            return template.apply(this, arguments);
+        };
+        return;
+    }
 
     function YtlrPlayerActionsContainer() {
         const args = Array.prototype.slice.call(arguments);
@@ -41,7 +63,16 @@ function installPlayerButtons() {
             instance = this;
         }
 
-        const functions = extractAssignedFunctions(originalConstructor.toString());
+        configureButtons(instance);
+        return instance;
+    }
+
+    YtlrPlayerActionsContainer.prototype = originalConstructor.prototype;
+    window._yttv[methods[0]] = YtlrPlayerActionsContainer;
+
+    function configureButtons(instance) {
+        const engagementActionButton = functions.find(func => func.rhs.includes('props.data.engagementActions'))?.left?.split('.')[1];
+        if (engagementActionButton) configureEngagementButtons(instance, engagementActionButton);
 
         const pipCommand = {
             "type": "TRANSPORT_CONTROLS_BUTTON_TYPE_PIP",
@@ -61,12 +92,10 @@ function installPlayerButtons() {
 
         const settingActionGroup = functions.find(func => {
             return func.rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
-        }).left.split('.')[1];
-
-        if (!settingActionGroup) return instance;
+        })?.left?.split('.')[1];
 
         const origSettingActionGroup = instance[settingActionGroup];
-        if (configRead('enableMPButton')) {
+        if (typeof origSettingActionGroup === 'function' && configRead('enableMPButton')) {
             instance[settingActionGroup] = function () {
                 const res = origSettingActionGroup.apply(this, arguments);
                 const idx = res.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
@@ -83,7 +112,7 @@ function installPlayerButtons() {
                     return true;
                 }
             }
-        }).left.split('.')[1];
+        })?.left?.split('.')[1];
 
         const nextButtonName = functions.find(func => {
             if (func.rhs.includes('skipPreviousButton')) {
@@ -93,14 +122,10 @@ function installPlayerButtons() {
                     return true;
                 }
             }
-        }).left.split('.')[1];
-
-        const engagementActionButton = functions.find(func => func.rhs.includes('props.data.engagementActions')).left.split('.')[1];
-
-        configureEngagementButtons(instance, engagementActionButton);
+        })?.left?.split('.')[1];
 
         if (configRead('enablePreviousNextButtons')) {
-            if (!previousButtonName || !nextButtonName) return instance;
+            if (!previousButtonName || !nextButtonName) return;
             instance[previousButtonName] = function () {
                 return ButtonRenderer(
                     false,
@@ -126,28 +151,24 @@ function installPlayerButtons() {
                     }
                 )
             }
-
         }
-
-        return instance;
-    }
-
-    if (configRead('enablePatchingVideoPlayer')) {
-        YtlrPlayerActionsContainer.prototype = originalConstructor.prototype;
-        window._yttv[methods[0]] = YtlrPlayerActionsContainer;
     }
 }
 
 function configureEngagementButtons(instance, method) {
-    const addSpeed = method && configRead('enableSpeedControlsButton');
-    const showThanks = configRead('enableSuperThanksButton');
-    const showAsk = configRead('enableAIAskButton');
-    if (!addSpeed && showThanks && showAsk) return;
-
     const original = instance[method];
+    if (typeof original !== 'function') return;
     instance[method] = function () {
-        const buttons = original.apply(this, arguments);
-        if (addSpeed && !buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
+        const actions = original.apply(this, arguments);
+        if (!Array.isArray(actions)) return actions;
+        const showThanks = configRead('enableSuperThanksButton');
+        const showAsk = configRead('enableAIAskButton');
+        const buttons = actions.filter(({ type }) => {
+            if (!showThanks && (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS'
+                || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
+            return showAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
+        });
+        if (configRead('enableSpeedControlsButton') && !buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
             buttons.push({
                 type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
                 button: {
@@ -157,12 +178,7 @@ function configureEngagementButtons(instance, method) {
                 }
             });
         }
-        if (showThanks && showAsk) return buttons;
-        return buttons.filter(({ type }) => {
-            if (!showThanks && (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS'
-                || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
-            return showAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
-        });
+        return buttons;
     };
 }
 
