@@ -15,6 +15,6 @@ For the original Samsung Tizen app, see the [Installation Guide](./docs/README.m
 
 ## Features
 - **Ad Blocker**: Enjoy your favourite streaming website without interruptions from ads.
-- **SponsorBlock Support**: Automatically skip sponsored segments in videos.
+- **[SponsorBlock](https://sponsor.ajay.app/) Support**: Automatically skip sponsored segments in videos.
 - **Video Speed Control**: Adjust playback speed to your preference.
 - **[DeArrow](https://dearrow.ajay.app/) Support**: Remove clickbait and misleading video titles.
