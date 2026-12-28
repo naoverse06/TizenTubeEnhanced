@@ -24,6 +24,7 @@ import HungarianResource from './resources/hu.json';
 import ItalianResource from './resources/it.json';
 import UkrainianResource from './resources/uk.json';
 import JapaneseResource from './resources/ja.json';
+import KoreanResource from './resources/ko.json';
 import GreekResource from './resources/el.json';
 import TaiwaneseResource from './resources/zh-TW.json';
 import SimplifiedChineseResource from './resources/zh-CN.json';
@@ -109,6 +110,9 @@ export default {
     },
     ja: {
         translation: JapaneseResource
+    },
+    ko: {
+        translation: KoreanResource
     },
     el: {
         translation: GreekResource
