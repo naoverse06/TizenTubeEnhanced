@@ -70,6 +70,7 @@ const defaultConfig = {
   clockHideWhenVideoPlaying: false,
   disableEnlargingThumbnails: false,
   enableShrinkingThumbnails: false,
+  hideVoiceSearchButton: false,
   hideRelatedVideosPlayer: false,
 };
 

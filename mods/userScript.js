@@ -21,6 +21,7 @@ import "./features/preferredVideoQuality.js";
 import "./features/videoQueuing.js";
 import "./features/enableFeatures.js";
 import "./ui/playerButtons.js";
+import "./ui/search.js";
 import "./ui/customGuideAction.js";
 import "./features/autoFrameRate.js";
 import "./ui/clock.js";

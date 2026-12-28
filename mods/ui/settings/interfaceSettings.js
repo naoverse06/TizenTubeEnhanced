@@ -49,6 +49,11 @@ export function interfaceSettings() {
                 name: t('settings.options.uiSettings.options.enableShrinkingThumbnails'),
                 value: 'enableShrinkingThumbnails',
                 icon: null,
+            },
+            {
+                name: t('settings.options.uiSettings.options.hideVoiceSearchButton'),
+                icon: 'VISIBILITY_OFF',
+                value: 'hideVoiceSearchButton'
             }
         ]
     };

@@ -205,7 +205,8 @@
                         }
                     },
                     "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails"
+                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails",
+                    "hideVoiceSearchButton": "Hide Voice Search Button"
                 }
             },
             "updater": {
