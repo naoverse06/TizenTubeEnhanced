@@ -11,6 +11,10 @@ const GREEN = 404;
 const RIGHT = 39;
 
 export function listenForRemoteKeys(themePanel) {
+  // Android can send another keydown without the repeat flag while Red is held.
+  let redHeld = false;
+  window.addEventListener('blur', () => { redHeld = false; });
+
   function handleKey(event) {
     handleSeekKey(event);
     const { keyCode, type } = event;
@@ -23,7 +27,11 @@ export function listenForRemoteKeys(themePanel) {
     if (keyCode === RED) {
       event.preventDefault();
       event.stopPropagation();
-      if (type === 'keydown') toggleThemePanel(themePanel);
+      if (type === 'keyup') redHeld = false;
+      if (type === 'keydown' && !redHeld && !event.repeat) {
+        redHeld = true;
+        toggleThemePanel(themePanel);
+      }
       return;
     }
 
@@ -43,6 +51,8 @@ export function listenForRemoteKeys(themePanel) {
       toggleThemePanel(themePanel);
       return;
     }
+    // A seek key pressed before the panel opened may be released inside it.
+    if (event.type === 'keyup') handleSeekKey(event);
     restoreScreenOnInput();
     handleThemeKey(themePanel, event);
   }
