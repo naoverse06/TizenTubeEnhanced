@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 const LOOKUP_WAIT_MS = 1500;
+const REQUEST_TIMEOUT_MS = 8000;
 const RATE_LIMIT_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 12;
-// A page timeout or a settings reset does not cancel requests already sent to YouTube.
+// Share capacity across overlapping pages and settings resets.
 const inFlight = new Set();
 
 // YouTube's public oEmbed response identifies the uploader without a signed-in request.
@@ -13,12 +14,22 @@ export function createUploaderLookup(save) {
 
     async function ask(id) {
         const watch = 'https://www.youtube.com/watch?v=' + id;
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        let timer;
         try {
-            const response = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(watch), {
-                credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+            // Late answers can help on the next visit. Bound both fetch and body reads even on older TVs.
+            const timeout = new Promise((_, reject) => {
+                timer = setTimeout(() => {
+                    controller?.abort();
+                    reject(Error('Uploader lookup timed out'));
+                }, REQUEST_TIMEOUT_MS);
             });
+            const request = fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(watch), {
+                credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: controller?.signal
+            });
+            const response = await Promise.race([request, timeout]);
             if (response.ok) {
-                const { author_url, author_name } = await response.json();
+                const { author_url, author_name } = await Promise.race([response.json(), timeout]);
                 return save(id, author_url, author_name);
             }
             // Private videos and videos with embedding disabled will keep failing.
@@ -26,6 +37,8 @@ export function createUploaderLookup(save) {
             if (response.status === 429) pausedUntil = Date.now() + RATE_LIMIT_MS;
         } catch {
             // Transient errors can be retried next time this video appears.
+        } finally {
+            clearTimeout(timer);
         }
         asked.delete(id);
     }

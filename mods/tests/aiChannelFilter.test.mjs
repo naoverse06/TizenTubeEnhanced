@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { createAiList, parseList, REFRESH_MS } from '../features/aiLists.js';
+import { createUploaderLookup } from '../youtube/uploaderLookup.js';
 
 const flagged = 'UC' + 'a'.repeat(22);
 const safe = 'UC' + 'b'.repeat(22);
@@ -177,6 +178,37 @@ test('retries back off, exceptions match both ID and handle, and daily counts ex
     assert.equal(filterStatus().state, 'off');
     assert.equal(filterStatus().recent.length, 0);
     assert.equal(request.mock.callCount(), 8);
+});
+
+test('stalled uploader requests and response bodies release all twelve slots and allow retries', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const ids = Array.from({ length: 12 }, (_, i) => String(i).padStart(11, '0'));
+    const saved = [];
+    const lookup = createUploaderLookup((id, url) => saved.push([id, url]));
+    const stalled = Promise.withResolvers();
+    const signals = [];
+    t.mock.method(globalThis, 'fetch', async (url, { signal }) => {
+        signals.push(signal);
+        if (signals.length <= 6) return stalled.promise;
+        if (signals.length <= 12) return { ok: true, json: () => stalled.promise };
+        return Response.json({ author_url: 'https://www.youtube.com/@new' });
+    });
+    const first = lookup(ids);
+    await setImmediate();
+    assert.equal(signals.length, 12);
+    t.mock.timers.tick(1500);
+    await first;
+    t.mock.timers.tick(6499);
+    assert.ok(signals.every(signal => !signal?.aborted));
+    t.mock.timers.tick(1);
+    await setImmediate();
+    const retry = lookup(ids);
+    assert.equal(signals.length, 24);
+    assert.ok(signals.slice(0, 12).every(signal => signal.aborted));
+    await retry;
+    stalled.resolve({ author_url: 'https://www.youtube.com/@stale' });
+    await setImmediate();
+    assert.deepEqual(saved, ids.map(id => [id, 'https://www.youtube.com/@new']));
 });
 
 test('disabling AiSList stops pending Home batches and respects canceled subscriptions', async t => {

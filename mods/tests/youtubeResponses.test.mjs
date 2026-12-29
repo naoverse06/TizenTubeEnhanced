@@ -238,6 +238,62 @@ test('disabling Shorts skips consecutive shelves and filters initial and additio
     }
 });
 
+test('appended results respect the Shorts switch and keep other actions and continuation tokens', () => {
+    const video = { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'normal' } };
+    const short = { lockupViewModel: { contentType: 'LOCKUP_CONTENT_TYPE_SHORT' } };
+    const next = { continuationItemRenderer: { token: 'more' } };
+    const shelf = { shelfRenderer: { tvhtml5ShelfRendererType: 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS' } };
+    const section = items => ({ itemSectionRenderer: { contents: [
+        { shelfRenderer: { content: { horizontalListRenderer: { items } } } }
+    ] } });
+    const append = continuationItems => ({ appendContinuationItemsAction: { targetId: 'results', continuationItems } });
+    const other = { unrelatedAction: { items: [short] } };
+    const actions = [other, append([short, video, next]), append([shelf, section([short, video]), next])];
+    for (const enableShorts of [false, true]) {
+        const { parse } = startTV({ enableShorts });
+        const result = parse({ onResponseReceivedActions: actions });
+        const filtered = [other, append([video, next]), append([section([video]), next])];
+        assert.equal(JSON.stringify(result.onResponseReceivedActions), JSON.stringify(enableShorts ? actions : filtered));
+    }
+});
+
+test('hiding Shorts keeps the same video selected in rows, grids and appended shelves', () => {
+    const short = { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_SHORTS' } };
+    const [a, b, c] = ['A', 'B', 'C'].map(contentId => ({ tileRenderer: { contentId } }));
+    const { parse } = startTV({ enableShorts: false });
+    const list = { items: [short, a, b, c], selectedIndex: 2 };
+    const shelf = { shelfRenderer: { content: { horizontalListRenderer: list } } };
+    const response = parse({
+        contents: { gridRenderer: list },
+        continuationContents: { horizontalListContinuation: list },
+        onResponseReceivedActions: [{ appendContinuationItemsAction: { continuationItems: [shelf] } }]
+    });
+    const [appended] = response.onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems;
+    for (const row of [response.contents.gridRenderer, response.continuationContents.horizontalListContinuation,
+        appended.shelfRenderer.content.horizontalListRenderer]) {
+        assert.equal(row.items[row.selectedIndex].tileRenderer.contentId, 'B');
+    }
+    const empty = parse({ contents: { gridRenderer: { items: [short], selectedIndex: 0 } } });
+    assert.equal(empty.contents.gridRenderer.selectedIndex, 0);
+});
+
+test('ad and watched filters preserve the selection when they also remove cards before it', () => {
+    const ad = { adSlotRenderer: {} };
+    const short = { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_SHORTS' } };
+    const watched = { tileRenderer: { header: { tileHeaderRenderer: { thumbnailOverlays: [
+        { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: 100 } }
+    ] } } } };
+    const [a, b, c] = ['A', 'B', 'C'].map(contentId => ({ tileRenderer: { contentId } }));
+    for (const enableAdBlock of [false, true]) {
+        const { parse } = startTV({ enableAdBlock, enableShorts: false, hideWatchedVideosPages: ['home'] },
+            { location: { hash: '#/' } });
+        const row = { items: [ad, short, watched, a, b, c], selectedIndex: 4 };
+        const result = parse({ continuationContents: { horizontalListContinuation: row } });
+        const list = result.continuationContents.horizontalListContinuation;
+        assert.equal(list.items[list.selectedIndex]?.tileRenderer.contentId, 'B');
+    }
+});
+
 test('Shorts only hide the unsubscribed channel button when player patching is enabled', () => {
     for (const [settings, subscribed, visible] of [
         [{}, false, true],
@@ -465,9 +521,16 @@ test('AiSList shares twelve uploader requests across unnamed Shorts and overlapp
     t.mock.timers.tick(1500);
     await setImmediate();
     assert.deepEqual(shown, [response]);
-    for (const request of requests) request.resolve(new Response('', { status: 404 }));
+    // Even a TV without AbortController can start a new page after the requests expire.
+    t.mock.timers.tick(6500);
     await setImmediate();
     assert.equal(requests.length, 13);
+    client.fetch({ path: '/youtubei/v1/browse', response }).subscribe(value => shown.push(value));
+    assert.equal(requests.length, 14);
+    for (const request of requests) request.resolve(new Response('', { status: 404 }));
+    await setImmediate();
+    assert.deepEqual(shown, [response, response]);
+    assert.equal(requests.length, 14);
 });
 
 test('Home resolves missing uploaders once, waits at most 1.5 seconds and skips unrelated pages', async t => {

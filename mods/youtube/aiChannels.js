@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { isChannelId, normalizeHandle } from '../features/aiLists.js';
+import { filterAppendedRows, filterVideoRows } from './videoRows.js';
 
 function inPlaylist(command, contentId) {
     const watch = command?.watchEndpoint;
@@ -127,29 +128,6 @@ export function uploaderLabel(row) {
     return typeof label === 'string' ? label.slice(0, 60) : '';
 }
 
-function filterRows(rows, keep) {
-    if (!Array.isArray(rows)) return rows;
-    return rows.filter(row => {
-        const section = row?.itemSectionRenderer;
-        if (Array.isArray(section?.contents)) {
-            const before = section.contents.length;
-            section.contents = filterRows(section.contents, keep);
-            return !before || section.contents.length || section.continuations?.length;
-        }
-        const content = row?.shelfRenderer?.content;
-        const list = content?.horizontalListRenderer || content?.gridRenderer || row?.gridRenderer;
-        if (Array.isArray(list?.items)) {
-            const before = list.items.length;
-            list.items = filterRows(list.items, keep);
-            if (before && !list.items.length && !list.continuations?.length) return false;
-            if (list.selectedIndex >= list.items.length && before !== list.items.length) list.selectedIndex = 0;
-            return true;
-        }
-        if (!row?.tileRenderer && !row?.lockupViewModel) return true;
-        return keep(row);
-    });
-}
-
 export function isHome(hash) {
     return hash === '#/' || /^#\/browse\?c=FEwhat_to_watch(?:&|$)/.test(hash);
 }
@@ -170,6 +148,7 @@ export function filterFeed(response, hash, enabled, blocked, index) {
     const missing = new Set();
     const moderate = enabled('aiChannelIncludeWarnlist') && enabled('aiChannelWarn' + location);
     function keep(row) {
+        if (!row?.tileRenderer && !row?.lockupViewModel) return true;
         const key = uploaderKey(row, index, missing);
         return !key || !blocked(key, row, moderate);
     }
@@ -178,23 +157,14 @@ export function filterFeed(response, hash, enabled, blocked, index) {
     // Only the pivot contains player suggestions. The playlist and playing video are separate.
     const pivot = contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer;
     if (pivot) {
-        pivot.contents = filterRows(pivot.contents, keep);
+        filterVideoRows(pivot, 'contents', keep);
         return;
     }
     const page = contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content || contents;
     const sections = page?.sectionListRenderer || more?.sectionListContinuation;
-    if (sections) sections.contents = filterRows(sections.contents, keep);
+    filterVideoRows(sections, 'contents', keep);
     const list = page?.gridRenderer || more?.gridContinuation || more?.horizontalListContinuation;
-    if (Array.isArray(list?.items)) {
-        const before = list.items.length;
-        list.items = filterRows(list.items, keep);
-        if (before !== list.items.length && list.selectedIndex >= list.items.length) list.selectedIndex = 0;
-    }
-    if (Array.isArray(actions)) {
-        for (const action of actions) {
-            const append = action?.appendContinuationItemsAction;
-            if (append) append.continuationItems = filterRows(append.continuationItems, keep);
-        }
-    }
+    filterVideoRows(list, 'items', keep);
+    filterAppendedRows(actions, keep);
     if (location === 'Home') return missing;
 }

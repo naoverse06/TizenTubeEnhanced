@@ -1,3 +1,5 @@
+import { filterItems } from '../youtube/videoRows.js';
+
 /**
  * This is a minimal reimplementation of the following uBlock Origin rule:
  * https://github.com/uBlockOrigin/uAssets/blob/3497eebd440f4871830b9b45af0afc406c6eb593/filters/filters.txt#L116
@@ -20,14 +22,14 @@ export function removeBrowseAds(surfaceSections, { contents, continuationContent
 
 function removeSectionAds(sections) {
   if (!Array.isArray(sections?.contents)) return;
-  sections.contents = sections.contents.filter(entry => !entry?.adSlotRenderer);
+  filterItems(sections, 'contents', entry => !entry?.adSlotRenderer);
   for (const entry of sections.contents) {
     removeRowAds(entry?.shelfRenderer?.content?.horizontalListRenderer);
   }
 }
 
 function removeRowAds(list) {
-  if (Array.isArray(list?.items)) list.items = list.items.filter(item => !item?.adSlotRenderer);
+  filterItems(list, 'items', item => !item?.adSlotRenderer);
 }
 
 export function removeShortsAds(response) {

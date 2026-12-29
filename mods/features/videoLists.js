@@ -2,6 +2,7 @@ import { t } from 'i18next';
 import { configRead } from '../config.js';
 import { ShelfRenderer, TileRenderer } from '../ui/ytUI.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
+import { filterAppendedRows, filterItems } from '../youtube/videoRows.js';
 import { updateBranding } from './deArrow.js';
 
 export function updateBrowseContent(content) {
@@ -17,6 +18,7 @@ export function updateVideoLists(response, showSignInReminder) {
   const moreVideos = continuationContents?.horizontalListContinuation;
   if (moreVideos?.items) updateRow(moreVideos, false);
   updateGrid(continuationContents?.gridContinuation);
+  if (!configRead('enableShorts')) filterAppendedRows(response.onResponseReceivedActions, item => !isShort(item));
 
   const sections = contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
   if (sections) updateSubscriptionTabs(sections);
@@ -62,11 +64,7 @@ function updateRelatedVideos(related, showSignInReminder) {
 
 function processShelves(sections, showPreviews = true) {
   if (!Array.isArray(sections?.contents)) return;
-  if (!configRead('enableShorts')) {
-    sections.contents = sections.contents.filter(entry =>
-      entry?.shelfRenderer?.tvhtml5ShelfRendererType !== 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS'
-    );
-  }
+  filterShorts(sections, 'contents');
   for (const entry of sections.contents) {
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
@@ -83,16 +81,15 @@ function processShelves(sections, showPreviews = true) {
 
 function isShort(item) {
   const tile = item?.tileRenderer;
-  return tile?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS' ||
+  return item?.shelfRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS' ||
+    tile?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS' ||
     tile?.contentType === 'TILE_CONTENT_TYPE_SHORTS' ||
     !!tile?.onSelectCommand?.reelWatchEndpoint ||
     item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT';
 }
 
-function filterShorts(list) {
-  if (configRead('enableShorts')) return;
-  list.items = list.items.filter(item => !isShort(item));
-  if (list.selectedIndex >= list.items.length) list.selectedIndex = 0;
+function filterShorts(list, key = 'items') {
+  if (!configRead('enableShorts')) filterItems(list, key, item => !isShort(item));
 }
 
 function applyDeArrow(items) {
@@ -120,11 +117,11 @@ function updateGrid(grid) {
 function updateRow(row, showPreviews) {
   filterShorts(row);
   // Row-level ad removal also runs when player ad blocking is disabled.
-  row.items = row.items.filter(item => !item?.adSlotRenderer);
+  filterItems(row, 'items', item => !item?.adSlotRenderer);
   useHighQualityThumbnails(row.items);
   addVideoMenu(row.items);
   if (showPreviews) addPreviews(row.items);
-  row.items = filterWatchedVideos(row.items);
+  filterWatchedVideos(row);
   applyDeArrow(row.items);
 }
 
@@ -173,8 +170,8 @@ function useHighQualityThumbnails(items) {
   }
 }
 
-function filterWatchedVideos(items) {
-  return items.filter(item => {
+function filterWatchedVideos(row) {
+  filterItems(row, 'items', item => {
     if (!item.tileRenderer) return true;
     const overlays = item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays;
     const progressBar = overlays?.find(overlay =>
