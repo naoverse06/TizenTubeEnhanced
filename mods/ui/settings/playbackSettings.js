@@ -64,14 +64,18 @@ function playerButtonSettings() {
                 value: 'hideSaveButton'
             },
             {
-                name: t('settings.options.videoPlayer.options.patching.options.showSuperThxBtn'),
+                name: t('settings.options.videoPlayer.options.patching.options.hideSuperThanksButton'),
                 icon: 'MONEY_HEART',
-                value: 'enableSuperThanksButton'
+                key: 'enableSuperThanksButton',
+                value: false,
+                offValue: true
             },
             {
-                name: t('settings.options.videoPlayer.options.patching.options.showAIAskBtn'),
+                name: t('settings.options.videoPlayer.options.patching.options.hideAIAskButton'),
                 icon: 'SPARK',
-                value: 'enableAIAskButton'
+                key: 'enableAIAskButton',
+                value: false,
+                offValue: true
             },
             {
                 name: t('settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn'),

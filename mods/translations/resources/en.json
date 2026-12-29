@@ -137,6 +137,8 @@
                             "hideLikeButton": "Hide Like Button",
                             "hideDislikeButton": "Hide Dislike Button",
                             "hideSaveButton": "Hide Save Button",
+                            "hideSuperThanksButton": "Hide Super Thanks Button",
+                            "hideAIAskButton": "Hide Ask Button",
                             "showSuperThxBtn": "Show Super Thanks Button",
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",

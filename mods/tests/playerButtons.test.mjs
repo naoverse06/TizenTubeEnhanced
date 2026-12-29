@@ -23,6 +23,11 @@ class PlayerActions {
     template() {
         return [...this.promoted(), ...this.engagement(), ...this.settings()].map(item => item.type);
     }
+
+    refresh() {
+        const update = { nextState: this.state };
+        this.view = this.template(this.props, update.nextState);
+    }
 }
 
 test('a reused player follows the Super Thanks and Ask settings independently', async () => {
@@ -34,10 +39,12 @@ test('a reused player follows the Super Thanks and Ask settings independently', 
     const player = new PlayerActions(data);
     window._yttv = { PlayerActions };
     await import('../ui/playerButtons.js');
+    document.querySelectorAll = selector => selector.includes('ytlr-player-actions-container') ? [{ __instance: player }] : [];
+    player.refresh();
 
     function check(...visible) {
         const expected = ['FEATURED_ACTION', 'LIKE_BUTTON', ...visible, 'COMMENTS', 'SPEED', 'PIP', 'PLAYBACK_SETTINGS'];
-        assert.deepEqual(player.template(), expected.map(name => button(name).type));
+        assert.deepEqual(player.view, expected.map(name => button(name).type));
     }
 
     check();
@@ -269,11 +276,13 @@ test('an open Short hides only Save in More and restores the original menu', asy
     assert.deepEqual(list.items, items);
 });
 
-test('an open Short keeps Comments focused when hiding and restoring Like', async () => {
+test('an open Short keeps Comments focused when toggling Like and Ask', async () => {
     const { configureShortsButtons } = await import('../ui/shortsButtons.js');
     const like = { reelActionBarButtonViewModel: { buttonViewModel: { likeButtonViewModel: {} } } };
     const comments = { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: {} } } };
-    const bar = { buttonViewModels: [like, comments] };
+    const innertubeCommand = { showEngagementPanelEndpoint: { identifier: { tag: 'PAyouchat' } } };
+    const ask = { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: { onTap: { innertubeCommand } } } } };
+    const bar = { buttonViewModels: [like, comments, ask] };
     const focus = { selectedIndex: 1, onSelect: index => { focus.selectedIndex = index; } };
     const row = {
         __instance: { select: focus.onSelect },
@@ -289,6 +298,11 @@ test('an open Short keeps Comments focused when hiding and restoring Like', asyn
     assert.deepEqual(bar.buttonViewModels, [comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
     configWrite('hideLikeButton', false);
+    assert.deepEqual(bar.buttonViewModels, [like, comments]);
+    assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
+    configWrite('enableAIAskButton', true);
+    assert.deepEqual(bar.buttonViewModels, [like, comments, ask]);
+    configWrite('enableAIAskButton', false);
     assert.deepEqual(bar.buttonViewModels, [like, comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
 });

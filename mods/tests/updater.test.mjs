@@ -176,6 +176,30 @@ test('each section repeats its menu label as its only heading', t => {
     }
 });
 
+test('Hide Super Thanks and Hide Ask reflect existing visibility choices and toggle independently', t => {
+    const tv = startTV(t, { enableSuperThanksButton: true, enableAIAskButton: false });
+    const find = title => tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title);
+    tv.run('TT_SETTINGS_SHOW');
+    tv.press(find(en.settings.options.videoPlayer.label));
+    const section = find(en.settings.options.videoPlayer.options.patching.title);
+    tv.press(section);
+    const thanks = 'Hide Super Thanks Button';
+    const ask = 'Hide Ask Button';
+    const icon = title => find(title).compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(ask), 'CHECK_BOX');
+    tv.press(find(thanks));
+    assert.equal(tv.saved().enableSuperThanksButton, false);
+    assert.equal(tv.saved().enableAIAskButton, false);
+    assert.equal(icon(thanks), 'CHECK_BOX');
+    tv.press(find(ask));
+    assert.equal(tv.saved().enableSuperThanksButton, false);
+    assert.equal(tv.saved().enableAIAskButton, true);
+    tv.press(section);
+    assert.equal(icon(thanks), 'CHECK_BOX');
+    assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
+});
+
 test('Return YouTube Dislike has two opt-in display settings and remembers the selection', t => {
     const tv = startTV(t);
     tv.run('TT_SETTINGS_SHOW');

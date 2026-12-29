@@ -64,8 +64,9 @@ function optionButton(option, menu, index) {
         setting.stringValue = option.value;
     } else {
         secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
-        if (hasKey) setting.stringValue = checked ? option.offValue : option.value;
-        else setting.boolValue = !checked;
+        const value = hasKey ? (checked ? option.offValue : option.value) : !checked;
+        if (typeof value === 'boolean') setting.boolValue = value;
+        else setting.stringValue = value;
     }
 
     return buttonItem(label, { icon, secondaryIcon }, [

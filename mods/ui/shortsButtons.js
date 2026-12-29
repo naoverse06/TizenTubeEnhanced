@@ -66,7 +66,7 @@ function selectIndex(row, focus, next) {
 }
 
 configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-    if (!['hideSubscribeButton', 'hideLikeButton', 'hideDislikeButton', 'hideSaveButton'].includes(detail.key)) return;
+    if (!['hideSubscribeButton', 'hideLikeButton', 'hideDislikeButton', 'hideSaveButton', 'enableAIAskButton'].includes(detail.key)) return;
     for (const overlay of document.querySelectorAll('ytlr-reel-player-overlay-renderer')) {
         const data = overlay.__instance?.props?.data;
         const subscribe = data?.subscribeButtonRenderer;

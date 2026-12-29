@@ -35,6 +35,8 @@ function installPlayerButtons() {
             const indexes = detail.key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
             updateButtonFocus(indexes, detail.value);
             refreshComponents('ytlr-player-actions-container');
+        } else if (detail.key === 'enableSuperThanksButton' || detail.key === 'enableAIAskButton') {
+            refreshComponents('ytlr-player-actions-container');
         } else if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
             refreshComponents('ytlr-player-actions-container, ytlr-player-actions-container ytlr-like-button-renderer');
         }
