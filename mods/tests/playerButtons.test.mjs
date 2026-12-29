@@ -47,15 +47,15 @@ test('a reused player follows the Super Thanks and Ask settings independently', 
         assert.deepEqual(player.view, expected.map(name => button(name).type));
     }
 
-    check();
-    configWrite('enableSuperThanksButton', true);
-    check('SUPER_THANKS');
-    configWrite('enableAIAskButton', true);
     check('SUPER_THANKS', 'YOUCHAT_BUTTON');
-    configWrite('enableSuperThanksButton', false);
+    configWrite('hideSuperThanksButton', true);
     check('YOUCHAT_BUTTON');
-    configWrite('enableAIAskButton', false);
+    configWrite('hideAIAskButton', true);
     check();
+    configWrite('hideSuperThanksButton', false);
+    check('SUPER_THANKS');
+    configWrite('hideAIAskButton', false);
+    check('SUPER_THANKS', 'YOUCHAT_BUTTON');
     assert.equal(data.engagementActions.length, 4);
 });
 
@@ -75,11 +75,14 @@ test('a player without the optional navigation and settings groups still filters
     configWrite('enableSpeedControlsButton', false);
     await import('../ui/playerButtons.js?compact');
     const player = new CompactPlayer();
+    configWrite('hideAIAskButton', true);
     assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST')]);
     configWrite('hideSaveButton', true);
     assert.deepEqual(player.template(), [button('COMMENTS')]);
     configWrite('hideSaveButton', false);
     assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST')]);
+    configWrite('hideAIAskButton', false);
+    assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST'), button('YOUCHAT_BUTTON')]);
 });
 
 test('hiding Subscribe keeps the channel, description and subscribed controls on a reused player', async () => {
@@ -139,7 +142,7 @@ test('hiding and restoring Save keeps the selected control after it on an open v
         constructor() {
             this.props = { data: { engagementActions: ['YOUCHAT_BUTTON', 'COMMENTS', 'ADD_TO_PLAYLIST'].map(button) } };
             this.engagement = () => this.props.data.engagementActions;
-            this.state = { selectedIndex: 4 };
+            this.state = { selectedIndex: 5 };
             this.buttons = ['playPause', 'skipNext'].map(idomKey => ({ __instance: { props: { idomKey } } }));
         }
 
@@ -160,10 +163,10 @@ test('hiding and restoring Save keeps the selected control after it on an open v
     player.refresh();
     assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
     configWrite('hideSaveButton', true);
-    assert.equal(player.state.selectedIndex, 3);
+    assert.equal(player.state.selectedIndex, 4);
     assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
     configWrite('hideSaveButton', false);
-    assert.equal(player.state.selectedIndex, 4);
+    assert.equal(player.state.selectedIndex, 5);
     assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
 });
 
@@ -294,15 +297,16 @@ test('an open Short keeps Comments focused when toggling Like and Ask', async ()
     };
     document.querySelectorAll = selector => selector.includes('ytlr-reel-player-overlay-renderer') ? [overlay] : [];
     configureShortsButtons(overlay.__instance.props.data);
+    assert.deepEqual(bar.buttonViewModels, [like, comments, ask]);
+    configWrite('hideAIAskButton', true);
+    assert.deepEqual(bar.buttonViewModels, [like, comments]);
     configWrite('hideLikeButton', true);
     assert.deepEqual(bar.buttonViewModels, [comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
     configWrite('hideLikeButton', false);
     assert.deepEqual(bar.buttonViewModels, [like, comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
-    configWrite('enableAIAskButton', true);
+    configWrite('hideAIAskButton', false);
     assert.deepEqual(bar.buttonViewModels, [like, comments, ask]);
-    configWrite('enableAIAskButton', false);
-    assert.deepEqual(bar.buttonViewModels, [like, comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
 });

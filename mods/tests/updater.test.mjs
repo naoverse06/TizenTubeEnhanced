@@ -176,8 +176,8 @@ test('each section repeats its menu label as its only heading', t => {
     }
 });
 
-test('Hide Super Thanks and Hide Ask reflect existing visibility choices and toggle independently', t => {
-    const tv = startTV(t, { enableSuperThanksButton: true, enableAIAskButton: false });
+test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
+    const tv = startTV(t);
     const find = title => tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title);
     tv.run('TT_SETTINGS_SHOW');
     tv.press(find(en.settings.options.videoPlayer.label));
@@ -187,17 +187,17 @@ test('Hide Super Thanks and Hide Ask reflect existing visibility choices and tog
     const ask = 'Hide Ask Button';
     const icon = title => find(title).compactLinkRenderer.secondaryIcon.iconType;
     assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
-    assert.equal(icon(ask), 'CHECK_BOX');
+    assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
     tv.press(find(thanks));
-    assert.equal(tv.saved().enableSuperThanksButton, false);
-    assert.equal(tv.saved().enableAIAskButton, false);
+    assert.equal(tv.saved().hideSuperThanksButton, true);
+    assert.equal(tv.saved().hideAIAskButton, false);
     assert.equal(icon(thanks), 'CHECK_BOX');
     tv.press(find(ask));
-    assert.equal(tv.saved().enableSuperThanksButton, false);
-    assert.equal(tv.saved().enableAIAskButton, true);
+    assert.equal(tv.saved().hideAIAskButton, true);
+    tv.press(find(thanks));
     tv.press(section);
-    assert.equal(icon(thanks), 'CHECK_BOX');
-    assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(ask), 'CHECK_BOX');
 });
 
 test('Return YouTube Dislike has two opt-in display settings and remembers the selection', t => {

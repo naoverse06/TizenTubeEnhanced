@@ -326,16 +326,17 @@ test('Shorts respect the Like, Dislike, Save and Ask settings independently', ()
     const buttons = [like, dislike, comments, ask, save, remix];
     const buttonBar = { reelActionBarViewModel: { buttonViewModels: buttons } };
     const response = { overlay: { reelPlayerOverlayRenderer: { buttonBar } } };
+    const hideAll = { hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true, hideAIAskButton: true };
 
     for (const [settings, expected] of [
-        [{}, [like, dislike, comments, save, remix]],
-        [{ enableAdBlock: false }, [like, dislike, comments, save, remix]],
-        [{ enableAIAskButton: true }, buttons],
-        [{ hideLikeButton: true }, [dislike, comments, save, remix]],
-        [{ hideDislikeButton: true, enableAIAskButton: true }, [like, comments, ask, save, remix]],
-        [{ hideSaveButton: true }, [like, dislike, comments, remix]],
-        [{ hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true }, [comments, remix]],
-        [{ enablePatchingVideoPlayer: false, hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true }, buttons]
+        [{}, buttons],
+        [{ hideAIAskButton: true }, [like, dislike, comments, save, remix]],
+        [{ enableAdBlock: false, hideAIAskButton: true }, [like, dislike, comments, save, remix]],
+        [{ hideLikeButton: true }, [dislike, comments, ask, save, remix]],
+        [{ hideDislikeButton: true }, [like, comments, ask, save, remix]],
+        [{ hideSaveButton: true }, [like, dislike, comments, ask, remix]],
+        [hideAll, [comments, remix]],
+        [{ ...hideAll, enablePatchingVideoPlayer: false }, buttons]
     ]) {
         const { parse } = startTV(settings);
         const result = parse(response).overlay.reelPlayerOverlayRenderer.buttonBar;

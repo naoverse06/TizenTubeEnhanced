@@ -35,7 +35,7 @@ function installPlayerButtons() {
             const indexes = detail.key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
             updateButtonFocus(indexes, detail.value);
             refreshComponents('ytlr-player-actions-container');
-        } else if (detail.key === 'enableSuperThanksButton' || detail.key === 'enableAIAskButton') {
+        } else if (detail.key === 'hideSuperThanksButton' || detail.key === 'hideAIAskButton') {
             refreshComponents('ytlr-player-actions-container');
         } else if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
             refreshComponents('ytlr-player-actions-container, ytlr-player-actions-container ytlr-like-button-renderer');
@@ -264,8 +264,8 @@ function configureEngagementButtons(instance, method) {
         const actions = original.apply(this, arguments);
         saveOffset = -1;
         if (!Array.isArray(actions)) return actions;
-        const showThanks = configRead('enableSuperThanksButton');
-        const showAsk = configRead('enableAIAskButton');
+        const hideThanks = configRead('hideSuperThanksButton');
+        const hideAsk = configRead('hideAIAskButton');
         const hideLike = configRead('hideLikeButton');
         const hideDislike = configRead('hideDislikeButton');
         const buttons = actions.filter(({ type, button }) => {
@@ -275,9 +275,9 @@ function configureEngagementButtons(instance, method) {
                 return !!pair && !hideDislike && !pair.hideDislikeButton;
             }
             if (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_DISLIKE_BUTTON' && hideDislike) return false;
-            if (!showThanks && (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS'
+            if (hideThanks && (type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS'
                 || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
-            return showAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
+            return !hideAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
         });
         saveOffset = buttons.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_ADD_TO_PLAYLIST');
         if (saveOffset >= 0 && configRead('hideSaveButton')) buttons.splice(saveOffset, 1);

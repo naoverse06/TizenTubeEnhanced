@@ -66,16 +66,12 @@ function playerButtonSettings() {
             {
                 name: t('settings.options.videoPlayer.options.patching.options.hideSuperThanksButton'),
                 icon: 'MONEY_HEART',
-                key: 'enableSuperThanksButton',
-                value: false,
-                offValue: true
+                value: 'hideSuperThanksButton'
             },
             {
                 name: t('settings.options.videoPlayer.options.patching.options.hideAIAskButton'),
                 icon: 'SPARK',
-                key: 'enableAIAskButton',
-                value: false,
-                offValue: true
+                value: 'hideAIAskButton'
             },
             {
                 name: t('settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn'),
