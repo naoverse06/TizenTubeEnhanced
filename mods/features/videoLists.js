@@ -70,13 +70,14 @@ function queueShelf(videos, lastVideoId) {
     }
   };
   const items = [clearQueue, ...videos];
-  const selected = items.findIndex(video => video.contentId === lastVideoId);
+  // Clear Queue occupies index zero, including when there is no current video.
+  const selectedIndex = lastVideoId ? videos.findIndex(item => videoCardId(item) === lastVideoId) + 1 : 0;
   return {
     shelfRenderer: {
       shelfHeaderRenderer: { title: { simpleText: t('player.queue.title') } },
       tvhtml5ShelfRendererType: 'TVHTML5_SHELF_RENDERER_TYPE_GRID',
       content: {
-        horizontalListRenderer: { items, selectedIndex: Math.max(0, selected), visibleItemCount: 3 }
+        horizontalListRenderer: { items, selectedIndex, visibleItemCount: 3 }
       }
     }
   };

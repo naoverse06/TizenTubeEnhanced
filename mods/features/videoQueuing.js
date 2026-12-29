@@ -20,6 +20,7 @@ export function addToQueue(item) {
 
 export function clearQueue() {
     window.queuedVideos.videos = [];
+    window.queuedVideos.lastVideoId = null;
     showToast(APP_NAME, t('toasts.videoQueueCleared'));
 }
 
@@ -39,7 +40,9 @@ function listenForPlayback() {
             playNext(queue, currentId);
         } else if (state.isPlaying) {
             restoreBrightness();
-            if (queue.videos.some(item => item.contentId === currentId)) queue.lastVideoId = currentId;
+            if (currentId && queue.videos.some(item => videoCardId(item) === currentId)) {
+                queue.lastVideoId = currentId;
+            }
         }
     });
 }

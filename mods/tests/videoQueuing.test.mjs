@@ -61,3 +61,23 @@ test('a queue starts outside the list, plays both card formats and clears after 
     assert.deepEqual(played, ['first', 'second', 'third']);
     assert.equal(row(), undefined);
 });
+
+test('queue selection follows a playing tile or lockup and resumes after an unrelated video', t => {
+    const { queue, add, playing, end, played, row } = startQueue(t);
+    add(tile('first'));
+    add(lockup('second'));
+    add(tile('third'));
+    // The first item in the shelf is the Clear Queue button.
+    playing('first');
+    assert.equal(row().selectedIndex, 1);
+    playing('second');
+    assert.equal(row().selectedIndex, 2);
+    playing('outside');
+    end('outside');
+    assert.deepEqual(played, ['third']);
+    end('third');
+    assert.equal(queue.lastVideoId, null);
+    add(lockup('new'));
+    end('outside');
+    assert.deepEqual(played, ['third', 'new']);
+});
