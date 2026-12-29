@@ -80,6 +80,7 @@ test('watched videos are hidden only when enabled on the current page and select
         [{}, '#/', [watched, a, b, c]],
         [{ enableHideWatchedVideos: false }, '#/', [watched, a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/', [a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/browse?c=FEwhat_to_watch', [a, b, c]],
         [{ enableHideWatchedVideos: true, enableAdBlock: false }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/search', [watched, a, b, c]]
     ]) {
@@ -91,6 +92,37 @@ test('watched videos are hidden only when enabled on the current page and select
         assert.equal(JSON.stringify(list.items), JSON.stringify(expected));
         assert.equal(list.items[list.selectedIndex]?.tileRenderer.contentId, 'B');
     }
+});
+
+test('Home grids and appended results hide watched videos without losing selection or the next page', () => {
+    const tile = (contentId, percentDurationWatched) => ({ tileRenderer: {
+        contentId, header: { tileHeaderRenderer: { thumbnailOverlays: [
+            { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched } }
+        ] } }
+    } });
+    const watched = tile('watched', 100);
+    const partial = tile('partial', 80);
+    const next = { continuationItemRenderer: { token: 'more' } };
+    const grid = { items: [watched, partial, next], selectedIndex: 1 };
+    const shelf = { shelfRenderer: { content: { gridRenderer: grid } } };
+    const append = { appendContinuationItemsAction: { continuationItems: [watched, shelf, next] } };
+    const location = { hash: '#/' };
+    const { parse } = startResponses({
+        enableShorts: true, enableHideWatchedVideos: true, hideWatchedVideosPages: ['home'], hideWatchedVideosThreshold: 80
+    }, { location });
+    const page = { contents: { gridRenderer: grid }, continuationContents: { gridContinuation: grid },
+        onResponseReceivedActions: [append] };
+    const response = parse(page);
+    const added = response.onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems;
+    assert.equal(added.length, 2);
+    assert.equal(added[1].continuationItemRenderer.token, 'more');
+    for (const list of [response.contents.gridRenderer, response.continuationContents.gridContinuation,
+        added[0].shelfRenderer.content.gridRenderer]) {
+        assert.equal(JSON.stringify(list.items), JSON.stringify([partial, next]));
+        assert.equal(list.items[list.selectedIndex].tileRenderer.contentId, 'partial');
+    }
+    location.hash = '#/browse?c=FEsubscriptions';
+    assert.equal(JSON.stringify(parse(page)), JSON.stringify(page));
 });
 
 test('browse rows preserve incomplete tiles and filter ads without removing normal videos', () => {

@@ -9,7 +9,7 @@ const PLAYER_RETRY_MS = 250;
 const NEXT_VIDEO_DELAY_MS = 500;
 
 export function startVideoQueue() {
-    window.queuedVideos = { videos: [], lastVideoId: null };
+    window.queuedVideos = { videos: [], index: -1, nextTimer: null };
     listenForPlayback();
 }
 
@@ -19,9 +19,16 @@ export function addToQueue(item) {
 }
 
 export function clearQueue() {
-    window.queuedVideos.videos = [];
-    window.queuedVideos.lastVideoId = null;
+    const queue = window.queuedVideos;
+    clearTimeout(queue.nextTimer);
+    queue.nextTimer = null;
+    queue.videos = [];
+    queue.index = -1;
     showToast(APP_NAME, t('toasts.videoQueueCleared'));
+}
+
+function queuedVideoId(item) {
+    return videoCommand(item)?.watchEndpoint?.videoId || videoCardId(item);
 }
 
 function listenForPlayback() {
@@ -35,28 +42,28 @@ function listenForPlayback() {
         const queue = window.queuedVideos;
         if (!queue.videos.length) return;
         const state = player.getPlayerStateObject();
+        if (!state.isPlaying && !state.isEnded) return;
         const currentId = player.getVideoData().video_id;
-        if (state.isEnded) {
-            playNext(queue, currentId);
-        } else if (state.isPlaying) {
-            restoreBrightness();
-            if (currentId && queue.videos.some(item => videoCardId(item) === currentId)) {
-                queue.lastVideoId = currentId;
-            }
+        // Keep the requested occurrence of a repeated video, even after an unrelated video.
+        if (currentId && queuedVideoId(queue.videos[queue.index]) !== currentId) {
+            const index = queue.videos.findIndex(item => queuedVideoId(item) === currentId);
+            if (index >= 0) queue.index = index;
         }
+        if (state.isEnded) playNext(queue);
+        else restoreBrightness();
     });
 }
 
-function playNext({ videos, lastVideoId }, currentId) {
-    let index = videos.findIndex(item => videoCardId(item) === currentId);
-    // A video outside the queue may finish before the next queued video.
-    if (index === -1 && lastVideoId) {
-        index = videos.findIndex(item => videoCardId(item) === lastVideoId);
-        if (index === -1) return sendCommand({ customAction: { action: 'CLEAR_QUEUE' } });
-    }
-
-    const next = videos[index + 1];
+function playNext(queue) {
+    if (queue.nextTimer !== null) return;
+    const index = queue.index + 1;
+    const next = queue.videos[index];
     if (!next) return sendCommand({ customAction: { action: 'CLEAR_QUEUE' } });
     const command = videoCommand(next);
-    if (command) setTimeout(() => sendCommand(command), NEXT_VIDEO_DELAY_MS);
+    if (!command) return;
+    queue.nextTimer = setTimeout(() => {
+        queue.nextTimer = null;
+        queue.index = index;
+        sendCommand(command);
+    }, NEXT_VIDEO_DELAY_MS);
 }

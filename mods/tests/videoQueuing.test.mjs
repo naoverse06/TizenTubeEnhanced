@@ -5,7 +5,7 @@ import test from 'node:test';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
 const play = videoId => ({ watchEndpoint: { videoId } });
-const tile = contentId => ({ tileRenderer: { contentId, onSelectCommand: play(contentId) } });
+const tile = (contentId, videoId = contentId) => ({ tileRenderer: { contentId, onSelectCommand: play(videoId) } });
 const lockup = contentId => ({ lockupViewModel: {
     contentId, rendererContext: { commandContext: { onTap: { innertubeCommand: play(contentId) } } }
 } });
@@ -26,8 +26,8 @@ function startQueue(t) {
         },
         getElementById: () => ({ style: { setProperty() {} } })
     };
-    const { tv, parse, startVideoQueue, installCommandHandler } = startResponses({}, {
-        _yttv: { player: { instance: client } }, document, setTimeout
+    const { parse, startVideoQueue, installCommandHandler } = startResponses({}, {
+        _yttv: { player: { instance: client } }, document, setTimeout, clearTimeout
     });
     installCommandHandler();
     startVideoQueue();
@@ -37,9 +37,9 @@ function startQueue(t) {
         player.getPlayerStateObject = () => ({ isPlaying, isEnded: !isPlaying });
         player.dispatchEvent(new Event('onStateChange'));
     }
-    function end(id) {
+    function end(id, elapsed = 500) {
         state(id, false);
-        t.mock.timers.tick(500);
+        t.mock.timers.tick(elapsed);
     }
     const add = parameters => client.resolveCommand({ customAction: { action: 'ADD_TO_QUEUE', parameters } });
     function row() {
@@ -48,7 +48,8 @@ function startQueue(t) {
         const sections = result.contents.singleColumnWatchNextResults.pivot.sectionListRenderer;
         return sections.contents[0]?.shelfRenderer.content.horizontalListRenderer;
     }
-    return { queue: tv.queuedVideos, add, row, played, end, playing: id => state(id, true) };
+    const clear = () => client.resolveCommand(row().items[0].tileRenderer.onSelectCommand);
+    return { add, clear, row, played, end, playing: id => state(id, true) };
 }
 
 test('a queue starts outside the list, plays both card formats and clears after the last video', t => {
@@ -62,8 +63,39 @@ test('a queue starts outside the list, plays both card formats and clears after 
     assert.equal(row(), undefined);
 });
 
+test('repeated videos advance in queue order and select the playing occurrence', t => {
+    const { add, playing, end, played, row } = startQueue(t);
+    const ids = ['A', 'A', 'B', 'A', 'C'];
+    add(tile('A'));
+    add(tile('A'));
+    add(lockup('B'));
+    add(tile('another-card', 'A'));
+    add(tile('C'));
+    end('outside');
+    for (const [index, id] of ids.entries()) {
+        playing(id);
+        assert.equal(row().selectedIndex, index + 1);
+        end(id);
+    }
+    assert.deepEqual(played, ids);
+    assert.equal(row(), undefined);
+});
+
+test('clearing during the delay cancels playback even if a new queue is added', t => {
+    const { add, clear, end, played } = startQueue(t);
+    add(tile('old'));
+    end('outside', 499);
+    clear();
+    add(tile('new'));
+    t.mock.timers.tick(1);
+    assert.deepEqual(played, []);
+    end('outside', 0);
+    end('outside');
+    assert.deepEqual(played, ['new']);
+});
+
 test('queue selection follows a playing tile or lockup and resumes after an unrelated video', t => {
-    const { queue, add, playing, end, played, row } = startQueue(t);
+    const { add, playing, end, played, row } = startQueue(t);
     add(tile('first'));
     add(lockup('second'));
     add(tile('third'));
@@ -76,8 +108,8 @@ test('queue selection follows a playing tile or lockup and resumes after an unre
     end('outside');
     assert.deepEqual(played, ['third']);
     end('third');
-    assert.equal(queue.lastVideoId, null);
     add(lockup('new'));
+    assert.equal(row().selectedIndex, 0);
     end('outside');
     assert.deepEqual(played, ['third', 'new']);
 });

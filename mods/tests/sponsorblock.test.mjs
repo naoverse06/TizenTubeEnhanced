@@ -6,7 +6,7 @@ import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
-async function startVideo(t, videoID, segments) {
+async function startVideo(t, videoID, segments, { direct = false } = {}) {
     t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
     t.mock.method(console, 'info', () => {});
     const video = Object.assign(new EventTarget(), { currentTime: 0, paused: false });
@@ -20,6 +20,7 @@ async function startVideo(t, videoID, segments) {
     });
     globalThis.document = { querySelector: selector => selector === 'video' ? video : null };
     globalThis.location = new URL('https://www.youtube.com/tv');
+    if (direct) location.hash = '#/watch?v=' + videoID;
     const request = t.mock.method(globalThis, 'fetch', async () => Response.json([{ videoID, segments }]));
     await import(`../features/sponsorblock.js?${videoID}`);
 
@@ -35,10 +36,22 @@ async function startVideo(t, videoID, segments) {
         return video.currentTime;
     }
 
-    await navigate(videoID);
+    if (direct) await setImmediate();
+    else await navigate(videoID);
     video.duration = 60;
     return { video, toasts, request, navigate, playAt };
 }
+
+test('opening a video directly loads segments once without waiting for navigation', async t => {
+    const id = 'directvideo';
+    const { request, video, playAt, navigate } = await startVideo(t, id, [
+        { UUID: 'ad', category: 'sponsor', segment: [5, 10] }
+    ], { direct: true });
+    assert.equal(playAt(5), 10);
+    await navigate(id);
+    assert.equal(request.mock.callCount(), 1);
+    assert.equal(getEventListeners(video, 'timeupdate').length, 1);
+});
 
 test('only enabled automatic categories seek, leaving the last second of a video playable', async t => {
     const { playAt, request } = await startVideo(t, 'aaaaaaaaaaa', [

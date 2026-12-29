@@ -2,6 +2,7 @@ import { t } from 'i18next';
 import { configRead } from '../config.js';
 import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
+import { isHome } from '../youtube/aiChannels.js';
 import { filterAppendedRows, filterItems } from '../youtube/videoRows.js';
 import { removeRowAds } from './adblock.js';
 import { updateBranding } from './deArrow.js';
@@ -19,7 +20,10 @@ export function updateVideoLists(response, showSignInReminder) {
   const moreVideos = continuationContents?.horizontalListContinuation;
   if (moreVideos?.items) updateRow(moreVideos, false);
   updateGrid(continuationContents?.gridContinuation);
-  if (!configRead('enableShorts')) filterAppendedRows(response.onResponseReceivedActions, item => !isShort(item));
+  if (response.onResponseReceivedActions) {
+    const keep = videoFilter();
+    if (keep) filterAppendedRows(response.onResponseReceivedActions, keep);
+  }
 
   const sections = contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
   if (sections) updateSubscriptionTabs(sections);
@@ -55,12 +59,12 @@ function updateRelatedVideos(related, showSignInReminder) {
   if (!showSignInReminder) related.contents = related.contents.filter(item => !item.alertWithActionsRenderer);
   processShelves(related, false);
 
-  const { videos, lastVideoId } = window.queuedVideos;
+  const { videos, index } = window.queuedVideos;
   if (!videos.length) return;
-  related.contents.unshift(queueShelf(videos, lastVideoId));
+  related.contents.unshift(queueShelf(videos, index));
 }
 
-function queueShelf(videos, lastVideoId) {
+function queueShelf(videos, index = -1) {
   const clearQueue = {
     tileRenderer: {
       contentType: 'TILE_CONTENT_TYPE_VIDEO',
@@ -71,7 +75,7 @@ function queueShelf(videos, lastVideoId) {
   };
   const items = [clearQueue, ...videos];
   // Clear Queue occupies index zero, including when there is no current video.
-  const selectedIndex = lastVideoId ? videos.findIndex(item => videoCardId(item) === lastVideoId) + 1 : 0;
+  const selectedIndex = index + 1;
   return {
     shelfRenderer: {
       shelfHeaderRenderer: { title: { simpleText: t('player.queue.title') } },
@@ -85,7 +89,7 @@ function queueShelf(videos, lastVideoId) {
 
 function processShelves(sections, showPreviews = true) {
   if (!Array.isArray(sections?.contents)) return;
-  filterShorts(sections, 'contents');
+  if (!configRead('enableShorts')) filterItems(sections, 'contents', item => !isShort(item));
   for (const entry of sections.contents) {
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
@@ -109,8 +113,21 @@ function isShort(item) {
     item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT';
 }
 
-function filterShorts(list, key = 'items') {
-  if (!configRead('enableShorts')) filterItems(list, key, item => !isShort(item));
+function videoFilter() {
+  const hideShorts = !configRead('enableShorts');
+  const hideWatched = configRead('enableHideWatchedVideos') &&
+    configRead('hideWatchedVideosPages').includes(currentPage());
+  if (!hideShorts && !hideWatched) return;
+  return item => {
+    if (hideShorts && isShort(item)) return false;
+    if (hideWatched && isWatched(item)) return false;
+    return true;
+  };
+}
+
+function filterVideos(list) {
+  const keep = videoFilter();
+  if (keep) filterItems(list, 'items', keep);
 }
 
 function applyDeArrow(items) {
@@ -130,19 +147,18 @@ function applyDeArrow(items) {
 
 function updateGrid(grid) {
   if (!Array.isArray(grid?.items)) return;
-  filterShorts(grid);
+  filterVideos(grid);
   addVideoMenu(grid.items);
   applyDeArrow(grid.items);
 }
 
 function updateRow(row, showPreviews) {
-  filterShorts(row);
+  filterVideos(row);
   // Row-level ad removal also runs when player ad blocking is disabled.
   removeRowAds(row);
   useHighQualityThumbnails(row.items);
   addVideoMenu(row.items);
   if (showPreviews) addPreviews(row.items);
-  filterWatchedVideos(row);
   applyDeArrow(row.items);
 }
 
@@ -192,26 +208,18 @@ function useHighQualityThumbnails(items) {
   }
 }
 
-function filterWatchedVideos(row) {
-  if (!configRead('enableHideWatchedVideos')) return;
-  filterItems(row, 'items', item => {
-    if (!item?.tileRenderer) return true;
-    const overlays = item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays;
-    const progressBar = overlays?.find(overlay =>
-      overlay.thumbnailOverlayResumePlaybackRenderer
-    )?.thumbnailOverlayResumePlaybackRenderer;
-    if (!progressBar) return true;
-
-    const pages = configRead('hideWatchedVideosPages');
-    if (!pages.length || !pages.includes(currentPage())) return true;
-    const percentWatched = progressBar.percentDurationWatched || progressBar.startPercent || 0;
-    return percentWatched <= configRead('hideWatchedVideosThreshold');
-  });
+function isWatched(item) {
+  const overlays = item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays;
+  if (!Array.isArray(overlays)) return false;
+  const progress = overlays.find(overlay => overlay?.thumbnailOverlayResumePlaybackRenderer)
+    ?.thumbnailOverlayResumePlaybackRenderer;
+  if (!progress) return false;
+  return (progress.percentDurationWatched || progress.startPercent || 0) > configRead('hideWatchedVideosThreshold');
 }
 
 function currentPage() {
+  if (isHome(location.hash)) return 'home';
   const hash = location.hash.substring(1);
-  if (hash === '/') return 'home';
   if (hash.startsWith('/search')) return 'search';
   return hash.split('?')[1]?.split('&')[0]?.split('=')[1]?.replace('FE', '')?.replace('topics_', '') ?? '';
 }

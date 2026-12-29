@@ -164,7 +164,7 @@ class SponsorBlockHandler {
 // hashchange events could initialize the same video twice with a local variable.
 window.sponsorblock = null;
 
-window.addEventListener('hashchange', () => {
+function updateSponsorBlock() {
   const videoID = location.hash.match(/[?&]v=([\w-]{11})(?:&|$)/)?.[1];
   if (window.sponsorblock?.videoID === videoID) return;
 
@@ -181,4 +181,7 @@ window.addEventListener('hashchange', () => {
   if (!videoID || !configRead('enableSponsorBlock')) return;
   window.sponsorblock = new SponsorBlockHandler(videoID);
   window.sponsorblock.init();
-});
+}
+
+window.addEventListener('hashchange', updateSponsorBlock);
+updateSponsorBlock();
