@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import assert from 'node:assert/strict';
+import { getEventListeners } from 'node:events';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 
@@ -22,7 +23,7 @@ async function startVideo(t, videoID, segments) {
     await import(`../features/sponsorblock.js?${videoID}`);
 
     async function navigate(id) {
-        location.hash = '#/watch?v=' + id;
+        location.hash = id ? '#/watch?v=' + id : '#/';
         window.dispatchEvent(new Event('hashchange'));
         await setImmediate();
     }
@@ -69,6 +70,61 @@ test('a scheduled skip runs at the segment start without another time update', a
     assert.equal(video.currentTime, 36);
 });
 
+test('a late time update crossing a segment start still skips it once', async t => {
+    const { playAt, toasts } = await startVideo(t, 'fffffffffff', [
+        { UUID: 'automatic', category: 'sponsor', segment: [21, 36] }
+    ]);
+
+    // On a busy TV the next time update can run before the pending timer.
+    assert.equal(playAt(18.502), 18.502);
+    assert.equal(playAt(21.883), 36);
+    t.mock.timers.tick(3000);
+    assert.equal(toasts.length, 1);
+});
+
+test('manual and disabled segments do not mask an automatic skip in the same update', async t => {
+    const { playAt, toasts } = await startVideo(t, 'iiiiiiiiiii', [
+        { UUID: 'manual', category: 'intro', segment: [19, 27] },
+        { UUID: 'disabled', category: 'filler', segment: [20, 24] },
+        { UUID: 'automatic', category: 'sponsor', segment: [21, 36] }
+    ]);
+    playAt(18);
+    assert.equal(playAt(22), 36);
+    assert.equal(toasts.length, 1);
+});
+
+test('a seek into a segment cancels the old timer without skipping the rest', async t => {
+    const { video, playAt, toasts } = await startVideo(t, 'ggggggggggg', [
+        { UUID: 'automatic', category: 'sponsor', segment: [21, 36] }
+    ]);
+    playAt(18);
+    video.seeking = true;
+    video.currentTime = 25;
+    video.dispatchEvent(new Event('seeking'));
+    t.mock.timers.tick(3000);
+    assert.equal(video.currentTime, 25);
+
+    video.seeking = false;
+    video.dispatchEvent(new Event('seeked'));
+    assert.equal(playAt(25.5), 25.5);
+    assert.equal(toasts.length, 0);
+});
+
+test('late skips never rewind past an expired segment or into the final second', async t => {
+    const { video, playAt, toasts } = await startVideo(t, 'hhhhhhhhhhh', [
+        { UUID: 'expired', category: 'sponsor', segment: [21, 36] },
+        { UUID: 'outro', category: 'outro', segment: [55, 60] }
+    ]);
+    playAt(20);
+    video.currentTime = 37;
+    t.mock.timers.tick(1000);
+    assert.equal(video.currentTime, 37);
+
+    playAt(54);
+    assert.equal(playAt(59.5), 59.5);
+    assert.equal(toasts.length, 0);
+});
+
 test('repeat protection applies per segment, with one warning during the first second', async t => {
     const { playAt, toasts } = await startVideo(t, 'bbbbbbbbbbb', [
         { UUID: 'second', category: 'sponsor', segment: [20, 25] },
@@ -82,6 +138,24 @@ test('repeat protection applies per segment, with one warning during the first s
     assert.equal(playAt(20), 25);
     t.mock.timers.tick(1000);
     assert.equal(playAt(10), 15);
+});
+
+test('an ignored seek waits for a new playback event before retrying', async t => {
+    const { video, toasts } = await startVideo(t, 'wwwwwwwwwww', [
+        { UUID: 'automatic', category: 'sponsor', segment: [21, 36] }
+    ]);
+    let attempts = 0;
+    Object.defineProperty(video, 'currentTime', {
+        get: () => 21,
+        set: () => { attempts++; }
+    });
+
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(toasts.length, 1);
+    t.mock.timers.tick(1000);
+    assert.equal(attempts, 1);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(attempts, 2);
 });
 
 test('pausing or moving to a video without segments cancels a pending skip', async t => {
@@ -99,4 +173,79 @@ test('pausing or moving to a video without segments cancels a pending skip', asy
     await navigate('ddddddddddd');
     t.mock.timers.tick(1000);
     assert.equal(video.currentTime, 9);
+});
+
+test('a failed request leaves playback alone and the next video fetches its own segments', async t => {
+    const { request, navigate, playAt, toasts } = await startVideo(t, 'jjjjjjjjjjj', [
+        { UUID: 'old', category: 'sponsor', segment: [10, 15] }
+    ]);
+    playAt(9);
+    request.mock.mockImplementationOnce(async () => { throw new TypeError('offline'); });
+    await navigate('kkkkkkkkkkk');
+    assert.equal(playAt(10), 10);
+    assert.equal(toasts.length, 0);
+
+    request.mock.mockImplementationOnce(async () => Response.json([{
+        videoID: 'lllllllllll', segments: [{ UUID: 'new', category: 'sponsor', segment: [10, 20] }]
+    }]));
+    await navigate('lllllllllll');
+    assert.equal(playAt(10), 20);
+});
+
+test('a failed request retries only after leaving and reopening the video', async t => {
+    const { request, navigate, playAt } = await startVideo(t, 'rrrrrrrrrrr', []);
+    const id = 'sssssssssss';
+    request.mock.mockImplementationOnce(async () => new Response('', { status: 503 }));
+    await navigate(id);
+    await navigate(id);
+    assert.equal(request.mock.callCount(), 2);
+
+    await navigate(null);
+    request.mock.mockImplementationOnce(async () => Response.json([{
+        videoID: id, segments: [{ UUID: 'retried', category: 'sponsor', segment: [5, 10] }]
+    }]));
+    await navigate(id);
+    assert.equal(playAt(5), 10);
+});
+
+test('a late response cannot attach to the player after a video change', async t => {
+    const { request, navigate, video } = await startVideo(t, 'ttttttttttt', []);
+    const pending = Promise.withResolvers();
+    request.mock.mockImplementationOnce(() => pending.promise);
+    await navigate('uuuuuuuuuuu');
+    await navigate('vvvvvvvvvvv');
+
+    pending.resolve(Response.json([{
+        videoID: 'uuuuuuuuuuu', segments: [{ UUID: 'stale', category: 'sponsor', segment: [1, 5] }]
+    }]));
+    await setImmediate();
+    assert.equal(getEventListeners(video, 'timeupdate').length, 0);
+});
+
+test('HTTP errors and unreadable responses cannot supply skip targets', async t => {
+    const { request, navigate, playAt } = await startVideo(t, 'mmmmmmmmmmm', []);
+    const failedVideo = {
+        videoID: 'nnnnnnnnnnn',
+        segments: [{ UUID: 'invalid', category: 'sponsor', segment: [5, 10] }]
+    };
+    const failures = [
+        [failedVideo.videoID, Response.json([failedVideo], { status: 503 })],
+        ['ooooooooooo', new Response('not JSON')],
+        ['ppppppppppp', Response.json({ error: 'unavailable' })]
+    ];
+    for (const [videoID, response] of failures) {
+        request.mock.mockImplementationOnce(async () => response);
+        await navigate(videoID);
+        assert.equal(playAt(5), 5);
+    }
+});
+
+test('a malformed segment cannot break playback or hide valid segments', async t => {
+    const { playAt } = await startVideo(t, 'qqqqqqqqqqq', [
+        null,
+        { category: 'sponsor', segment: [1, '15'] },
+        { UUID: 'valid', category: 'sponsor', segment: [5, 10] }
+    ]);
+    assert.equal(playAt(1), 1);
+    assert.equal(playAt(5), 10);
 });
