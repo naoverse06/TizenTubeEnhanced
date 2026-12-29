@@ -285,3 +285,26 @@ test('the subtitle menu and nested TV commands reach the intended client once', 
     assert.equal(second.resolveCommand(ordinary, context), 'second');
     assert.equal(original.mock.callCount(), 2);
 });
+
+test('a batch saves each TCE setting once and leaves native TV settings to YouTube', t => {
+    const document = {};
+    const tv = startTV(t, { sponsorBlockManualSkips: [] }, document);
+    const command = (...settingDatas) => tv.window._yttv.test.instance.resolveCommand({
+        setClientSettingEndpoint: { settingDatas }
+    });
+    const setting = (item, value) => ({ clientSettingEnum: { item }, ...value });
+    command(
+        setting('sponsorBlockManualSkips', { arrayValue: 'intro' }),
+        setting('seekInterval', { intValue: '15' }),
+        setting('NATIVE_TV_PREFERENCE', { boolValue: true })
+    );
+    const saved = tv.saved();
+    assert.deepEqual(saved.sponsorBlockManualSkips, ['intro']);
+    assert.equal(saved.seekInterval, 15);
+    assert.equal('NATIVE_TV_PREFERENCE' in saved, false);
+
+    command(setting('I18N_LANGUAGE', { stringValue: 'ja' }));
+    assert.match(document.cookie, /^PREF=hl=ja; expires=/);
+    assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
+    assert.equal('I18N_LANGUAGE' in tv.saved(), false);
+});

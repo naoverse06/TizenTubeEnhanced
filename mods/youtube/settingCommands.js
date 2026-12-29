@@ -10,22 +10,21 @@ export function settingCommand(item, value) {
 
 export function applySettings(settings) {
     for (const setting of settings) {
-        const key = setting.clientSettingEnum.item;
-        if (!key.includes('_')) {
-            for (const entry of settings) saveSetting(entry);
-        } else if (key === 'I18N_LANGUAGE') {
+        const key = setting.clientSettingEnum?.item;
+        if (key === 'I18N_LANGUAGE') {
             const expiry = new Date();
             expiry.setFullYear(expiry.getFullYear() + 10);
             document.cookie = `PREF=hl=${setting.stringValue}; expires=${expiry.toUTCString()};`;
             sendCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
             return true;
         }
+        // TCE uses camelCase keys. Leave YouTube's underscore-separated keys to its own handler.
+        if (key && !key.includes('_')) saveSetting(key, setting);
     }
     return false;
 }
 
-function saveSetting(setting) {
-    const key = setting.clientSettingEnum.item;
+function saveSetting(key, setting) {
     const field = Object.keys(setting).find(name => name.includes('Value'));
     const value = field === 'intValue' ? Number(setting[field]) : setting[field];
 
