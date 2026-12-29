@@ -171,6 +171,7 @@ function useHighQualityThumbnails(items) {
 }
 
 function filterWatchedVideos(row) {
+  if (!configRead('enableHideWatchedVideos')) return;
   filterItems(row, 'items', item => {
     if (!item.tileRenderer) return true;
     const overlays = item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays;

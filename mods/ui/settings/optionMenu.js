@@ -60,7 +60,8 @@ function optionButton(option, menu, index) {
     const setting = { clientSettingEnum: { item } };
     let secondaryIcon;
     if (hasKey && option.offValue === undefined) {
-        secondaryIcon = checked ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
+        const selected = checked || (current === null && option.defaultWhenUnset);
+        secondaryIcon = selected ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
         setting.stringValue = option.value;
     } else {
         secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';

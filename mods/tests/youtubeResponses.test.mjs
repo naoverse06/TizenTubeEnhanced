@@ -277,19 +277,26 @@ test('hiding Shorts keeps the same video selected in rows, grids and appended sh
     assert.equal(empty.contents.gridRenderer.selectedIndex, 0);
 });
 
-test('ad and watched filters preserve the selection when they also remove cards before it', () => {
+test('watched videos are hidden only when enabled on the current page and selection is preserved', () => {
     const ad = { adSlotRenderer: {} };
     const short = { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_SHORTS' } };
     const watched = { tileRenderer: { header: { tileHeaderRenderer: { thumbnailOverlays: [
         { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: 100 } }
     ] } } } };
     const [a, b, c] = ['A', 'B', 'C'].map(contentId => ({ tileRenderer: { contentId } }));
-    for (const enableAdBlock of [false, true]) {
-        const { parse } = startTV({ enableAdBlock, enableShorts: false, hideWatchedVideosPages: ['home'] },
-            { location: { hash: '#/' } });
+    for (const [settings, hash, expected] of [
+        [{}, '#/', [watched, a, b, c]],
+        [{ enableHideWatchedVideos: false }, '#/', [watched, a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/', [a, b, c]],
+        [{ enableHideWatchedVideos: true, enableAdBlock: false }, '#/', [a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/search', [watched, a, b, c]]
+    ]) {
+        const { parse } = startTV({ enableShorts: false, hideWatchedVideosPages: ['home'], ...settings },
+            { location: { hash } });
         const row = { items: [ad, short, watched, a, b, c], selectedIndex: 4 };
         const result = parse({ continuationContents: { horizontalListContinuation: row } });
         const list = result.continuationContents.horizontalListContinuation;
+        assert.equal(JSON.stringify(list.items), JSON.stringify(expected));
         assert.equal(list.items[list.selectedIndex]?.tileRenderer.contentId, 'B');
     }
 });

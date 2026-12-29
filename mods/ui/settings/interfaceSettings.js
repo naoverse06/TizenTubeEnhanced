@@ -209,6 +209,8 @@ function startupPageSettings() {
             name: t(`settings.options.uiSettings.options.categories.${name}`),
             icon,
             key: 'launchToOnStartup',
+            // An unset page reloads Home without sending an explicit browse command.
+            defaultWhenUnset: name === 'home',
             value: JSON.stringify(browseId ? { browseEndpoint: { browseId } } : { searchEndpoint: { query: '' } })
         }))
     };

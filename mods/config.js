@@ -68,7 +68,7 @@ const defaultConfig = {
   enablePaidPromotionOverlay: true,
   speedSettingsIncrement: 0.25,
   seekInterval: 10,
-  videoPreferredCodec: 'any',
+  preferredVideoCodec: 'any',
   launchToOnStartup: null,
   reloadHomeOnStartup: true,
   disabledSidebarContents: [],

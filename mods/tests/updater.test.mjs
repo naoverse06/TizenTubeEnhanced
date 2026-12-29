@@ -436,6 +436,34 @@ test('manual SponsorBlock categories retain multiple selections and focus after 
     assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro', 'sponsor']);
 });
 
+for (const [section, menu, initial, alternative] of [
+    ['uiSettings', 'launchToOnStartup', 'Home', 'Subscriptions'],
+    ['videoPlayer', 'preferredVideoCodec', 'Any', 'VP9']
+]) {
+    test(`${menu} shows its default and keeps only the chosen option checked`, t => {
+        const tv = startTV(t);
+        const labels = en.settings.options[section];
+        const press = title => tv.press(tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title));
+        const selected = () => Array.from(tv.buttons(), button => button.compactLinkRenderer)
+            .filter(item => item.secondaryIcon.iconType === 'RADIO_BUTTON_CHECKED')
+            .map(item => item.title.simpleText);
+        const open = () => {
+            tv.run('TT_SETTINGS_SHOW');
+            press(labels.label);
+            press(labels.options[menu].title);
+        };
+
+        open();
+        assert.deepEqual(selected(), [initial]);
+        press(alternative);
+        assert.deepEqual(selected(), [alternative]);
+        open();
+        assert.deepEqual(selected(), [alternative]);
+        press(initial);
+        assert.deepEqual(selected(), [initial]);
+    });
+}
+
 test('nested TV settings retain radio choices alongside the update switches', t => {
     const tv = startTV(t, { preferredVideoQuality: 'auto' });
     const options = [
