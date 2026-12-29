@@ -33,7 +33,7 @@ const defaultConfig = {
   enableFixedUI: (window.h5vcc) ? false : true,
   enableHqThumbnails: false,
   enableChapters: true,
-  enableLongPress: true,
+  enableLongPress: false,
   enableShorts: true,
   dontCheckUpdateUntil: 0,
   enableWhoIsWatchingMenu: false,

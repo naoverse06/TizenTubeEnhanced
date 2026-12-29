@@ -397,8 +397,7 @@ test('additional rows keep the original menus and add queue actions to both vide
     }
 });
 
-test('long presses on both video formats expose both feedback actions to the TV menu', () => {
-    const { parse } = startTV();
+test('long presses keep YouTube panels by default and expose both feedback actions when enabled', () => {
     const panel = params => ({ showEngagementPanelEndpoint: {
         identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params }
     } });
@@ -424,14 +423,20 @@ test('long presses on both video formats expose both feedback actions to the TV 
             } }
         } }
     ];
-    const data = parse({ contents: { sectionListRenderer: { contents: [
-        { shelfRenderer: { content: { horizontalListRenderer: { items } } } }
-    ] } } });
-    const [tile, lockup] = data.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items;
-    for (const [command, params] of [
-        [tile.tileRenderer.onLongPressCommand, 'tile-params'],
-        [lockup.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand, 'lockup-params']
-    ]) {
+    function menus(settings) {
+        const data = startTV(settings).parse({ contents: { sectionListRenderer: { contents: [
+            { shelfRenderer: { content: { horizontalListRenderer: { items } } } }
+        ] } } });
+        const [tile, lockup] = data.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items;
+        return [
+            [tile.tileRenderer.onLongPressCommand, 'tile-params'],
+            [lockup.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand, 'lockup-params']
+        ];
+    }
+    for (const [command, params] of menus()) {
+        assert.deepEqual(structuredClone(command), panel(params));
+    }
+    for (const [command, params] of menus({ enableLongPress: true })) {
         // Android TV skips service items with only a top-level customAction.
         const actions = Array.from(command.showMenuCommand.menu.menuRenderer.items, item => {
             const service = item.menuServiceItemRenderer;
