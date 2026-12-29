@@ -1,5 +1,5 @@
 import { configChangeEmitter, configRead } from '../config.js';
-import { refreshComponents } from './ytUI.js';
+import { refreshComponents } from './refreshComponents.js';
 
 // A Short can stay open behind Settings. Keep its unfiltered actions until YouTube releases it.
 const originalButtons = new WeakMap();

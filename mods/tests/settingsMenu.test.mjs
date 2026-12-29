@@ -1,0 +1,287 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
+import { en, startTV } from './helpers/tvCommands.mjs';
+import { startResponses } from './helpers/youtubeResponses.mjs';
+
+test('the settings menu starts with the saved ad switch and ends with updates and restart', t => {
+    const tv = startTV(t, { enableAdBlock: false, apkUpdateChannel: 'dev' });
+    tv.openSettings();
+    const header = tv.panel().header.overlayPanelHeaderRenderer;
+    assert.equal(header.title.simpleText, 'TizenTube Cobalt Enhanced');
+    assert.equal(header.subtitle, undefined);
+
+    const options = en.settings.options;
+    assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
+        options.adBlock, options.sponsorblock.label, options.dearrow.label, options.ryd.label,
+        options.aiChannelFilter.label, options.misc.label,
+        options.subtitles.label, options.videoPlayer.label, options.uiSettings.label, options.updater.label,
+        options.restart.title
+    ]);
+    const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(adSwitch(), 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(tv.buttons()[0]);
+    assert.equal(tv.saved().enableAdBlock, true);
+    assert.equal(tv.saved().apkUpdateChannel, 'dev');
+    assert.equal(adSwitch(), 'CHECK_BOX');
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 0);
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-settings');
+});
+
+test('each section repeats its menu label as its only heading', t => {
+    const tv = startTV(t);
+    tv.openSettings();
+    const menu = tv.buttons();
+    const { sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
+    const sections = [sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater];
+    for (const [index, section] of sections.entries()) {
+        tv.press(menu[index + 1]);
+        const header = tv.panel().header.overlayPanelHeaderRenderer;
+        assert.equal(header.title.simpleText, section.label);
+        assert.equal(header.subtitle, undefined, section.label);
+    }
+});
+
+test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
+    const tv = startTV(t);
+    const player = en.settings.options.videoPlayer;
+    const open = () => tv.openSettings(player.label, player.options.patching.title);
+    open();
+    const thanks = 'Hide Super Thanks Button';
+    const ask = 'Hide Ask Button';
+    const icon = title => tv.expectButton(title).compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(thanks);
+    assert.equal(tv.saved().hideSuperThanksButton, true);
+    assert.equal(tv.saved().hideAIAskButton, false);
+    assert.equal(icon(thanks), 'CHECK_BOX');
+    tv.press(ask);
+    assert.equal(tv.saved().hideAIAskButton, true);
+    tv.press(thanks);
+    open();
+    assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(ask), 'CHECK_BOX');
+});
+
+test('Return YouTube Dislike has two opt-in display settings and remembers the selection', t => {
+    const tv = startTV(t);
+    tv.openSettings('Return YouTube Dislike');
+    const icons = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.secondaryIcon.iconType);
+    assert.deepEqual(icons(), ['CHECK_BOX_OUTLINE_BLANK', 'CHECK_BOX_OUTLINE_BLANK']);
+    assert.match(tv.buttons()[0].compactLinkRenderer.subtitle.simpleText, /video ID/);
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.saved().fullDislikeCount, true);
+    assert.equal(tv.saved().enableReturnYouTubeDislike, false);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+    tv.press(tv.buttons()[0]);
+    assert.equal(tv.saved().enableReturnYouTubeDislike, true);
+    tv.openSettings('Return YouTube Dislike');
+    assert.deepEqual(icons(), ['CHECK_BOX', 'CHECK_BOX']);
+});
+
+test('AiSList starts off and lets viewers choose scope, refresh lists and remove an exception', async t => {
+    const tv = startTV(t, { aiAllowedUploaders: [{ key: '@example', label: 'Example' }] });
+    tv.request.mock.mockImplementation(async url =>
+        new Response(url.includes('channelids') ? 'UC' + 'a'.repeat(22) : '@example'));
+    tv.openSettings('AiSList');
+    const labels = en.settings.options.aiChannelFilter;
+    assert.equal(tv.expectButton(labels.enable).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(labels.warnlist);
+    tv.press(labels.home);
+    tv.press(labels.locations);
+    tv.press(labels.search);
+    assert.equal(tv.saved().aiChannelWarnSearch, false);
+    assert.equal(tv.saved().aiChannelHome, false);
+    assert.equal(tv.request.mock.callCount(), 0);
+    tv.openSettings('AiSList');
+    tv.press(labels.enable);
+    await setImmediate();
+    assert.equal(tv.request.mock.callCount(), 4);
+    assert.equal(tv.saved().enableAiChannelFilter, true);
+    tv.press(labels.lists);
+    tv.expectButton(labels.ready);
+    tv.press(labels.refresh);
+    await setImmediate();
+    assert.equal(tv.request.mock.callCount(), 8);
+    tv.expectButton(labels.ready);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+    tv.openSettings('AiSList', labels.exceptions);
+    tv.press(tv.buttons()[0]);
+    assert.deepEqual(tv.saved().aiAllowedUploaders, []);
+    tv.expectButton(labels.empty);
+});
+
+test('restart defaults to Back and only reloads the app after confirmation, keeping saved settings', t => {
+    const tv = startTV(t, { enableLongPress: false });
+    const saved = tv.saved();
+    tv.openSettings();
+    const restart = tv.buttons().at(-1);
+    assert.equal(restart.compactLinkRenderer.title.simpleText, 'Restart');
+    tv.press(restart);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 0);
+    const [back, confirm] = tv.buttons();
+    assert.equal(back.compactLinkRenderer.title.simpleText, en.common.back);
+    assert.equal(confirm.compactLinkRenderer.title.simpleText, 'Restart');
+    tv.press(back);
+    assert.deepEqual(tv.signals, ['POPUP_BACK']);
+    tv.press(restart);
+    tv.press(tv.buttons()[1]);
+    assert.deepEqual(tv.signals, ['POPUP_BACK', 'RELOAD_PAGE']);
+    assert.deepEqual(tv.saved(), saved);
+});
+
+test('playback controls open the TCE speed menu and insert picture-in-picture only when supported', t => {
+    const tv = startTV(t);
+    const openMenu = () => {
+        tv.openSettings();
+        const popup = tv.popups.at(-1);
+        popup.uniqueId = 'playback-settings';
+        tv.buttons()[0].compactLinkRenderer.icon.iconType = 'SPEEDOMETER';
+        tv.window._yttv.test.instance.resolveCommand({ openPopupAction: popup });
+        const first = tv.buttons()[0].compactLinkRenderer;
+        assert.equal(first.serviceEndpoint.signalAction.customAction.action, 'TT_SPEED_SETTINGS_SHOW');
+        return Array.from(tv.buttons().slice(2, 6), button =>
+            button.compactLinkRenderer.serviceEndpoint.commandExecutorCommand.commands[0].customAction?.action);
+    };
+
+    assert.deepEqual(openMenu().slice(0, 3), ['ENTER_MP', 'SCREEN_OFF', 'SHARE']);
+    tv.window.h5vcc.tizentube.HasSystemFeature = () => true;
+    assert.deepEqual(openMenu(), ['ENTER_MP', 'ENTER_PIP', 'SCREEN_OFF', 'SHARE']);
+});
+
+test('manual SponsorBlock categories keep focus on toggle and retain selections after reopening', t => {
+    const tv = startTV(t, { sponsorBlockManualSkips: ['intro', 'outro'] });
+    function openManualSkips() {
+        const sponsorBlock = en.settings.options.sponsorblock;
+        tv.openSettings(sponsorBlock.label, sponsorBlock.options.manualSkip);
+        assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-manual-segment-skip');
+    }
+
+    openManualSkips();
+    tv.press(tv.buttons()[1]);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro']);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+
+    tv.press(tv.buttons()[0]);
+    openManualSkips();
+    const icons = Array.from(tv.buttons(), button => button.compactLinkRenderer.secondaryIcon.iconType);
+    assert.deepEqual(icons.slice(0, 3), ['CHECK_BOX', 'CHECK_BOX_OUTLINE_BLANK', 'CHECK_BOX']);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro', 'sponsor']);
+});
+
+function checkedRadioLabels(tv) {
+    return Array.from(tv.buttons(), button => button.compactLinkRenderer)
+        .filter(item => item.secondaryIcon.iconType === 'RADIO_BUTTON_CHECKED')
+        .map(item => item.title.simpleText);
+}
+
+test('the seek menu saves seconds as numbers and keeps the check mark when reopened', t => {
+    const tv = startTV(t);
+    const player = en.settings.options.videoPlayer;
+    const open = () => tv.openSettings(player.label, player.options.seekInterval.title);
+    const focus = () => tv.panel().content.overlayPanelItemListRenderer.selectedIndex;
+
+    open();
+    assert.deepEqual(checkedRadioLabels(tv), ['10 seconds']);
+    for (const [seconds, index] of [[5, 0], [15, 2]]) {
+        const label = `${seconds} seconds`;
+        tv.press(label);
+        assert.equal(tv.saved().seekInterval, seconds);
+        assert.equal(focus(), index);
+        assert.deepEqual(checkedRadioLabels(tv), [label]);
+        open();
+        assert.equal(focus(), 0);
+        assert.deepEqual(checkedRadioLabels(tv), [label]);
+    }
+});
+
+for (const [section, menu, initial, alternative] of [
+    ['uiSettings', 'launchToOnStartup', 'Home', 'Subscriptions'],
+    ['videoPlayer', 'preferredVideoCodec', 'Any', 'VP9']
+]) {
+    test(`${menu} shows its default and keeps only the chosen option checked`, t => {
+        const tv = startTV(t);
+        const labels = en.settings.options[section];
+        const open = () => tv.openSettings(labels.label, labels.options[menu].title);
+
+        open();
+        assert.deepEqual(checkedRadioLabels(tv), [initial]);
+        assert.equal(tv.saved()[menu], undefined);
+        tv.press(alternative);
+        assert.deepEqual(checkedRadioLabels(tv), [alternative]);
+        open();
+        assert.deepEqual(checkedRadioLabels(tv), [alternative]);
+        tv.press(initial);
+        assert.deepEqual(checkedRadioLabels(tv), [initial]);
+    });
+}
+
+test('nested TV settings retain radio choices alongside the update switches', t => {
+    const tv = startTV(t, { preferredVideoQuality: 'auto' });
+    const options = [
+        { key: 'preferredVideoQuality', name: 'Auto', value: 'auto' },
+        { key: 'preferredVideoQuality', name: 'HD', value: 'hd' }
+    ];
+    tv.run('OPTIONS_SHOW', { options: [{ name: 'Video', value: null, options }] });
+    const icon = index => tv.buttons()[index].compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(icon(0), 'CHEVRON_RIGHT');
+    tv.press(tv.buttons()[0]);
+    assert.equal(icon(0), 'RADIO_BUTTON_CHECKED');
+    assert.equal(icon(1), 'RADIO_BUTTON_UNCHECKED');
+    tv.press(tv.buttons()[1]);
+    assert.equal(tv.saved().preferredVideoQuality, 'hd');
+    assert.equal(icon(0), 'RADIO_BUTTON_UNCHECKED');
+    assert.equal(icon(1), 'RADIO_BUTTON_CHECKED');
+});
+
+test('saved empty manual skips stay empty and disabling a category keeps its manual choice', t => {
+    const tv = startTV(t, { sponsorBlockManualSkips: [], enableSponsorBlockIntro: false });
+    const sb = en.settings.options.sponsorblock;
+    tv.openSettings(sb.label, sb.options.manualSkip);
+    assert.ok(tv.buttons().every(button => button.compactLinkRenderer.secondaryIcon.iconType === 'CHECK_BOX_OUTLINE_BLANK'));
+    tv.press(sb.options.categories.intro);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['intro']);
+    assert.equal(tv.saved().enableSponsorBlockIntro, false);
+    tv.openSettings(sb.label, sb.options.segments);
+    tv.press(sb.options.categories.intro);
+    assert.equal(tv.saved().enableSponsorBlockIntro, true);
+    assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['intro']);
+});
+
+test('the subtitle menu and nested TV commands reach the intended client once', async t => {
+    const first = { resolveCommand: t.mock.fn(() => 'first') };
+    const second = { resolveCommand: t.mock.fn(() => 'second') };
+    const { tv, installCommandHandler } = startResponses({
+        enableShowUserLanguage: false, enableShowOtherLanguages: true
+    }, { _yttv: { first: { instance: first }, second: { instance: second } } });
+    const original = first.resolveCommand;
+    installCommandHandler();
+
+    // The unmodified subtitle module wraps the active client after the player appears.
+    t.mock.timers.enable({ apis: ['setInterval'] });
+    globalThis.window = tv;
+    globalThis.document = { querySelector: () => ({}) };
+    t.after(() => { delete globalThis.window; delete globalThis.document; });
+    await import('../features/moreSubtitles.js');
+    t.mock.timers.tick(1000);
+
+    const items = [];
+    const overlayPanelRenderer = { content: { overlayPanelItemListRenderer: { items } } };
+    const subtitle = { openPopupAction: {
+        uniqueId: 'CLIENT_OVERLAY_TYPE_CAPTIONS_AUTO_TRANSLATE',
+        popup: { overlaySectionRenderer: { overlay: {
+            overlayTwoPanelRenderer: { actionPanel: { overlayPanelRenderer } }
+        } } }
+    } };
+    const context = {};
+    const ordinary = { signalAction: { signal: 'POPUP_BACK' } };
+    assert.equal(first.resolveCommand({ commandExecutorCommand: { commands: [subtitle, ordinary] } }, context), true);
+    assert.equal(items.filter(item => item.overlayMessageRenderer).length, 1);
+    assert.deepEqual(original.mock.calls.map(call => call.arguments), [[subtitle, context], [ordinary, context]]);
+    assert.equal(second.resolveCommand(ordinary, context), 'second');
+    assert.equal(original.mock.callCount(), 2);
+});

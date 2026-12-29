@@ -1,12 +1,17 @@
+import { settingCommand } from '../../youtube/settingCommands.js';
 import { t } from 'i18next';
 import { configRead } from '../../config.js';
 import { installedApp } from '../../features/updater.js';
-import { APP_NAME, buttonItem, overlayPanelItemListRenderer, showModal } from '../ytUI.js';
+import { APP_NAME } from '../appName.js';
+import { buttonItem } from '../components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from '../components/dialog.js';
 import { showOptionsCommand } from './optionMenu.js';
 import { sponsorBlockSettings } from './sponsorBlockSettings.js';
 import { playbackSettings } from './playbackSettings.js';
 import { interfaceSettings } from './interfaceSettings.js';
 import { aiChannelSettings } from './aiChannelSettings.js';
+import { generalSettings } from './generalSettings.js';
+import { subtitleSettings } from './subtitleSettings.js';
 
 export function showSettingsMenu(update, parameters) {
     const app = installedApp();
@@ -16,8 +21,8 @@ export function showSettingsMenu(update, parameters) {
         deArrowSettings(),
         returnYouTubeDislikeSettings(),
         { ...sectionTitles('aiChannelFilter'), ...aiChannelSettings() },
-        generalSettings(),
-        subtitleSettings(),
+        { ...sectionTitles('misc'), ...generalSettings() },
+        { ...sectionTitles('subtitles'), ...subtitleSettings() },
         { ...sectionTitles('videoPlayer'), ...playbackSettings() },
         { ...sectionTitles('uiSettings'), ...interfaceSettings() }
     ];
@@ -45,10 +50,9 @@ function settingsButton(setting, index) {
         return buttonItem(label, { icon, secondaryIcon: 'CHEVRON_RIGHT' }, [showOptionsCommand(setting, 0, false)]);
     }
 
-    const toggle = { clientSettingEnum: { item: setting.value }, boolValue: !current };
     const secondaryIcon = current ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
     return buttonItem(label, { icon, secondaryIcon }, [
-        { setClientSettingEndpoint: { settingDatas: [toggle] } },
+        settingCommand(setting.value, { boolValue: !current }),
         { customAction: { action: 'SETTINGS_UPDATE', parameters: [index] } }
     ]);
 }
@@ -91,104 +95,6 @@ function returnYouTubeDislikeSettings() {
                 name: t('settings.options.ryd.options.full'),
                 icon: 'DISLIKE',
                 value: 'fullDislikeCount'
-            }
-        ]
-    };
-}
-
-function generalSettings() {
-    return {
-        ...sectionTitles('misc'),
-        icon: 'SETTINGS',
-        value: null,
-        options: [
-            {
-                name: t('settings.options.misc.options.endScreenCards'),
-                icon: 'VISIBILITY_OFF',
-                value: 'enableHideEndScreenCards'
-            },
-            {
-                name: t('settings.options.misc.options.youThereRenderer'),
-                icon: 'HELP',
-                value: 'enableYouThereRenderer'
-            },
-            {
-                name: t('settings.options.misc.options.paidPromoOverlay'),
-                icon: 'MONEY_HAND',
-                value: 'enablePaidPromotionOverlay'
-            },
-            {
-                name: t('settings.options.misc.options.whosWatching.title'),
-                icon: 'ACCOUNT_CIRCLE',
-                menuId: 'tt-whos-watching-menu-settings',
-                value: null,
-                options: [
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.enableWW'),
-                        value: 'enableWhoIsWatchingMenu'
-                    },
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.permaEnableWW'),
-                        value: 'permanentlyEnableWhoIsWatchingMenu'
-                    },
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.enableWWOnExit'),
-                        value: 'enableWhosWatchingMenuOnAppExit'
-                    }
-                ]
-            },
-            {
-                name: t('settings.options.misc.options.fixUI'),
-                icon: 'STAR',
-                value: 'enableFixedUI'
-            },
-            {
-                name: t('settings.options.misc.options.hqThumbnails'),
-                icon: 'VIDEO_QUALITY',
-                value: 'enableHqThumbnails'
-            },
-            {
-                name: t('settings.options.misc.options.longPress'),
-                value: 'enableLongPress'
-            },
-            {
-                name: t('settings.options.misc.options.shorts'),
-                icon: 'YOUTUBE_SHORTS_FILL_24',
-                value: 'enableShorts'
-            },
-            {
-                name: t('settings.options.misc.options.videoPreviews'),
-                value: 'enablePreviews'
-            },
-            {
-                name: t('settings.options.misc.options.guestSignInReminder'),
-                value: 'enableSigninReminder'
-            },
-            {
-                name: t('settings.options.misc.options.reloadHomeOnStartup'),
-                value: 'reloadHomeOnStartup'
-            }
-        ]
-    };
-}
-
-function subtitleSettings() {
-    return {
-        ...sectionTitles('subtitles'),
-        icon: 'TRANSLATE',
-        value: null,
-        options: [
-            {
-                name: t('settings.options.subtitles.options.showLocalSubtitle'),
-                value: 'enableShowUserLanguage'
-            },
-            {
-                name: t('settings.options.subtitles.options.showHiddenSubtitles'),
-                value: 'enableShowOtherLanguages'
-            },
-            {
-                name: t('settings.options.subtitles.options.persistCaptionStyle'),
-                value: 'enableCaptionStylePersistence'
             }
         ]
     };

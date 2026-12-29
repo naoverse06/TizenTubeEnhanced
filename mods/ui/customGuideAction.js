@@ -1,23 +1,19 @@
 import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
 import { sidebarEntryKey } from "./sidebarModification.js";
-import { GuideEntryRenderer } from "./ytUI.js";
 
-const origParse = JSON.parse;
-JSON.parse = function () {
-    const response = origParse.apply(this, arguments);
+export function updateGuide(response) {
     const sections = response?.items;
-    if (!Array.isArray(sections) || !Array.isArray(sections[0]?.guideSectionRenderer?.items)) return response;
+    if (!Array.isArray(sections) || !Array.isArray(sections[0]?.guideSectionRenderer?.items)) return;
     try {
-        updateGuide(sections);
+        applyGuideSettings(sections);
     } catch (error) {
         // A guide or storage error must not turn a valid response into a parse failure.
         console.error('Could not update the sidebar:', error);
     }
-    return response;
-};
+}
 
-function updateGuide(sections) {
+function applyGuideSettings(sections) {
     const guideSection = sections[0].guideSectionRenderer;
     const order = configRead('sidebarContentsOrder');
     if (Array.isArray(order)) {
@@ -40,7 +36,14 @@ function updateGuide(sections) {
             if (index !== -1) {
                 ordered.push(remaining.splice(index, 1)[0]);
             } else if (setting?.browseId) {
-                ordered.push(GuideEntryRenderer(setting.title, { browseEndpoint: { browseId: key } }, 'PERSON'));
+                ordered.push({
+                    guideEntryRenderer: {
+                        navigationEndpoint: { browseEndpoint: { browseId: key } },
+                        trackingParams: null,
+                        formattedTitle: { simpleText: setting.title },
+                        icon: { iconType: 'PERSON' }
+                    }
+                });
             }
         }
         // The saved order is shared across profiles. Kids entries may have no known endpoint (#643, #648).
@@ -61,11 +64,14 @@ function updateGuide(sections) {
     }
 }
 
-configChangeEmitter.addEventListener('configChange', (e) => {
-    if (e.detail.key === 'disabledSidebarContents' || e.detail.key === 'disableChannelsOnSidebar' || e.detail.key === 'sidebarContentsOrder') {
-        const commandExecutor = getCommandExecutor();
-        if (commandExecutor) {
-            commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
-        }
-    }
-});
+export function watchGuideSettings() {
+    configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
+        if (!['disabledSidebarContents', 'disableChannelsOnSidebar', 'sidebarContentsOrder'].includes(key)) return;
+        refreshSidebar();
+    });
+}
+
+export function refreshSidebar() {
+    const executor = getCommandExecutor();
+    if (executor) executor.executeFunction(new executor.commandFunction('reloadGuideAction'));
+}

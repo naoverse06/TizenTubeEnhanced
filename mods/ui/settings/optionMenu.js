@@ -1,6 +1,9 @@
+import { settingCommand } from '../../youtube/settingCommands.js';
 import { configRead } from '../../config.js';
 import { sendCommand } from '../../youtube/sendCommand.js';
-import { APP_NAME, buttonItem, overlayPanelItemListRenderer, showModal } from '../ytUI.js';
+import { APP_NAME } from '../appName.js';
+import { buttonItem } from '../components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from '../components/dialog.js';
 
 export function showOptionMenu(menu, update) {
     if (menu.action) return sendCommand(menu.action);
@@ -48,9 +51,8 @@ function optionButton(option, menu, index) {
     }
 
     function settingButton(item, secondaryIcon, change) {
-        const setting = { clientSettingEnum: { item }, ...change };
         return buttonItem(label, { icon, secondaryIcon }, [
-            { setClientSettingEndpoint: { settingDatas: [setting] } },
+            settingCommand(item, change),
             showOptionsCommand(menu, index, true)
         ]);
     }

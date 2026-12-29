@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { configRead } from '../config.js';
+import { videoImage } from '../youtube/videoCard.js';
+import { updateVisibleTiles } from '../ui/deArrowCards.js';
 
 const branding = new Map();
 const queue = [];
@@ -44,23 +46,6 @@ function preferred(entries) {
   if (!first?.original && (first?.locked === true || (Number.isFinite(first?.votes) && first.votes >= 0))) return first;
 }
 
-// After a scroll the TV may keep stale or missing card.data. Prefer the ID of
-// the thumbnail actually rendered, falling back to both the ID and original title.
-function updateVisibleTiles(id, previous, title, url) {
-  if (!window.document || (!title && !url)) return;
-  for (const card of document.querySelectorAll('ytlr-tile-renderer, yt-lockup-view-model')) {
-    const lockup = card.tagName === 'YT-LOCKUP-VIEW-MODEL';
-    const image = card.querySelector(lockup ? 'thumbnail image' : 'ytlr-tile-header-renderer ytlr-thumbnail-details');
-    const shownId = image?.style.backgroundImage.match(/\/vi(?:_webp)?\/([\w-]{11})\//)?.[1];
-    if ((shownId || card.data?.contentId) !== id) continue;
-    const label = card.querySelector(lockup
-      ? 'yt-lockup-metadata-view-model > yt-core-attributed-string'
-      : 'ytlr-tile-metadata-renderer yt-formatted-string');
-    if (title && label && (shownId || label.textContent === previous)) label.textContent = title;
-    if (url && shownId) image.style.backgroundImage = 'url("' + url + '")';
-  }
-}
-
 function replaceBranding(item, id, data) {
   if (!data || !configRead('enableDeArrow')) return;
   const tile = item.tileRenderer;
@@ -75,7 +60,7 @@ function replaceBranding(item, id, data) {
   }
 
   const time = preferred(data.thumbnails)?.timestamp;
-  const image = tile?.header?.tileHeaderRenderer?.thumbnail || lockup?.contentImage?.thumbnailViewModel?.image;
+  const image = videoImage(item);
   let url;
   if (image && configRead('enableDeArrowThumbnails') && Number.isFinite(time) && time >= 0) {
     url = 'https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=' + id + '&time=' + time;

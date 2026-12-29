@@ -1,17 +1,19 @@
-import { configRead, configWrite } from '../config.js';
+import { configRead } from '../config.js';
 import { enablePip } from '../features/pictureInPicture.js';
 import { showSettingsMenu } from '../ui/settings/settingsMenu.js';
 import { showOptionMenu } from '../ui/settings/optionMenu.js';
 import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
+import { turnScreenOff } from '../ui/screenDimming.js';
 import { speedSettings } from '../ui/speedUI.js';
-import { APP_NAME, showToast } from '../ui/ytUI.js';
+import { APP_NAME } from '../ui/appName.js';
+import { showToast } from '../ui/components/toast.js';
 import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
 import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
-import { t } from 'i18next';
-import { requestNextAndNavigateChannel } from '../utils/innerTubeCalls.js';
+import { addToQueue, clearQueue } from '../features/videoQueuing.js';
+import { requestNextAndNavigateChannel } from './videoChannel.js';
 import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModification.js';
-import { sendCommand } from './sendCommand.js';
+import { applySettings } from './settingCommands.js';
 
 export function installCommandHandler() {
     for (const key in window._yttv) {
@@ -48,38 +50,6 @@ export function installCommandHandler() {
 
             return originalResolveCommand.call(this, command, context);
         };
-    }
-}
-
-function applySettings(settings) {
-    for (const setting of settings) {
-        const key = setting.clientSettingEnum.item;
-        if (!key.includes('_')) {
-            for (const entry of settings) saveSetting(entry);
-        } else if (key === 'I18N_LANGUAGE') {
-            const expiry = new Date();
-            expiry.setFullYear(expiry.getFullYear() + 10);
-            document.cookie = `PREF=hl=${setting.stringValue}; expires=${expiry.toUTCString()};`;
-            sendCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
-            return true;
-        }
-    }
-    return false;
-}
-
-function saveSetting(setting) {
-    const key = setting.clientSettingEnum.item;
-    const field = Object.keys(setting).find(name => name.includes('Value'));
-    const value = field === 'intValue' ? Number(setting[field]) : setting[field];
-
-    if (field === 'arrayValue') {
-        const selected = configRead(key);
-        const index = selected.indexOf(value);
-        if (index === -1) selected.push(value);
-        else selected.splice(index, 1);
-        configWrite(key, selected);
-    } else {
-        configWrite(key, value);
     }
 }
 
@@ -138,12 +108,10 @@ function runAction(action, parameters) {
             showToast(APP_NAME, parameters);
             break;
         case 'ADD_TO_QUEUE':
-            window.queuedVideos.videos.push(parameters);
-            showToast(APP_NAME, t('toasts.videoAddedToQueue'));
+            addToQueue(parameters);
             break;
         case 'CLEAR_QUEUE':
-            window.queuedVideos.videos = [];
-            showToast(APP_NAME, t('toasts.videoQueueCleared'));
+            clearQueue();
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);
@@ -179,11 +147,7 @@ function runAction(action, parameters) {
             toggleSidebarChannel(parameters);
             break;
         case 'SCREEN_OFF':
-            for (const child of document.body.children) {
-                if (child.tagName.toLowerCase() === 'script' || child.tagName.toLowerCase() === 'svg') continue;
-                child.style.setProperty('display', 'none', 'important');
-            }
-            window.screenTurnedOffAt = Date.now();
+            turnScreenOff();
             break;
     }
 }

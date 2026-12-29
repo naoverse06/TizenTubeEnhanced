@@ -1,6 +1,6 @@
 import { t } from 'i18next';
 import { configRead } from '../config.js';
-import { ButtonRenderer, timelyAction } from './ytUI.js';
+import { createButtonRenderer } from './components/buttons.js';
 
 export function addSponsorBlockButtons(overlay, promotedActions) {
     const segments = window.sponsorblock?.segments;
@@ -22,25 +22,26 @@ export function addSponsorBlockButtons(overlay, promotedActions) {
 }
 
 function skipButton(category, start, end) {
-    return timelyAction(
-        t('sponsorblock.toasts.skip', { segment: t(`sponsorblock.segments.${category}`) }),
-        'SKIP_NEXT',
-        {
-            clickTrackingParams: null,
-            showEngagementPanelEndpoint: {
-                customAction: { action: 'SKIP', parameters: { time: end } }
-            }
-        },
-        start * 1000,
-        end * 1000 - start * 1000
-    );
+    const label = t('sponsorblock.toasts.skip', { segment: t(`sponsorblock.segments.${category}`) });
+    const buttonRenderer = createButtonRenderer(false, label, 'SKIP_NEXT', {
+        clickTrackingParams: null,
+        showEngagementPanelEndpoint: { customAction: { action: 'SKIP', parameters: { time: end } } }
+    });
+    return {
+        timelyActionRenderer: {
+            actionButtons: [{ buttonRenderer }],
+            triggerTimeMs: start * 1000,
+            timeoutMs: end * 1000 - start * 1000,
+            type: ''
+        }
+    };
 }
 
 function highlightButton(start) {
     return {
         type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPONSORBLOCK_HIGHLIGHT',
         button: {
-            buttonRenderer: ButtonRenderer(false, t('sponsorblock.toasts.skipToHighlight'), 'SKIP_NEXT', {
+            buttonRenderer: createButtonRenderer(false, t('sponsorblock.toasts.skipToHighlight'), 'SKIP_NEXT', {
                 clickTrackingParams: null,
                 customAction: { action: 'SKIP', parameters: { time: start } }
             })

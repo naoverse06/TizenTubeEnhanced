@@ -6,6 +6,7 @@ import { addTceSettingsEntry } from '../ui/settings/youtubeSettingsEntry.js';
 import { addSponsorBlockButtons } from '../ui/sponsorBlockButtons.js';
 import { configureShortsButtons } from '../ui/shortsButtons.js';
 import { addSidebarButton } from '../ui/sidebarModification.js';
+import { updateGuide } from '../ui/customGuideAction.js';
 
 const originalParse = JSON.parse;
 const originalStringify = JSON.stringify;
@@ -73,6 +74,12 @@ function parseResponse() {
   return response;
 }
 
+function parsePageResponse() {
+  const response = parseResponse.apply(this, arguments);
+  updateGuide(response);
+  return response;
+}
+
 function stringifyRequest(value, replacer, space) {
   if (value?.playbackContext?.contentPlaybackContext) {
     const copy = JSON.parse(originalStringify(value));
@@ -85,10 +92,12 @@ function stringifyRequest(value, replacer, space) {
   return originalStringify.call(this, value, replacer, space);
 }
 
-// Some clients keep their own JSON reference. The sidebar wraps the global parser later.
-JSON.stringify = window.JSON.stringify = stringifyRequest;
-JSON.parse = window.JSON.parse = parseResponse;
-for (const key in window._yttv) {
-  const clientJson = window._yttv[key]?.JSON;
-  if (clientJson?.parse) clientJson.parse = parseResponse;
+export function installResponseHooks() {
+  // Only the page parser receives guide changes. Some TV clients keep a separate JSON.
+  for (const key in window._yttv) {
+    const clientJson = window._yttv[key]?.JSON;
+    if (clientJson?.parse) clientJson.parse = parseResponse;
+  }
+  JSON.stringify = window.JSON.stringify = stringifyRequest;
+  JSON.parse = window.JSON.parse = parsePageResponse;
 }

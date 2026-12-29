@@ -1,6 +1,7 @@
 import { t } from 'i18next';
 import qrcode from 'qrcode-npm';
-import { buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ytUI.js';
+import { buttonItem } from './components/buttons.js';
+import { showModal, overlayPanelItemListRenderer, overlayMessageRenderer } from './components/dialog.js';
 
 export function updatePlaybackMenu(popup) {
     const panel = popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel.overlayPanelRenderer;
@@ -54,6 +55,12 @@ export function showShareCode() {
         title: t('player.share.title'),
     }, overlayPanelItemListRenderer([
         overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
-        QrCodeRenderer(qrDataUrl)
+        {
+            qrCodeRenderer: {
+                qrCodeImage: { thumbnails: [{ url: qrDataUrl }] },
+                style: 'QR_CODE_RENDERER_STYLE_ATA_SIDESHEET',
+                trackingParams: null
+            }
+        }
     ]), 'tt-share-modal');
 }

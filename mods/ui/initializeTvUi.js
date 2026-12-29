@@ -1,37 +1,18 @@
-/*global navigate*/
 import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
-import { configRead, configWrite } from '../config.js';
-import updateStyle from './theme.js';
-import { APP_NAME } from './ytUI.js';
-import { showSettingsMenu } from './settings/settingsMenu.js';
+import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { installCommandHandler } from '../youtube/commandHandler.js';
-import { pipToFullscreen } from '../features/pictureInPicture.js';
-import { handleSeekKey } from '../features/seekInterval.js';
-import getCommandExecutor from './customCommandExecution.js';
+import { createThemePanel } from './themePanel.js';
+import { listenForRemoteKeys } from './remoteKeys.js';
+import { refreshSidebar } from './customGuideAction.js';
 
+const VIDEO_POLL_MS = 250;
 const interval = setInterval(() => {
   if (!document.querySelector('video')) return;
   initializeTvUi();
-  installCommandHandler();
   clearInterval(interval);
-}, 250);
-
-let keyTimeout = null;
-
-const keys = {
-  49: 1,
-  50: 2,
-  51: 3,
-  52: 4,
-  53: 5,
-  54: 6,
-  55: 7,
-  56: 8,
-  57: 9,
-  48: 0
-};
+}, VIDEO_POLL_MS);
 
 function initializeTvUi() {
   installStyles();
@@ -41,6 +22,7 @@ function initializeTvUi() {
   openStartupPage();
   refreshSidebar();
   watchAppQuality();
+  installCommandHandler();
 }
 
 function installStyles() {
@@ -69,191 +51,10 @@ function enableTvAnimations() {
   }
 }
 
-function createThemePanel() {
-  // We handle key events ourselves.
-  window.__spatialNavigation__.keyMode = 'NONE';
-
-  const ARROW_KEY_CODE = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
-
-  const uiContainer = document.createElement('div');
-  uiContainer.classList.add('ytaf-ui-container');
-  uiContainer.style['display'] = 'none';
-  uiContainer.setAttribute('tabindex', 0);
-  uiContainer.addEventListener(
-    'focus',
-    () => console.info('uiContainer focused!'),
-    true
-  );
-  uiContainer.addEventListener(
-    'blur',
-    () => console.info('uiContainer blured!'),
-    true
-  );
-
-  uiContainer.addEventListener(
-    'keydown',
-    (evt) => {
-      console.info('uiContainer key event:', evt.type, evt.keyCode, evt);
-      if (evt.keyCode !== 404 && evt.keyCode !== 172) {
-        if (evt.keyCode in ARROW_KEY_CODE) {
-          navigate(ARROW_KEY_CODE[evt.keyCode]);
-        } else if (evt.keyCode === 13 || evt.keyCode === 32) {
-          // "OK" button
-          console.log('OK button pressed');
-          const focusedElement = document.querySelector(':focus');
-          if (focusedElement.type === 'checkbox') {
-            focusedElement.checked = !focusedElement.checked;
-            focusedElement.dispatchEvent(new Event('change'));
-          }
-          evt.preventDefault();
-          evt.stopPropagation();
-          return;
-        } else if (evt.keyCode === 27 && document.querySelector(':focus').type !== 'text') {
-          // Back button
-          uiContainer.style.display = 'none';
-          uiContainer.blur();
-        } else if (document.querySelector(':focus').type === 'text' && evt.keyCode === 27) {
-          const focusedElement = document.querySelector(':focus');
-          focusedElement.value = focusedElement.value.slice(0, -1);
-        }
-
-        if (evt.key === 'Enter' || evt.Uc?.key === 'Enter') {
-          // If the focused element is a text input, emit a change event.
-          if (document.querySelector(':focus').type === 'text') {
-            document.querySelector(':focus').dispatchEvent(new Event('change'));
-          }
-        }
-      }
-    },
-    true
-  );
-
-  try {
-    uiContainer.innerHTML = `
-<h1>${APP_NAME} Theme Configuration</h1>
-<label for="__barColor">Navigation Bar Color: <input type="text" id="__barColor"/></label>
-<label for="__routeColor">Main Content Color: <input type="text" id="__routeColor"/></label>
-<div><small>Sponsor segments skipping - https://sponsor.ajay.app</small></div>
-`;
-    document.querySelector('body').appendChild(uiContainer);
-
-    uiContainer.querySelector('#__barColor').value = configRead('focusContainerColor');
-    uiContainer.querySelector('#__barColor').addEventListener('change', (evt) => {
-      configWrite('focusContainerColor', evt.target.value);
-      updateStyle();
-    });
-
-    uiContainer.querySelector('#__routeColor').value = configRead('routeColor');
-    uiContainer.querySelector('#__routeColor').addEventListener('change', (evt) => {
-      configWrite('routeColor', evt.target.value);
-      updateStyle();
-    });
-  } catch (e) { }
-  return uiContainer;
-}
-
-function listenForRemoteKeys(uiContainer) {
-  function eventHandler(evt) {
-    console.info(
-      'Key event:',
-      evt.type,
-      evt.keyCode,
-      evt.keyCode,
-      evt.defaultPrevented
-    );
-
-    handleSeekKey(evt);
-    if (evt.keyCode in keys) {
-      const percentage = keys[evt.keyCode] * 10;
-      const video = document.querySelector('video');
-      video.currentTime = (percentage / 100) * video.duration;
-    }
-
-    const container = document.getElementById('container');
-
-    if (window.screenTurnedOffAt && Date.now() - window.screenTurnedOffAt > 1000) {
-      for (const child of document.body.children) {
-        if (child.tagName.toLowerCase() === 'script' || child.tagName.toLowerCase() === 'svg') continue;
-
-        child.style.setProperty('display', 'block', 'important');
-      }
-      window.screenTurnedOffAt = null;
-    }
-
-    if (configRead('enableScreenDimming')) {
-      if (keyTimeout) {
-        clearTimeout(keyTimeout);
-      }
-      container.style.setProperty('opacity', '1', 'important');
-      keyTimeout = setTimeout(() => {
-        const videoPlayer = document.querySelector('.html5-video-player');
-        const playerStateObject = videoPlayer.getPlayerStateObject();
-        if (playerStateObject.isPlaying) return;
-        container.style.setProperty('opacity', (1 - configRead('dimmingOpacity')).toString(), 'important');
-      }, configRead('dimmingTimeout') * 1000);
-    }
-    if (evt.keyCode == 403) {
-      console.info('Taking over!');
-      evt.preventDefault();
-      evt.stopPropagation();
-      if (evt.type === 'keydown') {
-        try {
-          if (uiContainer.style.display === 'none') {
-            console.info('Showing and focusing!');
-            uiContainer.style.display = 'block';
-            uiContainer.focus();
-          } else {
-            console.info('Hiding!');
-            uiContainer.style.display = 'none';
-            uiContainer.blur();
-          }
-        } catch (e) { }
-      }
-      return false;
-    } else if (evt.keyCode == 404) {
-      if (evt.type === 'keydown') {
-        showSettingsMenu();
-      }
-    } else if (evt.keyCode == 39) {
-      // Right key, for PiP
-      if (evt.type === 'keydown') {
-        if (document.querySelector('ytlr-search-text-box > .zylon-focus') && window.isPipPlaying) {
-          const ytlrPlayer = document.querySelector('ytlr-player');
-          ytlrPlayer.style.setProperty('background-color', 'rgb(0, 0, 0)');
-          pipToFullscreen();
-        }
-      }
-    };
-    return true;
-  }
-
-  // Red, Green, Yellow, Blue
-  // 403, 404, 405, 406
-  // ---, 172, 170, 191
-  document.addEventListener('keydown', eventHandler, true);
-  document.addEventListener('keypress', eventHandler, true);
-  document.addEventListener('keyup', eventHandler, true);
-}
-
 function openStartupPage() {
-  if (configRead('reloadHomeOnStartup')) {
-    if (configRead('launchToOnStartup')) {
-      sendCommand(JSON.parse(configRead('launchToOnStartup')));
-    } else {
-      sendCommand({
-        signalAction: {
-          signal: 'SOFT_RELOAD_PAGE'
-        }
-      });
-    }
-  }
-}
-
-function refreshSidebar() {
-  const commandExecutor = getCommandExecutor();
-  if (commandExecutor) {
-    commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
-  }
+  if (!configRead('reloadHomeOnStartup')) return;
+  const page = configRead('launchToOnStartup');
+  sendCommand(page ? JSON.parse(page) : { signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
 }
 
 function watchAppQuality() {

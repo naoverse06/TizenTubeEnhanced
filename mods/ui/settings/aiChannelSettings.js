@@ -2,7 +2,8 @@
 
 import { t } from 'i18next';
 import { filterStatus, toggleAllowed, updateLists } from '../../features/aiChannelFilter.js';
-import { buttonItem, overlayPanelItemListRenderer, showModal } from '../ytUI.js';
+import { buttonItem } from '../components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from '../components/dialog.js';
 
 const label = (key, values) => t('settings.options.aiChannelFilter.' + key, values);
 

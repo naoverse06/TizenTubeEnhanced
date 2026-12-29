@@ -1,64 +1,59 @@
-window.queuedVideos = {
-    videos: [],
-    lastVideoId: null
-};
-
+import { t } from 'i18next';
+import { APP_NAME } from '../ui/appName.js';
+import { showToast } from '../ui/components/toast.js';
+import { restoreBrightness } from '../ui/screenDimming.js';
 import { sendCommand } from '../youtube/sendCommand.js';
+import { videoCardId, videoCommand } from '../youtube/videoCard.js';
 
-function addListener() {
-    const videoPlayer = document.querySelector('.html5-video-player');
-    if (!videoPlayer) return setTimeout(addListener, 250);
+const PLAYER_RETRY_MS = 250;
+const NEXT_VIDEO_DELAY_MS = 500;
 
-    videoPlayer.addEventListener('onStateChange', () => {
-        const playerStateObject = videoPlayer.getPlayerStateObject();
-        const videoData = videoPlayer.getVideoData();
-        if (window.queuedVideos.videos.length === 0) return;
-        if (playerStateObject.isEnded) {
-            const index = window.queuedVideos.videos.findIndex(v =>
-                (v.tileRenderer && v.tileRenderer.contentId === videoData.video_id) ||
-                (v.lockupViewModel && v.lockupViewModel.contentId === videoData.video_id)
-            );
-            if (index !== -1) {
-                if (index + 1 >= window.queuedVideos.videos.length) {
-                    sendCommand({
-                        customAction: {
-                            action: 'CLEAR_QUEUE'
-                        }
-                    });
-                    return;
-                }
-                const element = window.queuedVideos.videos[index + 1];
-                const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => sendCommand(videoWatchEndpoint), 500);
-            } else if (window.queuedVideos.lastVideoId) {
-                const lastIndex = window.queuedVideos.videos.findIndex(v =>
-                    v.tileRenderer?.contentId === window.queuedVideos.lastVideoId ||
-                    v.lockupViewModel?.contentId === window.queuedVideos.lastVideoId
-                );
-                if (lastIndex !== -1 && lastIndex + 1 < window.queuedVideos.videos.length) {
-                    const element = window.queuedVideos.videos[lastIndex + 1];
-                    const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                    setTimeout(() => sendCommand(videoWatchEndpoint), 500);
-                } else {
-                    sendCommand({
-                        customAction: {
-                            action: 'CLEAR_QUEUE'
-                        }
-                    });
-                    return;
-                }
-            } else {
-                const element = window.queuedVideos.videos[0];
-                const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => sendCommand(videoWatchEndpoint), 500);
-            }
-        } else if (playerStateObject.isPlaying) {
-            document.getElementById('container').style.setProperty('opacity', '1', 'important');
-            if (window.queuedVideos.videos.find(v => v.contentId === videoData.video_id)) {
-                window.queuedVideos.lastVideoId = videoData.video_id;
-            }
+export function startVideoQueue() {
+    window.queuedVideos = { videos: [], lastVideoId: null };
+    listenForPlayback();
+}
+
+export function addToQueue(item) {
+    window.queuedVideos.videos.push(item);
+    showToast(APP_NAME, t('toasts.videoAddedToQueue'));
+}
+
+export function clearQueue() {
+    window.queuedVideos.videos = [];
+    showToast(APP_NAME, t('toasts.videoQueueCleared'));
+}
+
+function listenForPlayback() {
+    const player = document.querySelector('.html5-video-player');
+    if (!player) {
+        setTimeout(listenForPlayback, PLAYER_RETRY_MS);
+        return;
+    }
+
+    player.addEventListener('onStateChange', () => {
+        const queue = window.queuedVideos;
+        if (!queue.videos.length) return;
+        const state = player.getPlayerStateObject();
+        const currentId = player.getVideoData().video_id;
+        if (state.isEnded) {
+            playNext(queue, currentId);
+        } else if (state.isPlaying) {
+            restoreBrightness();
+            if (queue.videos.some(item => item.contentId === currentId)) queue.lastVideoId = currentId;
         }
     });
 }
 
-addListener();
+function playNext({ videos, lastVideoId }, currentId) {
+    let index = videos.findIndex(item => videoCardId(item) === currentId);
+    // A video outside the queue may finish before the next queued video.
+    if (index === -1 && lastVideoId) {
+        index = videos.findIndex(item => videoCardId(item) === lastVideoId);
+        if (index === -1) return sendCommand({ customAction: { action: 'CLEAR_QUEUE' } });
+    }
+
+    const next = videos[index + 1];
+    if (!next) return sendCommand({ customAction: { action: 'CLEAR_QUEUE' } });
+    const command = videoCommand(next);
+    if (command) setTimeout(() => sendCommand(command), NEXT_VIDEO_DELAY_MS);
+}

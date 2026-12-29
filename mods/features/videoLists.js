@@ -1,6 +1,6 @@
 import { t } from 'i18next';
 import { configRead } from '../config.js';
-import { ShelfRenderer, TileRenderer } from '../ui/ytUI.js';
+import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
 import { filterAppendedRows, filterItems } from '../youtube/videoRows.js';
 import { removeRowAds } from './adblock.js';
@@ -57,10 +57,29 @@ function updateRelatedVideos(related, showSignInReminder) {
 
   const { videos, lastVideoId } = window.queuedVideos;
   if (!videos.length) return;
-  const queue = videos.slice();
-  queue.unshift(TileRenderer(t('player.queue.clear'), { customAction: { action: 'CLEAR_QUEUE' } }));
-  const selected = queue.findIndex(video => video.contentId === lastVideoId);
-  related.contents.unshift(ShelfRenderer(t('player.queue.title'), queue, Math.max(0, selected)));
+  related.contents.unshift(queueShelf(videos, lastVideoId));
+}
+
+function queueShelf(videos, lastVideoId) {
+  const clearQueue = {
+    tileRenderer: {
+      contentType: 'TILE_CONTENT_TYPE_VIDEO',
+      metadata: { tileMetadataRenderer: { title: { simpleText: t('player.queue.clear') } } },
+      onSelectCommand: { customAction: { action: 'CLEAR_QUEUE' } },
+      style: 'TILE_STYLE_YTLR_DEFAULT'
+    }
+  };
+  const items = [clearQueue, ...videos];
+  const selected = items.findIndex(video => video.contentId === lastVideoId);
+  return {
+    shelfRenderer: {
+      shelfHeaderRenderer: { title: { simpleText: t('player.queue.title') } },
+      tvhtml5ShelfRendererType: 'TVHTML5_SHELF_RENDERER_TYPE_GRID',
+      content: {
+        horizontalListRenderer: { items, selectedIndex: Math.max(0, selected), visibleItemCount: 3 }
+      }
+    }
+  };
 }
 
 function processShelves(sections, showPreviews = true) {
@@ -103,7 +122,7 @@ function applyDeArrow(items) {
       const video = tile.contentType ? tile.contentType === 'TILE_CONTENT_TYPE_VIDEO' : tile.style === 'TILE_STYLE_YTLR_DEFAULT';
       if (!video) continue;
     } else if (lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-    const id = tile?.onSelectCommand?.watchEndpoint?.videoId || tile?.contentId || lockup?.contentId;
+    const id = (tile && videoCommand(item)?.watchEndpoint?.videoId) || videoCardId(item);
     if (typeof id === 'string' && /^[\w-]{11}$/.test(id)) updateBranding(item, id);
   }
 }
@@ -129,7 +148,7 @@ function updateRow(row, showPreviews) {
 function addPreviews(items) {
   if (!configRead('enablePreviews')) return;
   for (const item of items) {
-    if (item.tileRenderer?.onSelectCommand) {
+    if (item?.tileRenderer?.onSelectCommand) {
       const watchEndpoint = item.tileRenderer.onSelectCommand;
       const copiedEndpoint = JSON.parse(JSON.stringify(watchEndpoint));
       if (item.tileRenderer?.onFocusCommand?.playbackEndpoint) continue;
@@ -151,12 +170,13 @@ function addPreviews(items) {
 }
 
 function useHighQualityThumbnails(items) {
-  for (const { tileRenderer: tile, lockupViewModel: lockup } of items) {
+  if (!configRead('enableHqThumbnails')) return;
+  for (const item of items) {
+    const tile = item?.tileRenderer;
+    const lockup = item?.lockupViewModel;
     if (tile?.style !== 'TILE_STYLE_YTLR_DEFAULT' && lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-    if (!configRead('enableHqThumbnails')) continue;
-
-    const videoId = tile ? tile.onSelectCommand?.watchEndpoint?.videoId : lockup.contentId;
-    const image = tile ? tile.header?.tileHeaderRenderer?.thumbnail : lockup.contentImage?.thumbnailViewModel?.image;
+    const videoId = tile ? videoCommand(item)?.watchEndpoint?.videoId : videoCardId(item);
+    const image = videoImage(item);
     const source = tile ? image?.thumbnails?.[0]?.url : image?.sources?.[0]?.url;
     if (!videoId || !source) continue;
 
@@ -174,7 +194,7 @@ function useHighQualityThumbnails(items) {
 function filterWatchedVideos(row) {
   if (!configRead('enableHideWatchedVideos')) return;
   filterItems(row, 'items', item => {
-    if (!item.tileRenderer) return true;
+    if (!item?.tileRenderer) return true;
     const overlays = item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays;
     const progressBar = overlays?.find(overlay =>
       overlay.thumbnailOverlayResumePlaybackRenderer

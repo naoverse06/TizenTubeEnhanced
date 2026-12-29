@@ -1,5 +1,5 @@
 import { configChangeEmitter, configRead } from '../config.js';
-import { refreshComponents } from './ytUI.js';
+import { refreshComponents } from './refreshComponents.js';
 
 // YouTube shares the device capabilities with other screens, including comments.
 const originalFeatures = new WeakMap();

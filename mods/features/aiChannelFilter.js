@@ -102,10 +102,12 @@ export async function updateLists(force = false, attempt = 0) {
     timer = setTimeout(() => updateLists(false, remaining.includes(0) ? attempt + 1 : 0), next);
 }
 
-configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
-    if (key === 'enableAiChannelFilter' || key.startsWith('aiChannel')) updateLists();
-});
-if (configRead('enableAiChannelFilter')) updateLists();
+export function startAiChannelFilter() {
+    configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
+        if (key === 'enableAiChannelFilter' || key.startsWith('aiChannel')) updateLists();
+    });
+    if (configRead('enableAiChannelFilter')) updateLists();
+}
 
 function homeEnabled() {
     return active.length && configRead('aiChannelHome') && isHome(location.hash);

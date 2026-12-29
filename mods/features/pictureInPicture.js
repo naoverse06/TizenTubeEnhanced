@@ -2,7 +2,6 @@
 
 import { sendCommand } from '../youtube/sendCommand.js';
 
-window.isPipPlaying = false;
 let PlayerService = null;
 
 function pipLoad() {
@@ -24,9 +23,14 @@ function pipLoad() {
     }
 }
 
-if (document.readyState === 'complete') {
-    pipLoad();
-} else window.addEventListener('load', pipLoad);
+export function startPictureInPicture() {
+    window.isPipPlaying = false;
+    if (document.readyState === 'complete') pipLoad();
+    else window.addEventListener('load', pipLoad);
+
+    const observer = new MutationObserver(addPipButton);
+    observer.observe(document.body, { childList: true, subtree: true });
+}
 
 function enablePip() {
     if (!PlayerService) return;
@@ -107,7 +111,7 @@ const originalClasses = {
     }
 }
 
-const observerPipEnter = new MutationObserver(() => {
+function addPipButton() {
     if (!window.isPipPlaying) return;
     const searchBar = document.querySelector('ytlr-search-bar');
     if (searchBar) {
@@ -188,9 +192,7 @@ const observerPipEnter = new MutationObserver(() => {
             }
         }
     }
-});
-
-observerPipEnter.observe(document.body, { childList: true, subtree: true });
+}
 
 export {
     enablePip,

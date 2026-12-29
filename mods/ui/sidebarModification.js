@@ -1,6 +1,9 @@
-import { getGuide } from '../utils/innerTubeCalls.js';
+import { settingCommand } from '../youtube/settingCommands.js';
+import { getGuide } from '../youtube/innerTube.js';
 import { configRead, configWrite } from '../config.js';
-import { ButtonRenderer, showToast, buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
+import { buttonItem, createButtonRenderer } from './components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from './components/dialog.js';
+import { showToast } from './components/toast.js';
 import { t } from 'i18next';
 
 export function sidebarEntryKey(entry) {
@@ -10,176 +13,91 @@ export function sidebarEntryKey(entry) {
     if (endpoint?.reelWatchEndpoint) return 'shorts';
 }
 
-function showSetting(settingType, parameters) {
+const GUIDE_OPTIONS = 'settings.options.uiSettings.options';
+
+export default function showGuideSettings(settingType, parameters) {
+    if (settingType === 'SHOW_GUIDE_BUTTONS') return showMoveButtons(parameters.item);
     if (settingType === 'MOVE_GUIDE_BUTTON') {
-        const order = configRead('sidebarContentsOrder');
-
-        const key = sidebarEntryKey(parameters.item.guideEntryRenderer);
-        const index = order.findIndex(item => (item?.browseId || item) === key);
-
-        if (index === -1) {
-            return showSetting('', true);
-        }
-
-        if (parameters.direction === 'up' && index > 0) {
-            const temp = order[index - 1];
-            order[index - 1] = order[index];
-            order[index] = temp;
-        } else if (parameters.direction === 'down' && index < order.length - 1) {
-            const temp = order[index + 1];
-            order[index + 1] = order[index];
-            order[index] = temp;
-        }
-        configWrite('sidebarContentsOrder', order);
-
-        return showSetting('', true);
-    } else if (settingType === 'SHOW_GUIDE_BUTTONS') {
-        const title = parameters.item.guideEntryRenderer.formattedTitle.simpleText;
-
-        const buttons = [];
-        buttons.push(
-            buttonItem(
-                {
-                    title: t('settings.options.uiSettings.options.sortSidebarContents.moveUp.title'),
-                    subtitle: t('settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle')
-                },
-                {
-                    icon: 'UP_ARROW'
-                },
-                [
-                    {
-                        customAction: {
-                            action: 'MOVE_GUIDE_BUTTON',
-                            parameters: {
-                                settingType,
-                                direction: 'up',
-                                item: parameters.item
-                            }
-                        }
-                    },
-                    {
-                        signalAction: {
-                            signal: 'POPUP_BACK'
-                        }
-                    }
-                ]
-            )
-        )
-
-        buttons.push(
-            buttonItem(
-                {
-                    title: t('settings.options.uiSettings.options.sortSidebarContents.moveDown.title'),
-                    subtitle: t('settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle')
-                },
-                {
-                    icon: 'DOWN_ARROW'
-                },
-                [
-                    {
-                        customAction: {
-                            action: 'MOVE_GUIDE_BUTTON',
-                            parameters: {
-                                settingType,
-                                direction: 'down',
-                                item: parameters.item
-                            }
-                        }
-                    },
-                    {
-                        signalAction: {
-                            signal: 'POPUP_BACK'
-                        }
-                    }
-                ]
-            )
-        )
-
-        return showModal(
-            title,
-            overlayPanelItemListRenderer(buttons),
-            'tt-move-guide-button-modal'
-        );
+        moveEntry(parameters.item, parameters.direction);
+        return showGuideList('', true);
     }
-    getGuide().then(guide => {
-        const buttons = [];
-
-        let idx = 0;
-        const guideItems = guide.items[0].guideSectionRenderer.originalItems
-            || guide.items[0].guideSectionRenderer.items;
-        for (const item of guideItems) {
-            const entry = item?.guideEntryRenderer;
-            if (!entry) continue;
-            const key = sidebarEntryKey(entry);
-            if (settingType === 'disabledSidebarContents' && !key) continue;
-            const title = entry.formattedTitle.simpleText;
-            const icon = entry.icon?.iconType;
-
-            buttons.push(
-                buttonItem(
-                    {
-                        title,
-                    },
-                    {
-                        icon,
-                        secondaryIcon: settingType === 'disabledSidebarContents' ?
-                            configRead(settingType)?.includes(key) ?
-                                'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK'
-                            : null
-                    },
-                    [
-                        settingType === 'disabledSidebarContents' ?
-                            {
-                                setClientSettingEndpoint: {
-                                    settingDatas: [
-                                        {
-                                            clientSettingEnum: {
-                                                item: 'disabledSidebarContents'
-                                            },
-                                            arrayValue: key
-                                        }
-                                    ]
-                                }
-                            } :
-                            {
-                                customAction: {
-                                    action: 'SHOW_GUIDE_BUTTONS',
-                                    parameters: {
-                                        settingType,
-                                        idx,
-                                        item
-                                    }
-                                }
-                            },
-                        ...(settingType === 'disabledSidebarContents' ? [{
-                            customAction: {
-                                action: 'RELOAD_GUIDE_OPTIONS',
-                                parameters: {
-                                    settingType,
-                                    idx,
-                                    item
-                                }
-                            }
-                        }] : [])
-                    ]
-                )
-            );
-            idx++;
-        }
-
-        showModal(
-            {
-                title: settingType === 'disabledSidebarContents' ? t('settings.options.uiSettings.options.disableSidebarContents.title') : t('settings.options.uiSettings.options.sortSidebarContents.title'),
-                subtitle: settingType === 'disabledSidebarContents' ? t('settings.options.uiSettings.options.disableSidebarContents.subtitle') : t('settings.options.uiSettings.options.sortSidebarContents.subtitle')
-            },
-            overlayPanelItemListRenderer(buttons),
-            'tt-sidebar-settings',
-            parameters === true
-        );
-    });
+    return showGuideList(settingType, parameters === true);
 }
 
-export default showSetting;
+function moveEntry(item, direction) {
+    const order = configRead('sidebarContentsOrder');
+    const key = sidebarEntryKey(item.guideEntryRenderer);
+    const index = order.findIndex(entry => (entry?.browseId || entry) === key);
+    if (index === -1) return;
+
+    const offset = direction === 'up' ? -1 : direction === 'down' ? 1 : 0;
+    const target = index + offset;
+    if (target >= 0 && target < order.length) {
+        [order[index], order[target]] = [order[target], order[index]];
+    }
+    configWrite('sidebarContentsOrder', order);
+}
+
+function showMoveButtons(item) {
+    function moveButton(direction, label, icon) {
+        const key = `${GUIDE_OPTIONS}.sortSidebarContents.${label}`;
+        const parameters = { settingType: 'SHOW_GUIDE_BUTTONS', direction, item };
+        return buttonItem(
+            { title: t(`${key}.title`), subtitle: t(`${key}.subtitle`) },
+            { icon },
+            [
+                { customAction: { action: 'MOVE_GUIDE_BUTTON', parameters } },
+                { signalAction: { signal: 'POPUP_BACK' } }
+            ]
+        );
+    }
+
+    const title = item.guideEntryRenderer.formattedTitle.simpleText;
+    const buttons = [
+        moveButton('up', 'moveUp', 'UP_ARROW'),
+        moveButton('down', 'moveDown', 'DOWN_ARROW')
+    ];
+    showModal(title, overlayPanelItemListRenderer(buttons), 'tt-move-guide-button-modal');
+}
+
+async function showGuideList(settingType, update) {
+    const guide = await getGuide().catch(() => null);
+    const section = guide?.items?.[0]?.guideSectionRenderer;
+    // The filtered list omits entries the viewer may want to show again.
+    const items = section?.originalItems || section?.items;
+    if (!Array.isArray(items)) return;
+
+    const editingVisibility = settingType === 'disabledSidebarContents';
+    const disabled = editingVisibility ? configRead(settingType) : null;
+    const buttons = [];
+    for (const item of items) {
+        const entry = item?.guideEntryRenderer;
+        const title = entry?.formattedTitle?.simpleText;
+        const key = sidebarEntryKey(entry);
+        if (!title || (editingVisibility && !key)) continue;
+
+        const parameters = { settingType, idx: buttons.length, item };
+        const commands = [];
+        const icon = { icon: entry.icon?.iconType };
+        if (editingVisibility) {
+            icon.secondaryIcon = disabled?.includes(key) ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+            commands.push(settingCommand(settingType, { arrayValue: key }));
+            commands.push({ customAction: { action: 'RELOAD_GUIDE_OPTIONS', parameters } });
+        } else {
+            commands.push({ customAction: { action: 'SHOW_GUIDE_BUTTONS', parameters } });
+        }
+        buttons.push(buttonItem({ title }, icon, commands));
+    }
+
+    const menu = editingVisibility ? 'disableSidebarContents' : 'sortSidebarContents';
+    const label = `${GUIDE_OPTIONS}.${menu}`;
+    showModal(
+        { title: t(`${label}.title`), subtitle: t(`${label}.subtitle`) },
+        overlayPanelItemListRenderer(buttons),
+        'tt-sidebar-settings',
+        update
+    );
+}
 
 export function toggleSidebarChannel({ browseId, title }) {
     const channels = configRead('sidebarContentsOrder');
@@ -207,7 +125,7 @@ export function addSidebarButton(channel, responseContext) {
         : t('settings.options.uiSettings.options.sortSidebarContents.addToSidebar');
 
     channel.buttons.push({
-        buttonRenderer: ButtonRenderer(false, label, inSidebar ? 'REMOVE' : 'ADD', {
+        buttonRenderer: createButtonRenderer(false, label, inSidebar ? 'REMOVE' : 'ADD', {
             customAction: { action: 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR', parameters: { browseId, title } }
         })
     });

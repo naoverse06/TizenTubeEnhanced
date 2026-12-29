@@ -1,15 +1,17 @@
 import { t } from 'i18next';
-import {
-  APP_NAME, showToast, showModal, buttonItem, overlayPanelItemListRenderer, longPressData, MenuServiceItemRenderer
-} from './ytUI.js';
-import { findFeedbackToken, getFeedbackPanelTokens, sendFeedbackToken } from '../utils/innerTubeCalls.js';
+import { APP_NAME } from './appName.js';
+import { buttonItem } from './components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from './components/dialog.js';
+import { showToast } from './components/toast.js';
+import { findFeedbackToken, getFeedbackPanelTokens, sendFeedbackToken } from '../youtube/videoFeedback.js';
+import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
 import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 
 export function addVideoMenu(items) {
   for (const item of items) {
-    const tile = item.tileRenderer;
-    const video = item.lockupViewModel;
+    const tile = item?.tileRenderer;
+    const video = item?.lockupViewModel;
     if (tile?.style !== 'TILE_STYLE_YTLR_DEFAULT' && video?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
 
     const commands = video?.rendererContext?.commandContext;
@@ -25,8 +27,8 @@ export function addVideoMenu(items) {
 
     if (!configRead('enableLongPress')) continue;
     if (!tile?.metadata?.tileMetadataRenderer && !video?.metadata?.lockupMetadataViewModel) continue;
-    if (!tile?.header?.tileHeaderRenderer?.thumbnail?.thumbnails && !video?.contentImage?.thumbnailViewModel?.image?.sources) continue;
-    if (!tile?.onSelectCommand?.watchEndpoint && !commands?.onTap?.innertubeCommand?.watchEndpoint) continue;
+    if (!videoImage(item)?.[tile ? 'thumbnails' : 'sources']) continue;
+    if (!videoCommand(item)?.watchEndpoint) continue;
 
     const menu = buildVideoMenu(JSON.parse(JSON.stringify(item)));
     if (!menu) continue;
@@ -38,7 +40,7 @@ export function addVideoMenu(items) {
 
 // Android TV skips menu items with a bare customAction. Use the same endpoint as Add to Queue.
 function videoMenuAction(text, action, parameters) {
-  return MenuServiceItemRenderer(text, {
+  return serviceItem(text, {
     clickTrackingParams: null,
     playlistEditEndpoint: {
       customAction: { action, parameters }
@@ -51,24 +53,61 @@ function buildVideoMenu(item) {
   const video = item.lockupViewModel;
   const metadata = tile?.metadata?.tileMetadataRenderer;
   const videoMetadata = video?.metadata?.lockupMetadataViewModel;
-  const thumbnails = tile?.header?.tileHeaderRenderer?.thumbnail?.thumbnails
-    || video?.contentImage?.thumbnailViewModel?.image?.sources;
-  const watchEndpoint = tile?.onSelectCommand?.watchEndpoint
-    || video?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint;
+  const thumbnails = videoImage(item)[tile ? 'thumbnails' : 'sources'];
+  const { watchEndpoint } = videoCommand(item);
 
   const subtitle = tile
     ? metadata?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text
     : videoMetadata?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content;
   if (!subtitle) return;
 
-  return longPressData({
-    videoId: tile?.contentId || video?.contentId,
-    thumbnails,
-    title: metadata?.title?.simpleText || videoMetadata?.title?.content,
-    subtitle: subtitle.length > 0 ? subtitle : subtitle.runs ? subtitle.runs[0].text : subtitle.simpleText,
-    watchEndpointData: watchEndpoint,
-    item
+  const videoId = videoCardId(item);
+  if (!videoId) return;
+  const title = metadata?.title?.simpleText || videoMetadata?.title?.content;
+  const items = [
+    navigationItem(t('videoMenu.play'), { clickTrackingParams: null, watchEndpoint }),
+    watchLaterItem(videoId, watchEndpoint.playlistId === 'WL'),
+    navigationItem(t('videoMenu.saveToPlaylist'), { clickTrackingParams: null, addToPlaylistEndpoint: { videoId } }),
+    videoMenuAction(t('videoMenu.addToQueue'), 'ADD_TO_QUEUE', item),
+    videoMenuAction(t('videoMenu.goToChannel'), 'GO_TO_CHANNEL', item)
+  ];
+
+  return {
+    clickTrackingParams: null,
+    showMenuCommand: {
+      contentId: videoId,
+      thumbnail: { thumbnails },
+      title: { simpleText: title },
+      subtitle: { simpleText: typeof subtitle === 'string' ? subtitle : subtitle.runs?.[0]?.text ?? subtitle.simpleText },
+      menu: {
+        menuRenderer: {
+          items,
+          trackingParams: null,
+          accessibility: { accessibilityData: { label: t('videoMenu.videoOptions') } }
+        }
+      }
+    }
+  };
+}
+
+function watchLaterItem(videoId, remove) {
+  const label = remove ? t('videoMenu.removeFromWatchLater') : t('videoMenu.saveToWatchLater');
+  const action = remove
+    ? { removedVideoId: videoId, action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID' }
+    : { addedVideoId: videoId, action: 'ACTION_ADD_VIDEO' };
+  return serviceItem(label, {
+    clickTrackingParams: null,
+    commandMetadata: { webCommandMetadata: { sendPost: true, apiUrl: '/youtubei/v1/browse/edit_playlist' } },
+    playlistEditEndpoint: { playlistId: 'WL', actions: [action] }
   });
+}
+
+function navigationItem(text, navigationEndpoint) {
+  return { menuNavigationItemRenderer: { text: { runs: [{ text }] }, navigationEndpoint, trackingParams: null } };
+}
+
+function serviceItem(text, serviceEndpoint) {
+  return { menuServiceItemRenderer: { text: { runs: [{ text }] }, serviceEndpoint, trackingParams: null } };
 }
 
 // Newer menus point to a panel. Its feedback tokens are only needed when a user selects an action.

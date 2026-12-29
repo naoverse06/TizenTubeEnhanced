@@ -132,7 +132,9 @@ test('retries back off, exceptions match both ID and handle, and daily counts ex
         return new Response(url.includes('channelids') ? flagged : '@Example');
     });
     const { configWrite } = await import('../config.js');
-    const { filterAiChannels, filterStatus, toggleAllowed, updateLists } = await import('../features/aiChannelFilter.js');
+    const { filterAiChannels, filterStatus, toggleAllowed, updateLists, startAiChannelFilter } =
+        await import('../features/aiChannelFilter.js');
+    startAiChannelFilter();
     configWrite('enableAiChannelFilter', true);
     await setImmediate();
     assert.equal(filterStatus().state, 'unavailable');

@@ -1,6 +1,7 @@
 import { extractAssignedFunctions } from "../utils/ASTParser.js";
 import { configChangeEmitter, configRead } from "../config.js";
-import { ButtonRenderer, refreshComponents } from "./ytUI.js";
+import { createButtonRenderer } from './components/buttons.js';
+import { refreshComponents } from './refreshComponents.js';
 import { t } from 'i18next';
 
 const FEATURED_ACTION = 'TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION';
@@ -127,7 +128,7 @@ function configureMiniPlayerButton(instance, method) {
     const original = instance[method];
     if (typeof original !== 'function' || !configRead('enableMPButton')) return;
 
-    const buttonRenderer = ButtonRenderer(
+    const buttonRenderer = createButtonRenderer(
         false,
         usePip ? t('player.pictureInPicture') : t('player.miniPlayer'),
         'CLEAR_COOKIES',
@@ -148,10 +149,10 @@ function configureMiniPlayerButton(instance, method) {
 function configureNavigationButtons(instance, previous, next) {
     if (!configRead('enablePreviousNextButtons') || !previous || !next) return;
 
-    instance[previous] = () => ButtonRenderer(false, t('player.previous'), 'SKIP_PREVIOUS', {
+    instance[previous] = () => createButtonRenderer(false, t('player.previous'), 'SKIP_PREVIOUS', {
         signalAction: { signal: 'PLAYER_PLAY_PREVIOUS' }
     });
-    instance[next] = () => ButtonRenderer(false, t('player.next'), 'SKIP_NEXT', {
+    instance[next] = () => createButtonRenderer(false, t('player.next'), 'SKIP_NEXT', {
         signalAction: { signal: 'PLAYER_PLAY_NEXT' }
     });
 }
@@ -264,7 +265,7 @@ function configureEngagementButtons(instance, method) {
             buttons.push({
                 type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
                 button: {
-                    buttonRenderer: ButtonRenderer(false, t('player.playbackSpeed.button'), 'SPEEDOMETER', {
+                    buttonRenderer: createButtonRenderer(false, t('player.playbackSpeed.button'), 'SPEEDOMETER', {
                         customAction: { action: 'TT_SPEED_SETTINGS_SHOW' }
                     })
                 }

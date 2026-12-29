@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { getEventListeners } from 'node:events';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
+import { startResponses } from './helpers/youtubeResponses.mjs';
 
 async function startVideo(t, videoID, segments) {
     t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
@@ -248,4 +249,97 @@ test('a malformed segment cannot break playback or hide valid segments', async t
     ]);
     assert.equal(playAt(1), 1);
     assert.equal(playAt(5), 10);
+});
+
+test('manual skips target the segment end and highlights target the start, even without ad blocking', () => {
+    const { tv, parse } = startResponses({ enableAdBlock: false, sponsorBlockManualSkips: ['intro'] });
+    tv.sponsorblock = { segments: [
+        { category: 'intro', segment: [2, 7] },
+        { category: 'sponsor', segment: [9, 14] },
+        { category: 'poi_highlight', segment: [16, 17] }
+    ] };
+    const data = parse({
+        playerOverlays: { playerOverlayRenderer: {} },
+        transportControls: { transportControlsRenderer: { promotedActions: [] } }
+    });
+    const actions = data.playerOverlays.playerOverlayRenderer.timelyActionRenderers;
+    assert.equal(actions.length, 1);
+    const skip = actions[0].timelyActionRenderer;
+    assert.equal(skip.triggerTimeMs, 2000);
+    assert.equal(skip.timeoutMs, 5000);
+    const command = skip.actionButtons[0].buttonRenderer.command;
+    assert.equal(command.showEngagementPanelEndpoint.customAction.parameters.time, 7);
+    const [highlight] = data.transportControls.transportControlsRenderer.promotedActions;
+    assert.equal(highlight.button.buttonRenderer.command.customAction.parameters.time, 16);
+});
+
+test('a late or replaced slider gets one overlay and leaving cancels all pending draws', async t => {
+    const { video, navigate } = await startVideo(t, 'slidertest1', [
+        { UUID: 'ad', category: 'sponsor', segment: [6, 18] },
+        { UUID: 'point', category: 'poi_highlight', segment: [30, 30] }
+    ]);
+    function element() {
+        return {
+            classList: { add() {}, contains: () => true },
+            style: { setProperty(name, value) { this[name] = value; } },
+            children: new Set(),
+            appendChild(child) { this.children.add(child); child.parentNode = this; },
+            remove() { this.parentNode?.children.delete(this); this.parentNode = null; }
+        };
+    }
+    const observers = new Set();
+    globalThis.MutationObserver = class {
+        constructor(render) { this.render = render; }
+        observe() { observers.add(this.render); }
+        disconnect() { observers.delete(this.render); }
+    };
+    t.after(() => { delete globalThis.MutationObserver; });
+    let slider, host;
+    let visible = true;
+    document.createElement = element;
+    document.querySelector = selector => ({
+        video,
+        'div[idomkey="slider"]': slider,
+        'ytlr-redux-connect-ytlr-progress-bar': host,
+        'ytlr-progress-bar': { getAttribute: () => String(visible) },
+        'div[idomkey="Metadata-Section"]': {}
+    })[selector];
+
+    video.dispatchEvent(new Event('durationchange'));
+    t.mock.timers.tick(200);
+    slider = element();
+    host = element();
+    t.mock.timers.tick(500);
+    assert.equal(host.children.size, 1);
+    assert.equal(observers.size, 1);
+    const [overlay] = host.children;
+    const [ad, point] = overlay.children;
+    assert.deepEqual([ad.style.left, ad.style.width, point.style.width], ['10%', '20%', '1%']);
+
+    const [redraw] = observers;
+    overlay.remove();
+    visible = false;
+    redraw();
+    assert.equal(overlay.style.display, 'none');
+    assert.equal(host.children.size, 1);
+
+    const old = host;
+    host = element();
+    slider = element();
+    visible = true;
+    redraw();
+    assert.equal(old.children.size, 0);
+    assert.equal(host.children.size, 1);
+    assert.equal(observers.size, 1);
+    assert.equal(getEventListeners(video, 'timeupdate').length, 1);
+
+    slider = null;
+    redraw();
+    await navigate(null);
+    slider = element();
+    t.mock.timers.tick(1000);
+    redraw();
+    assert.equal(observers.size, 0);
+    assert.equal(getEventListeners(video, 'durationchange').length, 0);
+    assert.equal(host.children.size, 0);
 });

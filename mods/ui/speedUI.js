@@ -1,18 +1,21 @@
+import { settingCommand } from '../youtube/settingCommands.js';
 import { configRead } from '../config.js';
-import { showModal, buttonItem, overlayPanelItemListRenderer } from './ytUI.js';
+import { buttonItem } from './components/buttons.js';
+import { showModal, overlayPanelItemListRenderer } from './components/dialog.js';
 import { t } from 'i18next';
 
-const interval = setInterval(() => {
-    const videoElement = document.querySelector('video');
-    if (videoElement) {
-        execute_once_dom_loaded_speed();
+export function startSpeedControls() {
+    const interval = setInterval(() => {
+        const video = document.querySelector('video');
+        if (!video) return;
+        installSpeedControls(video);
         clearInterval(interval);
-    }
-}, 1000);
+    }, 1000);
+}
 
-function execute_once_dom_loaded_speed() {
-    document.querySelector('video').addEventListener('canplay', () => {
-        document.getElementsByTagName('video')[0].playbackRate = configRead('videoSpeed');;
+function installSpeedControls(video) {
+    video.addEventListener('canplay', () => {
+        document.getElementsByTagName('video')[0].playbackRate = configRead('videoSpeed');
     });
 
     const eventHandler = (evt) => {
@@ -35,7 +38,7 @@ function execute_once_dom_loaded_speed() {
     document.addEventListener('keyup', eventHandler, true);
 }
 
-function speedSettings() {
+export function speedSettings() {
     const currentSpeed = configRead('videoSpeed');
     let selectedIndex = 0;
     const maxSpeed = 5;
@@ -43,77 +46,21 @@ function speedSettings() {
     const buttons = [];
     for (let speed = increment; speed <= maxSpeed; speed += increment) {
         const fixedSpeed = Math.round(speed * 100) / 100;
-        buttons.push(
-            buttonItem(
-                { title: `${fixedSpeed}x` },
-                null,
-                [
-                    {
-                        signalAction: {
-                            signal: 'POPUP_BACK'
-                        }
-                    },
-                    {
-                        setClientSettingEndpoint: {
-                            settingDatas: [
-                                {
-                                    clientSettingEnum: {
-                                        item: 'videoSpeed'
-                                    },
-                                    intValue: fixedSpeed.toString()
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        customAction: {
-                            action: 'SET_PLAYER_SPEED',
-                            parameters: fixedSpeed.toString()
-                        }
-                    }
-                ]
-            )
-        );
+        buttons.push(speedButton(`${fixedSpeed}x`, fixedSpeed));
         if (currentSpeed === fixedSpeed) {
             selectedIndex = buttons.length - 1;
         }
     }
 
-    buttons.push(
-        buttonItem(
-            { title: t('player.playbackSpeed.fixStuttering') },
-            null,
-            [
-                {
-                    signalAction: {
-                        signal: 'POPUP_BACK'
-                    }
-                },
-                {
-                    setClientSettingEndpoint: {
-                        settingDatas: [
-                            {
-                                clientSettingEnum: {
-                                    item: 'videoSpeed'
-                                },
-                                intValue: '1.0001'
-                            }
-                        ]
-                    }
-                },
-                {
-                    customAction: {
-                        action: 'SET_PLAYER_SPEED',
-                        parameters: '1.0001'
-                    }
-                }
-            ]
-        )
-    );
-
+    buttons.push(speedButton(t('player.playbackSpeed.fixStuttering'), 1.0001));
     showModal(t('player.playbackSpeed.title'), overlayPanelItemListRenderer(buttons, selectedIndex), 'tt-speed');
 }
 
-export {
-    speedSettings
+function speedButton(title, speed) {
+    const value = speed.toString();
+    return buttonItem({ title }, null, [
+        { signalAction: { signal: 'POPUP_BACK' } },
+        settingCommand('videoSpeed', { intValue: value }),
+        { customAction: { action: 'SET_PLAYER_SPEED', parameters: value } }
+    ]);
 }
