@@ -133,6 +133,7 @@
                         "options": {
                             "enableVPUIPatching": "Enable Video Player UI Patching",
                             "previousNextBtns": "Enable Previous and Next Buttons",
+                            "hidePreviousNextButtons": "Hide Previous and Next Buttons",
                             "hideSubscribeButton": "Hide Subscribe Button",
                             "hideLikeButton": "Hide Like Button",
                             "hideDislikeButton": "Hide Dislike Button",

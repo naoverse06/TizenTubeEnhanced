@@ -46,7 +46,7 @@ export function createDefaultConfig(isCobalt) {
     enableCaptionStylePersistence: true,
     captionStyleSettings: null,
     captionRawKeyBackups: {},
-    enablePreviousNextButtons: true,
+    hidePreviousNextButtons: false,
     hideSubscribeButton: false,
     hideLikeButton: false,
     hideDislikeButton: false,

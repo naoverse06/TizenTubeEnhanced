@@ -36,9 +36,8 @@ function installPlayerButtons() {
     const template = originalConstructor.prototype?.template;
     installRatingButtons(mappings?.get?.('YtlrLikeButtonRenderer')?.value?.prototype);
     configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-        if (detail.key === 'hideSubscribeButton' || detail.key === 'hideSaveButton') {
-            const indexes = detail.key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
-            updateButtonFocus(indexes, detail.value);
+        if (['hidePreviousNextButtons', 'hideSubscribeButton', 'hideSaveButton'].includes(detail.key)) {
+            updateButtonFocus(detail.key, detail.value);
             refreshComponents('ytlr-player-actions-container');
         } else if (detail.key === 'hideSuperThanksButton' || detail.key === 'hideAIAskButton') {
             refreshComponents('ytlr-player-actions-container');
@@ -147,14 +146,15 @@ function configureMiniPlayerButton(instance, method) {
 }
 
 function configureNavigationButtons(instance, previous, next) {
-    if (!configRead('enablePreviousNextButtons') || !previous || !next) return;
-
-    instance[previous] = () => createButtonRenderer(false, t('player.previous'), 'SKIP_PREVIOUS', {
-        signalAction: { signal: 'PLAYER_PLAY_PREVIOUS' }
-    });
-    instance[next] = () => createButtonRenderer(false, t('player.next'), 'SKIP_NEXT', {
-        signalAction: { signal: 'PLAYER_PLAY_NEXT' }
-    });
+    for (const method of [previous, next]) {
+        const original = instance[method];
+        if (typeof original !== 'function') continue;
+        instance[method] = function () {
+            // YouTube uses the same result to render the button and decide if it can receive focus.
+            if (configRead('hidePreviousNextButtons')) return undefined;
+            return original.apply(this, arguments);
+        };
+    }
 }
 
 function installRatingButtons(prototype) {
@@ -197,12 +197,26 @@ function installRatingButtons(prototype) {
 const subscribeIndexByPlayer = new WeakMap();
 const saveIndexByPlayer = new WeakMap();
 
-function updateButtonFocus(indexes, hidden) {
+function playButtonIndex(player) {
+    return Array.from(player.buttons || []).findIndex(item => item.__instance?.props?.idomKey === 'playPause');
+}
+
+function updateButtonFocus(key, hidden) {
     // The player numbers all controls from the channel button, including Previous and Play.
     for (const element of document.querySelectorAll('ytlr-player-actions-container')) {
         const player = element.__instance;
         const selected = player?.state?.selectedIndex;
         if (!Number.isInteger(selected) || selected < 0) continue;
+
+        if (key === 'hidePreviousNextButtons') {
+            const current = player.buttons?.[selected]?.__instance?.props?.idomKey;
+            if (!hidden || (current !== 'skipPrevious' && current !== 'skipNext')) continue;
+            const play = playButtonIndex(player);
+            if (play >= 0) player.state.selectedIndex = play;
+            continue;
+        }
+
+        const indexes = key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
         const index = indexes.get(player)?.();
         if (index >= 0 && selected >= index) {
             player.state.selectedIndex = Math.max(0, selected + (hidden ? -1 : 1));
@@ -236,9 +250,9 @@ function configureEngagementButtons(instance, method) {
     let saveOffset = -1;
     saveIndexByPlayer.set(instance, () => {
         if (saveOffset < 0) return -1;
-        // The engagement group starts after Next. The number of channel controls varies by video.
-        const next = Array.from(instance.buttons || []).findIndex(item => item.__instance?.props?.idomKey === 'skipNext');
-        return next < 0 ? -1 : next + 1 + saveOffset;
+        // YouTube keeps a placeholder after Play when Next is hidden. It has no button ID.
+        const play = playButtonIndex(instance);
+        return play < 0 ? -1 : play + 2 + saveOffset;
     });
     instance[method] = function () {
         const actions = original.apply(this, arguments);

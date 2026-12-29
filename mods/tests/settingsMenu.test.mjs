@@ -45,6 +45,23 @@ test('each section repeats its menu label as its only heading', t => {
     }
 });
 
+test('Hide Previous and Next starts unchecked and saves the switch when the menu reopens', t => {
+    const tv = startTV(t, { enablePreviousNextButtons: true });
+    const player = en.settings.options.videoPlayer;
+    const open = () => tv.openSettings(player.label, player.options.patching.title);
+    const title = 'Hide Previous and Next Buttons';
+    const icon = () => tv.expectButton(title).compactLinkRenderer.secondaryIcon.iconType;
+    open();
+    assert.equal(icon(), 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(title);
+    assert.equal(tv.saved().hidePreviousNextButtons, true);
+    open();
+    assert.equal(icon(), 'CHECK_BOX');
+    tv.press(title);
+    assert.equal(tv.saved().hidePreviousNextButtons, false);
+    assert.equal(icon(), 'CHECK_BOX_OUTLINE_BLANK');
+});
+
 test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
     const tv = startTV(t);
     const player = en.settings.options.videoPlayer;

@@ -16,12 +16,13 @@ class PlayerActions {
         this.promoted = () => data.promotedActions.filter(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION');
         this.engagement = () => this.props.data.engagementActions;
         this.settings = () => data.settingActions.filter(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
-        this.previous = rtl => rtl ? data.skipNextButton : data.skipPreviousButton;
-        this.next = rtl => rtl ? data.skipPreviousButton : data.skipNextButton;
+        this.previous = rtl => rtl ? this.props.data.skipNextButton : this.props.data.skipPreviousButton;
+        this.next = rtl => rtl ? this.props.data.skipPreviousButton : this.props.data.skipNextButton;
     }
 
     template() {
-        return [...this.promoted(), ...this.engagement(), ...this.settings()].map(item => item.type);
+        return [...this.promoted(), this.previous(), button('PLAY'), this.next(), ...this.engagement(), ...this.settings()]
+            .filter(Boolean).map(item => item.type);
     }
 
     refresh() {
@@ -30,8 +31,10 @@ class PlayerActions {
     }
 }
 
-test('a reused player keeps Previous and Next distinct while Super Thanks and Ask change', async () => {
+test('an open player hides and restores native Previous and Next independently of Super Thanks and Ask', async () => {
     const data = {
+        skipPreviousButton: button('PREVIOUS'),
+        skipNextButton: button('NEXT'),
         promotedActions: [button('FEATURED_ACTION')],
         engagementActions: ['LIKE_BUTTON', 'SUPER_THANKS', 'YOUCHAT_BUTTON', 'COMMENTS'].map(button),
         settingActions: [button('PLAYBACK_SETTINGS')]
@@ -42,23 +45,45 @@ test('a reused player keeps Previous and Next distinct while Super Thanks and As
     document.querySelectorAll = selector => selector.includes('ytlr-player-actions-container') ? [{ __instance: player }] : [];
     player.refresh();
 
-    function check(...visible) {
-        const expected = ['FEATURED_ACTION', 'LIKE_BUTTON', ...visible, 'COMMENTS', 'SPEED', 'PIP', 'PLAYBACK_SETTINGS'];
+    function check(navigation, ...visible) {
+        const expected = ['FEATURED_ACTION', ...navigation, 'LIKE_BUTTON', ...visible, 'COMMENTS', 'SPEED', 'PIP', 'PLAYBACK_SETTINGS'];
         assert.deepEqual(player.view, expected.map(name => button(name).type));
     }
 
-    check('SUPER_THANKS', 'YOUCHAT_BUTTON');
+    const controls = ['PREVIOUS', 'PLAY', 'NEXT'];
+    check(controls, 'SUPER_THANKS', 'YOUCHAT_BUTTON');
+    player.buttons = ['item-0', 'skipPrevious', 'playPause', 'skipNext', 'item-0']
+        .map(idomKey => ({ __instance: { props: { idomKey } } }));
+    player.state = { selectedIndex: 3 };
+    configWrite('hidePreviousNextButtons', true);
+    check(['PLAY'], 'SUPER_THANKS', 'YOUCHAT_BUTTON');
+    assert.equal(player.state.selectedIndex, 2, 'Play replaces a hidden Next as the selected control');
     configWrite('hideSuperThanksButton', true);
-    check('YOUCHAT_BUTTON');
+    check(['PLAY'], 'YOUCHAT_BUTTON');
     configWrite('hideAIAskButton', true);
-    check();
+    check(['PLAY']);
+    configWrite('hidePreviousNextButtons', false);
+    check(controls);
+    assert.equal(player.previous(true), data.skipNextButton);
+    assert.equal(player.next(true), data.skipPreviousButton);
     configWrite('hideSuperThanksButton', false);
-    check('SUPER_THANKS');
+    check(controls, 'SUPER_THANKS');
     configWrite('hideAIAskButton', false);
-    check('SUPER_THANKS', 'YOUCHAT_BUTTON');
+    check(controls, 'SUPER_THANKS', 'YOUCHAT_BUTTON');
     assert.equal(data.engagementActions.length, 4);
-    assert.equal(player.previous().command.signalAction.signal, 'PLAYER_PLAY_PREVIOUS');
-    assert.equal(player.next().command.signalAction.signal, 'PLAYER_PLAY_NEXT');
+
+    player.state.selectedIndex = 1;
+    configWrite('hidePreviousNextButtons', true);
+    assert.equal(player.state.selectedIndex, 2, 'Play replaces a hidden Previous as the selected control');
+    configWrite('hidePreviousNextButtons', false);
+    player.state.selectedIndex = 4;
+    configWrite('hidePreviousNextButtons', true);
+    assert.equal(player.state.selectedIndex, 4, 'other controls keep their focus');
+    player.props.data = { ...data, skipPreviousButton: undefined, skipNextButton: button('NEXT_VIDEO') };
+    player.refresh();
+    check(['PLAY'], 'SUPER_THANKS', 'YOUCHAT_BUTTON');
+    configWrite('hidePreviousNextButtons', false);
+    check(['PLAY', 'NEXT_VIDEO'], 'SUPER_THANKS', 'YOUCHAT_BUTTON');
 });
 
 test('a player with only one navigation method keeps it and still filters its actions', async () => {
@@ -142,7 +167,7 @@ test('hiding Subscribe keeps the channel, description and subscribed controls on
     assert.deepEqual(player.focused, button('PREVIOUS'));
 });
 
-test('hiding and restoring Save keeps the selected control after it on an open video', async () => {
+test('hiding and restoring Save keeps the selected control even when Next is a placeholder', async () => {
     class Actions {
         constructor() {
             this.props = { data: { engagementActions: ['YOUCHAT_BUTTON', 'COMMENTS', 'ADD_TO_PLAYLIST'].map(button) } };
@@ -172,6 +197,12 @@ test('hiding and restoring Save keeps the selected control after it on an open v
     assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
     configWrite('hideSaveButton', false);
     assert.equal(player.state.selectedIndex, 5);
+    assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
+
+    player.buttons[1] = {};
+    configWrite('hideSaveButton', true);
+    assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
+    configWrite('hideSaveButton', false);
     assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
 });
 

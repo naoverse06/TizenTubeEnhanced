@@ -39,9 +39,9 @@ function playerButtonSettings() {
                 value: 'enablePatchingVideoPlayer'
             },
             {
-                name: t('settings.options.videoPlayer.options.patching.options.previousNextBtns'),
+                name: t('settings.options.videoPlayer.options.patching.options.hidePreviousNextButtons'),
                 icon: 'SKIP_NEXT',
-                value: 'enablePreviousNextButtons'
+                value: 'hidePreviousNextButtons'
             },
             {
                 name: t('settings.options.videoPlayer.options.patching.options.hideSubscribeButton'),
