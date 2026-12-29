@@ -4,7 +4,7 @@ import { pipToFullscreen } from '../features/pictureInPicture.js';
 import { handleSeekKey } from '../features/seekInterval.js';
 import { restoreScreenOnInput } from './screenDimming.js';
 import { showSettingsMenu } from './settings/settingsMenu.js';
-import { toggleThemePanel } from './themePanel.js';
+import { handleThemeKey, toggleThemePanel } from './themePanel.js';
 
 const RED = 403;
 const GREEN = 404;
@@ -36,5 +36,19 @@ export function listenForRemoteKeys(themePanel) {
     }
   }
 
-  for (const type of ['keydown', 'keypress', 'keyup']) document.addEventListener(type, handleKey, true);
+  // Route input before YouTube's document handlers only while the theme panel is open.
+  function handlePanelInput(event) {
+    if (themePanel.style.display === 'none' || event.keyCode === RED) return;
+    if (event.keyCode === GREEN) {
+      toggleThemePanel(themePanel);
+      return;
+    }
+    restoreScreenOnInput();
+    handleThemeKey(themePanel, event);
+  }
+
+  for (const type of ['keydown', 'keypress', 'keyup']) {
+    window.addEventListener(type, handlePanelInput, true);
+    document.addEventListener(type, handleKey, true);
+  }
 }

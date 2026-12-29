@@ -3,37 +3,49 @@
 import { configRead } from '../config.js';
 
 const WAKE_DELAY_MS = 1000;
+const hiddenChildren = new WeakMap();
 let dimTimer;
 
-function setScreenDisplay(display) {
+export function turnScreenOff() {
   for (const child of document.body.children) {
     const tag = child.tagName.toLowerCase();
-    if (tag === 'script' || tag === 'svg') continue;
-    child.style.setProperty('display', display, 'important');
+    const { style } = child;
+    if (tag === 'script' || tag === 'svg' || style.display === 'none') continue;
+    hiddenChildren.set(child, {
+      display: style.display,
+      priority: style.getPropertyPriority('display')
+    });
+    style.setProperty('display', 'none', 'important');
   }
-}
-
-export function turnScreenOff() {
-  setScreenDisplay('none');
   window.screenTurnedOffAt = Date.now();
 }
 
-export function restoreBrightness() {
-  document.getElementById('container')?.style.setProperty('opacity', '1', 'important');
+function turnScreenOn() {
+  // Leave closed panels and elements created while the screen was off alone.
+  for (const child of document.body.children) {
+    const previous = hiddenChildren.get(child);
+    if (!previous) continue;
+    child.style.setProperty('display', previous.display, previous.priority);
+    hiddenChildren.delete(child);
+  }
+  window.screenTurnedOffAt = null;
+}
+
+export function restoreBrightness(container = document.getElementById('container')) {
+  container?.style.setProperty('opacity', '1', 'important');
 }
 
 export function restoreScreenOnInput() {
   // Ignore the key release that follows the Screen Off command.
   if (window.screenTurnedOffAt && Date.now() - window.screenTurnedOffAt > WAKE_DELAY_MS) {
-    setScreenDisplay('block');
-    window.screenTurnedOffAt = null;
+    turnScreenOn();
   }
   if (!configRead('enableScreenDimming')) return;
 
   clearTimeout(dimTimer);
   const container = document.getElementById('container');
   if (!container) return;
-  restoreBrightness();
+  restoreBrightness(container);
   dimTimer = setTimeout(() => {
     const player = document.querySelector('.html5-video-player');
     if (player?.getPlayerStateObject?.()?.isPlaying) return;
