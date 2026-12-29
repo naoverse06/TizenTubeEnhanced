@@ -59,6 +59,11 @@ function playerButtonSettings() {
                 value: 'hideDislikeButton'
             },
             {
+                name: t('settings.options.videoPlayer.options.patching.options.hideSaveButton'),
+                icon: 'BOOKMARK_BORDER',
+                value: 'hideSaveButton'
+            },
+            {
                 name: t('settings.options.videoPlayer.options.patching.options.showSuperThxBtn'),
                 icon: 'MONEY_HEART',
                 value: 'enableSuperThanksButton'

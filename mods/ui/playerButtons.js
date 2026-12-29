@@ -31,8 +31,9 @@ function installPlayerButtons() {
     const template = originalConstructor.prototype?.template;
     installRatingButtons(mappings?.get?.('YtlrLikeButtonRenderer')?.value?.prototype);
     configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-        if (detail.key === 'hideSubscribeButton') {
-            updateSubscribeFocus(detail.value);
+        if (detail.key === 'hideSubscribeButton' || detail.key === 'hideSaveButton') {
+            const indexes = detail.key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
+            updateButtonFocus(indexes, detail.value);
             refreshComponents('ytlr-player-actions-container');
         } else if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
             refreshComponents('ytlr-player-actions-container, ytlr-player-actions-container ytlr-like-button-renderer');
@@ -212,14 +213,15 @@ function installRatingButtons(prototype) {
 }
 
 const subscribeIndexByPlayer = new WeakMap();
+const saveIndexByPlayer = new WeakMap();
 
-function updateSubscribeFocus(hidden) {
+function updateButtonFocus(indexes, hidden) {
     // The player numbers all controls from the channel button, including Previous and Play.
     for (const element of document.querySelectorAll('ytlr-player-actions-container')) {
         const player = element.__instance;
         const selected = player?.state?.selectedIndex;
         if (!Number.isInteger(selected) || selected < 0) continue;
-        const index = subscribeIndexByPlayer.get(player)?.();
+        const index = indexes.get(player)?.();
         if (index >= 0 && selected >= index) {
             player.state.selectedIndex = Math.max(0, selected + (hidden ? -1 : 1));
         }
@@ -249,8 +251,16 @@ function configureSubscribeButton(instance, method, subscription) {
 function configureEngagementButtons(instance, method) {
     const original = instance[method];
     if (typeof original !== 'function') return;
+    let saveOffset = -1;
+    saveIndexByPlayer.set(instance, () => {
+        if (saveOffset < 0) return -1;
+        // The engagement group starts after Next. The number of channel controls varies by video.
+        const next = Array.from(instance.buttons || []).findIndex(item => item.__instance?.props?.idomKey === 'skipNext');
+        return next < 0 ? -1 : next + 1 + saveOffset;
+    });
     instance[method] = function () {
         const actions = original.apply(this, arguments);
+        saveOffset = -1;
         if (!Array.isArray(actions)) return actions;
         const showThanks = configRead('enableSuperThanksButton');
         const showAsk = configRead('enableAIAskButton');
@@ -267,6 +277,8 @@ function configureEngagementButtons(instance, method) {
                 || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
             return showAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
         });
+        saveOffset = buttons.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_ADD_TO_PLAYLIST');
+        if (saveOffset >= 0 && configRead('hideSaveButton')) buttons.splice(saveOffset, 1);
         if (configRead('enableSpeedControlsButton') && !buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
             buttons.push({
                 type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',

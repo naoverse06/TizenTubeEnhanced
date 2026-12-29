@@ -55,7 +55,7 @@ test('a reused player follows the Super Thanks and Ask settings independently', 
 test('a player without the optional navigation and settings groups still filters its actions', async () => {
     class CompactPlayer {
         constructor() {
-            this.props = { data: { engagementActions: [button('COMMENTS'), button('YOUCHAT_BUTTON')] } };
+            this.props = { data: { engagementActions: [button('COMMENTS'), button('ADD_TO_PLAYLIST'), button('YOUCHAT_BUTTON')] } };
             this.engagement = () => this.props.data.engagementActions;
         }
 
@@ -67,7 +67,12 @@ test('a player without the optional navigation and settings groups still filters
     window._yttv = { CompactPlayer };
     configWrite('enableSpeedControlsButton', false);
     await import('../ui/playerButtons.js?compact');
-    assert.deepEqual(new CompactPlayer().template(), [button('COMMENTS')]);
+    const player = new CompactPlayer();
+    assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST')]);
+    configWrite('hideSaveButton', true);
+    assert.deepEqual(player.template(), [button('COMMENTS')]);
+    configWrite('hideSaveButton', false);
+    assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST')]);
 });
 
 test('hiding Subscribe keeps the channel, description and subscribed controls on a reused player', async () => {
@@ -120,6 +125,39 @@ test('hiding Subscribe keeps the channel, description and subscribed controls on
     configWrite('hideSubscribeButton', false);
     assert.deepEqual(player.view, [channel, about, subscribe]);
     assert.deepEqual(player.focused, button('PREVIOUS'));
+});
+
+test('hiding and restoring Save keeps the selected control after it on an open video', async () => {
+    class Actions {
+        constructor() {
+            this.props = { data: { engagementActions: ['YOUCHAT_BUTTON', 'COMMENTS', 'ADD_TO_PLAYLIST'].map(button) } };
+            this.engagement = () => this.props.data.engagementActions;
+            this.state = { selectedIndex: 4 };
+            this.buttons = ['playPause', 'skipNext'].map(idomKey => ({ __instance: { props: { idomKey } } }));
+        }
+
+        template() {
+            return [button('PLAY'), button('NEXT'), ...this.engagement(), button('PLAYBACK_SETTINGS')];
+        }
+
+        refresh() {
+            const update = { nextState: this.state };
+            this.focused = this.template()[update.nextState.selectedIndex];
+        }
+    }
+    window._yttv = { registry: { mappings: new Map([['YtlrPlayerActionsContainer', { value: Actions }]]) } };
+    configWrite('enableSpeedControlsButton', false);
+    await import('../ui/playerButtons.js?save');
+    const player = new Actions();
+    document.querySelectorAll = () => [{ __instance: player }];
+    player.refresh();
+    assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
+    configWrite('hideSaveButton', true);
+    assert.equal(player.state.selectedIndex, 3);
+    assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
+    configWrite('hideSaveButton', false);
+    assert.equal(player.state.selectedIndex, 4);
+    assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
 });
 
 test('a shared rating control keeps only the requested native buttons and their focus', async () => {
@@ -207,6 +245,28 @@ test('an open Short keeps its action row selected when hiding and restoring Subs
     assert.equal(data.subscribeButtonRenderer, subscribe);
     assert.equal(focus.selectedIndex, 2);
     configWrite('hideSubscribeButton', false);
+});
+
+test('an open Short hides only Save in More and restores the original menu', async () => {
+    const { configureShortsButtons } = await import('../ui/shortsButtons.js');
+    const save = { openClientOverlayAction: { type: 'CLIENT_OVERLAY_TYPE_ADD_TO_PLAYLIST' } };
+    const captions = { openClientOverlayAction: { type: 'CLIENT_OVERLAY_TYPE_CAPTIONS_LANGUAGE' } };
+    const items = [save, captions].map(authenticatedCommand => ({
+        compactLinkRenderer: { serviceEndpoint: { authDeterminedCommand: { authenticatedCommand } } }
+    }));
+    const list = { items };
+    const actionPanel = { overlayPanelRenderer: { content: { overlayPanelItemListRenderer: list } } };
+    const popup = { overlaySectionRenderer: { overlay: { overlayTwoPanelRenderer: { actionPanel } } } };
+    const moreButton = { reelMoreButtonRenderer: { onClickCommand: { openPopupAction: { popup } } } };
+    const data = { moreButton };
+    const overlay = { __instance: { props: { data } }, querySelector: () => null };
+    document.querySelectorAll = selector => selector.includes('ytlr-reel-player-overlay-renderer') ? [overlay] : [];
+    configureShortsButtons(data);
+    assert.deepEqual(list.items, items);
+    configWrite('hideSaveButton', true);
+    assert.deepEqual(list.items, [items[1]]);
+    configWrite('hideSaveButton', false);
+    assert.deepEqual(list.items, items);
 });
 
 test('an open Short keeps Comments focused when hiding and restoring Like', async () => {

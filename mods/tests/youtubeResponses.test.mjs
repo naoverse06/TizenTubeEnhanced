@@ -310,7 +310,7 @@ test('Shorts only hide the unsubscribed channel button when player patching is e
     }
 });
 
-test('Shorts respect the Like, Dislike and Ask settings independently', () => {
+test('Shorts respect the Like, Dislike, Save and Ask settings independently', () => {
     function panelButton(tag) {
         const showEngagementPanelEndpoint = { identifier: { surface: 'ENGAGEMENT_PANEL_SURFACE_SHORTS', tag } };
         const buttonViewModel = { onTap: { innertubeCommand: { showEngagementPanelEndpoint } } };
@@ -321,18 +321,21 @@ test('Shorts respect the Like, Dislike and Ask settings independently', () => {
     const comments = panelButton('shorts-comments-panel');
     const ask = panelButton('PAyouchat');
     const remix = panelButton('engagement-panel-shorts-remix-handoff');
-    const buttons = [like, dislike, comments, ask, remix];
+    const innertubeCommand = { openClientOverlayAction: { type: 'CLIENT_OVERLAY_TYPE_ADD_TO_PLAYLIST' } };
+    const save = { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: { onTap: { innertubeCommand } } } } };
+    const buttons = [like, dislike, comments, ask, save, remix];
     const buttonBar = { reelActionBarViewModel: { buttonViewModels: buttons } };
     const response = { overlay: { reelPlayerOverlayRenderer: { buttonBar } } };
 
     for (const [settings, expected] of [
-        [{}, [like, dislike, comments, remix]],
-        [{ enableAdBlock: false }, [like, dislike, comments, remix]],
+        [{}, [like, dislike, comments, save, remix]],
+        [{ enableAdBlock: false }, [like, dislike, comments, save, remix]],
         [{ enableAIAskButton: true }, buttons],
-        [{ hideLikeButton: true }, [dislike, comments, remix]],
-        [{ hideDislikeButton: true, enableAIAskButton: true }, [like, comments, ask, remix]],
-        [{ hideLikeButton: true, hideDislikeButton: true }, [comments, remix]],
-        [{ enablePatchingVideoPlayer: false, hideLikeButton: true, hideDislikeButton: true }, buttons]
+        [{ hideLikeButton: true }, [dislike, comments, save, remix]],
+        [{ hideDislikeButton: true, enableAIAskButton: true }, [like, comments, ask, save, remix]],
+        [{ hideSaveButton: true }, [like, dislike, comments, remix]],
+        [{ hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true }, [comments, remix]],
+        [{ enablePatchingVideoPlayer: false, hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true }, buttons]
     ]) {
         const { parse } = startTV(settings);
         const result = parse(response).overlay.reelPlayerOverlayRenderer.buttonBar;

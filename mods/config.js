@@ -48,6 +48,7 @@ const defaultConfig = {
   hideSubscribeButton: false,
   hideLikeButton: false,
   hideDislikeButton: false,
+  hideSaveButton: false,
   enableSuperThanksButton: false,
   enableAIAskButton: false,
   enableSpeedControlsButton: true,

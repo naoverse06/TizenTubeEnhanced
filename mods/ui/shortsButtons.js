@@ -5,6 +5,11 @@ import { refreshComponents } from './ytUI.js';
 const originalButtons = new WeakMap();
 const hiddenSubscribeButtons = new WeakMap();
 
+function isSaveCommand(command) {
+    const action = command?.authDeterminedCommand?.authenticatedCommand ?? command;
+    return action?.openClientOverlayAction?.type === 'CLIENT_OVERLAY_TYPE_ADD_TO_PLAYLIST';
+}
+
 export function configureShortsButtons(overlay, currentSubscription) {
     if (!overlay || !configRead('enablePatchingVideoPlayer')) return;
     const subscribe = overlay.subscribeButtonRenderer;
@@ -18,6 +23,16 @@ export function configureShortsButtons(overlay, currentSubscription) {
         hiddenSubscribeButtons.delete(overlay);
     }
 
+    const hideSave = configRead('hideSaveButton');
+    const popup = overlay.moreButton?.reelMoreButtonRenderer?.onClickCommand?.openPopupAction?.popup;
+    const panel = popup?.overlaySectionRenderer?.overlay?.overlayTwoPanelRenderer?.actionPanel?.overlayPanelRenderer;
+    const menu = panel?.content?.overlayPanelItemListRenderer;
+    if (Array.isArray(menu?.items)) {
+        if (!originalButtons.has(menu)) originalButtons.set(menu, menu.items);
+        const items = originalButtons.get(menu);
+        menu.items = hideSave ? items.filter(item => !isSaveCommand(item?.compactLinkRenderer?.serviceEndpoint)) : items;
+    }
+
     const bar = overlay.buttonBar?.reelActionBarViewModel;
     if (!Array.isArray(bar?.buttonViewModels)) return;
     if (!originalButtons.has(bar)) originalButtons.set(bar, bar.buttonViewModels);
@@ -27,8 +42,9 @@ export function configureShortsButtons(overlay, currentSubscription) {
         const button = item?.reelActionBarButtonViewModel?.buttonViewModel;
         if (button?.likeButtonViewModel) return !configRead('hideLikeButton');
         if (button?.dislikeButtonViewModel) return !configRead('hideDislikeButton');
-        const panel = button?.buttonViewModel?.onTap?.innertubeCommand?.showEngagementPanelEndpoint;
-        return showAsk || panel?.identifier?.tag !== 'PAyouchat';
+        const command = button?.buttonViewModel?.onTap?.innertubeCommand;
+        if (hideSave && isSaveCommand(command)) return false;
+        return showAsk || command?.showEngagementPanelEndpoint?.identifier?.tag !== 'PAyouchat';
     });
 }
 
@@ -50,7 +66,7 @@ function selectIndex(row, focus, next) {
 }
 
 configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-    if (detail.key !== 'hideSubscribeButton' && detail.key !== 'hideLikeButton' && detail.key !== 'hideDislikeButton') return;
+    if (!['hideSubscribeButton', 'hideLikeButton', 'hideDislikeButton', 'hideSaveButton'].includes(detail.key)) return;
     for (const overlay of document.querySelectorAll('ytlr-reel-player-overlay-renderer')) {
         const data = overlay.__instance?.props?.data;
         const subscribe = data?.subscribeButtonRenderer;
