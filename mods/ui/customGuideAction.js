@@ -1,110 +1,64 @@
 import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
-import { sidebarVisibilityKey } from "./sidebarModification.js";
+import { sidebarEntryKey } from "./sidebarModification.js";
 import { GuideEntryRenderer } from "./ytUI.js";
 
 const origParse = JSON.parse;
 JSON.parse = function () {
-    const r = origParse.apply(this, arguments);
-    const guideSection = r.items?.[0]?.guideSectionRenderer;
-    const order = configRead('sidebarContentsOrder');
-    if (guideSection && Array.isArray(order)) {
-        let orderChanged = false;
-        for (const item of guideSection.items) {
-            // Not every guide item is a guideEntryRenderer: a throw here would fail
-            // the caller's JSON.parse and lose the whole guide response.
-            const itemOrder = item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId
-                || (item.guideEntryRenderer?.navigationEndpoint?.searchEndpoint && 'search');
-            if (itemOrder && !order.some(orderItem =>
-                (typeof orderItem === 'object' ? orderItem.browseId : orderItem) === itemOrder)) {
-                order.push(itemOrder);
-                orderChanged = true;
-            }
-        }
-        if (orderChanged) configWrite('sidebarContentsOrder', order);
+    const response = origParse.apply(this, arguments);
+    const sections = response?.items;
+    if (!Array.isArray(sections) || !Array.isArray(sections[0]?.guideSectionRenderer?.items)) return response;
+    try {
+        updateGuide(sections);
+    } catch (error) {
+        // A guide or storage error must not turn a valid response into a parse failure.
+        console.error('Could not update the sidebar:', error);
     }
-    if (configRead('sidebarContentsOrder')?.length === 0) {
-       // Add all of the items in the sidebar to the sidebarContentsOrder
-        if (r.items && Array.isArray(r.items) && r.items[0].guideSectionRenderer) {
-            const order = [];
-            for (const item of r.items[0].guideSectionRenderer.items) {
-                const browseId = item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId;
-                if (browseId) {
-                    order.push(browseId);
-                } else if (item.guideEntryRenderer?.navigationEndpoint?.searchEndpoint) {
-                    order.push('search');
-                }
+    return response;
+};
+
+function updateGuide(sections) {
+    const guideSection = sections[0].guideSectionRenderer;
+    const order = configRead('sidebarContentsOrder');
+    if (Array.isArray(order)) {
+        const keys = new Set(order.map(item => item?.browseId || item));
+        const oldLength = order.length;
+        for (const item of guideSection.items) {
+            const key = sidebarEntryKey(item?.guideEntryRenderer);
+            if (key && !keys.has(key)) {
+                order.push(key);
+                keys.add(key);
             }
-            configWrite('sidebarContentsOrder', order);
         }
-    } else {
-        // Reorder the items based on the sidebarContentsOrder config key
+        if (order.length !== oldLength) configWrite('sidebarContentsOrder', order);
 
-        if (r.items && Array.isArray(r.items) && r.items[0].guideSectionRenderer) {
-            const order = configRead('sidebarContentsOrder');
-            const items = r.items[0].guideSectionRenderer.items;
-            const copiedItems = JSON.parse(JSON.stringify(items));
-
-            for (const orderItem of order) {
-                if (typeof orderItem === 'object' && orderItem !== null) {
-                    const customItem = GuideEntryRenderer(
-                        orderItem.title,
-                        {
-                            browseEndpoint: {
-                                browseId: orderItem.browseId
-                            }
-                        },
-                        'PERSON'
-                    );
-                    copiedItems.push(customItem);
-                }
+        const remaining = guideSection.items.slice();
+        const ordered = [];
+        for (const setting of order) {
+            const key = setting?.browseId || setting;
+            const index = remaining.findIndex(item => sidebarEntryKey(item?.guideEntryRenderer) === key);
+            if (index !== -1) {
+                ordered.push(remaining.splice(index, 1)[0]);
+            } else if (setting?.browseId) {
+                ordered.push(GuideEntryRenderer(setting.title, { browseEndpoint: { browseId: key } }, 'PERSON'));
             }
-
-            const orderedItems = [];
-            const placed = new Set();
-            for (const orderItem of order) {
-                const browseId = typeof orderItem === 'object' ? orderItem.browseId : orderItem;
-                const index = copiedItems.findIndex(item => {
-                    const itemBrowseId = item.guideEntryRenderer?.navigationEndpoint?.browseEndpoint?.browseId;
-                    return itemBrowseId === browseId || (browseId === 'search' && item.guideEntryRenderer?.navigationEndpoint?.searchEndpoint);
-                });
-                if (index !== -1) {
-                    orderedItems.push(copiedItems[index]);
-                    placed.add(index);
-                }
-            }
-            // Entries the stored order knows nothing about must survive, after the
-            // ordered ones. The order is not scoped to a profile: it is learned from
-            // whichever profile loads first, and only from entries exposing a
-            // browseEndpoint.browseId. A YouTube Kids profile's guide entries don't,
-            // so they were neither learned above nor matched here — dropping them
-            // emptied the whole left menu on that profile (#643, #648).
-            copiedItems.forEach((item, index) => {
-                if (!placed.has(index)) orderedItems.push(item);
-            });
-            r.items[0].guideSectionRenderer.items = orderedItems;
         }
+        // The saved order is shared across profiles. Kids entries may have no known endpoint (#643, #648).
+        guideSection.items = ordered.concat(remaining);
     }
 
     const disabledSidebarContents = configRead('disabledSidebarContents');
     const disableChannelsOnSidebar = configRead('disableChannelsOnSidebar');
-    if (r.items && Array.isArray(r.items) && r.items[0].guideSectionRenderer) {
-        for (let i = 0; i < r.items.length; i++) {
-            const section = r.items[i].guideSectionRenderer;
-            section.originalItems = section.items.slice();
-            for (let j = 0; j < section.items.length; j++) {
-                const item = section.items[j].guideEntryRenderer;
-                if (!item) continue;
-                if ((disabledSidebarContents?.length && disabledSidebarContents.includes(sidebarVisibilityKey(item)))
-                    || (disableChannelsOnSidebar && item?.thumbnail)) {
-                    section.items.splice(j, 1);
-                    j--;
-                }
-            }
-        }
+    for (const group of sections) {
+        const section = group?.guideSectionRenderer;
+        if (!Array.isArray(section?.items)) continue;
+        section.originalItems = section.items;
+        section.items = section.items.filter(item => {
+            const entry = item?.guideEntryRenderer;
+            return !entry || (!disabledSidebarContents?.includes(sidebarEntryKey(entry))
+                && !(disableChannelsOnSidebar && entry.thumbnail));
+        });
     }
-
-    return r;
 }
 
 configChangeEmitter.addEventListener('configChange', (e) => {

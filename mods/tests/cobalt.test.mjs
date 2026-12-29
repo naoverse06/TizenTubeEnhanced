@@ -59,8 +59,58 @@ test('serve the local script once requested, with an empty successful response t
         h.value === 'https://www.youtube.com'));
 });
 
+function userscript(body) {
+    return '(function () {' + config.output.intro + body + (config.output.outro || '') + '})();';
+}
+
+test('a failed remote initialization retries once in a clean page and leaves startup to the APK', () => {
+    const storage = new Map();
+    const sessionStorage = {
+        getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value),
+        removeItem: key => storage.delete(key)
+    };
+    let reloads = 0;
+    function page() {
+        return {
+            document: { currentScript: { id: 'tce-userscript' } }, sessionStorage,
+            location: { reload() { reloads++; } }, TceScript: { load() {} }
+        };
+    }
+    const broken = userscript('window.listener = true; throw Error("startup");');
+    const working = userscript('window.calls = (window.calls || 0) + 1;');
+    const first = page();
+    assert.throws(() => runInNewContext(broken, { window: first }), /startup/);
+    assert.ok(!first.__tceStarted);
+    assert.equal(first.__tceFallback, true);
+    assert.equal(reloads, 1);
+    const next = page();
+    runInNewContext(broken, { window: next });
+    assert.ok(!next.__tceStarted && !next.__tceFallback && !next.listener);
+    assert.equal(storage.size, 0);
+    next.__tceFallback = true;
+    runInNewContext(working, { window: next }); // A late network script while Java reads the asset.
+    assert.equal(next.calls, undefined);
+    next.document.currentScript = null;
+    runInNewContext(working, { window: next });
+    runInNewContext(working, { window: next });
+    assert.equal(next.calls, 1);
+    assert.equal(next.__tceStarted, true);
+    const bundled = { ...page(), __tceFallback: true, document: { currentScript: null } };
+    assert.throws(() => runInNewContext(broken, { window: bundled }), /startup/);
+    assert.ok(!bundled.__tceStarted);
+    assert.equal(reloads, 1);
+
+    const blocked = { ...page(), sessionStorage: { getItem() {}, setItem() { throw Error('storage blocked'); } } };
+    runInNewContext(working, { window: blocked });
+    assert.ok(!blocked.calls && !blocked.__tceStarted && !blocked.__tceFallback);
+    const success = page();
+    runInNewContext(working, { window: success });
+    assert.equal(success.__tceStarted, true);
+    assert.equal(storage.size, 0);
+});
+
 test('a late local script cannot report success after the bundled copy started', () => {
-    const bytes = Buffer.from('(function () {' + config.output.intro + 'window.finished = true;})();');
+    const bytes = Buffer.from(userscript('window.finished = true;'));
     const response = localResponse(script, main, localScriptBody(bytes, 'local-build'));
     const source = Buffer.from(response.body, 'base64').toString();
     const log = [];

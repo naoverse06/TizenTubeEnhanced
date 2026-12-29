@@ -97,6 +97,147 @@ test('the ad switch controls player ads without changing normal replies or inlin
     }
 });
 
+test('DeArrow requires a new opt-in even when the old default was saved', async t => {
+    const localStorage = { 'ytaf-configuration': '{"enableDeArrow":true,"enableShorts":false}' };
+    globalThis.window = { localStorage };
+    t.after(() => { delete globalThis.window; });
+    const { configRead, configWrite } = await import('../config.js');
+    assert.equal(configRead('enableDeArrow'), false);
+    assert.equal(configRead('enableShorts'), false);
+    const fetch = t.mock.fn(async () => Response.json({
+        titles: [{ title: 'Community title', votes: 5 }], thumbnails: [{ timestamp: 0, votes: 1 }]
+    }));
+    const tileRenderer = {
+        style: 'TILE_STYLE_YTLR_DEFAULT', contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'a-b_1234567',
+        metadata: { tileMetadataRenderer: { title: { simpleText: 'Original' } } },
+        header: { tileHeaderRenderer: { thumbnail: { thumbnails: [{ url: 'original.jpg' }] } } }
+    };
+    const lockupViewModel = {
+        contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'other_vid02',
+        metadata: { lockupMetadataViewModel: { title: { content: 'Original' } } },
+        contentImage: { thumbnailViewModel: { image: { sources: [{ url: 'original.jpg' }] } } }
+    };
+    const items = [
+        { tileRenderer }, { lockupViewModel }, { tileRenderer },
+        { lockupViewModel: { ...lockupViewModel, contentType: 'LOCKUP_CONTENT_TYPE_PLAYLIST' } },
+        { tileRenderer: { ...tileRenderer, contentType: 'TILE_CONTENT_TYPE_SHORTS' } },
+        { tileRenderer: { ...tileRenderer, contentId: 'invalid&id' } }
+    ];
+    const row = settings => startTV(settings, { fetch, setTimeout, clearTimeout }).parse({
+        continuationContents: { horizontalListContinuation: { items } }
+    }).continuationContents.horizontalListContinuation.items;
+    row({});
+    row({ enableDeArrow: true, enableDeArrowThumbnails: true });
+    await setImmediate();
+    assert.equal(fetch.mock.callCount(), 0);
+    configWrite('enableDeArrow', true);
+    const titles = row(JSON.parse(localStorage['ytaf-configuration']));
+    await setImmediate();
+    assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]), [
+        'https://sponsor.ajay.app/api/branding?videoID=a-b_1234567',
+        'https://sponsor.ajay.app/api/branding?videoID=other_vid02'
+    ]);
+    for (const { arguments: [, options] } of fetch.mock.calls) {
+        assert.equal(options.credentials, 'omit');
+        assert.equal(options.referrerPolicy, 'no-referrer');
+    }
+    assert.equal(titles[0].tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Community title');
+    assert.equal(titles[1].lockupViewModel.metadata.lockupMetadataViewModel.title.content, 'Community title');
+    assert.equal(titles[2].tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails[0].url, 'original.jpg');
+    assert.equal(titles[3].lockupViewModel.metadata.lockupMetadataViewModel.title.content, 'Original');
+    configWrite('enableDeArrowThumbnails', true);
+    const images = row(JSON.parse(localStorage['ytaf-configuration']));
+    await setImmediate();
+    assert.equal(images[1].lockupViewModel.contentImage.thumbnailViewModel.image.sources[0].url,
+        'https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=other_vid02&time=0');
+    configWrite('enableDeArrow', false);
+    row(JSON.parse(localStorage['ytaf-configuration']));
+    await setImmediate();
+    assert.equal(fetch.mock.callCount(), 4);
+});
+
+test('a late DeArrow title updates the matching TV card without changing a recycled card', async () => {
+    const tileRenderer = {
+        contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'a-b_1234567',
+        metadata: { tileMetadataRenderer: { title: { simpleText: 'Original' } } }
+    };
+    const titles = ['Original', 'Original', 'Different', 'Original', 'Original'].map(textContent => ({ textContent }));
+    const cards = titles.map((title, i) => ({
+        data: i === 3 ? undefined : i === 1 ? { contentId: 'other_vid02' } : tileRenderer,
+        querySelector(selector) {
+            if (selector.includes('yt-formatted-string')) return title;
+            if (i === 3 || i === 4) {
+                const id = i === 3 ? 'a-b_1234567' : 'other_vid02';
+                return { style: { backgroundImage: 'url("https://i.ytimg.com/vi/' + id + '/default.jpg")' } };
+            }
+        }
+    }));
+    const request = Promise.withResolvers();
+    const { parse } = startTV({ enableDeArrow: true, deArrowOptIn: true }, {
+        fetch: () => request.promise, document: { querySelectorAll: () => cards }, setTimeout, clearTimeout
+    });
+    const response = parse({ contents: { gridRenderer: { items: [{ tileRenderer }] } } });
+    const tile = response.contents.gridRenderer.items[0].tileRenderer;
+    assert.equal(tile.metadata.tileMetadataRenderer.title.simpleText, 'Original');
+    request.resolve(Response.json({ titles: [{ title: 'Replacement', locked: true }] }));
+    await setImmediate();
+    assert.equal(tile.metadata.tileMetadataRenderer.title.simpleText, 'Replacement');
+    assert.deepEqual(titles.map(t => t.textContent), ['Replacement', 'Original', 'Different', 'Replacement', 'Original']);
+});
+
+test('DeArrow updates an already rendered search result using its thumbnail video ID', async () => {
+    const title = { textContent: 'Original' };
+    const image = { style: { backgroundImage: 'url("https://i.ytimg.com/vi_webp/a-b_1234567/default.webp")' } };
+    const card = {
+        tagName: 'YT-LOCKUP-VIEW-MODEL',
+        querySelector(selector) {
+            if (selector.includes('yt-core-attributed-string')) return title;
+            if (selector.includes('thumbnail image')) return image;
+        }
+    };
+    const lockupViewModel = {
+        contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'a-b_1234567',
+        metadata: { lockupMetadataViewModel: { title: { content: 'Original' } } },
+        contentImage: { thumbnailViewModel: { image: { sources: [] } } }
+    };
+    const { parse } = startTV({ enableDeArrow: true, deArrowOptIn: true, enableDeArrowThumbnails: true }, {
+        document: { querySelectorAll: selector => selector.includes('yt-lockup-view-model') ? [card] : [] },
+        fetch: async () => Response.json({ titles: [{ title: 'New', votes: 1 }], thumbnails: [{ timestamp: 12, votes: 2 }] })
+    });
+    parse({ contents: { gridRenderer: { items: [{ lockupViewModel }] } } });
+    await setImmediate();
+    assert.equal(title.textContent, 'New');
+    assert.match(image.style.backgroundImage, /getThumbnail\?videoID=a-b_1234567&time=12/);
+});
+
+test('disabling Shorts skips consecutive shelves and filters initial and additional videos alike', () => {
+    const video = { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'normal' } };
+    const next = { continuationItemRenderer: { token: 'more' } };
+    const items = [
+        { lockupViewModel: { contentType: 'LOCKUP_CONTENT_TYPE_SHORT' } },
+        { tileRenderer: { tvhtml5ShelfRendererType: 'TVHTML5_TILE_RENDERER_TYPE_SHORTS' } },
+        video,
+        { tileRenderer: { onSelectCommand: { reelWatchEndpoint: {} } } },
+        { tileRenderer: { contentType: 'TILE_CONTENT_TYPE_SHORTS' } }, next
+    ];
+    const shelf = { content: { horizontalListRenderer: { items } } };
+    const shorts = { shelfRenderer: { ...shelf, tvhtml5ShelfRendererType: 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS' } };
+    const contents = [shorts, shorts, { shelfRenderer: shelf }];
+    for (const enableShorts of [false, true]) {
+        const { parse } = startTV({ enableShorts, enablePreviews: false });
+        const initial = parse({ contents: { sectionListRenderer: { contents } } });
+        const rows = initial.contents.sectionListRenderer.contents;
+        assert.equal(rows.length, enableShorts ? 3 : 1);
+        const more = parse({ continuationContents: { horizontalListContinuation: { items, continuations: ['next'] } } });
+        const row = more.continuationContents.horizontalListContinuation;
+        assert.equal(row.continuations[0], 'next');
+        const grid = parse({ continuationContents: { gridContinuation: { items } } });
+        for (const list of [rows.at(-1).shelfRenderer.content.horizontalListRenderer, row, grid.continuationContents.gridContinuation]) {
+            assert.equal(JSON.stringify(list.items), JSON.stringify(enableShorts ? items : [video, next]));
+        }
+    }
+});
+
 test('Shorts only hide the unsubscribed channel button when player patching is enabled', () => {
     for (const [settings, subscribed, visible] of [
         [{}, false, true],
@@ -286,6 +427,47 @@ test('loading more videos in a Home row removes consecutive ad slots and keeps t
     const data = parse({ continuationContents: { horizontalListContinuation: { items, continuations } } });
     const row = data.continuationContents.horizontalListContinuation;
     assert.equal(JSON.stringify(row), JSON.stringify({ items: [video], continuations }));
+});
+
+test('AiSList shares twelve uploader requests across unnamed Shorts and overlapping Home responses', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const ids = Array.from({ length: 40 }, (_, i) => 'UC' + String(i).padStart(22, '0'));
+    const requests = [];
+    const fetch = async url => {
+        if (url.includes('raw.githubusercontent.com')) return new Response(url.includes('channelids') ? ids.join('\n') : '@Example');
+        const request = Promise.withResolvers();
+        requests.push(request);
+        return request.promise;
+    };
+    const client = {
+        fetch({ response }) {
+            return { subscribe(observer) { observer.next(response); observer.complete(); } };
+        }
+    };
+    const { parse } = startTV({ enableAiChannelFilter: true }, {
+        fetch, location: { hash: '#/' }, setTimeout, clearTimeout,
+        _yttv: { app: { mappings: new Map([['KabukiInnerTubeClient', client]]) } }
+    });
+    await setImmediate();
+    const items = ids.map((channelId, i) => ({ tileRenderer: {
+        contentType: 'TILE_CONTENT_TYPE_SHORTS', contentId: String(i).padStart(11, '0'), channelId
+    } }));
+    const shorts = parse({ contents: { gridRenderer: { items } } });
+    assert.equal(shorts.contents.gridRenderer.items.length, 0);
+    assert.equal(requests.length, 12);
+    const response = { contents: { gridRenderer: { items: [{ tileRenderer: { contentId: 'anothervid1' } }] } } };
+    const shown = [];
+    client.fetch({ path: '/youtubei/v1/browse', response }).subscribe(value => shown.push(value));
+    assert.equal(requests.length, 12);
+    requests[0].resolve(new Response('', { status: 404 }));
+    await setImmediate();
+    assert.equal(requests.length, 13);
+    t.mock.timers.tick(1500);
+    await setImmediate();
+    assert.deepEqual(shown, [response]);
+    for (const request of requests) request.resolve(new Response('', { status: 404 }));
+    await setImmediate();
+    assert.equal(requests.length, 13);
 });
 
 test('Home resolves missing uploaders once, waits at most 1.5 seconds and skips unrelated pages', async t => {

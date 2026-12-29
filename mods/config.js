@@ -24,7 +24,7 @@ const defaultConfig = {
   enableSponsorBlockHighlight: true,
   videoSpeed: 1,
   preferredVideoQuality: 'auto',
-  enableDeArrow: true,
+  enableDeArrow: false,
   enableDeArrowThumbnails: false,
   enableReturnYouTubeDislike: false,
   fullDislikeCount: false,
@@ -93,6 +93,8 @@ let localConfig;
 
 try {
   localConfig = JSON.parse(window.localStorage[CONFIG_KEY]);
+  // Older builds saved the default "on" even though they never sent video IDs.
+  if (localConfig.enableDeArrow && localConfig.deArrowOptIn !== true) localConfig.enableDeArrow = false;
 } catch (err) {
   console.warn('Config read failed:', err);
   localConfig = defaultConfig;
@@ -109,6 +111,7 @@ export function configRead(key) {
 
 export function configWrite(key, value) {
   console.info('Setting key', key, 'to', value);
+  if (key === 'enableDeArrow') localConfig.deArrowOptIn = value === true;
   localConfig[key] = value;
   window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
   configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));

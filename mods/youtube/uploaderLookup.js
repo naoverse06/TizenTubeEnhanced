@@ -2,6 +2,9 @@
 
 const LOOKUP_WAIT_MS = 1500;
 const RATE_LIMIT_MS = 10 * 60 * 1000;
+const MAX_REQUESTS = 12;
+// A page timeout or a settings reset does not cancel requests already sent to YouTube.
+const inFlight = new Set();
 
 // YouTube's public oEmbed response identifies the uploader without a signed-in request.
 export function createUploaderLookup(save) {
@@ -28,24 +31,31 @@ export function createUploaderLookup(save) {
     }
 
     return async (ids, lists, enabled = () => true) => {
-        // Limit parallel requests on large shelves. Late answers are reusable on the next visit.
-        let next = 0;
         let expired = false;
-        async function worker() {
-            while (next < ids.length && !expired && Date.now() >= pausedUntil && enabled()) {
-                const id = ids[next++];
+        let timer;
+        const timeout = new Promise(resolve => {
+            timer = setTimeout(() => { expired = true; resolve(); }, LOOKUP_WAIT_MS);
+        });
+        async function load() {
+            const tasks = [lists];
+            for (const id of ids) {
+                while (!asked.has(id) && inFlight.size >= MAX_REQUESTS) {
+                    await Promise.race([...inFlight, timeout]);
+                    if (expired) return;
+                }
+                if (!enabled() || Date.now() < pausedUntil) break;
                 if (!asked.has(id)) {
                     if (asked.size >= 1500) asked.delete(asked.keys().next().value);
-                    asked.set(id, ask(id));
+                    const request = ask(id);
+                    asked.set(id, request);
+                    inFlight.add(request);
+                    request.then(() => inFlight.delete(request));
                 }
-                await asked.get(id);
+                tasks.push(asked.get(id));
             }
+            await Promise.all(tasks);
         }
-        let timer;
-        const timeout = new Promise(resolve => { timer = setTimeout(resolve, LOOKUP_WAIT_MS); });
-        const tasks = Array.from({ length: Math.min(12, ids.length) }, worker);
-        await Promise.race([timeout, Promise.all([...tasks, lists])]);
-        expired = true;
+        await Promise.race([timeout, load()]);
         clearTimeout(timer);
     };
 }

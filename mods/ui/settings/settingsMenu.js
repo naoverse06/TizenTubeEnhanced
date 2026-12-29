@@ -61,11 +61,13 @@ function deArrowSettings() {
         options: [
             {
                 name: t('settings.options.dearrow.options.enableDA'),
+                subtitle: t('settings.options.dearrow.options.privacy'),
                 icon: 'VISIBILITY_OFF',
                 value: 'enableDeArrow'
             },
             {
                 name: t('settings.options.dearrow.options.enableDAThumbnails'),
+                subtitle: t('settings.options.dearrow.options.thumbnailPrivacy'),
                 icon: 'TV',
                 value: 'enableDeArrowThumbnails'
             }

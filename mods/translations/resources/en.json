@@ -75,7 +75,9 @@
                 "title": "DeArrow Settings",
                 "options": {
                     "enableDA": "Enable DeArrow",
-                    "enableDAThumbnails": "Enable DeArrow Thumbnails"
+                    "privacy": "Sends video IDs to DeArrow for community titles.",
+                    "enableDAThumbnails": "Enable DeArrow Thumbnails",
+                    "thumbnailPrivacy": "Also sends video IDs and timestamps to the DeArrow thumbnail service."
                 }
             },
             "ryd": {

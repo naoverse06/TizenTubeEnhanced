@@ -2,22 +2,21 @@ import { t } from 'i18next';
 import { configRead } from '../config.js';
 import { ShelfRenderer, TileRenderer } from '../ui/ytUI.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
+import { updateBranding } from './deArrow.js';
 
 export function updateBrowseContent(content) {
-  if (content?.sectionListRenderer?.contents) processShelves(content.sectionListRenderer.contents);
-  if (content?.gridRenderer?.items) addVideoMenu(content.gridRenderer.items);
+  processShelves(content?.sectionListRenderer);
+  updateGrid(content?.gridRenderer);
 }
 
 export function updateVideoLists(response, showSignInReminder) {
   const { contents, continuationContents } = response;
-  if (contents?.sectionListRenderer?.contents) processShelves(contents.sectionListRenderer.contents);
-  const moreSections = continuationContents?.sectionListContinuation?.contents;
-  if (moreSections) processShelves(moreSections);
+  updateBrowseContent(contents);
+  processShelves(continuationContents?.sectionListContinuation);
 
   const moreVideos = continuationContents?.horizontalListContinuation;
   if (moreVideos?.items) updateRow(moreVideos, false);
-  const moreTiles = continuationContents?.gridContinuation?.items;
-  if (moreTiles) addVideoMenu(moreTiles);
+  updateGrid(continuationContents?.gridContinuation);
 
   const sections = contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
   if (sections) updateSubscriptionTabs(sections);
@@ -51,7 +50,7 @@ function updateRelatedVideos(related, showSignInReminder) {
     related.continuations = [];
   }
   if (!showSignInReminder) related.contents = related.contents.filter(item => !item.alertWithActionsRenderer);
-  processShelves(related.contents, false);
+  processShelves(related, false);
 
   const { videos, lastVideoId } = window.queuedVideos;
   if (!videos.length) return;
@@ -61,9 +60,15 @@ function updateRelatedVideos(related, showSignInReminder) {
   related.contents.unshift(ShelfRenderer(t('player.queue.title'), queue, Math.max(0, selected)));
 }
 
-function processShelves(shelves, showPreviews = true) {
-  for (const entry of shelves) {
-    const shelf = entry.shelfRenderer;
+function processShelves(sections, showPreviews = true) {
+  if (!Array.isArray(sections?.contents)) return;
+  if (!configRead('enableShorts')) {
+    sections.contents = sections.contents.filter(entry =>
+      entry?.shelfRenderer?.tvhtml5ShelfRendererType !== 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS'
+    );
+  }
+  for (const entry of sections.contents) {
+    const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
 
     if (!shelf.tvhtml5Style) shelf.tvhtml5Style = { effects: {} };
@@ -71,34 +76,62 @@ function processShelves(shelves, showPreviews = true) {
     if (configRead('enableShrinkingThumbnails')) shelf.tvhtml5Style.effects.shrink = true;
 
     const row = shelf.content?.horizontalListRenderer;
-    if (!row?.items) continue;
-    updateRow(row, showPreviews);
-
-    if (configRead('enableShorts')) continue;
-    if (shelf.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') {
-      shelves.splice(shelves.indexOf(entry), 1);
-      continue;
-    }
-    row.items = row.items.filter(item =>
-      item.tileRenderer?.tvhtml5ShelfRendererType !== 'TVHTML5_TILE_RENDERER_TYPE_SHORTS' &&
-      item.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_SHORT' &&
-      !item.tileRenderer?.onSelectCommand?.reelWatchEndpoint
-    );
+    if (row?.items) updateRow(row, showPreviews);
+    updateGrid(shelf.content?.gridRenderer);
   }
 }
 
+function isShort(item) {
+  const tile = item?.tileRenderer;
+  return tile?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS' ||
+    tile?.contentType === 'TILE_CONTENT_TYPE_SHORTS' ||
+    !!tile?.onSelectCommand?.reelWatchEndpoint ||
+    item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT';
+}
+
+function filterShorts(list) {
+  if (configRead('enableShorts')) return;
+  list.items = list.items.filter(item => !isShort(item));
+  if (list.selectedIndex >= list.items.length) list.selectedIndex = 0;
+}
+
+function applyDeArrow(items) {
+  if (configRead('enableDeArrow') !== true) return;
+  for (const item of items) {
+    if (isShort(item)) continue;
+    const tile = item?.tileRenderer;
+    const lockup = item?.lockupViewModel;
+    if (tile) {
+      const video = tile.contentType ? tile.contentType === 'TILE_CONTENT_TYPE_VIDEO' : tile.style === 'TILE_STYLE_YTLR_DEFAULT';
+      if (!video) continue;
+    } else if (lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
+    const id = tile?.onSelectCommand?.watchEndpoint?.videoId || tile?.contentId || lockup?.contentId;
+    if (typeof id === 'string' && /^[\w-]{11}$/.test(id)) updateBranding(item, id);
+  }
+}
+
+function updateGrid(grid) {
+  if (!Array.isArray(grid?.items)) return;
+  filterShorts(grid);
+  addVideoMenu(grid.items);
+  applyDeArrow(grid.items);
+}
+
 function updateRow(row, showPreviews) {
-  applyDeArrow(row.items);
+  filterShorts(row);
+  // Row-level ad removal also runs when player ad blocking is disabled.
+  row.items = row.items.filter(item => !item?.adSlotRenderer);
   useHighQualityThumbnails(row.items);
   addVideoMenu(row.items);
   if (showPreviews) addPreviews(row.items);
   row.items = filterWatchedVideos(row.items);
+  applyDeArrow(row.items);
 }
 
 function addPreviews(items) {
   if (!configRead('enablePreviews')) return;
   for (const item of items) {
-    if (item.tileRenderer) {
+    if (item.tileRenderer?.onSelectCommand) {
       const watchEndpoint = item.tileRenderer.onSelectCommand;
       const copiedEndpoint = JSON.parse(JSON.stringify(watchEndpoint));
       if (item.tileRenderer?.onFocusCommand?.playbackEndpoint) continue;
@@ -115,51 +148,6 @@ function addPreviews(items) {
           playbackEndpoint: copiedEndpoint
         }
       };
-    }
-  }
-}
-
-// This list-level ad removal also runs when player ad blocking is disabled.
-function applyDeArrow(items) {
-  for (const item of items) {
-    if (item.adSlotRenderer) {
-      const index = items.indexOf(item);
-      items.splice(index, 1);
-      continue;
-    }
-    if (!item.tileRenderer && item.lockupViewModel) continue;
-    // Preserve the existing DeArrow guard. Changing it would enable external branding requests.
-    if (!item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-    if (configRead('enableDeArrow')) {
-      const videoID = item.tileRenderer.contentId || item.lockupViewModel.contentId;
-      fetch(`https://sponsor.ajay.app/api/branding?videoID=${videoID}`).then(res => res.json()).then(data => {
-        if (data.titles.length > 0) {
-          const mostVoted = data.titles.reduce((max, title) => max.votes > title.votes ? max : title);
-          item.tileRenderer ?
-            item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = mostVoted.title
-            : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = mostVoted.title;
-        }
-
-        if (data.thumbnails.length > 0 && configRead('enableDeArrowThumbnails')) {
-          const mostVotedThumbnail = data.thumbnails.reduce((max, thumbnail) => max.votes > thumbnail.votes ? max : thumbnail);
-          if (mostVotedThumbnail.timestamp) {
-            item.tileRenderer ?
-              item.tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails = [
-                {
-                  url: `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${videoID}&time=${mostVotedThumbnail.timestamp}`,
-                  width: 1280,
-                  height: 640
-                }
-              ] : item.lockupViewModel.contentImage.thumbnailViewModel.image.sources = [
-                {
-                  url: `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${videoID}&time=${mostVotedThumbnail.timestamp}`,
-                  width: 1280,
-                  height: 640
-                }
-              ]
-          }
-        }
-      }).catch(() => { });
     }
   }
 }

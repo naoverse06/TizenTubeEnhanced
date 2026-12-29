@@ -129,8 +129,9 @@ function completeHome(response, subscribed = () => true) {
     const lists = active.map(list => list.status());
     const pending = lists.some(list => !list.updated && list.state === 'loading');
     if (!pending && (!missing.size || !lists.some(list => list.updated))) return;
-    const enabled = () => subscribed() && homeEnabled();
-    return lookUp(Array.from(missing), pending ? loading : null, enabled).then(() => {
+    const currentLookup = lookUp;
+    const enabled = () => currentLookup === lookUp && subscribed() && homeEnabled();
+    return currentLookup(Array.from(missing), pending ? loading : null, enabled).then(() => {
         if (enabled()) filterAiChannels(response);
     });
 }
@@ -171,10 +172,15 @@ export function filterAiChannels(response) {
         }
         if (count) recordHidden(hidden, count);
         // Shorts sometimes expose only a channel ID. Give the exception a readable name.
-        for (const [key, id] of unnamed) {
-            lookUp([id]).then(() => {
-                const name = uploaders.name(id);
-                if (name && recent.has(key)) recent.set(key, name);
+        if (unnamed.size) {
+            const currentLookup = lookUp;
+            const enabled = () => currentLookup === lookUp;
+            currentLookup(Array.from(unnamed.values()), null, enabled).then(() => {
+                if (!enabled()) return;
+                for (const [key, id] of unnamed) {
+                    const name = uploaders.name(id);
+                    if (name && recent.has(key)) recent.set(key, name);
+                }
             });
         }
         return missing;

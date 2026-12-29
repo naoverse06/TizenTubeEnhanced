@@ -3,8 +3,8 @@ import { configRead, configWrite } from '../config.js';
 import { ButtonRenderer, showToast, buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
 import { t } from 'i18next';
 
-export function sidebarVisibilityKey(entry) {
-    const endpoint = entry.navigationEndpoint;
+export function sidebarEntryKey(entry) {
+    const endpoint = entry?.navigationEndpoint;
     if (endpoint?.browseEndpoint?.browseId) return endpoint.browseEndpoint.browseId;
     if (endpoint?.searchEndpoint) return 'search';
     if (endpoint?.reelWatchEndpoint) return 'shorts';
@@ -14,15 +14,8 @@ function showSetting(settingType, parameters) {
     if (settingType === 'MOVE_GUIDE_BUTTON') {
         const order = configRead('sidebarContentsOrder');
 
-        const browseId = parameters.item.guideEntryRenderer.navigationEndpoint?.browseEndpoint?.browseId
-            || (parameters.item.guideEntryRenderer.navigationEndpoint?.searchEndpoint && 'search');
-        const index = order.findIndex(item => {
-            if (typeof item === 'object' && item !== null) {
-                return item.browseId === browseId;
-            } else {
-                return item === browseId;
-            }
-        });
+        const key = sidebarEntryKey(parameters.item.guideEntryRenderer);
+        const index = order.findIndex(item => (item?.browseId || item) === key);
 
         if (index === -1) {
             return showSetting('', true);
@@ -115,9 +108,9 @@ function showSetting(settingType, parameters) {
         const guideItems = guide.items[0].guideSectionRenderer.originalItems
             || guide.items[0].guideSectionRenderer.items;
         for (const item of guideItems) {
-            const entry = item.guideEntryRenderer;
+            const entry = item?.guideEntryRenderer;
             if (!entry) continue;
-            const key = sidebarVisibilityKey(entry);
+            const key = sidebarEntryKey(entry);
             if (settingType === 'disabledSidebarContents' && !key) continue;
             const title = entry.formattedTitle.simpleText;
             const icon = entry.icon?.iconType;

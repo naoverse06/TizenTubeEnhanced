@@ -14,7 +14,7 @@ const items = [
 ];
 const guide = JSON.stringify({ items: [{ guideSectionRenderer: { items } }] });
 
-test('the sidebar hides only the entry selected in the settings menu', async t => {
+test('the sidebar parser preserves other responses and applies the guide settings', async t => {
     const { parse } = JSON;
     t.after(() => {
         JSON.parse = parse;
@@ -32,6 +32,12 @@ test('the sidebar hides only the entry selected in the settings menu', async t =
     const { configWrite } = await import('../config.js');
     const { default: showGuideSettings } = await import('../ui/sidebarModification.js');
     await import('../ui/customGuideAction.js');
+
+    for (const value of [null, { items: [] }, { items: [null] }, { items: [{ guideSectionRenderer: {} }] }]) {
+        assert.deepEqual(JSON.parse(JSON.stringify(value)), value);
+    }
+    assert.equal(JSON.parse('{"n":1}', (key, value) => key === 'n' ? 2 : value).n, 2);
+    assert.throws(() => JSON.parse('{'), SyntaxError);
 
     showGuideSettings('disabledSidebarContents');
     const { popup } = (await menu.promise).openPopupAction;
@@ -53,4 +59,14 @@ test('the sidebar hides only the entry selected in the settings menu', async t =
         const section = JSON.parse(guide).items[0].guideSectionRenderer;
         assert.deepEqual(section.items.map(item => item.guideEntryRenderer.formattedTitle.simpleText), visible);
     }
+
+    configWrite('disabledSidebarContents', []);
+    const move = direction => {
+        showGuideSettings('MOVE_GUIDE_BUTTON', { item: items[2], direction });
+        const section = JSON.parse(guide).items[0].guideSectionRenderer;
+        return section.items.map(item => item.guideEntryRenderer.formattedTitle.simpleText);
+    };
+    assert.deepEqual(move('up'), ['Search', 'Shorts', 'Home', 'Kids']);
+    assert.deepEqual(move('up'), ['Shorts', 'Search', 'Home', 'Kids']);
+    assert.deepEqual(move('down'), ['Search', 'Shorts', 'Home', 'Kids']);
 });
