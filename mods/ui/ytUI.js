@@ -31,15 +31,15 @@ function showToast(title, subtitle, thumbnails) {
                 overlayToastRenderer: {
                     title: {
                         simpleText: title
-                    },
-                    subtitle: {
-                        simpleText: subtitle
                     }
                 }
             }
         }
     }
 
+    if (subtitle) {
+        toastCmd.openPopupAction.popup.overlayToastRenderer.subtitle = { simpleText: subtitle };
+    }
     if (thumbnails) {
         toastCmd.openPopupAction.popup.overlayToastRenderer.image.thumbnails = thumbnails;
     }

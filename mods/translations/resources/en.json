@@ -276,7 +276,7 @@
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "TizenTube Cobalt Enhanced {{currentVersion}} → {{latestVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -288,8 +288,8 @@
                     "subtitle": "Pause startup checks for 24 hours."
                 },
                 "upToDate": {
-                    "title": "No updates available",
-                    "subtitle": "No eligible release is newer than TizenTube Cobalt Enhanced {{version}}."
+                    "title": "Your version is up to date",
+                    "subtitle": "v{{version}}"
                 },
                 "checkFailed": {
                     "title": "Could not check for updates",

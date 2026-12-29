@@ -136,8 +136,7 @@ async function messages(file) {
                 assert.doesNotMatch(value.replaceAll(appName, ''), /TizenTube|ТизенТубе/i,
                     'Unexpected app name at ' + path);
             }
-            if (path === 'settings.ttSettings.title' || path === 'settings.options.updater.title' ||
-                path === 'settings.options.updater.updateAvailable.subtitle') {
+            if (path === 'settings.ttSettings.title' || path === 'settings.options.updater.title') {
                 assert.ok(value.includes(appName), 'Missing app name at ' + path);
             }
             const variables = [...value.matchAll(/{{([^{}]+)}}/g)].map(m => m[1].trim()).sort();

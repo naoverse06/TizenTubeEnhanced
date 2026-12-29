@@ -290,6 +290,7 @@ test('startup checks only for stable releases by default and waits for confirmat
     const tv = startTV(t);
     await tv.startup();
     assert.equal(tv.popups.at(-1).uniqueId, 'tt-update-modal');
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.subtitle.simpleText, 'v1.9.0 → v1.10.0');
     assert.deepEqual(tv.downloads, []);
     tv.press(tv.buttons()[0]);
     assert.deepEqual(tv.downloads, [['1.10.0', 41, hash]]);
@@ -456,6 +457,7 @@ test('nested TV settings retain radio choices alongside the update switches', t 
 test('only the selected preview can be downloaded and only once', async t => {
     const tv = startTV(t, { apkUpdateChannel: 'dev' });
     await tv.startup();
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.subtitle.simpleText, 'v1.9.0 → v1.11.0-dev.10');
     tv.run('UPDATE_DOWNLOAD', 'https://example.org/bad.apk');
     assert.deepEqual(tv.downloads, []);
     const download = tv.buttons()[0];
@@ -464,12 +466,14 @@ test('only the selected preview can be downloaded and only once', async t => {
     assert.deepEqual(tv.downloads, [['1.11.0-dev.10', 43, hash]]);
 });
 
-test('manual checks report an empty release list', async t => {
+test('manual checks show a single up-to-date message when no update is available', async t => {
     const tv = startTV(t);
     tv.request.mock.mockImplementation(async () => Response.json([]));
     tv.run('CHECK_FOR_UPDATES');
     await setImmediate();
-    assert.equal(tv.popups.at(-1).popup.overlayToastRenderer.title.simpleText, en.settings.options.updater.upToDate.title);
+    const toast = tv.popups.at(-1).popup.overlayToastRenderer;
+    assert.equal(toast.title.simpleText, 'Your version is up to date');
+    assert.equal(toast.subtitle, undefined);
 });
 
 test('manual checks cancel the request and report a timeout', async t => {

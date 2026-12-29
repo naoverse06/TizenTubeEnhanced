@@ -1,4 +1,4 @@
-import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
+import { APP_NAME, buttonItem, showModal, showToast, overlayPanelItemListRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
 import { configRead, configWrite, configChangeEmitter } from '../config.js';
 import { fetchReleases, selectUpdate } from './releases.js';
 import { t } from 'i18next';
@@ -39,8 +39,8 @@ setTimeout(() => {
     checkForUpdates();
 }, 2500);
 
-function toast(name, params) {
-    showToast(t(key + name + '.title'), t(key + name + '.subtitle', params));
+function toast(name) {
+    showToast(t(key + name + '.title'), t(key + name + '.subtitle'));
 }
 
 function offerUpdate(current, update) {
@@ -64,12 +64,14 @@ function offerUpdate(current, update) {
         overlayMessageRenderer(' ')
     ];
     if (notes) buttons.push(overlayMessageRenderer(notes));
+    const subtitleKey = key + 'updateAvailable.subtitle';
+    const versions = { currentVersion: current.version, latestVersion: update.version };
+    const subtitle = t(subtitleKey, versions);
     showModal(
         {
             title: t(key + 'updateAvailable.title'),
-            subtitle: t(key + 'updateAvailable.subtitle', {
-                latestVersion: update.version, currentVersion: current.version
-            })
+            // Older translations include the app name in a sentence. Use the version pair until they are updated.
+            subtitle: subtitle.includes(APP_NAME) ? t(subtitleKey, { ...versions, lng: 'en' }) : subtitle
         },
         overlayPanelItemListRenderer(buttons),
         'tt-update-modal',
@@ -106,7 +108,7 @@ export default async function checkForUpdates(manual = false) {
         if (update) {
             pending = { update, channel: request.channel };
             offerUpdate(current, update);
-        } else if (request.manual) toast('upToDate', { version: current.version });
+        } else if (request.manual) showToast(t(key + 'upToDate.title'));
     } catch (error) {
         if (checking !== request) return;
         pending = null;
