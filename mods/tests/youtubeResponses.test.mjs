@@ -97,13 +97,7 @@ test('the ad switch controls player ads without changing normal replies or inlin
     }
 });
 
-test('DeArrow requires a new opt-in even when the old default was saved', async t => {
-    const localStorage = { 'ytaf-configuration': '{"enableDeArrow":true,"enableShorts":false}' };
-    globalThis.window = { localStorage };
-    t.after(() => { delete globalThis.window; });
-    const { configRead, configWrite } = await import('../config.js');
-    assert.equal(configRead('enableDeArrow'), false);
-    assert.equal(configRead('enableShorts'), false);
+test('DeArrow sends video IDs only when enabled and keeps community thumbnails optional', async t => {
     const fetch = t.mock.fn(async () => Response.json({
         titles: [{ title: 'Community title', votes: 5 }], thumbnails: [{ timestamp: 0, votes: 1 }]
     }));
@@ -127,11 +121,10 @@ test('DeArrow requires a new opt-in even when the old default was saved', async 
         continuationContents: { horizontalListContinuation: { items } }
     }).continuationContents.horizontalListContinuation.items;
     row({});
-    row({ enableDeArrow: true, enableDeArrowThumbnails: true });
+    row({ enableDeArrowThumbnails: true });
     await setImmediate();
     assert.equal(fetch.mock.callCount(), 0);
-    configWrite('enableDeArrow', true);
-    const titles = row(JSON.parse(localStorage['ytaf-configuration']));
+    const titles = row({ enableDeArrow: true });
     await setImmediate();
     assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]), [
         'https://sponsor.ajay.app/api/branding?videoID=a-b_1234567',
@@ -145,13 +138,11 @@ test('DeArrow requires a new opt-in even when the old default was saved', async 
     assert.equal(titles[1].lockupViewModel.metadata.lockupMetadataViewModel.title.content, 'Community title');
     assert.equal(titles[2].tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails[0].url, 'original.jpg');
     assert.equal(titles[3].lockupViewModel.metadata.lockupMetadataViewModel.title.content, 'Original');
-    configWrite('enableDeArrowThumbnails', true);
-    const images = row(JSON.parse(localStorage['ytaf-configuration']));
+    const images = row({ enableDeArrow: true, enableDeArrowThumbnails: true });
     await setImmediate();
     assert.equal(images[1].lockupViewModel.contentImage.thumbnailViewModel.image.sources[0].url,
         'https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=other_vid02&time=0');
-    configWrite('enableDeArrow', false);
-    row(JSON.parse(localStorage['ytaf-configuration']));
+    row({ enableDeArrow: false, enableDeArrowThumbnails: true });
     await setImmediate();
     assert.equal(fetch.mock.callCount(), 4);
 });
@@ -173,7 +164,7 @@ test('a late DeArrow title updates the matching TV card without changing a recyc
         }
     }));
     const request = Promise.withResolvers();
-    const { parse } = startTV({ enableDeArrow: true, deArrowOptIn: true }, {
+    const { parse } = startTV({ enableDeArrow: true }, {
         fetch: () => request.promise, document: { querySelectorAll: () => cards }, setTimeout, clearTimeout
     });
     const response = parse({ contents: { gridRenderer: { items: [{ tileRenderer }] } } });
@@ -200,7 +191,7 @@ test('DeArrow updates an already rendered search result using its thumbnail vide
         metadata: { lockupMetadataViewModel: { title: { content: 'Original' } } },
         contentImage: { thumbnailViewModel: { image: { sources: [] } } }
     };
-    const { parse } = startTV({ enableDeArrow: true, deArrowOptIn: true, enableDeArrowThumbnails: true }, {
+    const { parse } = startTV({ enableDeArrow: true, enableDeArrowThumbnails: true }, {
         document: { querySelectorAll: selector => selector.includes('yt-lockup-view-model') ? [card] : [] },
         fetch: async () => Response.json({ titles: [{ title: 'New', votes: 1 }], thumbnails: [{ timestamp: 12, votes: 2 }] })
     });
