@@ -30,7 +30,7 @@ class PlayerActions {
     }
 }
 
-test('a reused player follows the Super Thanks and Ask settings independently', async () => {
+test('a reused player keeps Previous and Next distinct while Super Thanks and Ask change', async () => {
     const data = {
         promotedActions: [button('FEATURED_ACTION')],
         engagementActions: ['LIKE_BUTTON', 'SUPER_THANKS', 'YOUCHAT_BUTTON', 'COMMENTS'].map(button),
@@ -57,11 +57,14 @@ test('a reused player follows the Super Thanks and Ask settings independently', 
     configWrite('hideAIAskButton', false);
     check('SUPER_THANKS', 'YOUCHAT_BUTTON');
     assert.equal(data.engagementActions.length, 4);
+    assert.equal(player.previous().command.signalAction.signal, 'PLAYER_PLAY_PREVIOUS');
+    assert.equal(player.next().command.signalAction.signal, 'PLAYER_PLAY_NEXT');
 });
 
-test('a player without the optional navigation and settings groups still filters its actions', async () => {
+test('a player with only one navigation method keeps it and still filters its actions', async () => {
     class CompactPlayer {
-        constructor() {
+        constructor(data) {
+            this.previous = rtl => rtl ? data.skipNextButton : data.skipPreviousButton;
             this.props = { data: { engagementActions: [button('COMMENTS'), button('ADD_TO_PLAYLIST'), button('YOUCHAT_BUTTON')] } };
             this.engagement = () => this.props.data.engagementActions;
         }
@@ -74,9 +77,11 @@ test('a player without the optional navigation and settings groups still filters
     window._yttv = { CompactPlayer };
     configWrite('enableSpeedControlsButton', false);
     await import('../ui/playerButtons.js?compact');
-    const player = new CompactPlayer();
+    const previous = button('PREVIOUS');
+    const player = new CompactPlayer({ skipPreviousButton: previous });
     configWrite('hideAIAskButton', true);
     assert.deepEqual(player.template(), [button('COMMENTS'), button('ADD_TO_PLAYLIST')]);
+    assert.equal(player.previous(), previous);
     configWrite('hideSaveButton', true);
     assert.deepEqual(player.template(), [button('COMMENTS')]);
     configWrite('hideSaveButton', false);

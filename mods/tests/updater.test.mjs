@@ -124,22 +124,34 @@ function startTV(t, settings = {}) {
     const panel = () => popups.at(-1).popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer
         .actionPanel.overlayPanelRenderer;
     const buttons = () => panel().content.overlayPanelItemListRenderer.items;
-    const press = button => player.resolveCommand(button.compactLinkRenderer.serviceEndpoint);
-    function openSettings() {
-        run('TT_SETTINGS_SHOW');
-        press(buttons().find(button => button.compactLinkRenderer.title.simpleText === en.settings.options.updater.label));
+    function expectButton(title) {
+        const button = buttons().find(item => item.compactLinkRenderer.title.simpleText === title);
+        assert.ok(button, `Missing menu item: ${title}`);
+        return button;
     }
+    function press(buttonOrTitle) {
+        const button = typeof buttonOrTitle === 'string' ? expectButton(buttonOrTitle) : buttonOrTitle;
+        return player.resolveCommand(button.compactLinkRenderer.serviceEndpoint);
+    }
+    function openSettings(...titles) {
+        run('TT_SETTINGS_SHOW');
+        for (const title of titles) press(title);
+    }
+    const openUpdateSettings = () => openSettings(en.settings.options.updater.label);
     const saved = () => JSON.parse(localStorage['ytaf-configuration']);
     async function startup() {
         t.mock.timers.tick(2500);
         await setImmediate();
     }
-    return { window, popups, signals, downloads, request, saved, run, panel, buttons, press, openSettings, startup };
+    return {
+        window, popups, signals, downloads, request, saved, run, startup,
+        panel, buttons, expectButton, press, openSettings, openUpdateSettings
+    };
 }
 
 test('the settings menu starts with the saved ad switch and ends with updates and restart', t => {
     const tv = startTV(t, { enableAdBlock: false, apkUpdateChannel: 'dev' });
-    tv.run('TT_SETTINGS_SHOW');
+    tv.openSettings();
     const header = tv.panel().header.overlayPanelHeaderRenderer;
     assert.equal(header.title.simpleText, 'TizenTube Cobalt Enhanced');
     assert.equal(header.subtitle, undefined);
@@ -164,7 +176,7 @@ test('the settings menu starts with the saved ad switch and ends with updates an
 
 test('each section repeats its menu label as its only heading', t => {
     const tv = startTV(t);
-    tv.run('TT_SETTINGS_SHOW');
+    tv.openSettings();
     const menu = tv.buttons();
     const { sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater } = en.settings.options;
     const sections = [sponsorblock, dearrow, ryd, aiChannelFilter, misc, subtitles, videoPlayer, uiSettings, updater];
@@ -178,34 +190,29 @@ test('each section repeats its menu label as its only heading', t => {
 
 test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
     const tv = startTV(t);
-    const find = title => tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title);
-    tv.run('TT_SETTINGS_SHOW');
-    tv.press(find(en.settings.options.videoPlayer.label));
-    const section = find(en.settings.options.videoPlayer.options.patching.title);
-    tv.press(section);
+    const player = en.settings.options.videoPlayer;
+    const open = () => tv.openSettings(player.label, player.options.patching.title);
+    open();
     const thanks = 'Hide Super Thanks Button';
     const ask = 'Hide Ask Button';
-    const icon = title => find(title).compactLinkRenderer.secondaryIcon.iconType;
+    const icon = title => tv.expectButton(title).compactLinkRenderer.secondaryIcon.iconType;
     assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
     assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
-    tv.press(find(thanks));
+    tv.press(thanks);
     assert.equal(tv.saved().hideSuperThanksButton, true);
     assert.equal(tv.saved().hideAIAskButton, false);
     assert.equal(icon(thanks), 'CHECK_BOX');
-    tv.press(find(ask));
+    tv.press(ask);
     assert.equal(tv.saved().hideAIAskButton, true);
-    tv.press(find(thanks));
-    tv.press(section);
+    tv.press(thanks);
+    open();
     assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
     assert.equal(icon(ask), 'CHECK_BOX');
 });
 
 test('Return YouTube Dislike has two opt-in display settings and remembers the selection', t => {
     const tv = startTV(t);
-    tv.run('TT_SETTINGS_SHOW');
-    const section = tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === 'Return YouTube Dislike');
-    assert.ok(section);
-    tv.press(section);
+    tv.openSettings('Return YouTube Dislike');
     const icons = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.secondaryIcon.iconType);
     assert.deepEqual(icons(), ['CHECK_BOX_OUTLINE_BLANK', 'CHECK_BOX_OUTLINE_BLANK']);
     assert.match(tv.buttons()[0].compactLinkRenderer.subtitle.simpleText, /video ID/);
@@ -215,7 +222,7 @@ test('Return YouTube Dislike has two opt-in display settings and remembers the s
     assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
     tv.press(tv.buttons()[0]);
     assert.equal(tv.saved().enableReturnYouTubeDislike, true);
-    tv.press(section);
+    tv.openSettings('Return YouTube Dislike');
     assert.deepEqual(icons(), ['CHECK_BOX', 'CHECK_BOX']);
 });
 
@@ -223,43 +230,38 @@ test('AiSList starts off and lets viewers choose scope, refresh lists and remove
     const tv = startTV(t, { aiAllowedUploaders: [{ key: '@example', label: 'Example' }] });
     tv.request.mock.mockImplementation(async url =>
         new Response(url.includes('channelids') ? 'UC' + 'a'.repeat(22) : '@example'));
-    tv.run('TT_SETTINGS_SHOW');
-    const find = title => tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title);
-    const section = find('AiSList');
-    assert.ok(section);
-    tv.press(section);
+    tv.openSettings('AiSList');
     const labels = en.settings.options.aiChannelFilter;
-    assert.equal(find(labels.enable).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
-    tv.press(find(labels.warnlist));
-    tv.press(find(labels.home));
-    tv.press(find(labels.locations));
-    tv.press(find(labels.search));
+    assert.equal(tv.expectButton(labels.enable).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(labels.warnlist);
+    tv.press(labels.home);
+    tv.press(labels.locations);
+    tv.press(labels.search);
     assert.equal(tv.saved().aiChannelWarnSearch, false);
     assert.equal(tv.saved().aiChannelHome, false);
     assert.equal(tv.request.mock.callCount(), 0);
-    tv.press(section);
-    tv.press(find(labels.enable));
+    tv.openSettings('AiSList');
+    tv.press(labels.enable);
     await setImmediate();
     assert.equal(tv.request.mock.callCount(), 4);
     assert.equal(tv.saved().enableAiChannelFilter, true);
-    tv.press(find(labels.lists));
-    assert.ok(find(labels.ready));
-    tv.press(find(labels.refresh));
+    tv.press(labels.lists);
+    tv.expectButton(labels.ready);
+    tv.press(labels.refresh);
     await setImmediate();
     assert.equal(tv.request.mock.callCount(), 8);
-    assert.ok(find(labels.ready));
+    tv.expectButton(labels.ready);
     assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
-    tv.press(section);
-    tv.press(find(labels.exceptions));
+    tv.openSettings('AiSList', labels.exceptions);
     tv.press(tv.buttons()[0]);
     assert.deepEqual(tv.saved().aiAllowedUploaders, []);
-    assert.ok(find(labels.empty));
+    tv.expectButton(labels.empty);
 });
 
 test('restart defaults to Back and only reloads the app after confirmation, keeping saved settings', t => {
     const tv = startTV(t, { enableLongPress: false });
     const saved = tv.saved();
-    tv.run('TT_SETTINGS_SHOW');
+    tv.openSettings();
     const restart = tv.buttons().at(-1);
     assert.equal(restart.compactLinkRenderer.title.simpleText, 'Restart');
     tv.press(restart);
@@ -278,7 +280,7 @@ test('restart defaults to Back and only reloads the app after confirmation, keep
 test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
-    tv.run('TT_SETTINGS_SHOW');
+    tv.openSettings();
     assert.equal(tv.buttons().length, 10);
     assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.restart.title);
     await tv.startup();
@@ -308,7 +310,7 @@ test('manual check works when automatic checks are off and does not repeat at st
     tv.run('CHECK_FOR_UPDATES');
     await setImmediate();
     assert.equal(tv.popups.at(-1).uniqueId, 'tt-update-modal');
-    tv.openSettings();
+    tv.openUpdateSettings();
     tv.press(tv.buttons()[1]);
     assert.equal(tv.saved().enableUpdater, true);
     await tv.startup();
@@ -334,7 +336,7 @@ test('a saved delay blocks automatic checks but permits manual checks', async t 
 
 test('switching channels saves the choice, clears the delay and discards an in-flight result', async t => {
     const tv = startTV(t, { dontCheckUpdateUntil: 123 });
-    tv.openSettings();
+    tv.openUpdateSettings();
     const previewSwitch = () => tv.buttons()[2].compactLinkRenderer;
     assert.equal(tv.buttons().length, 3);
     assert.equal(previewSwitch().title.simpleText, en.settings.options.updater.options.dev);
@@ -356,7 +358,7 @@ test('switching channels saves the choice, clears the delay and discards an in-f
 test('playback controls open the TCE speed menu and insert picture-in-picture only when supported', t => {
     const tv = startTV(t);
     const openMenu = () => {
-        tv.run('TT_SETTINGS_SHOW');
+        tv.openSettings();
         const popup = tv.popups.at(-1);
         popup.uniqueId = 'playback-settings';
         tv.buttons()[0].compactLinkRenderer.icon.iconType = 'SPEEDOMETER';
@@ -415,12 +417,11 @@ test('video feedback shows selectable reasons and channel feedback sends only it
     assert.equal(toast.subtitle.simpleText, en.toasts.feedbackUnavailable);
 });
 
-test('manual SponsorBlock categories retain multiple selections and focus after reopening', t => {
+test('manual SponsorBlock categories keep focus on toggle and retain selections after reopening', t => {
     const tv = startTV(t, { sponsorBlockManualSkips: ['intro', 'outro'] });
     function openManualSkips() {
-        tv.run('TT_SETTINGS_SHOW');
-        tv.press(tv.buttons()[1]);
-        tv.press(tv.buttons()[1]);
+        const sponsorBlock = en.settings.options.sponsorblock;
+        tv.openSettings(sponsorBlock.label, sponsorBlock.options.manualSkip);
         assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-manual-segment-skip');
     }
 
@@ -436,6 +437,32 @@ test('manual SponsorBlock categories retain multiple selections and focus after 
     assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['outro', 'sponsor']);
 });
 
+function checkedRadioLabels(tv) {
+    return Array.from(tv.buttons(), button => button.compactLinkRenderer)
+        .filter(item => item.secondaryIcon.iconType === 'RADIO_BUTTON_CHECKED')
+        .map(item => item.title.simpleText);
+}
+
+test('the seek menu saves seconds as numbers and keeps the check mark when reopened', t => {
+    const tv = startTV(t);
+    const player = en.settings.options.videoPlayer;
+    const open = () => tv.openSettings(player.label, player.options.seekInterval.title);
+    const focus = () => tv.panel().content.overlayPanelItemListRenderer.selectedIndex;
+
+    open();
+    assert.deepEqual(checkedRadioLabels(tv), ['10 seconds']);
+    for (const [seconds, index] of [[5, 0], [15, 2]]) {
+        const label = `${seconds} seconds`;
+        tv.press(label);
+        assert.equal(tv.saved().seekInterval, seconds);
+        assert.equal(focus(), index);
+        assert.deepEqual(checkedRadioLabels(tv), [label]);
+        open();
+        assert.equal(focus(), 0);
+        assert.deepEqual(checkedRadioLabels(tv), [label]);
+    }
+});
+
 for (const [section, menu, initial, alternative] of [
     ['uiSettings', 'launchToOnStartup', 'Home', 'Subscriptions'],
     ['videoPlayer', 'preferredVideoCodec', 'Any', 'VP9']
@@ -443,24 +470,17 @@ for (const [section, menu, initial, alternative] of [
     test(`${menu} shows its default and keeps only the chosen option checked`, t => {
         const tv = startTV(t);
         const labels = en.settings.options[section];
-        const press = title => tv.press(tv.buttons().find(button => button.compactLinkRenderer.title.simpleText === title));
-        const selected = () => Array.from(tv.buttons(), button => button.compactLinkRenderer)
-            .filter(item => item.secondaryIcon.iconType === 'RADIO_BUTTON_CHECKED')
-            .map(item => item.title.simpleText);
-        const open = () => {
-            tv.run('TT_SETTINGS_SHOW');
-            press(labels.label);
-            press(labels.options[menu].title);
-        };
+        const open = () => tv.openSettings(labels.label, labels.options[menu].title);
 
         open();
-        assert.deepEqual(selected(), [initial]);
-        press(alternative);
-        assert.deepEqual(selected(), [alternative]);
+        assert.deepEqual(checkedRadioLabels(tv), [initial]);
+        assert.equal(tv.saved()[menu], undefined);
+        tv.press(alternative);
+        assert.deepEqual(checkedRadioLabels(tv), [alternative]);
         open();
-        assert.deepEqual(selected(), [alternative]);
-        press(initial);
-        assert.deepEqual(selected(), [initial]);
+        assert.deepEqual(checkedRadioLabels(tv), [alternative]);
+        tv.press(initial);
+        assert.deepEqual(checkedRadioLabels(tv), [initial]);
     });
 }
 

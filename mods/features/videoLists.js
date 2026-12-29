@@ -3,6 +3,7 @@ import { configRead } from '../config.js';
 import { ShelfRenderer, TileRenderer } from '../ui/ytUI.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
 import { filterAppendedRows, filterItems } from '../youtube/videoRows.js';
+import { removeRowAds } from './adblock.js';
 import { updateBranding } from './deArrow.js';
 
 export function updateBrowseContent(content) {
@@ -117,7 +118,7 @@ function updateGrid(grid) {
 function updateRow(row, showPreviews) {
   filterShorts(row);
   // Row-level ad removal also runs when player ad blocking is disabled.
-  filterItems(row, 'items', item => !item?.adSlotRenderer);
+  removeRowAds(row);
   useHighQualityThumbnails(row.items);
   addVideoMenu(row.items);
   if (showPreviews) addPreviews(row.items);

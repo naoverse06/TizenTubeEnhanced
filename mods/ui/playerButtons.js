@@ -3,27 +3,31 @@ import { configChangeEmitter, configRead } from "../config.js";
 import { ButtonRenderer, refreshComponents } from "./ytUI.js";
 import { t } from 'i18next';
 
+const FEATURED_ACTION = 'TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION';
+const PLAYBACK_SETTINGS = 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS';
+const PIP_BUTTON = 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP';
+
 // Button patches stay installed until reload. Counts must use the same decision.
 export const playerButtonPatchingEnabled = configRead('enablePatchingVideoPlayer');
 
 function installPlayerButtons() {
     if (!window._yttv) return setTimeout(installPlayerButtons, 250);
     if (!document.querySelector('video')) return setTimeout(installPlayerButtons, 250);
-    const methods = Object.keys(window._yttv).filter(key => {
-        return typeof window._yttv[key] === 'function' && window._yttv[key].toString().includes('TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION');
+    const constructorKey = Object.keys(window._yttv).find(key => {
+        return typeof window._yttv[key] === 'function' && window._yttv[key].toString().includes(FEATURED_ACTION);
     });
 
     const mappings = Object.values(window._yttv).find(value => value?.mappings)?.mappings;
-    const originalConstructor = window._yttv[methods[0]] || mappings?.get?.('YtlrPlayerActionsContainer')?.value;
-    if (methods.length === 0 && typeof originalConstructor?.prototype?.template !== 'function') {
+    const originalConstructor = window._yttv[constructorKey] || mappings?.get?.('YtlrPlayerActionsContainer')?.value;
+    if (constructorKey === undefined && typeof originalConstructor?.prototype?.template !== 'function') {
         setTimeout(installPlayerButtons, 250);
         return;
     }
 
     if (!playerButtonPatchingEnabled) return;
-    let functions;
+    let methods;
     try {
-        functions = extractAssignedFunctions(originalConstructor.toString());
+        methods = findPlayerButtonMethods(originalConstructor);
     } catch {
         // A new syntax unsupported by the parser must not interrupt TV startup.
         return;
@@ -84,97 +88,72 @@ function installPlayerButtons() {
     }
 
     YtlrPlayerActionsContainer.prototype = originalConstructor.prototype;
-    window._yttv[methods[0]] = YtlrPlayerActionsContainer;
+    window._yttv[constructorKey] = YtlrPlayerActionsContainer;
 
     function configureButtons(instance) {
-        const promoted = functions.find(func => func.rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION'))?.left?.split('.')[1];
-        if (promoted) {
-            const subscription = functions.find(func => func.rhs.includes('subscriptionStateEntity'))?.left?.split('.')[1];
-            configureSubscribeButton(instance, promoted, subscription);
-        }
-
-        const engagementActionButton = functions.find(func => func.rhs.includes('props.data.engagementActions'))?.left?.split('.')[1];
-        if (engagementActionButton) configureEngagementButtons(instance, engagementActionButton);
-
-        const pipCommand = {
-            "type": "TRANSPORT_CONTROLS_BUTTON_TYPE_PIP",
-            "button": {
-                "buttonRenderer": ButtonRenderer(
-                    false,
-                    configRead('enableSwapMPWithPIP') ? t('player.pictureInPicture') : t('player.miniPlayer'),
-                    'CLEAR_COOKIES',
-                    {
-                        customAction: {
-                            action: configRead('enableSwapMPWithPIP') ? 'ENTER_PIP' : 'ENTER_MP',
-                        }
-                    }
-                )
-            }
-        }
-
-        const settingActionGroup = functions.find(func => {
-            return func.rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
-        })?.left?.split('.')[1];
-
-        const origSettingActionGroup = instance[settingActionGroup];
-        if (typeof origSettingActionGroup === 'function' && configRead('enableMPButton')) {
-            instance[settingActionGroup] = function () {
-                const res = origSettingActionGroup.apply(this, arguments);
-                const idx = res.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS');
-                res.find(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP') || res.splice(idx, 0, pipCommand);
-                return res;
-            };
-        }
-
-        const previousButtonName = functions.find(func => {
-            if (func.rhs.includes('skipNextButton')) {
-                const skipNextButtonIndex = func.rhs.indexOf('skipNextButton');
-                const skipPreviousButtonIndex = func.rhs.indexOf('skipPreviousButton');
-                if (skipPreviousButtonIndex > skipNextButtonIndex) {
-                    return true;
-                }
-            }
-        })?.left?.split('.')[1];
-
-        const nextButtonName = functions.find(func => {
-            if (func.rhs.includes('skipPreviousButton')) {
-                const skipNextButtonIndex = func.rhs.indexOf('skipNextButton');
-                const skipPreviousButtonIndex = func.rhs.indexOf('skipPreviousButton');
-                if (skipNextButtonIndex > skipPreviousButtonIndex) {
-                    return true;
-                }
-            }
-        })?.left?.split('.')[1];
-
-        if (configRead('enablePreviousNextButtons')) {
-            if (!previousButtonName || !nextButtonName) return;
-            instance[previousButtonName] = function () {
-                return ButtonRenderer(
-                    false,
-                    t('player.previous'),
-                    'SKIP_PREVIOUS',
-                    {
-                        signalAction: {
-                            signal: 'PLAYER_PLAY_PREVIOUS'
-                        }
-                    }
-                )
-            }
-
-            instance[nextButtonName] = function () {
-                return ButtonRenderer(
-                    false,
-                    t('player.next'),
-                    'SKIP_NEXT',
-                    {
-                        signalAction: {
-                            signal: 'PLAYER_PLAY_NEXT'
-                        }
-                    }
-                )
-            }
-        }
+        const { promoted, subscription, engagement, settings, previous, next } = methods;
+        if (promoted) configureSubscribeButton(instance, promoted, subscription);
+        if (engagement) configureEngagementButtons(instance, engagement);
+        configureMiniPlayerButton(instance, settings);
+        configureNavigationButtons(instance, previous, next);
     }
+}
+
+function findPlayerButtonMethods(constructor) {
+    const assignments = extractAssignedFunctions(constructor.toString());
+
+    // YouTube changes the method names between builds. Identify them by the data they read.
+    function methodReading(first, second) {
+        const assignment = assignments.find(({ rhs }) => {
+            const index = rhs.indexOf(first);
+            return index !== -1 && (!second || rhs.indexOf(second) > index);
+        });
+        return assignment?.left?.split('.')[1];
+    }
+
+    return {
+        promoted: methodReading(FEATURED_ACTION),
+        subscription: methodReading('subscriptionStateEntity'),
+        engagement: methodReading('props.data.engagementActions'),
+        settings: methodReading(PLAYBACK_SETTINGS),
+        // Both methods swap directions for right-to-left layouts, with the RTL branch first.
+        previous: methodReading('skipNextButton', 'skipPreviousButton'),
+        next: methodReading('skipPreviousButton', 'skipNextButton')
+    };
+}
+
+function configureMiniPlayerButton(instance, method) {
+    const usePip = configRead('enableSwapMPWithPIP');
+    const original = instance[method];
+    if (typeof original !== 'function' || !configRead('enableMPButton')) return;
+
+    const buttonRenderer = ButtonRenderer(
+        false,
+        usePip ? t('player.pictureInPicture') : t('player.miniPlayer'),
+        'CLEAR_COOKIES',
+        { customAction: { action: usePip ? 'ENTER_PIP' : 'ENTER_MP' } }
+    );
+    const miniPlayer = { type: PIP_BUTTON, button: { buttonRenderer } };
+
+    instance[method] = function () {
+        const actions = original.apply(this, arguments);
+        if (!actions.some(item => item.type === PIP_BUTTON)) {
+            const settingsIndex = actions.findIndex(item => item.type === PLAYBACK_SETTINGS);
+            actions.splice(settingsIndex, 0, miniPlayer);
+        }
+        return actions;
+    };
+}
+
+function configureNavigationButtons(instance, previous, next) {
+    if (!configRead('enablePreviousNextButtons') || !previous || !next) return;
+
+    instance[previous] = () => ButtonRenderer(false, t('player.previous'), 'SKIP_PREVIOUS', {
+        signalAction: { signal: 'PLAYER_PLAY_PREVIOUS' }
+    });
+    instance[next] = () => ButtonRenderer(false, t('player.next'), 'SKIP_NEXT', {
+        signalAction: { signal: 'PLAYER_PLAY_NEXT' }
+    });
 }
 
 function installRatingButtons(prototype) {

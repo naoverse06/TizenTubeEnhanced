@@ -1,23 +1,15 @@
 import { t } from 'i18next';
+import { skipCategories } from '../../features/sponsorBlockCategories.js';
 
-const categories = [
-    { id: 'sponsor', setting: 'enableSponsorBlockSponsor', icon: 'MONEY_HEART' },
-    { id: 'intro', setting: 'enableSponsorBlockIntro', icon: 'PLAY_CIRCLE' },
-    { id: 'outro', setting: 'enableSponsorBlockOutro' },
-    { id: 'interaction', setting: 'enableSponsorBlockInteraction' },
-    { id: 'selfpromo', setting: 'enableSponsorBlockSelfPromo' },
-    { id: 'preview', setting: 'enableSponsorBlockPreview' },
-    { id: 'filler', setting: 'enableSponsorBlockFiller' },
-    { id: 'music_offtopic', setting: 'enableSponsorBlockMusicOfftopic' }
-];
+const categoryIcons = { sponsor: 'MONEY_HEART', intro: 'PLAY_CIRCLE' };
 
 export function sponsorBlockSettings() {
     const manualSkips = [];
     const enabledSegments = [];
 
-    for (const { id, setting, icon } of categories) {
+    for (const { id, setting } of skipCategories) {
         const label = { name: t(`settings.options.sponsorblock.options.categories.${id}`) };
-        if (icon) label.icon = icon;
+        if (categoryIcons[id]) label.icon = categoryIcons[id];
 
         // Manual skips store category IDs in an array. Each enabled segment has its own switch.
         manualSkips.push({ ...label, value: id });

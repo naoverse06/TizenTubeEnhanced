@@ -36,6 +36,10 @@ export function showOptionsCommand(menu, selectedIndex, update) {
     };
 }
 
+function checkboxIcon(checked) {
+    return checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+}
+
 function optionButton(option, menu, index) {
     const label = { title: option.name, subtitle: option.subtitle };
     const icon = option.icon || 'CHEVRON_DOWN';
@@ -43,34 +47,34 @@ function optionButton(option, menu, index) {
         return buttonItem(label, { icon, secondaryIcon: 'CHEVRON_RIGHT' }, [showOptionsCommand(option, 0, false)]);
     }
 
-    if (menu.arrayToEdit !== undefined) {
-        const checked = configRead(menu.arrayToEdit).includes(option.value);
-        const secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
-        const setting = { clientSettingEnum: { item: menu.arrayToEdit }, arrayValue: option.value };
+    function settingButton(item, secondaryIcon, change) {
+        const setting = { clientSettingEnum: { item }, ...change };
         return buttonItem(label, { icon, secondaryIcon }, [
             { setClientSettingEndpoint: { settingDatas: [setting] } },
             showOptionsCommand(menu, index, true)
         ]);
     }
 
-    const hasKey = option.key != null;
-    const item = hasKey ? option.key : option.value;
-    const current = configRead(item);
-    const checked = hasKey ? current === option.value : current;
-    const setting = { clientSettingEnum: { item } };
-    let secondaryIcon;
-    if (hasKey && option.offValue === undefined) {
-        const selected = checked || (current === null && option.defaultWhenUnset);
-        secondaryIcon = selected ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
-        setting.stringValue = option.value;
-    } else {
-        secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
-        if (hasKey) setting.stringValue = checked ? option.offValue : option.value;
-        else setting.boolValue = !checked;
+    if (menu.arrayToEdit !== undefined) {
+        const checked = configRead(menu.arrayToEdit).includes(option.value);
+        return settingButton(menu.arrayToEdit, checkboxIcon(checked), { arrayValue: option.value });
     }
 
-    return buttonItem(label, { icon, secondaryIcon }, [
-        { setClientSettingEndpoint: { settingDatas: [setting] } },
-        showOptionsCommand(menu, index, true)
-    ]);
+    if (option.key != null) {
+        const current = configRead(option.key);
+        const checked = current === option.value;
+        if (option.offValue === undefined) {
+            const selected = checked || (current === null && option.defaultWhenUnset);
+            const radioIcon = selected ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
+            // The TV command also carries numeric choices such as seek seconds in stringValue.
+            return settingButton(option.key, radioIcon, { stringValue: option.value });
+        }
+
+        const next = checked ? option.offValue : option.value;
+        return settingButton(option.key, checkboxIcon(checked), { stringValue: next });
+    }
+
+    const settingKey = option.value;
+    const enabled = configRead(settingKey);
+    return settingButton(settingKey, checkboxIcon(enabled), { boolValue: !enabled });
 }

@@ -28,7 +28,7 @@ function removeSectionAds(sections) {
   }
 }
 
-function removeRowAds(list) {
+export function removeRowAds(list) {
   filterItems(list, 'items', item => !item?.adSlotRenderer);
 }
 

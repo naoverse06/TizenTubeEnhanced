@@ -1,5 +1,6 @@
 import sha256 from '../tiny-sha256.js';
 import { configRead } from '../config.js';
+import { skipCategories } from './sponsorBlockCategories.js';
 import { showToast } from '../ui/ytUI.js';
 import { t } from 'i18next';
 
@@ -53,6 +54,10 @@ const barTypes = {
 };
 
 const sponsorblockAPI = 'https://sponsor.ajay.app/api';
+const requestedCategories = [...skipCategories.map(category => category.id), 'poi_highlight'];
+const SEGMENT_START_TOLERANCE_SECONDS = 0.3;
+const REPEAT_SKIP_WINDOW_MS = 1000;
+const END_BUFFER_SECONDS = 1;
 
 class SponsorBlockHandler {
   video = null;
@@ -68,7 +73,7 @@ class SponsorBlockHandler {
   segments = null;
   skippableCategories = [];
   manualSkippableCategories = [];
-  skippedCategories = new Map();
+  skippedSegments = new Map();
 
   constructor(videoID) {
     this.videoID = videoID;
@@ -76,25 +81,10 @@ class SponsorBlockHandler {
 
   async init() {
     const videoHash = sha256(this.videoID).substring(0, 4);
-    const categories = [
-      'sponsor',
-      'intro',
-      'outro',
-      'interaction',
-      'selfpromo',
-      'preview',
-      'filler',
-      'music_offtopic',
-      'poi_highlight'
-    ];
-    const resp = await fetch(
-      `${sponsorblockAPI}/skipSegments/${videoHash}?categories=${encodeURIComponent(
-        JSON.stringify(categories)
-      )}`
-    );
-    const results = await resp.json();
-
-    const result = results.find((v) => v.videoID === this.videoID);
+    const categories = encodeURIComponent(JSON.stringify(requestedCategories));
+    const response = await fetch(`${sponsorblockAPI}/skipSegments/${videoHash}?categories=${categories}`);
+    const results = await response.json();
+    const result = results.find(video => video.videoID === this.videoID);
     console.info(this.videoID, 'Got it:', result);
 
     if (!result || !result.segments || !result.segments.length) {
@@ -104,7 +94,9 @@ class SponsorBlockHandler {
 
     this.segments = result.segments;
     this.manualSkippableCategories = configRead('sponsorBlockManualSkips');
-    this.skippableCategories = this.getSkippableCategories();
+    this.skippableCategories = skipCategories
+      .filter(category => configRead(category.setting))
+      .map(category => category.id);
 
     this.scheduleSkipHandler = () => {
       const slider = document.querySelector('div[idomkey="slider"]');
@@ -114,40 +106,11 @@ class SponsorBlockHandler {
         this.segmentsoverlay.style.setProperty('top', `${sliderRect.top}px`, 'important');
       }
       this.scheduleSkip();
-    }
+    };
     this.durationChangeHandler = () => this.buildOverlay();
 
     this.attachVideo();
     this.buildOverlay();
-  }
-
-  getSkippableCategories() {
-    const skippableCategories = [];
-    if (configRead('enableSponsorBlockSponsor')) {
-      skippableCategories.push('sponsor');
-    }
-    if (configRead('enableSponsorBlockIntro')) {
-      skippableCategories.push('intro');
-    }
-    if (configRead('enableSponsorBlockOutro')) {
-      skippableCategories.push('outro');
-    }
-    if (configRead('enableSponsorBlockInteraction')) {
-      skippableCategories.push('interaction');
-    }
-    if (configRead('enableSponsorBlockSelfPromo')) {
-      skippableCategories.push('selfpromo');
-    }
-    if (configRead('enableSponsorBlockPreview')) {
-      skippableCategories.push('preview');
-    }
-    if (configRead('enableSponsorBlockFiller')) {
-      skippableCategories.push('filler');
-    }
-    if (configRead('enableSponsorBlockMusicOfftopic')) {
-      skippableCategories.push('music_offtopic');
-    }
-    return skippableCategories;
   }
 
   attachVideo() {
@@ -256,93 +219,61 @@ class SponsorBlockHandler {
   scheduleSkip() {
     clearTimeout(this.nextSkipTimeout);
     this.nextSkipTimeout = null;
+    if (!this.active || this.video.paused) return;
 
-    if (!this.active) {
-      console.info(this.videoID, 'No longer active, ignoring...');
-      return;
+    const next = this.nextSegment();
+    if (!next) return;
+
+    const delayMs = (next.segment[0] - this.video.currentTime) * 1000;
+    this.nextSkipTimeout = setTimeout(() => this.skipSegment(next), delayMs);
+  }
+
+  nextSegment() {
+    // A timeupdate can replace the timer just as a segment starts.
+    const earliest = this.video.currentTime - SEGMENT_START_TOLERANCE_SECONDS;
+    const upcoming = this.segments.filter(({ segment: [start, end] }) => start > earliest && end > earliest);
+    upcoming.sort((a, b) => a.segment[0] - b.segment[0]);
+    return upcoming[0];
+  }
+
+  skipSegment(segment) {
+    const { category, UUID } = segment;
+    if (this.video.paused || !this.skippableCategories.includes(category)) return;
+    if (this.manualSkippableCategories.includes(category)) return;
+
+    const name = barTypes[category]?.name || category;
+    if (this.suppressRepeatedSkip(UUID, name)) return;
+
+    console.info(this.videoID, 'Skipping', segment);
+    if (configRead('enableSponsorBlockToasts')) {
+      showToast('SponsorBlock', t('sponsorblock.toasts.skipping', { segment: name }));
     }
 
-    if (this.video.paused) {
-      console.info(this.videoID, 'Currently paused, ignoring...');
-      return;
+    const [, end] = segment.segment;
+    const nearEnd = this.video.duration - end < END_BUFFER_SECONDS;
+    this.video.currentTime = nearEnd ? end - END_BUFFER_SECONDS : end;
+    this.scheduleSkip();
+  }
+
+  suppressRepeatedSkip(id, name) {
+    const previous = this.skippedSegments.get(id);
+    const now = Date.now();
+    if (!previous) {
+      this.skippedSegments.set(id, { count: 1, firstSkipMs: now, hasShownToast: false });
+      return false;
     }
 
-    // Sometimes timeupdate event (that calls scheduleSkip) gets fired right before
-    // already scheduled skip routine below. Let's just look back a little bit
-    // and, in worst case, perform a skip at negative interval (immediately)...
-    const nextSegments = this.segments.filter(
-      (seg) =>
-        seg.segment[0] > this.video.currentTime - 0.3 &&
-        seg.segment[1] > this.video.currentTime - 0.3
-    );
-    nextSegments.sort((s1, s2) => s1.segment[0] - s2.segment[0]);
+    // Repeated time updates must not extend the window after the first skip.
+    previous.count++;
+    if (now - previous.firstSkipMs >= REPEAT_SKIP_WINDOW_MS) return false;
 
-    if (!nextSegments.length) {
-      console.info(this.videoID, 'No more segments');
-      return;
+    if (!previous.hasShownToast) {
+      if (configRead('enableSponsorBlockToasts')) {
+        showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: name, count: previous.count }));
+      }
+      previous.hasShownToast = true;
     }
-
-    const [segment] = nextSegments;
-    const [start, end] = segment.segment;
-    console.info(
-      this.videoID,
-      'Scheduling skip of',
-      segment,
-      'in',
-      start - this.video.currentTime
-    );
-
-    this.nextSkipTimeout = setTimeout(() => {
-      if (this.video.paused) {
-        console.info(this.videoID, 'Currently paused, ignoring...');
-        return;
-      }
-      if (!this.skippableCategories.includes(segment.category)) {
-        console.info(
-          this.videoID,
-          'Segment',
-          segment.category,
-          'is not skippable, ignoring...'
-        );
-        return;
-      }
-
-      const skipName = barTypes[segment.category]?.name || segment.category;
-      console.info(this.videoID, 'Skipping', segment);
-      if (!this.manualSkippableCategories.includes(segment.category)) {
-        const wasSkippedBefore = this.skippedCategories.get(segment.UUID)
-        if (wasSkippedBefore) {
-          wasSkippedBefore.count++;
-          wasSkippedBefore.lastSkipped = Date.now();
-          this.skippedCategories.set(segment.UUID, wasSkippedBefore);
-
-          if (wasSkippedBefore.lastSkipped - wasSkippedBefore.firstSkipped < 1000) {
-            if (!wasSkippedBefore.hasShownToast) {
-              if (configRead('enableSponsorBlockToasts')) {
-                showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: skipName, count: wasSkippedBefore.count }));
-              }
-              wasSkippedBefore.hasShownToast = true;
-              this.skippedCategories.set(segment.UUID, wasSkippedBefore);
-            }
-            return;
-          }
-        } else {
-          this.skippedCategories.set(segment.UUID, {
-            count: 1,
-            firstSkipped: Date.now(),
-            lastSkipped: Date.now(),
-            hasShownToast: false
-          });
-        }
-        if (configRead('enableSponsorBlockToasts')) {
-          showToast('SponsorBlock', t('sponsorblock.toasts.skipping', { segment: skipName }));
-        }
-        if (this.video.duration - end < 1) {
-          this.video.currentTime = end - 1;
-        } else this.video.currentTime = end;
-        this.scheduleSkip();
-      }
-    }, (start - this.video.currentTime) * 1000);
+    return true;
   }
 
   destroy() {
@@ -385,23 +316,18 @@ class SponsorBlockHandler {
       );
     }
 
-    this.skippedCategories.clear();
+    this.skippedSegments.clear();
   }
 }
 
-// When this global variable was declared using let and two consecutive hashchange
-// events were fired (due to bubbling? not sure...) the second call handled below
-// would not see the value change from first call, and that would cause multiple
-// SponsorBlockHandler initializations... This has been noticed on Chromium 38.
-// This either reveals some bug in chromium/webpack/babel scope handling, or
-// shows my lack of understanding of javascript. (or both)
+// Share the handler with the player buttons. On Chromium 38, consecutive
+// hashchange events could initialize the same video twice with a local variable.
 window.sponsorblock = null;
 
 window.addEventListener(
   'hashchange',
   () => {
     const newURL = new URL(location.hash.substring(1), location.href);
-    // A hack, but it works, so...
     const videoID = newURL.search.replace('?v=', '').split('&')[0];
     const needsReload =
       videoID &&
