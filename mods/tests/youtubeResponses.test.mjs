@@ -28,12 +28,18 @@ test('AiSList filters before the queue is added and respects per-page switches a
     const grid = parse(more).continuationContents.gridContinuation;
     assert.equal(JSON.stringify(grid.items), JSON.stringify(items.slice(1)));
     assert.equal(grid.selectedIndex, 0);
-    location.hash = '#/browse?c=FEsubscriptions';
-    assert.equal(parse(more).continuationContents.gridContinuation.items.length, 3);
-    location.hash = '#/browse?c=FEwhat_to_watch';
+    for (const hash of ['#/browse?c=FEsubscriptions', '#/browse?c=FEtopics_music']) {
+        location.hash = hash;
+        assert.equal(parse(more).continuationContents.gridContinuation.items.length, 3);
+    }
     const append = { appendContinuationItemsAction: { continuationItems: items } };
-    const [filtered] = parse({ onResponseReceivedActions: [append] }).onResponseReceivedActions;
-    assert.equal(filtered.appendContinuationItemsAction.continuationItems[0].continuationItemRenderer.token, 'more');
+    for (const hash of ['#/browse?c=FEwhat_to_watch', '#/browse?c=FEtopics&tab=home']) {
+        location.hash = hash;
+        const [filtered] = parse({ onResponseReceivedActions: [append] }).onResponseReceivedActions;
+        const remaining = filtered.appendContinuationItemsAction.continuationItems;
+        assert.equal(remaining.length, 1, hash);
+        assert.equal(remaining[0].continuationItemRenderer.token, 'more');
+    }
     location.hash = '#/watch?v=a-b_1234567';
     const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [tile(high)] } } } };
     const watch = { pivot: { sectionListRenderer: { contents: [shelf] } }, playlist: { contents: [tile(high)] } };
@@ -81,6 +87,8 @@ test('watched videos are hidden only when enabled on the current page and select
         [{ enableHideWatchedVideos: false }, '#/', [watched, a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEwhat_to_watch', [a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics', [a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics_gaming', [watched, a, b, c]],
         [{ enableHideWatchedVideos: true, enableAdBlock: false }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/search', [watched, a, b, c]]
     ]) {

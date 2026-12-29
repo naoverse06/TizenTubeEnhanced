@@ -18,10 +18,33 @@ export function addToQueue(item) {
     showToast(APP_NAME, t('toasts.videoAddedToQueue'));
 }
 
-export function clearQueue() {
-    const queue = window.queuedVideos;
+function cancelPendingQueuePlayback(queue) {
+    if (queue.nextTimer === null) return;
     clearTimeout(queue.nextTimer);
     queue.nextTimer = null;
+}
+
+export function handleQueueWatch(watchEndpoint) {
+    const queue = window.queuedVideos;
+    if (queue?.nextTimer == null) return false;
+
+    // YouTube can start autoplay during the queue delay. A manual selection of
+    // the same video has a different endpoint and should take precedence.
+    const player = document.querySelector('.html5-video-player');
+    const results = player?.getWatchNextResponse?.()?.contents?.singleColumnWatchNextResults;
+    const sets = results?.autoplay?.autoplay?.sets;
+    if (Array.isArray(sets) && sets.some(set =>
+        set?.autoplayVideoRenderer?.autonavEndpointRenderer?.endpoint?.watchEndpoint === watchEndpoint ||
+        set?.autoplayVideoRenderer?.autoplayEndpointRenderer?.endpoint?.watchEndpoint === watchEndpoint
+    )) return true;
+
+    cancelPendingQueuePlayback(queue);
+    return false;
+}
+
+export function clearQueue() {
+    const queue = window.queuedVideos;
+    cancelPendingQueuePlayback(queue);
     queue.videos = [];
     queue.index = -1;
     showToast(APP_NAME, t('toasts.videoQueueCleared'));
@@ -49,8 +72,12 @@ function listenForPlayback() {
             const index = queue.videos.findIndex(item => queuedVideoId(item) === currentId);
             if (index >= 0) queue.index = index;
         }
-        if (state.isEnded) playNext(queue);
-        else restoreBrightness();
+        if (state.isEnded) {
+            playNext(queue);
+        } else {
+            cancelPendingQueuePlayback(queue);
+            restoreBrightness();
+        }
     });
 }
 

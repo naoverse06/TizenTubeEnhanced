@@ -10,7 +10,7 @@ import { showToast } from '../ui/components/toast.js';
 import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
 import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
-import { addToQueue, clearQueue } from '../features/videoQueuing.js';
+import { addToQueue, clearQueue, handleQueueWatch } from '../features/videoQueuing.js';
 import { requestNextAndNavigateChannel } from './videoChannel.js';
 import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModification.js';
 import { applySettings } from './settingCommands.js';
@@ -29,6 +29,7 @@ export function installCommandHandler() {
             } else if (command.openPopupAction?.uniqueId === 'playback-settings') {
                 updatePlaybackMenu(command.openPopupAction.popup);
             } else if (command.watchEndpoint?.videoId) {
+                if (handleQueueWatch(command.watchEndpoint)) return true;
                 window.isPipPlaying = false;
                 document.querySelector('ytlr-player-container').style.removeProperty('z-index');
             }

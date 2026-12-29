@@ -129,7 +129,7 @@ export function uploaderLabel(row) {
 }
 
 export function isHome(hash) {
-    return hash === '#/' || /^#\/browse\?c=FEwhat_to_watch(?:&|$)/.test(hash);
+    return hash === '#/' || /^#\/browse\?c=(?:FEwhat_to_watch|FEtopics)(?:&|$)/.test(hash);
 }
 
 function feedLocation(response, hash) {
