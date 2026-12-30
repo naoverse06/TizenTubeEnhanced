@@ -2,7 +2,9 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 import { runInNewContext } from 'node:vm';
+import { en, startTV } from './helpers/tvCommands.mjs';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
 const entry = (simpleText, navigationEndpoint) => ({
@@ -14,17 +16,79 @@ const items = [
     entry('Shorts', { reelWatchEndpoint: {} }),
     entry('Kids', { otherEndpoint: {} })
 ];
-const guide = JSON.stringify({ items: [{ guideSectionRenderer: { items } }] });
+const guideWith = items => JSON.stringify({ items: [{ guideSectionRenderer: { items } }] });
+const guide = guideWith(items);
+const titles = entries => Array.from(entries, item => item.guideEntryRenderer.formattedTitle.simpleText);
 
-test('the sidebar parser preserves other responses and applies the guide settings', async () => {
-    const menu = Promise.withResolvers();
-    const client = { fetch: () => ({ subscribe: receive => receive(tv.JSON.parse(guide)) }) };
-    const { tv, configWrite, showGuideSettings } = startResponses({ disabledSidebarContents: ['search'] }, {
-        _yttv: {
-            services: { mappings: true, get: () => client },
-            router: { instance: { resolveCommand: menu.resolve } }
-        }
-    });
+function startSidebar(t, settings, source = guide) {
+    const tv = startTV(t, settings);
+    const read = () => tv.window.JSON.parse(source);
+    const client = { fetch: () => ({ subscribe: receive => receive(read()) }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    return { ...tv, section: () => read().items[0].guideSectionRenderer };
+}
+
+test('Customize Sidebar checks visible entries and restores hidden ones without changing other choices', async t => {
+    const tv = startSidebar(t, { disabledSidebarContents: ['search'] });
+    const { section } = tv;
+    tv.openSettings(en.settings.options.uiSettings.label, 'Customize Sidebar');
+    await setImmediate();
+
+    const checked = () => Array.from(tv.buttons(), item => item.compactLinkRenderer)
+        .filter(button => button.secondaryIcon.iconType === 'CHECK_BOX')
+        .map(button => button.title.simpleText);
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.title.simpleText, 'Customize Sidebar');
+    assert.deepEqual(checked(), ['Home', 'Shorts']);
+    tv.press('Shorts');
+    await setImmediate();
+    assert.deepEqual(checked(), ['Home']);
+    assert.deepEqual(tv.saved().disabledSidebarContents, ['search', 'shorts']);
+    tv.press('Search');
+    await setImmediate();
+    assert.deepEqual(checked(), ['Search', 'Home']);
+    assert.deepEqual(tv.saved().disabledSidebarContents, ['shorts']);
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Kids']);
+
+    tv.press('Refresh');
+    await setImmediate();
+    assert.deepEqual(checked(), ['Search', 'Home', 'Refresh']);
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Refresh', 'Kids']);
+    const refresh = section().items[2].guideEntryRenderer;
+    tv.window._yttv.test.instance.resolveCommand(refresh.navigationEndpoint);
+    assert.deepEqual(tv.signals, [], 'moving focus onto Refresh must not reload the page');
+    tv.press('Refresh');
+    await setImmediate();
+    assert.deepEqual(checked(), ['Search', 'Home']);
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Kids']);
+});
+
+test('hiding all channels removes their checkboxes but preserves individual choices and pinned entries', async t => {
+    const channel = entry('Channel', { browseEndpoint: { browseId: 'UCexample' } });
+    channel.guideEntryRenderer.thumbnail = {};
+    const tv = startSidebar(t, {
+        disableChannelsOnSidebar: true,
+        disabledSidebarContents: ['UCexample'],
+        sidebarContentsOrder: ['FEtopics', 'UCexample', { browseId: 'UCpinned', title: 'Pinned' }]
+    }, guideWith([items[1], channel]));
+    const customize = async () => {
+        tv.openSettings(en.settings.options.uiSettings.label, 'Customize Sidebar');
+        await setImmediate();
+    };
+    await customize();
+    assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText),
+        ['Home', 'Refresh', 'Pinned']);
+    assert.deepEqual(titles(tv.section().items), ['Home', 'Pinned']);
+    tv.openSettings(en.settings.options.uiSettings.label, 'Disable Channels on Sidebar');
+    await customize();
+    assert.equal(tv.expectButton('Channel').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    assert.deepEqual(tv.saved().disabledSidebarContents, ['UCexample']);
+    tv.press('Channel');
+    await setImmediate();
+    assert.deepEqual(titles(tv.section().items), ['Home', 'Channel', 'Pinned']);
+});
+
+test('the sidebar parser preserves other responses and applies the guide settings', () => {
+    const { tv, configWrite } = startResponses();
     const { parse } = tv.JSON;
 
     for (const value of [null, { items: [] }, { items: [null] }, { items: [{ guideSectionRenderer: {} }] }]) {
@@ -33,36 +97,82 @@ test('the sidebar parser preserves other responses and applies the guide setting
     assert.equal(parse('{"n":1}', (key, value) => key === 'n' ? 2 : value).n, 2);
     assert.throws(() => parse('{'), { name: 'SyntaxError' });
 
-    showGuideSettings('disabledSidebarContents');
-    const { popup } = (await menu.promise).openPopupAction;
-    const panel = popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel;
-    const buttons = panel.overlayPanelRenderer.content.overlayPanelItemListRenderer.items.map(item => item.compactLinkRenderer);
-    const checked = buttons.filter(button => button.secondaryIcon.iconType === 'CHECK_BOX');
-    assert.deepEqual(Array.from(checked, button => button.title.simpleText), ['Search']);
-
     for (const [selected, visible] of [
-        ['Shorts', ['Search', 'Home', 'Kids']],
-        ['Search', ['Home', 'Shorts', 'Kids']],
-        ['Home', ['Search', 'Shorts', 'Kids']]
+        ['shorts', ['Search', 'Home', 'Kids']],
+        ['search', ['Home', 'Shorts', 'Kids']],
+        ['FEtopics', ['Search', 'Shorts', 'Kids']]
     ]) {
-        const button = buttons.find(button => button.title.simpleText === selected);
-        const [command] = button.serviceEndpoint.commandExecutorCommand.commands;
-        const [setting] = command.setClientSettingEndpoint.settingDatas;
-        configWrite(setting.clientSettingEnum.item, [setting.arrayValue]);
+        configWrite('disabledSidebarContents', [selected]);
 
         const section = parse(guide).items[0].guideSectionRenderer;
-        assert.deepEqual(Array.from(section.items, item => item.guideEntryRenderer.formattedTitle.simpleText), visible);
+        assert.deepEqual(titles(section.items), visible);
     }
 
-    configWrite('disabledSidebarContents', []);
-    const move = direction => {
-        showGuideSettings('MOVE_GUIDE_BUTTON', { item: items[2], direction });
-        const section = parse(guide).items[0].guideSectionRenderer;
-        return Array.from(section.items, item => item.guideEntryRenderer.formattedTitle.simpleText);
+    configWrite('showRefreshButtonOnSidebar', true);
+    assert.deepEqual(titles(parse(guide).items[0].guideSectionRenderer.items),
+        ['Search', 'Shorts', 'Kids', 'sidebar.refresh']);
+});
+
+test('the sort menu keeps hidden Refresh available when moving other entries', async t => {
+    const tv = startSidebar(t);
+    tv.openSettings(en.settings.options.uiSettings.label, 'Sort Sidebar Contents');
+    await setImmediate();
+    const move = async direction => {
+        tv.press('Shorts');
+        tv.press(direction);
+        await setImmediate();
+        return titles(tv.section().items);
     };
-    assert.deepEqual(move('up'), ['Search', 'Shorts', 'Home', 'Kids']);
-    assert.deepEqual(move('up'), ['Shorts', 'Search', 'Home', 'Kids']);
-    assert.deepEqual(move('down'), ['Search', 'Shorts', 'Home', 'Kids']);
+    assert.deepEqual(await move('Move Up'), ['Search', 'Home', 'Shorts', 'Kids']);
+    assert.deepEqual(await move('Move Up'), ['Search', 'Shorts', 'Home', 'Kids']);
+    assert.deepEqual(await move('Move Up'), ['Shorts', 'Search', 'Home', 'Kids']);
+    assert.deepEqual(await move('Move Down'), ['Search', 'Shorts', 'Home', 'Kids']);
+});
+
+test('Refresh follows the current Home and moves past an unavailable profile entry in one step', async t => {
+    const tv = startSidebar(t, {
+        showRefreshButtonOnSidebar: true,
+        sidebarContentsOrder: ['search', 'FEwhat_to_watch', 'FEtopics', 'FEtopics_music', 'shorts']
+    });
+    const { section } = tv;
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Refresh', 'Shorts', 'Kids']);
+
+    tv.openSettings(en.settings.options.uiSettings.label, 'Sort Sidebar Contents');
+    await setImmediate();
+    tv.press('Refresh');
+    tv.press('Move Down');
+    await setImmediate();
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Shorts', 'Refresh', 'Kids']);
+    assert.deepEqual(tv.saved().sidebarContentsOrder,
+        ['search', 'FEwhat_to_watch', 'FEtopics', 'shorts', 'FEtopics_music', 'refresh']);
+    tv.press('Refresh');
+    tv.press('Move Up');
+    await setImmediate();
+    assert.deepEqual(titles(section().items), ['Search', 'Home', 'Refresh', 'Shorts', 'Kids']);
+});
+
+test('a cached guide keeps one Refresh after Home or at the end when Home is hidden', () => {
+    const home = entry('Home', { browseEndpoint: { browseId: 'FEwhat_to_watch' } });
+    const channel = entry('Channel', { browseEndpoint: { browseId: 'UCexample' } });
+    channel.guideEntryRenderer.thumbnail = {};
+    const source = { items: [{ guideSectionRenderer: { items: [items[0], home, channel, items[2]] } }] };
+    const { tv, configWrite } = startResponses({
+        sidebarContentsOrder: ['shorts', 'FEwhat_to_watch', 'search'],
+        showRefreshButtonOnSidebar: true,
+        disableChannelsOnSidebar: true
+    });
+    const parse = data => tv.JSON.parse(JSON.stringify(data));
+    const cached = parse(source);
+    const section = parse(cached).items[0].guideSectionRenderer;
+    assert.deepEqual(titles(section.items), ['Shorts', 'Home', 'sidebar.refresh', 'Search']);
+    assert.deepEqual(titles(section.originalItems), ['Shorts', 'Home', 'sidebar.refresh', 'Search', 'Channel']);
+    assert.deepEqual(JSON.parse(tv.localStorage['ytaf-configuration']).sidebarContentsOrder,
+        ['shorts', 'FEwhat_to_watch', 'search', 'UCexample']);
+
+    configWrite('disabledSidebarContents', ['FEwhat_to_watch']);
+    assert.deepEqual(titles(parse(cached).items[0].guideSectionRenderer.items), ['Shorts', 'Search', 'sidebar.refresh']);
+    configWrite('showRefreshButtonOnSidebar', false);
+    assert.deepEqual(titles(parse(cached).items[0].guideSectionRenderer.items), ['Shorts', 'Search']);
 });
 
 test('only the page parser filters guide entries, including when a client shares its JSON', () => {
@@ -76,8 +186,28 @@ test('only the page parser filters guide entries, including when a client shares
     assert.equal(clientSection.originalItems, undefined);
 
     const pageSection = tv.JSON.parse(guide).items[0].guideSectionRenderer;
-    assert.equal(pageSection.items.length, 3);
-    assert.equal(pageSection.originalItems.length, 4);
+    assert.deepEqual(titles(pageSection.items), ['Home', 'Shorts', 'Kids']);
+    assert.equal(pageSection.originalItems.length, 5);
+});
+
+test('a separate client can show and sort Refresh without changing the raw guide', async t => {
+    const tv = startTV(t);
+    const raw = JSON.parse(guide);
+    const client = { fetch: () => ({ subscribe: receive => receive(raw) }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    tv.openSettings(en.settings.options.uiSettings.label, 'Customize Sidebar');
+    await setImmediate();
+    tv.press('Refresh');
+    await setImmediate();
+    tv.openSettings(en.settings.options.uiSettings.label, 'Sort Sidebar Contents');
+    await setImmediate();
+    tv.press('Refresh');
+    tv.press('Move Up');
+    await setImmediate();
+    const expected = ['Search', 'Refresh', 'Home', 'Shorts', 'Kids'];
+    assert.deepEqual(Array.from(tv.buttons(), item => item.compactLinkRenderer.title.simpleText), expected);
+    assert.deepEqual(titles(tv.window.JSON.parse(guide).items[0].guideSectionRenderer.items), expected);
+    assert.deepEqual(raw, JSON.parse(guide));
 });
 
 test('guide options recover after a failed or incomplete response and preserve the move commands', async () => {
@@ -102,7 +232,9 @@ test('guide options recover after a failed or incomplete response and preserve t
     assert.equal(popups.length, 1);
     const buttons = () => popups.at(-1).popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer
         .actionPanel.overlayPanelRenderer.content.overlayPanelItemListRenderer.items;
-    router.resolveCommand(buttons()[1].compactLinkRenderer.serviceEndpoint);
+    assert.deepEqual(Array.from(buttons(), item => item.compactLinkRenderer.title.simpleText),
+        ['Search', 'Home', 'sidebar.refresh', 'Shorts', 'Kids']);
+    router.resolveCommand(buttons()[2].compactLinkRenderer.serviceEndpoint);
     assert.equal(popups.at(-1).uniqueId, 'tt-move-guide-button-modal');
     const directions = Array.from(buttons(), ({ compactLinkRenderer }) => {
         const [move, back] = compactLinkRenderer.serviceEndpoint.commandExecutorCommand.commands;
@@ -111,4 +243,13 @@ test('guide options recover after a failed or incomplete response and preserve t
         return move.customAction.parameters.direction;
     });
     assert.deepEqual(directions, ['up', 'down']);
+
+    router.resolveCommand(buttons()[1].compactLinkRenderer.serviceEndpoint);
+    await setImmediate();
+    assert.deepEqual(Array.from(buttons(), item => item.compactLinkRenderer.title.simpleText),
+        ['Search', 'Home', 'Shorts', 'sidebar.refresh', 'Kids']);
+    const saved = JSON.parse(tv.localStorage['ytaf-configuration']);
+    const reopened = startResponses({ ...saved, showRefreshButtonOnSidebar: true });
+    assert.deepEqual(titles(reopened.tv.JSON.parse(guide).items[0].guideSectionRenderer.items),
+        ['Search', 'Home', 'Shorts', 'sidebar.refresh', 'Kids']);
 });

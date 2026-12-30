@@ -199,6 +199,10 @@
                         "title": "Disable Sidebar Contents",
                         "subtitle": "Select sidebar contents to disable"
                     },
+                    "customizeSidebar": {
+                        "title": "Customize Sidebar",
+                        "subtitle": "Select the items to show in the sidebar."
+                    },
                     "sortSidebarContents": {
                         "title": "Sort Sidebar Contents",
                         "subtitle": "Reorder sidebar contents to your preference",
@@ -339,6 +343,9 @@
         "subtitles": {
             "otherLanguages": "Other Languages"
         }
+    },
+    "sidebar": {
+        "refresh": "Refresh"
     },
     "videoMenu": {
         "notInterested": "Not interested",

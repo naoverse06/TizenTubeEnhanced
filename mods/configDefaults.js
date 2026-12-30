@@ -72,6 +72,7 @@ export function createDefaultConfig() {
     launchToOnStartup: null,
     reloadHomeOnStartup: true,
     disabledSidebarContents: [],
+    showRefreshButtonOnSidebar: false,
     sidebarContentsOrder: [],
     disableChannelsOnSidebar: false,
     enableUpdater: true,

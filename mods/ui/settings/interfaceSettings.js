@@ -8,7 +8,7 @@ export function interfaceSettings() {
             hideWatchedSettings(),
             dimmingSettings(),
             {
-                name: t('settings.options.uiSettings.options.disableSidebarContents.title'),
+                name: t('settings.options.uiSettings.options.customizeSidebar.title'),
                 icon: 'MENU',
                 value: null,
                 action: {

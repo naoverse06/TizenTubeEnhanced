@@ -3,17 +3,45 @@
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import { handleSeekKey } from '../features/seekInterval.js';
 import { restoreScreenOnInput } from './screenDimming.js';
+import { sendCommand } from '../youtube/sendCommand.js';
 import { showSettingsMenu } from './settings/settingsMenu.js';
 import { handleThemeKey, toggleThemePanel } from './themePanel.js';
 
 const RED = 403;
 const GREEN = 404;
 const RIGHT = 39;
+const ENTER = 13;
+const HOME_REFRESH_KEY = 'tce-refresh-home';
+
+function refreshHome() {
+  // RELOAD_PAGE keeps the current route, even when it is a different feed.
+  window.history.replaceState(null, '', '#/');
+  try {
+    window.sessionStorage.setItem(HOME_REFRESH_KEY, '1');
+  } catch {
+    // The page can still reload when session storage is unavailable.
+  }
+  sendCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
+}
+
+export function consumeHomeRefresh() {
+  try {
+    if (!window.sessionStorage.getItem(HOME_REFRESH_KEY)) return false;
+    window.sessionStorage.removeItem(HOME_REFRESH_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function listenForRemoteKeys(themePanel) {
-  // Android can send another keydown without the repeat flag while Red is held.
+  // Android can send another keydown without the repeat flag while a key is held.
   let redHeld = false;
-  window.addEventListener('blur', () => { redHeld = false; });
+  let refreshHeld = false;
+  window.addEventListener('blur', () => {
+    redHeld = false;
+    refreshHeld = false;
+  });
 
   function handleKey(event) {
     handleSeekKey(event);
@@ -24,6 +52,20 @@ export function listenForRemoteKeys(themePanel) {
     }
 
     restoreScreenOnInput();
+    if (keyCode === ENTER) {
+      const entry = document.querySelector('ytlr-guide-entry-renderer.zylon-focus');
+      if (refreshHeld || entry?.__instance?.props?.data?.tceRefresh) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (type === 'keyup') refreshHeld = false;
+        if (type === 'keydown' && !refreshHeld && !event.repeat) {
+          refreshHeld = true;
+          refreshHome();
+        }
+        return;
+      }
+    }
+
     if (keyCode === RED) {
       event.preventDefault();
       event.stopPropagation();

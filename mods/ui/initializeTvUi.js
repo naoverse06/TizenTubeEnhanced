@@ -3,7 +3,7 @@ import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { installCommandHandler } from '../youtube/commandHandler.js';
 import { createThemePanel } from './themePanel.js';
-import { listenForRemoteKeys } from './remoteKeys.js';
+import { consumeHomeRefresh, listenForRemoteKeys } from './remoteKeys.js';
 import { refreshSidebar } from './customGuideAction.js';
 
 const VIDEO_POLL_MS = 250;
@@ -52,7 +52,8 @@ function enableTvAnimations() {
 }
 
 function openStartupPage() {
-  if (!configRead('reloadHomeOnStartup')) return;
+  // A manual refresh opens Home once, without changing the preferred startup page.
+  if (consumeHomeRefresh() || !configRead('reloadHomeOnStartup')) return;
   const page = configRead('launchToOnStartup');
   sendCommand(page ? JSON.parse(page) : { signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
 }

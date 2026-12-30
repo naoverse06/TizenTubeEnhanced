@@ -4,46 +4,42 @@ import { configRead, configWrite } from '../config.js';
 import { buttonItem, createButtonRenderer } from './components/buttons.js';
 import { showModal, overlayPanelItemListRenderer } from './components/dialog.js';
 import { showToast } from './components/toast.js';
+import { sidebarEntryKey, isHiddenSidebarChannel, sidebarOrder, orderedSidebarItems } from './customGuideAction.js';
 import { t } from 'i18next';
-
-export function sidebarEntryKey(entry) {
-    const endpoint = entry?.navigationEndpoint;
-    if (endpoint?.browseEndpoint?.browseId) return endpoint.browseEndpoint.browseId;
-    if (endpoint?.searchEndpoint) return 'search';
-    if (endpoint?.reelWatchEndpoint) return 'shorts';
-}
 
 const GUIDE_OPTIONS = 'settings.options.uiSettings.options';
 
 export default function showGuideSettings(settingType, parameters) {
-    if (settingType === 'SHOW_GUIDE_BUTTONS') return showMoveButtons(parameters.item);
+    if (settingType === 'SHOW_GUIDE_BUTTONS') return showMoveButtons(parameters);
     if (settingType === 'MOVE_GUIDE_BUTTON') {
-        moveEntry(parameters.item, parameters.direction);
+        moveEntry(parameters);
         return showGuideList('', true);
     }
     return showGuideList(settingType, parameters === true);
 }
 
-function moveEntry(item, direction) {
-    const order = configRead('sidebarContentsOrder');
-    const key = sidebarEntryKey(item.guideEntryRenderer);
-    const index = order.findIndex(entry => (entry?.browseId || entry) === key);
-    if (index === -1) return;
+function moveEntry({ key, menuKeys, direction }) {
+    // Only swap the two menu entries. Other profiles may have extra items between them.
+    const row = menuKeys.indexOf(key);
+    const neighbor = menuKeys[row + (direction === 'up' ? -1 : 1)];
+    if (row === -1 || !neighbor) return;
 
-    const offset = direction === 'up' ? -1 : direction === 'down' ? 1 : 0;
-    const target = index + offset;
-    if (target >= 0 && target < order.length) {
-        [order[index], order[target]] = [order[target], order[index]];
-    }
+    const order = sidebarOrder(menuKeys);
+    if (!order.includes('refresh')) order.push('refresh');
+    const index = order.findIndex(entry => (entry?.browseId || entry) === key);
+    const target = order.findIndex(entry => (entry?.browseId || entry) === neighbor);
+    if (index === -1 || target === -1) return;
+
+    [order[index], order[target]] = [order[target], order[index]];
     configWrite('sidebarContentsOrder', order);
 }
 
-function showMoveButtons(item) {
+function showMoveButtons({ title, key, menuKeys }) {
     function moveButton(direction, label, icon) {
-        const key = `${GUIDE_OPTIONS}.sortSidebarContents.${label}`;
-        const parameters = { settingType: 'SHOW_GUIDE_BUTTONS', direction, item };
+        const text = `${GUIDE_OPTIONS}.sortSidebarContents.${label}`;
+        const parameters = { key, menuKeys, direction };
         return buttonItem(
-            { title: t(`${key}.title`), subtitle: t(`${key}.subtitle`) },
+            { title: t(`${text}.title`), subtitle: t(`${text}.subtitle`) },
             { icon },
             [
                 { customAction: { action: 'MOVE_GUIDE_BUTTON', parameters } },
@@ -52,7 +48,6 @@ function showMoveButtons(item) {
         );
     }
 
-    const title = item.guideEntryRenderer.formattedTitle.simpleText;
     const buttons = [
         moveButton('up', 'moveUp', 'UP_ARROW'),
         moveButton('down', 'moveDown', 'DOWN_ARROW')
@@ -62,34 +57,36 @@ function showMoveButtons(item) {
 
 async function showGuideList(settingType, update) {
     const guide = await getGuide().catch(() => null);
-    const section = guide?.items?.[0]?.guideSectionRenderer;
-    // The filtered list omits entries the viewer may want to show again.
-    const items = section?.originalItems || section?.items;
+    // Some TV clients return a raw guide without running the page's JSON parser.
+    const items = orderedSidebarItems(guide?.items?.[0]?.guideSectionRenderer);
     if (!Array.isArray(items)) return;
 
     const editingVisibility = settingType === 'disabledSidebarContents';
     const disabled = editingVisibility ? configRead(settingType) : null;
+    const entries = items.map(item => item?.guideEntryRenderer).filter(entry => entry?.formattedTitle?.simpleText);
+    const menuKeys = editingVisibility ? null : entries.map(sidebarEntryKey).filter(Boolean);
     const buttons = [];
-    for (const item of items) {
-        const entry = item?.guideEntryRenderer;
-        const title = entry?.formattedTitle?.simpleText;
+    for (const entry of entries) {
+        const title = entry.formattedTitle.simpleText;
         const key = sidebarEntryKey(entry);
-        if (!title || (editingVisibility && !key)) continue;
+        if (editingVisibility && (!key || isHiddenSidebarChannel(entry))) continue;
 
-        const parameters = { settingType, idx: buttons.length, item };
         const commands = [];
         const icon = { icon: entry.icon?.iconType };
         if (editingVisibility) {
-            icon.secondaryIcon = disabled?.includes(key) ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
-            commands.push(settingCommand(settingType, { arrayValue: key }));
-            commands.push({ customAction: { action: 'RELOAD_GUIDE_OPTIONS', parameters } });
+            const checked = entry.tceRefresh ? configRead('showRefreshButtonOnSidebar') : !disabled?.includes(key);
+            icon.secondaryIcon = checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+            commands.push(entry.tceRefresh
+                ? settingCommand('showRefreshButtonOnSidebar', { boolValue: !checked })
+                : settingCommand(settingType, { arrayValue: key }));
+            commands.push({ customAction: { action: 'RELOAD_GUIDE_OPTIONS', parameters: { settingType } } });
         } else {
-            commands.push({ customAction: { action: 'SHOW_GUIDE_BUTTONS', parameters } });
+            commands.push({ customAction: { action: 'SHOW_GUIDE_BUTTONS', parameters: { title, key, menuKeys } } });
         }
         buttons.push(buttonItem({ title }, icon, commands));
     }
 
-    const menu = editingVisibility ? 'disableSidebarContents' : 'sortSidebarContents';
+    const menu = editingVisibility ? 'customizeSidebar' : 'sortSidebarContents';
     const label = `${GUIDE_OPTIONS}.${menu}`;
     showModal(
         { title: t(`${label}.title`), subtitle: t(`${label}.subtitle`) },
