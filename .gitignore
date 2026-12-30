@@ -1,8 +1,4 @@
-packets/
 /.idea/
 node_modules/
-*.wgt
 dist/
-.sign
-package-lock.json
-!.github/tce/package-lock.json
+/package-lock.json

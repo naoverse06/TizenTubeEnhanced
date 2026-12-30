@@ -72,12 +72,11 @@ const index = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TizenTube Enhanced</title>
 <h1>TizenTube Enhanced</h1>
-<p>TizenTube Cobalt Enhanced 用の JavaScript 配布先です。</p>
+<p>Android TV と Google TV で動作する TizenTube Cobalt Enhanced 用の JavaScript を配信しています。</p>
 <p><a href="v1/manifest.json">配布情報</a> · <a href="v1/userScript.js">JavaScript</a> · <a href="${revision}">ソースコード</a> · <a href="LICENSE.txt">GPL-3.0</a></p>
 </html>
 `;
 
-// Keep Pages under mods/, which is excluded from the upstream npm package.
 await mkdir('dist', { recursive: true });
 await mkdir(site, { recursive: !release });
 await mkdir(`${site}/v1`, { recursive: true });

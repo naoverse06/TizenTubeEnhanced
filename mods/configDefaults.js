@@ -2,7 +2,7 @@
 
 import { skipCategories } from './features/sponsorBlockCategories.js';
 
-export function createDefaultConfig(isCobalt) {
+export function createDefaultConfig() {
   const skipDefaults = { sponsorBlockManualSkips: [] };
   for (const { id, setting, enabled, manual } of skipCategories) {
     skipDefaults[setting] = enabled;
@@ -32,7 +32,7 @@ export function createDefaultConfig(isCobalt) {
     fullDislikeCount: false,
     focusContainerColor: '#0f0f0f',
     routeColor: '#0f0f0f',
-    enableFixedUI: !isCobalt,
+    enableFixedUI: false,
     enableHqThumbnails: false,
     enableChapters: true,
     enableLongPress: false,

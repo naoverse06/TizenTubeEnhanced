@@ -1,7 +1,7 @@
 import { createDefaultConfig } from './configDefaults.js';
 
 const CONFIG_KEY = 'ytaf-configuration';
-const defaultConfig = createDefaultConfig(!!window.h5vcc);
+const defaultConfig = createDefaultConfig();
 
 let localConfig;
 

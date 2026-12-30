@@ -317,7 +317,6 @@ function patchSubtitleMenu() {
                 }
             }
 
-            // Create "Tizen Languages" section with all missing languages if enabled
             if (showOtherLanguages) {
                 const missingLanguages = Object.entries(getComprehensiveLanguageList())
                     .filter(([code, name]) => !existingLanguages.has(code) && !existingLanguages.has(name))
@@ -325,7 +324,7 @@ function patchSubtitleMenu() {
 
                 if (missingLanguages.length > 0) {
                     console.log(
-                        `%c[TizenTube Subtitle Localization] Adding "Tizen Languages" section with ${missingLanguages.length} additional languages`,
+                        `%c[TizenTube Subtitle Localization] Adding ${missingLanguages.length} subtitle languages`,
                         "background: #FF9800; color: #ffffff; font-size: 12px;"
                     );
 
@@ -336,11 +335,6 @@ function patchSubtitleMenu() {
                     missingLanguages.forEach(([code, name]) => {
                         items.push(createLanguageOption(code, name));
                     });
-
-                    console.log(
-                        `%c[TizenTube Subtitle Localization] Added "Tizen Languages" section`,
-                        "background: #FF9800; color: #ffffff; font-size: 12px;"
-                    );
                 } else {
                     console.log(
                         `%c[TizenTube Subtitle Localization] All languages already present in menu`,

@@ -1,10 +1,6 @@
-import initPatches from "./features/standaloneUserscript.js";
 import "./features/userAgentSpoofing.js";
-import "whatwg-fetch";
-import "core-js/proposals/object-getownpropertydescriptors";
 
 import './translations/index.js';
-import "./domrect-polyfill";
 import "./startup.js";
 import "./features/sponsorblock.js";
 import "./ui/initializeTvUi.js";
@@ -21,4 +17,3 @@ import "./features/autoFrameRate.js";
 import "./ui/clock.js";
 
 startVideoQueue();
-if (window.location.hostname === 'localhost') initPatches();

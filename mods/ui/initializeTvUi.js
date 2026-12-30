@@ -1,4 +1,3 @@
-import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
 import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';

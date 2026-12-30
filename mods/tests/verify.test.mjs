@@ -6,7 +6,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext, Script } from 'node:vm';
 import { verifyDelivery } from '../delivery/verify.mjs';
 
 const root = new URL('../dist/tce-pages/', import.meta.url);
@@ -23,12 +23,64 @@ test('the Pages directory contains only the intended script, release data and at
     assert.match(bytes.toString(), /naoverse06\/TizenTubeCobaltEnhanced/);
     assert.match(bytes.toString(), /TceUpdater/);
     assert.doesNotMatch(bytes.toString(), /reisxd\/TizenTubeCobalt|InstallAppFromURL|__APK_UPDATES_ENABLED__/);
+    assert.ok(!bytes.includes('localhost:8099'), 'The TV script must not include the standalone proxy');
 });
 
 test('a late network response cannot initialize a second copy over the bundled script', () => {
     const window = { __tceStarted: true };
     runInNewContext(bytes.toString(), { window }, { timeout: 2000 });
     assert.deepEqual(window, { __tceStarted: true });
+});
+
+test('the TV script tries each profile once on a blocked page without YouTube player services', () => {
+    const script = new Script(bytes.toString(), { filename: 'userScript.js' });
+    function storage() {
+        const data = new Map();
+        return {
+            getItem: key => data.get(key) ?? null,
+            setItem: (key, value) => data.set(key, String(value)),
+            removeItem: key => data.delete(key)
+        };
+    }
+    const sessionStorage = storage();
+    const localStorage = storage();
+
+    // Reloads create a new page, but Cobalt can keep reporting the original user agent.
+    function visit(blocked, userAgent = 'Cobalt') {
+        const attempts = [];
+        let reloads = 0;
+        const window = {
+            sessionStorage, localStorage, navigator: { userAgent, language: 'en' },
+            document: {
+                readyState: 'complete', currentScript: { id: 'tce-userscript' },
+                querySelector: selector => blocked && selector === '.content-container' ? {} : null,
+                addEventListener() {}, getElementById() {}, createElement() { return {}; }, head: { appendChild() {} }
+            },
+            addEventListener() {}, setTimeout() {}, clearTimeout() {}, setInterval() {}, clearInterval() {},
+            MutationObserver: class { observe() {} },
+            TceScript: { load() {} },
+            h5vcc: { tizentube: { SetUserAgent(ua) { attempts.push(ua); return true; } } },
+            location: { hash: '', reload() { reloads++; } }
+        };
+        window.window = window;
+        script.runInNewContext(window, { timeout: 2000 });
+        assert.equal(window.__tceStarted, true);
+        assert.equal(reloads, attempts.length);
+        assert.ok(reloads <= 1);
+        return attempts[0];
+    }
+
+    const first = visit(true);
+    const second = visit(true);
+    assert.ok(first && second);
+    assert.notEqual(second, first);
+    assert.equal(visit(true), undefined, 'both profiles failed');
+    assert.equal(visit(true), undefined, 'another error page must not restart retries');
+    assert.equal(visit(false), undefined);
+    assert.equal(visit(true), second, 'a successful load resets retries and keeps the saved TV profile');
+    assert.equal(visit(false), undefined);
+    assert.equal(visit(true, second), first, 'skip the profile already used by the failed page');
+    assert.equal(visit(true, first), undefined);
 });
 
 test('verify the TV requests and reject incorrect deployments', async t => {

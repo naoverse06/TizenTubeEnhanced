@@ -1,13 +1,17 @@
 // Picture in Picture Mode for TizenTube
 
 import { sendCommand } from '../youtube/sendCommand.js';
+import { tvServices } from '../youtube/innerTube.js';
 
 let PlayerService = null;
 
 function pipLoad() {
-    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
-    PlayerService = mappings.get('PlayerService');
-    const PlaybackPreviewService = mappings.get('PlaybackPreviewService');
+    // A blocked page can load without the player while Cobalt retries a TV profile.
+    const services = tvServices();
+    if (typeof services?.get !== 'function') return;
+    PlayerService = services.get('PlayerService');
+    const PlaybackPreviewService = services.get('PlaybackPreviewService');
+    if (!PlaybackPreviewService) return;
     const PlaybackPreviewServiceStart = PlaybackPreviewService.start;
     const PlaybackPreviewServiceStop = PlaybackPreviewService.stop;
 

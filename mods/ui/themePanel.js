@@ -7,8 +7,6 @@ import updateStyle from './theme.js';
 let previousFocus;
 
 export function createThemePanel() {
-  // The panel handles navigation so YouTube cannot also move the focus.
-  window.__spatialNavigation__.keyMode = 'NONE';
   const panel = document.createElement('div');
   panel.classList.add('ytaf-ui-container');
   panel.style.display = 'none';
