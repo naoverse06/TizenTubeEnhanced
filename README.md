@@ -3,15 +3,9 @@
     <img width="600px" src=".github/assets/tce-banner.png" alt="TizenTube Cobalt Enhanced">
 </p>
 
-**TizenTube Enhanced** is an unofficial fork of [TizenTube](https://github.com/reisxd/TizenTube). It provides the JavaScript for [TizenTube Cobalt Enhanced](https://github.com/naoverse06/TizenTubeCobaltEnhanced) on Android TV and Google TV.
+A fork of [TizenTube](https://github.com/reisxd/TizenTube) for [TizenTube Cobalt Enhanced](https://github.com/naoverse06/TizenTubeCobaltEnhanced).
 
 **TizenTube** is a TizenBrew module that enhances your favourite streaming websites viewing experience by removing ads and adding support for Sponsorblock. **Now works as a standalone app!**
-
-## Install
-
-**No Enhanced APK has been released yet.** Future builds will be available on the [Android releases page](https://github.com/naoverse06/TizenTubeCobaltEnhanced/releases).
-
-For the original Samsung Tizen app, see the [Installation Guide](./docs/README.md).
 
 ## Features
 - **Ad Blocker**: Enjoy your favourite streaming website without interruptions from ads.
@@ -24,3 +18,7 @@ For the original Samsung Tizen app, see the [Installation Guide](./docs/README.m
 ## Translations
 
 [![Crowdin](https://img.shields.io/badge/Crowdin-1B263B?style=for-the-badge&logo=crowdin&logoColor=white)](https://ja.crowdin.com/project/tizentube-cobalt-enhanced)
+
+## Acknowledgments
+
+- [TizenTube](https://github.com/reisxd/TizenTube)
