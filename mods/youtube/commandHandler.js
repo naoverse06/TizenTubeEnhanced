@@ -16,41 +16,49 @@ import { applySettings } from './settingCommands.js';
 
 const COMMAND_RETRY_MS = 250;
 const COMMAND_RECHECK_MS = 1000;
+const ENTER = 13;
 const installedHandlers = new WeakSet();
 const clientKeys = new Set();
 let watching = false;
 
 export function installCommandHandler(onReady) {
     // YouTube can create the video and the service registry before its command router.
-    if (!refreshCommandHandlers()) {
+    if (!registerCommandHandlers()) {
         setTimeout(() => installCommandHandler(onReady), COMMAND_RETRY_MS);
         return;
     }
     if (!watching) {
         watching = true;
-        // The first key can reach YouTube before the next check after a profile or page change.
-        window.addEventListener('keydown', refreshCommandHandlers, true);
-        setInterval(refreshCommandHandlers, COMMAND_RECHECK_MS);
+        watchCommandKeys();
+        // YouTube can add another router without replacing any of the existing ones.
+        setInterval(registerCommandHandlers, COMMAND_RECHECK_MS);
     }
     onReady?.();
 }
 
-function refreshCommandHandlers() {
-    // Check known keys first. One router can disappear temporarily while another stays active.
-    let ready = false;
-    for (const key of clientKeys) {
-        const resolve = window._yttv?.[key]?.instance?.resolveCommand;
-        if (typeof resolve !== 'function') continue;
-        if (!installedHandlers.has(resolve)) return registerCommandHandlers();
-        ready = true;
-    }
-    return ready || registerCommandHandlers();
+function watchCommandKeys() {
+    // Android can repeat a held Enter key without setting the repeat flag.
+    let enterHeld = false;
+    window.addEventListener('blur', () => { enterHeld = false; });
+    window.addEventListener('keyup', ({ keyCode }) => {
+        if (keyCode === ENTER) enterHeld = false;
+    }, true);
+    window.addEventListener('keydown', ({ keyCode, repeat }) => {
+        if (repeat || (keyCode === ENTER && enterHeld)) return;
+        // Confirm can target a new router before the next scan. Navigation usually only needs known keys.
+        if (keyCode === ENTER) {
+            enterHeld = true;
+            registerCommandHandlers();
+        } else if (!registerCommandHandlers(clientKeys)) {
+            registerCommandHandlers();
+        }
+    }, true);
 }
 
-function registerCommandHandlers() {
+function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
     let ready = false;
-    for (const key in window._yttv) {
-        const client = window._yttv[key]?.instance;
+    for (const key of keys) {
+        const client = window._yttv?.[key]?.instance;
         if (typeof client?.resolveCommand !== 'function') continue;
         ready = true;
         clientKeys.add(key);

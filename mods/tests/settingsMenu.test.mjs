@@ -335,6 +335,29 @@ test('settings and subtitle choices survive a replacement command router without
     assert.equal(startup.mock.callCount(), 1);
 });
 
+test('new routers get settings and subtitle commands while the first router stays active', t => {
+    t.mock.timers.enable({ apis: ['setInterval'] });
+    const popups = [];
+    const first = { resolveCommand: command => popups.push(command.openPopupAction?.uniqueId) };
+    const { tv, installCommandHandler } = startResponses({}, {
+        _yttv: { first: { instance: first }, pending: {} }, yt: { config_: { GL: 'JP' } },
+        document: { querySelector: () => null }, setInterval, clearInterval
+    });
+    installCommandHandler();
+
+    const settings = { resolveCommand() {} };
+    const subtitles = { resolveCommand() {} };
+    tv._yttv.second = { instance: settings };
+    tv._yttv.pending.instance = subtitles;
+    t.mock.timers.tick(2000);
+
+    settings.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
+    assert.deepEqual(popups, ['tt-settings']);
+    const items = [];
+    subtitles.resolveCommand(subtitleMenu(items));
+    assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
+});
+
 test('the first remote key after a router change can open settings', () => {
     const input = new EventTarget();
     const { tv, installCommandHandler } = startResponses({}, {
@@ -349,6 +372,40 @@ test('the first remote key after a router change can open settings', () => {
     input.addEventListener('keydown', () => client.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } }));
     input.dispatchEvent(new Event('keydown'));
     assert.deepEqual(received, ['tt-settings']);
+});
+
+test('the first confirm key discovers a new router without scanning on every arrow or repeat', () => {
+    const input = new EventTarget();
+    const popups = [];
+    const first = { resolveCommand: command => popups.push(command.openPopupAction?.uniqueId) };
+    const { tv, installCommandHandler } = startResponses({}, {
+        _yttv: { first: { instance: first } },
+        addEventListener: input.addEventListener.bind(input)
+    });
+    installCommandHandler();
+
+    let lookups = 0;
+    const next = { resolveCommand() {} };
+    tv._yttv.unrelated = { get instance() { lookups++; return null; } };
+    tv._yttv.next = { instance: next };
+    function press(keyCode, repeat = false) {
+        input.dispatchEvent(Object.assign(new Event('keydown'), { keyCode, repeat }));
+    }
+    press(40);
+    press(40, true);
+    assert.equal(lookups, 0);
+    press(13);
+    next.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
+    assert.deepEqual(popups, ['tt-settings']);
+    press(13, true);
+    press(13);
+    assert.equal(lookups, 1);
+    input.dispatchEvent(Object.assign(new Event('keyup'), { keyCode: 13 }));
+    press(13);
+    assert.equal(lookups, 2);
+    input.dispatchEvent(new Event('blur'));
+    press(13);
+    assert.equal(lookups, 3);
 });
 
 test('the subtitle menu and nested TV commands reach the intended client once', t => {
