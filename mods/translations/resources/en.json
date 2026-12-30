@@ -7,14 +7,6 @@
     },
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Social Media Links",
-                "qrCodeScanMessage": "You can visit the {{name}} page by scanning the QR code below.",
-                "announcements": "Announcements",
-                "group": "Group",
-                "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
-            },
             "adBlock": "Hide ads",
             "aiChannelFilter": {
                 "label": "AiSList",
@@ -109,7 +101,6 @@
                     "longPress": "Enable Long Press Actions",
                     "shorts": "Enable Shorts",
                     "videoPreviews": "Enable Video Previews",
-                    "ttWelcomeMsg": "Show welcome message on startup",
                     "guestSignInReminder": "Show Guest Sign In Reminder",
                     "reloadHomeOnStartup": "Reload Home on Startup"
                 }
@@ -126,13 +117,11 @@
             "videoPlayer": {
                 "label": "Player",
                 "title": "Video Player Settings",
-                "subtitle": "Customize video player features",
                 "options": {
                     "patching": {
                         "title": "Patch Video Player UI",
                         "options": {
                             "enableVPUIPatching": "Enable Video Player UI Patching",
-                            "previousNextBtns": "Enable Previous and Next Buttons",
                             "hidePreviousNextButtons": "Hide Previous and Next Buttons",
                             "hideSubscribeButton": "Hide Subscribe Button",
                             "hideLikeButton": "Hide Like Button",
@@ -140,8 +129,6 @@
                             "hideSaveButton": "Hide Save Button",
                             "hideSuperThanksButton": "Hide Super Thanks Button",
                             "hideAIAskButton": "Hide Ask Button",
-                            "showSuperThxBtn": "Show Super Thanks Button",
-                            "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
                             "addMPBtn": "Show Mini Player Button",
                             "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
@@ -182,7 +169,6 @@
             "uiSettings": {
                 "label": "Interface",
                 "title": "User Interface Settings",
-                "subtitle": "Customize the UI to your liking",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Hide Watched Videos",
@@ -267,12 +253,10 @@
             "updater": {
                 "label": "Updates",
                 "title": "TizenTube Cobalt Enhanced updates",
-                "menuSubtitle": "After you switch back to main, only stable versions newer than your current build will appear.",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
                     "checkForUpdatesOnStartup": "Check for updates on startup",
-                    "main": "When off, receive stable releases only (main)",
                     "dev": "Receive beta updates"
                 },
                 "updateAvailable": {
@@ -289,8 +273,7 @@
                     "subtitle": "Pause startup checks for 24 hours."
                 },
                 "upToDate": {
-                    "title": "Your version is up to date",
-                    "subtitle": "v{{version}}"
+                    "title": "Your version is up to date"
                 },
                 "checkFailed": {
                     "title": "Could not check for updates",
@@ -311,27 +294,8 @@
             }
         },
         "ttSettings": {
-            "open": "Open settings",
-            "title": "TizenTube Cobalt Enhanced Settings",
-            "madeByText": "TizenTube Cobalt Enhanced · Original by Reis Can (reisxd)",
-            "summary": "Open TizenTube Cobalt Enhanced settings"
-        },
-        "supportTT": {
-            "title": "Support the original TizenTube",
-            "subtitle": "❤️ Show support for TizenTube and its development",
-            "content": {
-                "1": "If you enjoy using TizenTube and would like to support its development, consider the following:",
-                "2": "1. Star the GitHub repository to help increase its visibility.",
-                "3": "2. Share TizenTube with others.",
-                "4": "If you would like to contribute financially, consider donating:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferably)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
-            }
+            "open": "Open settings"
         }
-    },
-    "welcomeMsg": {
-        "title": "Welcome to TizenTube Cobalt Enhanced",
-        "subtitle": "Open TizenTube Cobalt Enhanced Settings from the settings screen."
     },
     "sponsorblock": {
         "segments": {
@@ -361,8 +325,6 @@
         },
         "miniPlayer": "Mini Player",
         "pictureInPicture": "Picture in Picture",
-        "previous": "Previous",
-        "next": "Next",
         "withTizenTube": "with TizenTube Cobalt Enhanced",
         "share": {
             "title": "Share",
@@ -370,12 +332,6 @@
             "qrCodeScanMessage": "Scan the QR code below to share this video."
         },
         "screenOff": "Turn off screen",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
         "queue": {
             "title": "Queued Videos",
             "clear": "Clear Queue"

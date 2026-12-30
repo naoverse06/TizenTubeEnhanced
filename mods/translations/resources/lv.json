@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sociālo mēdiju saites",
-                "qrCodeScanMessage": "Jūs varat apmeklēt {{name}} lapu, noskenējot zemāk redzamo QR kodu."
-            },
             "sponsorblock": {
                 "title": "SponsorBlock iestatījumi",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Iespējot garā nospiediena darbības",
                     "shorts": "Iespējot Shorts",
                     "videoPreviews": "Iespējot video priekšskatījumus",
-                    "ttWelcomeMsg": "Rādīt TizenTube Cobalt Enhanced sveiciena ziņojumu",
                     "guestSignInReminder": "Rādīt viesa pieteikšanās atgādinājumu",
                     "reloadHomeOnStartup": "Pārlādēt sākumlapu palaišanas brīdī"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Video atskaņotāja iestatījumi",
-                "subtitle": "Pielāgot video atskaņotāja funkcijas",
                 "options": {
                     "patching": {
                         "title": "Video atskaņotāja UI ielāpi",
                         "options": {
                             "enableVPUIPatching": "Iespējot video atskaņotāja UI ielāpus",
-                            "previousNextBtns": "Iespējot pogas 'Iepriekšējais' un 'Nākamais'",
-                            "showSuperThxBtn": "Rādīt 'Super Thanks' pogu",
                             "showSpeedCtrlBtn": "Rādīt ātruma kontroles pogu"
                         }
                     },
@@ -100,7 +92,6 @@
             },
             "uiSettings": {
                 "title": "Lietotāja saskarnes iestatījumi",
-                "subtitle": "Pielāgojiet saskarni savām vēlmēm",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Slēpt noskatītos video",
@@ -145,27 +136,7 @@
                     "checkForUpdatesOnStartup": "Pārbaudīt atjauninājumus palaišanas brīdī"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced iestatījumi",
-            "madeByText": "Izveidoja Reis Can (reisxd) ar ❤️",
-            "summary": "Atvērt TizenTube Cobalt Enhanced iestatījumus"
-        },
-        "supportTT": {
-            "title": "Atbalstīt TizenTube",
-            "subtitle": "❤️ Atbalstiet TizenTube un tā izstrādi",
-            "content": {
-                "1": "Ja jums patīk lietot TizenTube un vēlaties atbalstīt tā izstrādi, apsveriet sekojošo:",
-                "2": "1. Atzīmējiet GitHub repozitoriju ar zvaigznīti, lai palīdzētu uzlabot tā redzamību.",
-                "3": "2. Dalieties ar TizenTube ar citiem.",
-                "4": "Ja vēlaties sniegt finansiālu ieguldījumu, apsveriet ziedošanu:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (ieteicams)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Laipni lūdzam TizenTube Cobalt Enhanced",
-        "subtitle": "Dodieties uz iestatījumiem un noklikšķiniet uz 'TizenTube Cobalt Enhanced iestatījumi', lai veiktu izmaiņas."
     },
     "sponsorblock": {
         "segments": {

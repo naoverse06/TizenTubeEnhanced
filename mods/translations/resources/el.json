@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Σύνδεσμοι για σόσιαλ μίντια",
-                "qrCodeScanMessage": "Μπορείτε να επισκευφθείτε την σελίδα {{name}} σαρώνοντας τον κωδικό QR παρακάτω."
-            },
             "sponsorblock": {
                 "title": "Ρυθμίσεις SponsorBlock",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Ενεργοποίηση ενεργειών με παρατεταμένο πάτημα",
                     "shorts": "Ενεργοποίηση Shorts",
                     "videoPreviews": "Ενεργοποιήστε τις προεπισκοπήσεις βίντεο",
-                    "ttWelcomeMsg": "Εμφάνιση μηνύματος καλωσορίσματος TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Εμφάνιση υπενθύμισης σύνδεσης επισκέπτη",
                     "reloadHomeOnStartup": "Επαναφόρτωση αρχικής σελίδας κατά την εκκίνηση"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Ρυθμίσεις διεπαφής αναπαραγωγής βίντεο",
-                "subtitle": "Προσαρμόστε τις δυνατότητες του προγράμματος αναπαραγωγής βίντεο",
                 "options": {
                     "patching": {
                         "title": "Τροποποίηση διεπαφής αναπαραγωγής βίντεο",
                         "options": {
                             "enableVPUIPatching": "Ενεργοποίηση τροποποίησης διεπαφής αναπαραγωγής βίντεο",
-                            "previousNextBtns": "Ενεργοποίηση κουμπιών Προηγούμενο και Επόμενο",
-                            "showSuperThxBtn": "Εμφάνιση κουμπιού σούπερ ευχαριστιών",
                             "showSpeedCtrlBtn": "Εμφάνιση κουμπιού ελέγχου ταχύτητας"
                         }
                     },
@@ -100,7 +92,6 @@
             },
             "uiSettings": {
                 "title": "Ρυθμίσεις διεπαφής χρήστη",
-                "subtitle": "Προσαρμόστε τη διεπαφή χρήστη σύμφωνα με τις προτιμήσεις σας",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Απόκρυψη βίντεο που παρακολουθήσατε",
@@ -146,28 +137,7 @@
                     "checkForUpdatesOnStartup": "Έλεγχος ενημερώσεων κατά την έναρξη"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Έναρξη TizenTube Cobalt Enhanced",
-            "madeByText": "Φτιαγμένο από τον Reis Can (reisxd) με ❤️",
-            "summary": "Άνοιγμα ρυθμίσεων TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Υποστηρίξτε το TizenTube",
-            "subtitle": "❤️ Δείξτε υποστήριξη για το TizenTube και την ανάπτυξή του",
-            "content": {
-                "1": "Εάν σας αρέσει να χρησιμοποιείτε το TizenTube και θέλετε να υποστηρίξετε την ανάπτυξή του, λάβετε υπ'όψη τα εξής:",
-                "2": "1. Βάλτε αστέρι στο αποθετήριο GitHub για να αυξήσετε την ορατότητά του.",
-                "3": "2. Μοιραστείτε το TizenTube με άλλους.",
-                "4": "Εάν θέλετε να συνεισφέρετε οικονομικά, σκεφτείτε να δωρίσετε:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (κατά προτίμηση)",
-                "6": "- Χορηγοί GitHub: https://github.com/sponsors/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Καλώς ήρθατε στο TizenTube Cobalt Enhanced",
-        "subtitle": "Μεταβείτε στις ρυθμίσεις και κάντε κλικ στις ρυθμίσεις TizenTube Cobalt Enhanced για επιλογές."
     },
     "sponsorblock": {
         "segments": {

@@ -4,13 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sosial media keçidləri",
-                "qrCodeScanMessage": "Aşağıdakı QR kodunu oxudaraq {{name}} səhifəsinə keçə bilərsən.",
-                "announcements": "Elanlar",
-                "group": "Qrup",
-                "website": "Veb sayt"
-            },
             "sponsorblock": {
                 "title": "SponsorBlock parametrləri",
                 "options": {
@@ -57,7 +50,6 @@
                     "longPress": "Uzun basma əməliyyatlarını aktivləşdir",
                     "shorts": "Qısa videoları aktivləşdir",
                     "videoPreviews": "Video önbaxışlarını aktivləşdir",
-                    "ttWelcomeMsg": "TizenTube Cobalt Enhanced salamlama mesajını göstər",
                     "guestSignInReminder": "Qonağa giriş xatırlatmasını göstər",
                     "reloadHomeOnStartup": "Başlanğıcda əsas səhifəni yenidən yüklə"
                 }
@@ -71,15 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Video pleyerinin parametrləri",
-                "subtitle": "Video pleyerinin funksiyalarını tənzimlə",
                 "options": {
                     "patching": {
                         "title": "Video pleyerinin interfeysinin düzəlişi",
                         "options": {
                             "enableVPUIPatching": "Video pleyerinin interfeysinin düzəlişini aktivləşdir",
-                            "previousNextBtns": "Əvvəlki və növbəti düymələrini aktivləşdir",
-                            "showSuperThxBtn": "Böyük təşəkkür düyməsini göstər",
-                            "showAIAskBtn": "Sual ver düyməsini göstər",
                             "showSpeedCtrlBtn": "Sürət idarəsi düyməsini göstər",
                             "addMPBtn": "Kiçik pleyer düyməsini göstər",
                             "swapMPWithPIP": "Kiçik pleyer düyməsini PiP düyməsi ilə əvəz et"
@@ -115,7 +103,6 @@
             },
             "uiSettings": {
                 "title": "İstifadəçi interfeysi parametrləri",
-                "subtitle": "İnterfeysi zövqünə uyğun tənzimlə",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Baxılmış videoların gizlədilməsi",
@@ -215,27 +202,7 @@
                     "title": "TizenTube Cobalt Enhanced yeniləmələri yoxlanılmadı"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced parametrləri",
-            "madeByText": "Reis Can (reisxd) tərəfindən ❤️ ilə hazırlanıb",
-            "summary": "TizenTube Cobalt Enhanced parametrlərini aç"
-        },
-        "supportTT": {
-            "title": "TizenTube tətbiqinə dəstək ol",
-            "subtitle": "❤️ TizenTube tətbiqinə və inkişafına dəstək ol",
-            "content": {
-                "1": "TizenTube xoşuna gəlirsə və inkişafına dəstək olmaq istəyirsənsə, bunları edə bilərsən:",
-                "2": "1. Daha çox tanınması üçün GitHub repozitoriyasına ulduz ver.",
-                "3": "2. TizenTube tətbiqini başqaları ilə paylaş.",
-                "4": "Maddi dəstək üçün ianə edə bilərsən:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (üstün tutulur)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "TizenTube Cobalt Enhanced tətbiqinə xoş gəlmisən",
-        "subtitle": "Parametrlərə keç və “TizenTube Cobalt Enhanced parametrləri” bölməsini seç."
     },
     "sponsorblock": {
         "segments": {
@@ -264,8 +231,6 @@
         },
         "miniPlayer": "Kiçik pleyer",
         "pictureInPicture": "Şəkil içində şəkil",
-        "previous": "Əvvəlkinə keç",
-        "next": "Növbətiyə keç",
         "withTizenTube": "TizenTube Cobalt Enhanced ilə",
         "share": {
             "title": "Paylaşma",

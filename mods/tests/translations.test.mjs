@@ -131,12 +131,9 @@ async function messages(file) {
         if (typeof value === 'string') {
             assert.ok(value.trim(), file + ' empty string at ' + path);
             assert.doesNotMatch(value, /\b(?:TCE|TT)\b|ТТ/, 'Abbreviated app name at ' + path);
-            // The support page links to the original project and its author.
-            if (!path.startsWith('settings.supportTT.')) {
-                assert.doesNotMatch(value.replaceAll(appName, ''), /TizenTube|ТизенТубе/i,
-                    'Unexpected app name at ' + path);
-            }
-            if (path === 'settings.ttSettings.title' || path === 'settings.options.updater.title') {
+            assert.doesNotMatch(value.replaceAll(appName, ''), /TizenTube|ТизенТубе/i,
+                'Unexpected app name at ' + path);
+            if (path === 'settings.options.updater.title') {
                 assert.ok(value.includes(appName), 'Missing app name at ' + path);
             }
             const variables = [...value.matchAll(/{{([^{}]+)}}/g)].map(m => m[1].trim()).sort();

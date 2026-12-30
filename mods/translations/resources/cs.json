@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Odkazy sociálních sítí",
-                "qrCodeScanMessage": "Můžete navštívit stránku {{name}} naskenováním QR kódu níže."
-            },
             "sponsorblock": {
                 "title": "Nastavení SponsorBlock",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Povolit Akce Dlouhého Stisknutí",
                     "shorts": "Povolit Shorts",
                     "videoPreviews": "Povolit Náhledy Videí",
-                    "ttWelcomeMsg": "Zobrazovat Uvítací Zprávu TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Zobrazovat Připomenutí Přihlášení Hosta",
                     "reloadHomeOnStartup": "Znovu Načíst Domovskou Stránku při Spuštění"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Nastavení Přehrávače",
-                "subtitle": "Přizpůsobit funkce přehrávače",
                 "options": {
                     "patching": {
                         "title": "Opravy UI Přehrávače",
                         "options": {
                             "enableVPUIPatching": "Povolit Opravy UI Přehrávače",
-                            "previousNextBtns": "Povolit Tlačítka Předchozí a Další",
-                            "showSuperThxBtn": "Zobrazovat Tlačítko Super Thanks",
                             "showSpeedCtrlBtn": "Zobrazovat Tlačítko Ovládání Rychlosti",
                             "addMPBtn": "Zobrazovat Tlačítko Mini Přehrávače",
                             "swapMPWithPIP": "Zaměnit Tlačítko Mini Přehrávače za Tlačítko PiP"
@@ -102,7 +94,6 @@
             },
             "uiSettings": {
                 "title": "Nastavení Uživatelského Rozhraní",
-                "subtitle": "Přizpůsobte si UI podle svého vkusu",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Skrýt Zhlédnutá Videa",
@@ -158,28 +149,7 @@
                     "checkForUpdatesOnStartup": "Zkontrolovat aktualizace při spuštění"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Nastavení TizenTube Cobalt Enhanced",
-            "madeByText": "Vytvořil Reis Can (reisxd) s ❤️",
-            "summary": "Otevřít TizenTube Cobalt Enhanced Nastavení"
-        },
-        "supportTT": {
-            "title": "Podpořte TizenTube",
-            "subtitle": "❤️ Vyjádřete podporu TizenTube a přispějte k jeho vývoji",
-            "content": {
-                "1": "Pokud se vám líbí TizenTube a chcete podpořit vývoj, zvažte následující:",
-                "2": "1. Dejte hvězdičku repozitáři na Githubu, aby se mu zvýšila viditelnost.",
-                "3": "2. Sdílejte TizenTube s ostatními.",
-                "4": "Pokud chcete přispět finančně, zvažte dar; přes:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferováno)",
-                "6": "- Sponzoři GitHub: https://github.com/sponsors/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Vítejte v TizenTube Cobalt Enhanced",
-        "subtitle": "Pro nastavení přejděte na sekci nastavení a klikněte na Nastavení TizenTube Cobalt Enhanced."
     },
     "sponsorblock": {
         "segments": {

@@ -15,4 +15,3 @@ function InitI18next(lng) {
       }
     });
 }
-export default i18n;

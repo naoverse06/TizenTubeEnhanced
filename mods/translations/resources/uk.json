@@ -4,13 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Посилання",
-                "qrCodeScanMessage": "Ви можете перейти на сторінку {{name}}, відсканувавши QR-код нижче.",
-                "announcements": "Оголошення",
-                "group": "Група",
-                "website": "Вебсайт"
-            },
             "sponsorblock": {
                 "title": "Налаштування SponsorBlock",
                 "options": {
@@ -57,7 +50,6 @@
                     "longPress": "Тривале натискання",
                     "shorts": "Shorts",
                     "videoPreviews": "Попередній перегляд відео",
-                    "ttWelcomeMsg": "Вітальне повідомлення",
                     "guestSignInReminder": "Нагадування про гостьовий вхід",
                     "reloadHomeOnStartup": "Оновлювати головну при запуску"
                 }
@@ -71,15 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Налаштування відеоплеєра",
-                "subtitle": "Налаштування функцій відеоплеєра",
                 "options": {
                     "patching": {
                         "title": "Патч інтерфейсу відеоплеєра",
                         "options": {
                             "enableVPUIPatching": "Патч інтерфейсу відеоплеєра",
-                            "previousNextBtns": "Кнопки «Попереднє/Наступне»",
-                            "showSuperThxBtn": "Кнопка Super Thanks",
-                            "showAIAskBtn": "Кнопка «Запитати ШІ»",
                             "showSpeedCtrlBtn": "Кнопка «Швидкість»",
                             "addMPBtn": "Кнопка мініплеєра",
                             "swapMPWithPIP": "Замінити мініплеєр на PiP"
@@ -114,7 +102,6 @@
             },
             "uiSettings": {
                 "title": "Налаштування інтерфейсу",
-                "subtitle": "Налаштуйте інтерфейс під себе",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Приховувати переглянуті відео",
@@ -213,27 +200,7 @@
                     "title": "Не вдалося перевірити оновлення TizenTube Cobalt Enhanced"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Налаштування TizenTube Cobalt Enhanced",
-            "madeByText": "Створено Reis Can (reisxd) з ❤️",
-            "summary": "Відкрити налаштування TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Підтримати TizenTube",
-            "subtitle": "❤️ Підтримайте TizenTube та його розвиток",
-            "content": {
-                "1": "Якщо вам подобається користуватися TizenTube і ви хочете підтримати його розвиток, зверніть увагу на такі варіанти:",
-                "2": "1. Поставте зірку репозиторію на GitHub, щоб підвищити його видимість.",
-                "3": "2. Поділіться TizenTube з іншими.",
-                "4": "Якщо ви хочете фінансово підтримати проєкт, можете зробити донат:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (бажано)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Ласкаво просимо до TizenTube Cobalt Enhanced",
-        "subtitle": "Перейдіть у налаштування та натисніть «Налаштування TizenTube Cobalt Enhanced»."
     },
     "sponsorblock": {
         "segments": {
@@ -262,8 +229,6 @@
         },
         "miniPlayer": "Мініплеєр",
         "pictureInPicture": "Картинка в картинці (PiP)",
-        "previous": "Попереднє відео",
-        "next": "Наступне відео",
         "withTizenTube": "з TizenTube Cobalt Enhanced",
         "share": {
             "title": "Поділитися",

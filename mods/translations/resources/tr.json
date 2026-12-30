@@ -4,13 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sosyal Medya Bağlantıları",
-                "qrCodeScanMessage": "Aşağıdaki QR kodu tarayarak {{name}} sayfasını ziyaret edebilirsiniz.",
-                "announcements": "Duyurular",
-                "group": "Grup",
-                "website": "Web Sitesi"
-            },
             "sponsorblock": {
                 "title": "SponsorBlock Ayarları",
                 "options": {
@@ -57,7 +50,6 @@
                     "longPress": "Uzun Basma Eylemlerini Etkinleştir",
                     "shorts": "Shorts'u Etkinleştir",
                     "videoPreviews": "Video Önizlemelerini Etkinleştir",
-                    "ttWelcomeMsg": "TizenTube Cobalt Enhanced Karşılama Mesajını Göster",
                     "guestSignInReminder": "Misafir Giriş Hatırlatmasını Göster",
                     "reloadHomeOnStartup": "Açılışta Ana Sayfayı Yeniden Yükle"
                 }
@@ -72,15 +64,11 @@
             },
             "videoPlayer": {
                 "title": "Video Oynatıcı Ayarları",
-                "subtitle": "Video oynatıcı özelliklerini özelleştirin",
                 "options": {
                     "patching": {
                         "title": "Video Oynatıcı Arayüzünü Yama",
                         "options": {
                             "enableVPUIPatching": "Video Oynatıcı Arayüzü Yamasını Etkinleştir",
-                            "previousNextBtns": "Önceki ve Sonraki Düğmelerini Etkinleştir",
-                            "showSuperThxBtn": "Süper Teşekkür Düğmesini Göster",
-                            "showAIAskBtn": "Soru Düğmesini Göster",
                             "showSpeedCtrlBtn": "Hız Kontrol Düğmesini Göster",
                             "addMPBtn": "Mini Oynatıcı Düğmesini Göster",
                             "swapMPWithPIP": "Mini Oynatıcı Düğmesini PiP Düğmesi ile Değiştir"
@@ -110,7 +98,6 @@
             },
             "uiSettings": {
                 "title": "Kullanıcı Arayüzü Ayarları",
-                "subtitle": "Arayüzü istediğiniz gibi özelleştirin",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "İzlenen Videoları Gizle",
@@ -215,27 +202,7 @@
                 "minute": "{{count}} dakika",
                 "minutes": "{{count}} dakika"
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced Ayarları",
-            "madeByText": "Reis Can (reisxd) tarafından ❤️ ile yapıldı",
-            "summary": "TizenTube Cobalt Enhanced Ayarlarını Aç"
-        },
-        "supportTT": {
-            "title": "TizenTube'u Destekleyin",
-            "subtitle": "❤️ TizenTube'a ve geliştirilmesine destek olun",
-            "content": {
-                "1": "TizenTube'u kullanmaktan memnunsanız ve geliştirilmesini desteklemek istiyorsanız, şunları değerlendirebilirsiniz:",
-                "2": "1. Görünürlüğünü artırmaya yardımcı olmak için GitHub deposuna yıldız verin.",
-                "3": "2. TizenTube'u başkalarıyla paylaşın.",
-                "4": "Maddi olarak katkıda bulunmak isterseniz bağış yapmayı düşünebilirsiniz:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (tercihen)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "TizenTube Cobalt Enhanced uygulamasına hoş geldiniz",
-        "subtitle": "Ayarlar menüsüne gidip TizenTube Cobalt Enhanced Ayarları'na tıklayarak ayarları açabilirsiniz."
     },
     "sponsorblock": {
         "segments": {
@@ -264,8 +231,6 @@
         },
         "miniPlayer": "Mini Oynatıcı",
         "pictureInPicture": "Resim İçinde Resim",
-        "previous": "Önceki",
-        "next": "Sonraki",
         "withTizenTube": "TizenTube Cobalt Enhanced ile",
         "share": {
             "title": "Paylaş",

@@ -6,10 +6,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Link-uri pentru rețelele de socializare",
-                "qrCodeScanMessage": "Poți vizita pagina {{name}} scanând codul QR de mai jos."
-            },
             "sponsorblock": {
                 "title": "Setări SponsorBlock",
                 "options": {
@@ -56,7 +52,6 @@
                     "longPress": "Activează acțiunile la apăsare lungă",
                     "shorts": "Activează Shorts",
                     "videoPreviews": "Activează previzualizările video",
-                    "ttWelcomeMsg": "Afișează mesajul de bun venit TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Afișează reamintirea de conectare ca oaspete",
                     "reloadHomeOnStartup": "Reîncarcă pagina principală la pornire"
                 }
@@ -70,14 +65,11 @@
             },
             "videoPlayer": {
                 "title": "Setări player video",
-                "subtitle": "Personalizează funcțiile player-ului video",
                 "options": {
                     "patching": {
                         "title": "Corectează interfața player-ului video",
                         "options": {
                             "enableVPUIPatching": "Activează corectarea interfeței player-ului video",
-                            "previousNextBtns": "Activează butoanele Anterior și Următor",
-                            "showSuperThxBtn": "Afișează butonul Super Thanks",
                             "showSpeedCtrlBtn": "Afișează butonul de control al vitezei",
                             "addMPBtn": "Afișează butonul pentru Mini Player",
                             "swapMPWithPIP": "Schimbă butonul Mini Player cu butonul PiP"
@@ -103,7 +95,6 @@
             },
             "uiSettings": {
                 "title": "Setări interfață",
-                "subtitle": "Personalizează interfața după preferințe",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Ascunde videoclipurile vizionate",
@@ -159,27 +150,7 @@
                     "checkForUpdatesOnStartup": "Verifică dacă există actualizări noi la pornire"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Setări TizenTube Cobalt Enhanced",
-            "madeByText": "Creat de Reis Can (reisxd), traducători: Alin (palincat), Vuzzy cu ❤️",
-            "summary": "Deschide setările TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Susține TizenTube",
-            "subtitle": "❤️ Arată-ți sprijinul pentru TizenTube și dezvoltarea sa",
-            "content": {
-                "1": "Dacă îți place să folosești TizenTube și vrei să sprijini dezvoltarea sa, ia în considerare următoarele:",
-                "2": "1. Oferă un star repository-ului de pe GitHub pentru a-i crește vizibilitatea.",
-                "3": "2. Distribuie TizenTube altora.",
-                "4": "Dacă dorești să contribui financiar, ia în considerare donațiile:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferabil)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Bine ai venit la TizenTube Cobalt Enhanced",
-        "subtitle": "Mergi la setări și dă click pe Setările TizenTube Cobalt Enhanced pentru opțiuni."
     },
     "sponsorblock": {
         "segments": {

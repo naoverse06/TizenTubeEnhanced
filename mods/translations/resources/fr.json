@@ -7,13 +7,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Liens des réseaux sociaux",
-                "qrCodeScanMessage": "Vous pouvez visiter la page {{name}} en scannant le code QR ci-dessous.",
-                "announcements": "Annonces",
-                "group": "Groupe",
-                "website": "Site web"
-            },
             "sponsorblock": {
                 "title": "Paramètres SponsorBlock",
                 "options": {
@@ -59,7 +52,6 @@
                     "longPress": "Activer les actions par appui long",
                     "shorts": "Activer les Shorts",
                     "videoPreviews": "Activer les aperçus vidéo",
-                    "ttWelcomeMsg": "Afficher le message de bienvenue TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Afficher le rappel de connexion invité",
                     "reloadHomeOnStartup": "Recharger l'accueil au démarrage"
                 }
@@ -73,15 +65,11 @@
             },
             "videoPlayer": {
                 "title": "Paramètres du lecteur vidéo",
-                "subtitle": "Personnaliser les fonctionnalités du lecteur vidéo",
                 "options": {
                     "patching": {
                         "title": "Modifier l'interface du lecteur vidéo",
                         "options": {
                             "enableVPUIPatching": "Activer la modification de l'interface du lecteur vidéo",
-                            "previousNextBtns": "Activer les boutons Précédent et Suivant",
-                            "showSuperThxBtn": "Afficher le bouton Super Merci",
-                            "showAIAskBtn": "Afficher le bouton Demander",
                             "showSpeedCtrlBtn": "Afficher le bouton des contrôles de vitesse",
                             "addMPBtn": "Afficher le bouton du mini lecteur",
                             "swapMPWithPIP": "Remplacer le bouton du mini lecteur par celui de l'incrustation d'image"
@@ -114,7 +102,6 @@
             },
             "uiSettings": {
                 "title": "Paramètres de l'interface utilisateur",
-                "subtitle": "Personnalisez l'interface à votre convenance",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Masquer les vidéos regardées",
@@ -212,28 +199,7 @@
                     "title": "Échec de la recherche de mises à jour de TizenTube Cobalt Enhanced"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Paramètres de TizenTube Cobalt Enhanced",
-            "madeByText": "Réalisé par Reis Can (reisxd) avec ❤️",
-            "summary": "Ouvrir les paramètres de TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Soutenir TizenTube",
-            "subtitle": "❤️ Soutenez TizenTube et son développement",
-            "content": {
-                "1": "Si vous aimez utiliser TizenTube et souhaitez soutenir son développement, voici quelques possibilités :",
-                "2": "1. Ajoutez une étoile au dépôt GitHub pour améliorer sa visibilité.",
-                "3": "2. Faites connaître TizenTube autour de vous.",
-                "4": "Si vous souhaitez contribuer financièrement, vous pouvez faire un don :",
-                "5": "- Buy Me A Coffee : https://www.buymeacoffee.com/reisxd (de préférence)",
-                "6": "- GitHub Sponsors : https://github.com/sponsors/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Bienvenue dans TizenTube Cobalt Enhanced",
-        "subtitle": "Rendez-vous dans les paramètres et cliquez sur « Paramètres de TizenTube Cobalt Enhanced »."
     },
     "sponsorblock": {
         "segments": {
@@ -262,8 +228,6 @@
         },
         "miniPlayer": "Mini lecteur",
         "pictureInPicture": "Incrustation d'image",
-        "previous": "Précédent",
-        "next": "Suivant",
         "withTizenTube": "avec TizenTube Cobalt Enhanced",
         "share": {
             "title": "Partager",
@@ -271,12 +235,6 @@
             "qrCodeScanMessage": "Scannez le code QR ci-dessous pour partager cette vidéo."
         },
         "screenOff": "Éteindre l'écran",
-        "chapters": {
-            "title": "Chapitres",
-            "enterNudge": "Pour afficher les chapitres, appuyez sur la flèche vers le haut",
-            "navNudge": "Naviguez entre les chapitres",
-            "navNudgeA11y": "Appuyez sur la flèche gauche ou droite pour naviguer entre les chapitres"
-        },
         "queue": {
             "title": "Vidéos en file d'attente",
             "clear": "Vider la file d'attente"

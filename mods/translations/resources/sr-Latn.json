@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Linkovi društvenih mreža",
-                "qrCodeScanMessage": "Možete posetiti {{name}} stranicu skeniranjem QR koda ispod."
-            },
             "sponsorblock": {
                 "title": "SponsorBlock podešavanja",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Omogući radnje na dugi pritisak",
                     "shorts": "Omogući Shorts video snimke",
                     "videoPreviews": "Omogući pregled video snimaka",
-                    "ttWelcomeMsg": "Prikaži TizenTube Cobalt Enhanced poruku dobrodošlice",
                     "guestSignInReminder": "Prikaži podsetnik za prijavu gosta",
                     "reloadHomeOnStartup": "Osveži početnu stranicu pri pokretanju"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Podešavanja video plejera",
-                "subtitle": "Prilagodite funkcije video plejera",
                 "options": {
                     "patching": {
                         "title": "Zakrpe za interfejs plejera",
                         "options": {
                             "enableVPUIPatching": "Omogući zakrpe za UI plejera",
-                            "previousNextBtns": "Omogući dugmad Prethodno i Sledeće",
-                            "showSuperThxBtn": "Prikaži dugme 'Super Thanks'",
                             "showSpeedCtrlBtn": "Prikaži kontrole brzine",
                             "addMPBtn": "Prikaži dugme za mini plejer",
                             "swapMPWithPIP": "Zameni dugme mini plejera sa PiP dugmetom"
@@ -102,7 +94,6 @@
             },
             "uiSettings": {
                 "title": "Podešavanja korisničkog interfejsa",
-                "subtitle": "Prilagodite interfejs svojim željama",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Sakrij odgledane video snimke",
@@ -158,27 +149,7 @@
                     "checkForUpdatesOnStartup": "Proveri ažuriranja pri pokretanju"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced podešavanja",
-            "madeByText": "Autor: Reis Can (reisxd) uz ❤️",
-            "summary": "Otvori TizenTube Cobalt Enhanced podešavanja"
-        },
-        "supportTT": {
-            "title": "Podrži TizenTube",
-            "subtitle": "❤️ Podržite razvoj TizenTube projekta",
-            "content": {
-                "1": "Ako uživate u korišćenju TizenTube-a i želite da podržite njegov razvoj, razmislite o sledeće:",
-                "2": "1. Označite repozitorijum zvezdicom (Star) na GitHub-u radi bolje vidljivosti.",
-                "3": "2. Podelite TizenTube sa drugima.",
-                "4": "Ako želite da pomognete finansijski, razmislite o donaciji:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preporučeno)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Dobrodošli u TizenTube Cobalt Enhanced",
-        "subtitle": "Idite u podešavanja i kliknite na 'TizenTube Cobalt Enhanced podešavanja' za konfiguraciju."
     },
     "sponsorblock": {
         "segments": {

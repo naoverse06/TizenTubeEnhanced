@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Közösségi Média Linkek",
-                "qrCodeScanMessage": "Nyisd meg a(z) {{name}} oldalt a QR kód szkennelésével!"
-            },
             "sponsorblock": {
                 "title": "SponsorBlock beállítások",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Hosszan lenyomva tartott funkciók",
                     "shorts": "Short-ok bekapcsolása",
                     "videoPreviews": "Videó előnézet kapcsolása",
-                    "ttWelcomeMsg": "TizenTube Cobalt Enhanced indítóüzenet megjelenítése",
                     "guestSignInReminder": "Vendég fiók bejelentkezés emlékeztető megjelenítése",
                     "reloadHomeOnStartup": "Kezdőképernyő újratöltése indításkor"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Videólejátszó beállítások",
-                "subtitle": "A videólejátszó funkcióinak testreszabása",
                 "options": {
                     "patching": {
                         "title": "Kezelőfelület javítása",
                         "options": {
                             "enableVPUIPatching": "Videólejátszó kezelőfelület javításának bekapcsolása",
-                            "previousNextBtns": "Előző és Következő gombok bekapcsolása",
-                            "showSuperThxBtn": "Szuperköszönet gomb megjelenítése",
                             "showSpeedCtrlBtn": "Lejátszási sebesség megjelenítése"
                         }
                     },
@@ -100,7 +92,6 @@
             },
             "uiSettings": {
                 "title": "Felhasználói felület beállításai",
-                "subtitle": "Felület testreszabása",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Megtekintett videók elrejtése",
@@ -137,28 +128,7 @@
                     }
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced beállítások",
-            "madeByText": "Készítette: Reis Can (reisxd) csupa ❤️-vel",
-            "summary": "Nyisd meg a TizenTube Cobalt Enhanced beállításokat"
-        },
-        "supportTT": {
-            "title": "Támogasd a TizenTube-ot",
-            "subtitle": "❤️ Fejezd ki a köszöneted a TizenTube és azok fejlesztései felé",
-            "content": {
-                "1": "Ha tetszik a TizenTube és támogatnád a fejlesztését:",
-                "2": "1. Csillagozd be a GitHub-on, hogy többekhez eljusson",
-                "3": "2. Oszd meg a TizenTube-ot másokkal",
-                "4": "Ha anyagilag is szeretnéd támogatni, a következő linkeken megteheted:",
-                "5": "- Hívj meg egy kávéra: https://www.buymeacoffee.com/reisxd (inkább ezen)",
-                "6": "- GitHub szponzorok: https://github.com/sponsors/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Üdvözöl a TizenTube Cobalt Enhanced!",
-        "subtitle": "A testreszabáshoz navigálj a TizenTube Cobalt Enhanced beállításokra"
     },
     "sponsorblock": {
         "segments": {

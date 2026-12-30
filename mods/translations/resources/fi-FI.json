@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Sosiaalisen median linkit",
-                "qrCodeScanMessage": "Voit vierailla sivulla {{name}} skannaamalla alla olevan QR-koodin."
-            },
             "sponsorblock": {
                 "title": "SponsorBlock-asetukset",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
                     "shorts": "Ota Shorts käyttöön",
                     "videoPreviews": "Ota videon esikatselut käyttöön",
-                    "ttWelcomeMsg": "Näytä TizenTube Cobalt Enhanced -tervetuloviesti",
                     "guestSignInReminder": "Näytä vieraskirjautumisen muistutus",
                     "reloadHomeOnStartup": "Lataa etusivu uudelleen käynnistyksessä"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Videosoittimen asetukset",
-                "subtitle": "Mukauta videosoittimen ominaisuuksia",
                 "options": {
                     "patching": {
                         "title": "Muokkaa videosoittimen käyttöliittymää",
                         "options": {
                             "enableVPUIPatching": "Ota videosoittimen käyttöliittymän muokkaus käyttöön",
-                            "previousNextBtns": "Ota Edellinen- ja Seuraava-painikkeet käyttöön",
-                            "showSuperThxBtn": "Näytä Super Thanks -painike",
                             "showSpeedCtrlBtn": "Näytä nopeudensäätöpainike"
                         }
                     },
@@ -100,7 +92,6 @@
             },
             "uiSettings": {
                 "title": "Käyttöliittymäasetukset",
-                "subtitle": "Mukauta käyttöliittymää mieleiseksesi",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Piilota katsotut videot",
@@ -137,27 +128,7 @@
                     }
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced -asetukset",
-            "madeByText": "Tekijä Reis Can (reisxd) ❤️",
-            "summary": "Avaa TizenTube Cobalt Enhanced -asetukset"
-        },
-        "supportTT": {
-            "title": "Tue TizenTubea",
-            "subtitle": "❤️ Tue TizenTubea ja sen kehitystä",
-            "content": {
-                "1": "Jos pidät TizenTuben käytöstä ja haluat tukea sen kehitystä, harkitse seuraavaa:",
-                "2": "1. Anna GitHub-repositorioon tähti, jotta sen näkyvyys kasvaa.",
-                "3": "2. Jaa TizenTubea muille.",
-                "4": "Jos haluat tukea taloudellisesti, harkitse lahjoittamista:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (mieluiten)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Tervetuloa käyttämään TizenTube Cobalt Enhanced -sovellusta",
-        "subtitle": "Siirry asetuksiin ja avaa TizenTube Cobalt Enhanced -asetukset."
     },
     "sponsorblock": {
         "segments": {

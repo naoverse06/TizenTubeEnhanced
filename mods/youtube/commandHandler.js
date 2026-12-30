@@ -5,8 +5,6 @@ import { showOptionMenu } from '../ui/settings/optionMenu.js';
 import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { turnScreenOff } from '../ui/screenDimming.js';
 import { speedSettings } from '../ui/speedUI.js';
-import { APP_NAME } from '../ui/appName.js';
-import { showToast } from '../ui/components/toast.js';
 import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
 import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
@@ -104,9 +102,6 @@ function runAction(action, parameters) {
             break;
         case 'ENTER_PIP':
             window.h5vcc.tizentube.EnterPIP();
-            break;
-        case 'SHOW_TOAST':
-            showToast(APP_NAME, parameters);
             break;
         case 'ADD_TO_QUEUE':
             addToQueue(parameters);

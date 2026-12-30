@@ -4,14 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Ссылки",
-                "qrCodeScanMessage": "Вы можете перейти на страницу {{name}} отсканировав QR-код ниже.",
-                "announcements": "Объявления",
-                "group": "Группа",
-                "website": "Вебсайт",
-                "githubSponsors": "Спонсоры GitHub"
-            },
             "sponsorblock": {
                 "title": "Настройки SponsorBlock",
                 "options": {
@@ -58,7 +50,6 @@
                     "longPress": "Долгое нажатие",
                     "shorts": "Shorts",
                     "videoPreviews": "Предпросмотр видео",
-                    "ttWelcomeMsg": "Приветственное сообщение",
                     "guestSignInReminder": "Напоминания о гостевом входе",
                     "reloadHomeOnStartup": "Обновлять главную при запуске"
                 }
@@ -73,15 +64,11 @@
             },
             "videoPlayer": {
                 "title": "Настройки видеоплеера",
-                "subtitle": "Настройка функций видеоплеера",
                 "options": {
                     "patching": {
                         "title": "Патч интерфейса",
                         "options": {
                             "enableVPUIPatching": "Включить патч интерфейса",
-                            "previousNextBtns": "Кнопки Предыдущее/Следующее",
-                            "showSuperThxBtn": "Кнопка Супер Спасибо",
-                            "showAIAskBtn": "Показать кнопку Gemini",
                             "showSpeedCtrlBtn": "Кнопка скорости",
                             "addMPBtn": "Отображать мини-плеер",
                             "swapMPWithPIP": "Заменить мини-плеер на PiP"
@@ -110,7 +97,6 @@
             },
             "uiSettings": {
                 "title": "Настройки интерфейса",
-                "subtitle": "Настройки интерфейса под себя",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Скрыть просмотренные видео",
@@ -215,28 +201,7 @@
                 "minute": "{{count}} мин",
                 "minutes": "{{count}} мин"
             }
-        },
-        "ttSettings": {
-            "title": "Настройки TizenTube Cobalt Enhanced",
-            "madeByText": "By Reis Can, перевод BlackFlux (reisxd) ❤️",
-            "summary": "Открыть настройки TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Поддержать TizenTube",
-            "subtitle": "❤️ Поддержите TizenTube и его разработку",
-            "content": {
-                "1": "Если вам нравится использовать TizenTube и вы хотите поддержать его развитие, рассмотрите следующие варианты:",
-                "2": "1. Поставьте звезду репозиторию на GitHub, чтобы повысить его видимость.",
-                "3": "2. Поделитесь TizenTube с другими.",
-                "4": "Если вы хотите поддержать проект финансово, рассмотрите возможность пожертвования:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (предпочтительно)",
-                "6": "- Спонсоры GitHub: https://github.com/sponsors/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Добро пожаловать в TizenTube Cobalt Enhanced",
-        "subtitle": "Перейдите в настройки и нажмите «Настройки TizenTube Cobalt Enhanced»."
     },
     "sponsorblock": {
         "segments": {
@@ -265,8 +230,6 @@
         },
         "miniPlayer": "Мини-плеер",
         "pictureInPicture": "Картинка в картинке",
-        "previous": "Предыдущее",
-        "next": "Следующее",
         "withTizenTube": "с TizenTube Cobalt Enhanced",
         "share": {
             "title": "Поделиться",
@@ -274,12 +237,6 @@
             "qrCodeScanMessage": "Отсканируйте QR-код ниже, чтобы поделиться этим видео."
         },
         "screenOff": "Выключить экран",
-        "chapters": {
-            "title": "Главы",
-            "enterNudge": "Чтобы посмотреть главы, нажмите стрелку вверх",
-            "navNudge": "Переключение между главами",
-            "navNudgeA11y": "Нажимайте стрелки влево или вправо для перехода между главами"
-        },
         "queue": {
             "title": "Видео в очереди",
             "clear": "Очистить очередь"

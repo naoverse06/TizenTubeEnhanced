@@ -4,13 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Linki do mediów społecznościowych",
-                "qrCodeScanMessage": "Możesz odwiedzić stronę {{name}}, skanując poniższy kod QR.",
-                "announcements": "Ogłoszenia",
-                "group": "Grupa",
-                "website": "Strona internetowa"
-            },
             "sponsorblock": {
                 "title": "Ustawienia SponsorBlock",
                 "options": {
@@ -57,7 +50,6 @@
                     "longPress": "Włącz funkcje przytrzymania",
                     "shorts": "Włącz Shorts",
                     "videoPreviews": "Włącz podgląd filmu",
-                    "ttWelcomeMsg": "Pokaż powitanie TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Przypomnienie o zalogowaniu się dla gości",
                     "reloadHomeOnStartup": "Odśwież stronę główną przy starcie"
                 }
@@ -71,15 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Ustawienia odtwarzacza",
-                "subtitle": "Dostosuj funkcje odtwarzacza wideo",
                 "options": {
                     "patching": {
                         "title": "Modyfikacje interfejsu odtwarzacza",
                         "options": {
                             "enableVPUIPatching": "Włącz modyfikację interfejsu odtwarzacza",
-                            "previousNextBtns": "Włącz przyciski Poprzedni i Następny",
-                            "showSuperThxBtn": "Pokaż przycisk Super Podziękowania",
-                            "showAIAskBtn": "Pokaż przycisk Zapytaj",
                             "showSpeedCtrlBtn": "Pokaż przycisk kontroli prędkości",
                             "addMPBtn": "Pokaż przycisk miniodtwarzacza",
                             "swapMPWithPIP": "Zamień miniodtwarzacz na PiP"
@@ -114,7 +102,6 @@
             },
             "uiSettings": {
                 "title": "Ustawienia interfejsu użytkownika",
-                "subtitle": "Dostosuj interfejs użytkownika do swoich preferencji",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Ukryj obejrzane filmy",
@@ -193,27 +180,7 @@
                     "title": "Przypomnij mi później"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Ustawienia TizenTube Cobalt Enhanced",
-            "madeByText": "Stworzony przez Reisa Cana „reisxd” z ❤️",
-            "summary": "Otwórz ustawienia TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Wesprzyj TizenTube",
-            "subtitle": "❤️ Okaż wsparcie dla TizenTube i jego rozwoju",
-            "content": {
-                "1": "Jeśli podoba Ci się TizenTube i chcesz pomóc w jego rozwoju, oto co możesz zrobić:",
-                "2": "1. Oznacz repozytorium na GitHubie gwiazdką, aby zwiększyć jego widoczność.",
-                "3": "2. Poleć TizenTube znajomym.",
-                "4": "Jeśli chcesz wesprzeć projekt finansowo, możesz przekazać darowiznę:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (Preferowane)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Witaj w TizenTube Cobalt Enhanced",
-        "subtitle": "Aby przejść do ustawień, wejdź w ustawienia i wybierz Ustawienia TizenTube Cobalt Enhanced."
     },
     "sponsorblock": {
         "segments": {
@@ -240,8 +207,6 @@
         },
         "miniPlayer": "Miniodtwarzacz",
         "pictureInPicture": "Obraz w obrazie (PiP)",
-        "previous": "Poprzedni",
-        "next": "Następny",
         "withTizenTube": "Za pomocą TizenTube Cobalt Enhanced"
     },
     "toasts": {

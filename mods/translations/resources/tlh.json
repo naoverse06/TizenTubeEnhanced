@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "tayqeq ghom",
-                "qrCodeScanMessage": "{{name}} mI' yIbej QR meryaq yImej."
-            },
             "sponsorblock": {
                 "title": "Sponsor ghompu' mev choHtaHghach",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "nI' meryaq yIchu'",
                     "shorts": "Shorts video yIchu'",
                     "videoPreviews": "Video Previews yIchu'",
-                    "ttWelcomeMsg": "TizenTube Cobalt Enhanced yI'el De' yIcha'",
                     "guestSignInReminder": "guest Sign In yImej",
                     "reloadHomeOnStartup": "Home yIchoH"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "video pat choHtaHghach",
-                "subtitle": "video pat yIchoH",
                 "options": {
                     "patching": {
                         "title": "video pat UI yIchoH",
                         "options": {
                             "enableVPUIPatching": "video pat UI yIchu'",
-                            "previousNextBtns": "meryaq yIchu'",
-                            "showSuperThxBtn": "Super Thanks meryaq yIcha'",
                             "showSpeedCtrlBtn": "Do' choHmeH meryaq yIcha'",
                             "addMPBtn": "Mini Player meryaq yIcha'",
                             "swapMPWithPIP": "Mini Player meryaq choH PiP meryaq"
@@ -101,7 +93,6 @@
             },
             "uiSettings": {
                 "title": "UI choHtaHghach",
-                "subtitle": "UI yIchoH",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "bej Video yISo'",
@@ -156,27 +147,7 @@
                     "checkForUpdatesOnStartup": "tagh chu'ghach yISam"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "TizenTube Cobalt Enhanced choHtaHghach",
-            "madeByText": "Reis Can (reisxd) bang ❤️",
-            "summary": "TizenTube Cobalt Enhanced choHtaHghach yIpoS"
-        },
-        "supportTT": {
-            "title": "TizenTube yIQah",
-            "subtitle": "❤️ TizenTube yIQah",
-            "content": {
-                "1": "TizenTube yIQah:",
-                "2": "1. GitHub Star yIchu'.",
-                "3": "2. TizenTube yIlatlh.",
-                "4": "Hvep yIQah:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "TizenTube Cobalt Enhanced-Daq yI'el!",
-        "subtitle": "choHtaHghach yInuqlI'!"
     },
     "sponsorblock": {
         "segments": {

@@ -4,10 +4,6 @@
     ],
     "settings": {
         "options": {
-            "socialMedia": {
-                "title": "Link ai Social",
-                "qrCodeScanMessage": "Puoi visitare la pagina {{name}} scansionando il QR qui sotto."
-            },
             "sponsorblock": {
                 "title": "Impostazioni SponsorBlock",
                 "options": {
@@ -54,7 +50,6 @@
                     "longPress": "Abilita Azioni con Pressione Prolungata",
                     "shorts": "Abilita Shorts",
                     "videoPreviews": "Abilita Anteprime Video",
-                    "ttWelcomeMsg": "Mostra Messaggio di Benvenuto TizenTube Cobalt Enhanced",
                     "guestSignInReminder": "Mostra Promemoria Login Ospite",
                     "reloadHomeOnStartup": "Ricarica Home all'Avvio"
                 }
@@ -68,14 +63,11 @@
             },
             "videoPlayer": {
                 "title": "Impostazioni Video Player",
-                "subtitle": "Personalizza le funzionalità del video player",
                 "options": {
                     "patching": {
                         "title": "Patcha Interfaccia Video Player",
                         "options": {
                             "enableVPUIPatching": "Abilita Patching Interfaccia Video Player",
-                            "previousNextBtns": "Abilita Pulsanti Precedente e Successivo",
-                            "showSuperThxBtn": "Mostra Pulsante Super Grazie",
                             "showSpeedCtrlBtn": "Mostra Pulsante Controllo Velocità"
                         }
                     },
@@ -100,7 +92,6 @@
             },
             "uiSettings": {
                 "title": "Impostazioni Interfaccia Utente",
-                "subtitle": "Personalizza l'interfaccia a tuo piacimento",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Nascondi Video Visti",
@@ -146,27 +137,7 @@
                     "checkForUpdatesOnStartup": "Controlla aggiornamenti all'avvio"
                 }
             }
-        },
-        "ttSettings": {
-            "title": "Impostazioni TizenTube Cobalt Enhanced",
-            "madeByText": "Creato da Reis Can (reisxd) con ❤️",
-            "summary": "Apri Impostazioni TizenTube Cobalt Enhanced"
-        },
-        "supportTT": {
-            "title": "Supporta TizenTube",
-            "subtitle": "❤️ Mostra supporto per TizenTube e il suo sviluppo",
-            "content": {
-                "1": "Se ti sta piacendo TizenTube e vuoi supportare il suo sviluppo, considera di:",
-                "2": "1. Mettere una Stella alla repository GitHub per aiutare ad aumentare la sua visibilità.",
-                "3": "2. Condividi TizenTube con altri.",
-                "4": "Se vuoi contribuire finanziariamente, considera una donazione:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferibilmente)"
-            }
         }
-    },
-    "welcomeMsg": {
-        "title": "Benvenuto in TizenTube Cobalt Enhanced",
-        "subtitle": "Vai su Impostazioni e seleziona Impostazioni TizenTube Cobalt Enhanced per la configurazione."
     },
     "sponsorblock": {
         "segments": {
