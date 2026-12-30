@@ -8,50 +8,18 @@
                 "title": "Definições do SponsorBlock",
                 "options": {
                     "enableSB": "Ativar SponsorBlock",
-                    "manualSkip": "Ignorar segmento do SponsorBlock manualmente",
-                    "segments": "Segmentos",
-                    "categories": {
-                        "sponsor": "Ignorar segmentos patrocinados",
-                        "intro": "Ignorar segmentos de introdução",
-                        "outro": "Ignorar segmentos de final",
-                        "interaction": "Ignorar lembretes de interação",
-                        "selfpromo": "Ignorar autopromoções",
-                        "preview": "Ignorar pré-visualizações/recapitulações",
-                        "filler": "Ignorar tangentes/piadas",
-                        "music_offtopic": "Ignorar música fora de contexto",
-                        "highlights": "Ativar destaques"
-                    },
                     "showSBToasts": "Mostrar notificações do SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Definições do DeArrow",
-                "options": {
-                    "enableDA": "Ativar DeArrow",
-                    "enableDAThumbnails": "Ativar miniaturas do DeArrow"
-                }
+                "title": "Definições do DeArrow"
             },
             "misc": {
                 "title": "Outras Definições",
                 "options": {
-                    "endScreenCards": "Ocultar cartões de ecrã final",
-                    "youThereRenderer": "Ativar mensagem 'Ainda estás a ver?'",
-                    "paidPromoOverlay": "Ativar sobreposição 'Inclui promoção paga'",
-                    "whosWatching": {
-                        "title": "Menu 'Quem está a ver'",
-                        "options": {
-                            "enableWW": "Ativar menu 'Quem está a ver'",
-                            "permaEnableWW": "Ativar permanentemente o menu 'Quem está a ver'",
-                            "enableWWOnExit": "Ativar menu 'Quem está a ver' ao sair da aplicação"
-                        }
-                    },
                     "fixUI": "Corrigir interface",
                     "hqThumbnails": "Ativar miniaturas de alta qualidade",
-                    "longPress": "Ativar ações com pressão longa",
-                    "shorts": "Ativar Shorts",
-                    "videoPreviews": "Ativar pré-visualizações de vídeo",
-                    "guestSignInReminder": "Mostrar lembrete de início de sessão para convidados",
-                    "reloadHomeOnStartup": "Recarregar página inicial ao iniciar"
+                    "longPress": "Ativar ações com pressão longa"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "Definições da Interface",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Ocultar vídeos vistos",
-                        "options": {
-                            "enableHideWatchedVideos": "Ativar ocultação de vídeos vistos",
-                            "watchedVideosThreshold": {
-                                "title": "Limite de vídeos vistos",
-                                "subtitle": "Define a percentagem a partir da qual os vídeos vistos são ocultados"
-                            },
-                            "setPagesToHideWatchedVideos": "Definir páginas onde ocultar vídeos vistos"
-                        }
+                        "title": "Ocultar vídeos vistos"
                     },
                     "screenDimming": {
                         "title": "Escurecimento do ecrã",
                         "options": {
-                            "enableScreenDimming": "Ativar escurecimento do ecrã",
                             "dimmingTimeout": {
-                                "title": "Tempo de inatividade",
-                                "subtitle": "Define o tempo de inatividade (em segundos) antes de o ecrã escurecer"
+                                "title": "Tempo de inatividade"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacidade do escurecimento",
-                                "subtitle": "Define o nível de opacidade do escurecimento do ecrã"
+                                "title": "Opacidade do escurecimento"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Desativar conteúdos da barra lateral",
-                        "subtitle": "Seleciona os conteúdos da barra lateral a desativar"
-                    },
                     "launchToOnStartup": {
-                        "title": "Abrir ao iniciar",
-                        "subtitle": "Escolhe a página padrão que o TizenTube Cobalt Enhanced abre ao iniciar"
+                        "title": "Abrir ao iniciar"
                     }
                 }
             },

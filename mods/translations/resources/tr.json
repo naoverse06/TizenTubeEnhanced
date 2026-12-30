@@ -8,50 +8,18 @@
                 "title": "SponsorBlock Ayarları",
                 "options": {
                     "enableSB": "SponsorBlock'u Etkinleştir",
-                    "manualSkip": "SponsorBlock Bölümlerini Manuel Geç",
-                    "segments": "Bölümler",
-                    "categories": {
-                        "sponsor": "Sponsor Bölümlerini Geç",
-                        "intro": "Giriş Bölümlerini Geç",
-                        "outro": "Çıkış Bölümlerini Geç",
-                        "interaction": "Etkileşim Hatırlatma Bölümlerini Geç",
-                        "selfpromo": "Kendi Tanıtım Bölümlerini Geç",
-                        "preview": "Önizleme/Özet Bölümlerini Geç",
-                        "filler": "Alakasız/Şaka Bölümlerini Geç",
-                        "music_offtopic": "Konu Dışı Müzik Bölümlerini Geç",
-                        "highlights": "Öne Çıkan Anları Etkinleştir"
-                    },
                     "showSBToasts": "SponsorBlock Bildirimlerini Göster"
                 }
             },
             "dearrow": {
-                "title": "DeArrow Ayarları",
-                "options": {
-                    "enableDA": "DeArrow'u Etkinleştir",
-                    "enableDAThumbnails": "DeArrow Küçük Resimlerini Etkinleştir"
-                }
+                "title": "DeArrow Ayarları"
             },
             "misc": {
                 "title": "Çeşitli Ayarlar",
                 "options": {
-                    "endScreenCards": "Bitiş Ekranı Kartlarını Gizle",
-                    "youThereRenderer": "'Hâlâ izliyor musunuz?' Öğesini Etkinleştir",
-                    "paidPromoOverlay": "'Ücretli tanıtım içerir' Katmanını Etkinleştir",
-                    "whosWatching": {
-                        "title": "Kim İzliyor Menüsü",
-                        "options": {
-                            "enableWW": "Kim İzliyor Menüsünü Etkinleştir",
-                            "permaEnableWW": "Kim İzliyor Menüsünü Kalıcı Olarak Etkinleştir",
-                            "enableWWOnExit": "Uygulamadan Çıkışta Kim İzliyor Menüsünü Etkinleştir"
-                        }
-                    },
                     "fixUI": "Arayüzü Düzelt",
                     "hqThumbnails": "Yüksek Kaliteli Küçük Resimleri Etkinleştir",
-                    "longPress": "Uzun Basma Eylemlerini Etkinleştir",
-                    "shorts": "Shorts'u Etkinleştir",
-                    "videoPreviews": "Video Önizlemelerini Etkinleştir",
-                    "guestSignInReminder": "Misafir Giriş Hatırlatmasını Göster",
-                    "reloadHomeOnStartup": "Açılışta Ana Sayfayı Yeniden Yükle"
+                    "longPress": "Uzun Basma Eylemlerini Etkinleştir"
                 }
             },
             "subtitles": {
@@ -69,9 +37,7 @@
                         "title": "Video Oynatıcı Arayüzünü Yama",
                         "options": {
                             "enableVPUIPatching": "Video Oynatıcı Arayüzü Yamasını Etkinleştir",
-                            "showSpeedCtrlBtn": "Hız Kontrol Düğmesini Göster",
-                            "addMPBtn": "Mini Oynatıcı Düğmesini Göster",
-                            "swapMPWithPIP": "Mini Oynatıcı Düğmesini PiP Düğmesi ile Değiştir"
+                            "showSpeedCtrlBtn": "Hız Kontrol Düğmesini Göster"
                         }
                     },
                     "preferredVideoQuality": {
@@ -92,51 +58,33 @@
                         "subtitle": "Kare hızı ayarlanırken video oynatmayı duraklatma süresini (saniye) ayarlayın"
                     },
                     "codecAny": "Herhangi",
-                    "qualityAuto": "Otomatik",
-                    "hideRelatedVideosPlayer": "Benzer Videoları Gizle"
+                    "qualityAuto": "Otomatik"
                 }
             },
             "uiSettings": {
                 "title": "Kullanıcı Arayüzü Ayarları",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "İzlenen Videoları Gizle",
-                        "options": {
-                            "enableHideWatchedVideos": "İzlenen Videoları Gizlemeyi Etkinleştir",
-                            "watchedVideosThreshold": {
-                                "title": "İzlenen Videolar Eşiği",
-                                "subtitle": "İzlenen videoları gizlemek için yüzde eşiğini ayarlayın"
-                            },
-                            "setPagesToHideWatchedVideos": "İzlenen Videoların Gizleneceği Sayfaları Belirle"
-                        }
+                        "title": "İzlenen Videoları Gizle"
                     },
                     "screenDimming": {
                         "title": "Ekran Karartma",
                         "options": {
-                            "enableScreenDimming": "Ekran Karartmayı Etkinleştir",
                             "dimmingTimeout": {
-                                "title": "Karartma Zaman Aşımı",
-                                "subtitle": "Ekran kararmadan önceki hareketsizlik süresini (saniye) ayarlayın"
+                                "title": "Karartma Zaman Aşımı"
                             },
                             "dimmingOpacity": {
-                                "title": "Karartma Opaklığı",
-                                "subtitle": "Ekran karartma için opaklık seviyesini ayarlayın"
+                                "title": "Karartma Opaklığı"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Kenar Çubuğu İçeriklerini Devre Dışı Bırak",
-                        "subtitle": "Devre dışı bırakılacak kenar çubuğu içeriklerini seçin"
-                    },
                     "launchToOnStartup": {
-                        "title": "Açılışta Başlatılacak Sayfa",
-                        "subtitle": "TizenTube Cobalt Enhanced açıldığında gösterilecek varsayılan sayfayı seçin"
+                        "title": "Açılışta Başlatılacak Sayfa"
                     },
                     "sortSubscriptionsByAlphabet": "Abonelikleri Alfabetik Sırala",
                     "disableChannelsOnSidebar": "Kenar Çubuğunda Kanalları Devre Dışı Bırak",
                     "clock": {
                         "title": "Saat",
-                        "subtitle": "Ekranda saat göster",
                         "options": {
                             "enableClock": "Saati Etkinleştir",
                             "isClock12HourFormat": "Saat için 12 Saat Formatını Kullan",
@@ -165,12 +113,10 @@
                         "title": "Kenar Çubuğu İçeriklerini Sırala",
                         "subtitle": "Kenar çubuğu içeriklerini tercihinize göre yeniden sıralayın",
                         "moveUp": {
-                            "title": "Yukarı Taşı",
-                            "subtitle": "Bu öğeyi kenar çubuğunda yukarı taşır"
+                            "title": "Yukarı Taşı"
                         },
                         "moveDown": {
-                            "title": "Aşağı Taşı",
-                            "subtitle": "Bu öğeyi kenar çubuğunda aşağı taşır"
+                            "title": "Aşağı Taşı"
                         },
                         "addToSidebar": "Kanalı Kenar Çubuğuna Ekle",
                         "removeFromSidebar": "Kanalı Kenar Çubuğundan Kaldır"

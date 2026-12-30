@@ -8,50 +8,18 @@
                 "title": "SponsorBlock parametrləri",
                 "options": {
                     "enableSB": "SponsorBlock funksiyasını aktivləşdir",
-                    "manualSkip": "SponsorBlock hissələrini əl ilə keçmə",
-                    "segments": "Hissələr",
-                    "categories": {
-                        "sponsor": "Sponsor hissələrini keç",
-                        "intro": "Giriş hissələrini keç",
-                        "outro": "Sonluq hissələrini keç",
-                        "interaction": "Qarşılıqlı əlaqə xatırlatmalarını keç",
-                        "selfpromo": "Özünüreklam hissələrini keç",
-                        "preview": "Önbaxış/xülasə hissələrini keç",
-                        "filler": "Mövzudan yayınmaları/zarafatları keç",
-                        "music_offtopic": "Mövzudan kənar musiqi hissələrini keç",
-                        "highlights": "Əsas məqamları aktivləşdir"
-                    },
                     "showSBToasts": "SponsorBlock bildirişlərini göstər"
                 }
             },
             "dearrow": {
-                "title": "DeArrow parametrləri",
-                "options": {
-                    "enableDA": "DeArrow funksiyasını aktivləşdir",
-                    "enableDAThumbnails": "DeArrow miniatürlərini aktivləşdir"
-                }
+                "title": "DeArrow parametrləri"
             },
             "misc": {
                 "title": "Digər parametrlər",
                 "options": {
-                    "endScreenCards": "Son ekran kartlarını gizlət",
-                    "youThereRenderer": "“Hələ baxırsan?” bildirişini aktivləşdir",
-                    "paidPromoOverlay": "“Ödənişli reklam var” yazısını aktivləşdir",
-                    "whosWatching": {
-                        "title": "“Kim baxır?” menyusu",
-                        "options": {
-                            "enableWW": "“Kim baxır?” menyusunu aktivləşdir",
-                            "permaEnableWW": "“Kim baxır?” menyusunu daimi aktivləşdir",
-                            "enableWWOnExit": "Çıxışda “Kim baxır?” menyusunu aktivləşdir"
-                        }
-                    },
                     "fixUI": "İnterfeysi düzəlt",
                     "hqThumbnails": "Yüksək keyfiyyətli miniatürləri aktivləşdir",
-                    "longPress": "Uzun basma əməliyyatlarını aktivləşdir",
-                    "shorts": "Qısa videoları aktivləşdir",
-                    "videoPreviews": "Video önbaxışlarını aktivləşdir",
-                    "guestSignInReminder": "Qonağa giriş xatırlatmasını göstər",
-                    "reloadHomeOnStartup": "Başlanğıcda əsas səhifəni yenidən yüklə"
+                    "longPress": "Uzun basma əməliyyatlarını aktivləşdir"
                 }
             },
             "subtitles": {
@@ -68,9 +36,7 @@
                         "title": "Video pleyerinin interfeysinin düzəlişi",
                         "options": {
                             "enableVPUIPatching": "Video pleyerinin interfeysinin düzəlişini aktivləşdir",
-                            "showSpeedCtrlBtn": "Sürət idarəsi düyməsini göstər",
-                            "addMPBtn": "Kiçik pleyer düyməsini göstər",
-                            "swapMPWithPIP": "Kiçik pleyer düyməsini PiP düyməsi ilə əvəz et"
+                            "showSpeedCtrlBtn": "Sürət idarəsi düyməsini göstər"
                         }
                     },
                     "preferredVideoQuality": {
@@ -91,8 +57,7 @@
                         "subtitle": "Kadr tezliyi dəyişərkən oxutma fasiləsini saniyə ilə təyin et"
                     },
                     "codecAny": "İstənilən",
-                    "qualityAuto": "Avtomatik",
-                    "hideRelatedVideosPlayer": "Əlaqəli videoları gizlət"
+                    "qualityAuto": "Avtomatik"
                 }
             },
             "time": {
@@ -105,51 +70,33 @@
                 "title": "İstifadəçi interfeysi parametrləri",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Baxılmış videoların gizlədilməsi",
-                        "options": {
-                            "enableHideWatchedVideos": "Baxılmış videoların gizlədilməsini aktivləşdir",
-                            "watchedVideosThreshold": {
-                                "title": "Baxılmış video həddi",
-                                "subtitle": "Baxılmış videoları gizlətmək üçün faiz həddini təyin et"
-                            },
-                            "setPagesToHideWatchedVideos": "Baxılmış videoların gizlədiləcəyi səhifələri seç"
-                        }
+                        "title": "Baxılmış videoların gizlədilməsi"
                     },
                     "screenDimming": {
                         "title": "Ekranın qaraldılması",
                         "options": {
-                            "enableScreenDimming": "Ekranın qaraldılmasını aktivləşdir",
                             "dimmingTimeout": {
-                                "title": "Qaralma gecikməsi",
-                                "subtitle": "Ekran qaralanadək fəaliyyətsizlik müddətini saniyə ilə təyin et"
+                                "title": "Qaralma gecikməsi"
                             },
                             "dimmingOpacity": {
-                                "title": "Qaralma səviyyəsi",
-                                "subtitle": "Ekranın qaralma səviyyəsini təyin et"
+                                "title": "Qaralma səviyyəsi"
                             }
                         }
-                    },
-                    "disableSidebarContents": {
-                        "title": "Yan panel bölmələrinin söndürülməsi",
-                        "subtitle": "Söndürüləcək yan panel bölmələrini seç"
                     },
                     "sortSidebarContents": {
                         "title": "Yan panel bölmələrinin sıralanması",
                         "subtitle": "Yan panel bölmələrini istədiyin kimi sırala",
                         "moveUp": {
-                            "title": "Yuxarı apar",
-                            "subtitle": "Bu elementi yan paneldə yuxarı apar"
+                            "title": "Yuxarı apar"
                         },
                         "moveDown": {
-                            "title": "Aşağı apar",
-                            "subtitle": "Bu elementi yan paneldə aşağı apar"
+                            "title": "Aşağı apar"
                         },
                         "addToSidebar": "Kanalı yan panelə əlavə et",
                         "removeFromSidebar": "Kanalı yan paneldən çıxar"
                     },
                     "launchToOnStartup": {
-                        "title": "Başlanğıc səhifəsi",
-                        "subtitle": "TizenTube Cobalt Enhanced başlayanda açılacaq standart səhifəni seç"
+                        "title": "Başlanğıc səhifəsi"
                     },
                     "categories": {
                         "search": "Axtarış",
@@ -164,14 +111,12 @@
                         "subscriptions": "Abunəliklər",
                         "library": "Kitabxana",
                         "more": "Daha çox",
-                        "shorts": "Qısa videolar",
                         "searchResults": "Axtarış nəticələri"
                     },
                     "sortSubscriptionsByAlphabet": "Abunəlikləri əlifba sırası ilə düz",
                     "disableChannelsOnSidebar": "Yan paneldə kanalları söndür",
                     "clock": {
                         "title": "Saat",
-                        "subtitle": "Ekranda saatı göstər",
                         "options": {
                             "enableClock": "Saatı aktivləşdir",
                             "isClock12HourFormat": "Saatı 12 saatlıq formatda göstər",

@@ -10,50 +10,18 @@
                 "title": "Setări SponsorBlock",
                 "options": {
                     "enableSB": "Activează SponsorBlock",
-                    "manualSkip": "Omitere manuală a segmentelor SponsorBlock",
-                    "segments": "Segmente ale videoclipurilor",
-                    "categories": {
-                        "sponsor": "Sari peste segmentele sponsorizate",
-                        "intro": "Sari peste segmentele de introducere",
-                        "outro": "Sari peste segmentele de final",
-                        "interaction": "Sari peste segmentele cu reamintiri de interacțiune",
-                        "selfpromo": "Sari peste segmentele de auto-promovare",
-                        "preview": "Sari peste segmentele de previzualizare",
-                        "filler": "Sari peste segmentele cu digresiuni/glume",
-                        "music_offtopic": "Sari peste segmentele muzicale irelevante",
-                        "highlights": "Activează evidențieri/marcaje importante"
-                    },
                     "showSBToasts": "Afișează notificări SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Setări DeArrow",
-                "options": {
-                    "enableDA": "Activează DeArrow",
-                    "enableDAThumbnails": "Activează previzualizări DeArrow"
-                }
+                "title": "Setări DeArrow"
             },
             "misc": {
                 "title": "Setări diverse",
                 "options": {
-                    "endScreenCards": "Ascunde cardurile de la final",
-                    "youThereRenderer": "Activează mesajul 'Încă te uiți?'",
-                    "paidPromoOverlay": "Activează suprapunerea 'Include promovare plătită'",
-                    "whosWatching": {
-                        "title": "Meniul 'Cine se uită'",
-                        "options": {
-                            "enableWW": "Activează meniul 'Cine se uită?'",
-                            "permaEnableWW": "Activează permanent meniul 'Cine se uită?'",
-                            "enableWWOnExit": "Activează meniul 'Cine se uită?' la ieșirea din aplicație"
-                        }
-                    },
                     "fixUI": "Remediază/Corectează interfața",
                     "hqThumbnails": "Activează miniaturile de înaltă calitate",
-                    "longPress": "Activează acțiunile la apăsare lungă",
-                    "shorts": "Activează Shorts",
-                    "videoPreviews": "Activează previzualizările video",
-                    "guestSignInReminder": "Afișează reamintirea de conectare ca oaspete",
-                    "reloadHomeOnStartup": "Reîncarcă pagina principală la pornire"
+                    "longPress": "Activează acțiunile la apăsare lungă"
                 }
             },
             "subtitles": {
@@ -70,9 +38,7 @@
                         "title": "Corectează interfața player-ului video",
                         "options": {
                             "enableVPUIPatching": "Activează corectarea interfeței player-ului video",
-                            "showSpeedCtrlBtn": "Afișează butonul de control al vitezei",
-                            "addMPBtn": "Afișează butonul pentru Mini Player",
-                            "swapMPWithPIP": "Schimbă butonul Mini Player cu butonul PiP"
+                            "showSpeedCtrlBtn": "Afișează butonul de control al vitezei"
                         }
                     },
                     "preferredVideoQuality": {
@@ -97,43 +63,26 @@
                 "title": "Setări interfață",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Ascunde videoclipurile vizionate",
-                        "options": {
-                            "enableHideWatchedVideos": "Activează ascunderea videoclipurilor vizionate",
-                            "watchedVideosThreshold": {
-                                "title": "Pragul videoclipurilor vizionate",
-                                "subtitle": "Setează pragul procentual pentru ascunderea videoclipurilor vizionate"
-                            },
-                            "setPagesToHideWatchedVideos": "Setează paginile pe care să se ascundă videoclipurile vizionate"
-                        }
+                        "title": "Ascunde videoclipurile vizionate"
                     },
                     "screenDimming": {
                         "title": "Întunecarea ecranului",
                         "options": {
-                            "enableScreenDimming": "Activează întunecarea ecranului",
                             "dimmingTimeout": {
-                                "title": "Timp de așteptare pentru întunecare",
-                                "subtitle": "Setează timpul de inactivitate (în secunde) înainte ca ecranul să se întunece"
+                                "title": "Timp de așteptare pentru întunecare"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacitate pentru nivelul de întunecare",
-                                "subtitle": "Setează nivelul de opacitate pentru întunecarea ecranului"
+                                "title": "Opacitate pentru nivelul de întunecare"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Dezactivează conținutul barei laterale",
-                        "subtitle": "Selectează conținutul barei laterale de dezactivat"
-                    },
                     "launchToOnStartup": {
-                        "title": "Deschidere la pornire",
-                        "subtitle": "Alege pagina implicită pe care TizenTube Cobalt Enhanced o deschide la pornire"
+                        "title": "Deschidere la pornire"
                     },
                     "sortSubscriptionsByAlphabet": "Sortează abonamentele în ordine alfabetică",
                     "disableChannelsOnSidebar": "Dezactivează canalele din bara laterală",
                     "clock": {
                         "title": "Ceas",
-                        "subtitle": "Afișează un ceas pe ecran",
                         "options": {
                             "enableClock": "Activează ceasul",
                             "isClock12HourFormat": "Folosește formatul de 12 ore pentru ceas",

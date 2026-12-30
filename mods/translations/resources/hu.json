@@ -8,50 +8,18 @@
                 "title": "SponsorBlock beállítások",
                 "options": {
                     "enableSB": "SponsorBlock bekapcsolása",
-                    "manualSkip": "SponsorBlock szegmens manuális átugrása",
-                    "segments": "Szegmensek",
-                    "categories": {
-                        "sponsor": "Szponzor átugrása",
-                        "intro": "Bevezető (intró) átugrása",
-                        "outro": "Lezárás (outró) átugrása",
-                        "interaction": "Interakció átugrása",
-                        "selfpromo": "Önpromó átugrása",
-                        "preview": "Ízelítő/visszatekintő átugrása",
-                        "filler": "Filler/kitekintő rész átugrása",
-                        "music_offtopic": "Nem kapcsolódó, zenés rész átugrása",
-                        "highlights": "Kiemelt részek bekapcsolása"
-                    },
                     "showSBToasts": "SponsorBlock Toast-ok megjelenítése"
                 }
             },
             "dearrow": {
-                "title": "DeArrow beállítások",
-                "options": {
-                    "enableDA": "DeArrow bekapcsolása",
-                    "enableDAThumbnails": "DeArrow indexképek bekapcsolása"
-                }
+                "title": "DeArrow beállítások"
             },
             "misc": {
                 "title": "Egyéb beállítások",
                 "options": {
-                    "endScreenCards": "Videó végi ajánlások (záróképernyő) elrejtése",
-                    "youThereRenderer": "'Még nézed?...' megjelenítő bekapcsolása",
-                    "paidPromoOverlay": "'Fizetett promóciót tartalmaz' üzenet bekapcsolása",
-                    "whosWatching": {
-                        "title": "'Ki nézi?' menü",
-                        "options": {
-                            "enableWW": "'Ki nézi?' menü bekapcsolása",
-                            "permaEnableWW": "'Ki nézi?' menü végleges bekapcsolása",
-                            "enableWWOnExit": "'Ki nézi?' menü bekapcsolása kilépéskor"
-                        }
-                    },
                     "fixUI": "Felhasználói felület javítása",
                     "hqThumbnails": "Magas minőségű indexképek bekapcsolása",
-                    "longPress": "Hosszan lenyomva tartott funkciók",
-                    "shorts": "Short-ok bekapcsolása",
-                    "videoPreviews": "Videó előnézet kapcsolása",
-                    "guestSignInReminder": "Vendég fiók bejelentkezés emlékeztető megjelenítése",
-                    "reloadHomeOnStartup": "Kezdőképernyő újratöltése indításkor"
+                    "longPress": "Hosszan lenyomva tartott funkciók"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "Felhasználói felület beállításai",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Megtekintett videók elrejtése",
-                        "options": {
-                            "enableHideWatchedVideos": "Megtekintett videók elrejtésének bekapcsolása",
-                            "watchedVideosThreshold": {
-                                "title": "Megtekintés határérték",
-                                "subtitle": "Állítsd be azt az értéket, hogy hány százaléktól számít megtekintettnek a videó"
-                            },
-                            "setPagesToHideWatchedVideos": "Oldalak beállítása a megtekintett videók elrejtéséhez"
-                        }
+                        "title": "Megtekintett videók elrejtése"
                     },
                     "screenDimming": {
                         "title": "Képernyő sötétítése",
                         "options": {
-                            "enableScreenDimming": "Képernyő sötétítésének bekapcsolása",
                             "dimmingTimeout": {
-                                "title": "Sötétítés időtúllépése",
-                                "subtitle": "Állítsd be inaktivitási időkorlátot (másodpercben), mielőtt a képernyő elsötétül"
+                                "title": "Sötétítés időtúllépése"
                             },
                             "dimmingOpacity": {
-                                "title": "Sötétítés mértéke",
-                                "subtitle": "Állítsd be áttetszőség erősségét"
+                                "title": "Sötétítés mértéke"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Oldalsáv tartalmának letiltása",
-                        "subtitle": "Válaszd ki az oldalsáv elemeit a letiltásukhoz"
-                    },
                     "launchToOnStartup": {
-                        "title": "Kiválasztott kezdőoldal indításkor",
-                        "subtitle": "Válaszd ki azt az oldalt, amit a TizenTube Cobalt Enhanced nyit meg indításkor"
+                        "title": "Kiválasztott kezdőoldal indításkor"
                     }
                 }
             }

@@ -8,50 +8,18 @@
                 "title": "إعدادات SponsorBlock",
                 "options": {
                     "enableSB": "تمكين SponsorBlock",
-                    "manualSkip": "تخطي مقاطع SponsorBlock يدويًا",
-                    "segments": "المقاطع",
-                    "categories": {
-                        "sponsor": "تخطي مقاطع الراعي",
-                        "intro": "تخطي مقاطع المقدمة",
-                        "outro": "تخطي مقاطع الخاتمة",
-                        "interaction": "تخطي مقاطع تذكير التفاعل",
-                        "selfpromo": "تخطي مقاطع الترويج الشخصي",
-                        "preview": "تخطي مقاطع المعاينة/الملخص",
-                        "filler": "تخطي مقاطع جانبية/نكات",
-                        "music_offtopic": "تخطي مقاطع غير الموسيقى",
-                        "highlights": "تمكين أبرز اللقطات"
-                    },
                     "showSBToasts": "عرض إشعارات SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "إعدادات DeArrow",
-                "options": {
-                    "enableDA": "تمكين DeArrow",
-                    "enableDAThumbnails": "تمكين صور DeArrow المصغّرة"
-                }
+                "title": "إعدادات DeArrow"
             },
             "misc": {
                 "title": "إعدادات متنوعة",
                 "options": {
-                    "endScreenCards": "إخفاء بطاقات شاشة نهاية الفيديو",
-                    "youThereRenderer": "تمكين خاصية 'هل مازلت تشاهد؟'",
-                    "paidPromoOverlay": "تمكين إشعار 'يتضمن إعلانًا ترويجيًا مدفوعًا'",
-                    "whosWatching": {
-                        "title": "قائمة من يشاهد المحتوى؟",
-                        "options": {
-                            "enableWW": "تمكين قائمة من يشاهد المحتوى",
-                            "permaEnableWW": "تمكين قائمة من يشاهد المحتوى بشكل دائم",
-                            "enableWWOnExit": "تمكين قائمة من يشاهد المحتوى عند الخروج من التطبيق"
-                        }
-                    },
                     "fixUI": "إصلاح الواجهة",
                     "hqThumbnails": "تمكين الصور المصغّرة عالية الجودة",
-                    "longPress": "تمكين إجراءات الضغط المطوّل",
-                    "shorts": "تمكين Shorts",
-                    "videoPreviews": "تمكين معاينات الفيديو",
-                    "guestSignInReminder": "عرض تذكير تسجيل الدخول للضيف",
-                    "reloadHomeOnStartup": "إعادة تحميل الصفحة الرئيسية عند بدء التشغيل"
+                    "longPress": "تمكين إجراءات الضغط المطوّل"
                 }
             },
             "subtitles": {
@@ -67,9 +35,7 @@
                     "patching": {
                         "options": {
                             "enableVPUIPatching": "تمكين تعديل واجهة مشغل الفيديو",
-                            "showSpeedCtrlBtn": "عرض زر التحكم بالسرعة",
-                            "addMPBtn": "عرض زر مشغل الفيديو المصغر",
-                            "swapMPWithPIP": "استبدال زر المشغل المصغر بزر صورة داخل صورة"
+                            "showSpeedCtrlBtn": "عرض زر التحكم بالسرعة"
                         }
                     },
                     "preferredVideoQuality": {
@@ -95,42 +61,26 @@
                 "title": "إعدادات واجهة المستخدم",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "إخفاء الفيديوهات التي تمت مشاهدتها",
-                        "options": {
-                            "enableHideWatchedVideos": "تمكين إخفاء الفيديوهات المُشاهدة",
-                            "watchedVideosThreshold": {
-                                "title": "حد الفيديوهات المُشاهدة"
-                            },
-                            "setPagesToHideWatchedVideos": "تحديد الصفحات لإخفاء الفيديوهات المُشاهدة"
-                        }
+                        "title": "إخفاء الفيديوهات التي تمت مشاهدتها"
                     },
                     "screenDimming": {
                         "title": "تعتيم الشاشة",
                         "options": {
-                            "enableScreenDimming": "تمكين تعتيم الشاشة",
                             "dimmingTimeout": {
-                                "title": "وقت التعتيم",
-                                "subtitle": "تحديد وقت عدم النشاط (بالثواني) قبل التعتيم"
+                                "title": "وقت التعتيم"
                             },
                             "dimmingOpacity": {
-                                "title": "شفافية التعتيم",
-                                "subtitle": "تحديد مستوى شفافية التعتيم"
+                                "title": "شفافية التعتيم"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "تعطيل محتويات الشريط الجانبي",
-                        "subtitle": "اختر العناصر لتعطيلها"
-                    },
                     "launchToOnStartup": {
-                        "title": "الصفحة عند التشغيل",
-                        "subtitle": "اختر الصفحة الافتراضية عند بدء التطبيق"
+                        "title": "الصفحة عند التشغيل"
                     },
                     "sortSubscriptionsByAlphabet": "ترتيب الاشتراكات أبجديًا",
                     "disableChannelsOnSidebar": "تعطيل القنوات في الشريط الجانبي",
                     "clock": {
                         "title": "الساعة",
-                        "subtitle": "عرض الساعة على الشاشة",
                         "options": {
                             "enableClock": "تمكين الساعة",
                             "isClock12HourFormat": "استخدام نظام 12 ساعة",

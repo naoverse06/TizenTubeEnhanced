@@ -8,50 +8,18 @@
                 "title": "Ustawienia SponsorBlock",
                 "options": {
                     "enableSB": "Włącz SponsorBlock",
-                    "manualSkip": "Ręczne pomijanie segmentów SponsorBlock",
-                    "segments": "Segmenty",
-                    "categories": {
-                        "sponsor": "Pomiń segmenty sponsorowane",
-                        "intro": "Pomiń intra",
-                        "outro": "Pomiń outra",
-                        "interaction": "Pomiń przypomnienia o interakcji",
-                        "selfpromo": "Pomiń autopromocję",
-                        "preview": "Pomiń zapowiedzi/podsumowania",
-                        "filler": "Pomiń wypełniacze/żarty",
-                        "music_offtopic": "Pomiń fragmenty niemuzyczne",
-                        "highlights": "Włącz wyróżnione momenty"
-                    },
                     "showSBToasts": "Pokaż powiadomienia SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Ustawienia DeArrow",
-                "options": {
-                    "enableDA": "Włącz DeArrow",
-                    "enableDAThumbnails": "Włącz miniaturki DeArrow"
-                }
+                "title": "Ustawienia DeArrow"
             },
             "misc": {
                 "title": "Różne ustawienia",
                 "options": {
-                    "endScreenCards": "Ukryj karty końcowe",
-                    "youThereRenderer": "Powiadomienie o bezczynności",
-                    "paidPromoOverlay": "Włącz informację o płatnej promocji",
-                    "whosWatching": {
-                        "title": "Ekran „Kto ogląda”",
-                        "options": {
-                            "enableWW": "Włącz ekran wyboru profilu",
-                            "permaEnableWW": "Zawsze pokazuj wybór profilu",
-                            "enableWWOnExit": "Pytaj o profil przy wyjściu z aplikacji"
-                        }
-                    },
                     "fixUI": "Napraw interfejs",
                     "hqThumbnails": "Wysoka jakość miniaturek",
-                    "longPress": "Włącz funkcje przytrzymania",
-                    "shorts": "Włącz Shorts",
-                    "videoPreviews": "Włącz podgląd filmu",
-                    "guestSignInReminder": "Przypomnienie o zalogowaniu się dla gości",
-                    "reloadHomeOnStartup": "Odśwież stronę główną przy starcie"
+                    "longPress": "Włącz funkcje przytrzymania"
                 }
             },
             "subtitles": {
@@ -68,9 +36,7 @@
                         "title": "Modyfikacje interfejsu odtwarzacza",
                         "options": {
                             "enableVPUIPatching": "Włącz modyfikację interfejsu odtwarzacza",
-                            "showSpeedCtrlBtn": "Pokaż przycisk kontroli prędkości",
-                            "addMPBtn": "Pokaż przycisk miniodtwarzacza",
-                            "swapMPWithPIP": "Zamień miniodtwarzacz na PiP"
+                            "showSpeedCtrlBtn": "Pokaż przycisk kontroli prędkości"
                         }
                     },
                     "preferredVideoQuality": {
@@ -104,37 +70,21 @@
                 "title": "Ustawienia interfejsu użytkownika",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Ukryj obejrzane filmy",
-                        "options": {
-                            "enableHideWatchedVideos": "Włącz ukrywanie obejrzanych filmów",
-                            "watchedVideosThreshold": {
-                                "title": "Próg obejrzenia",
-                                "subtitle": "Ustaw próg procentowy dla ukrywania obejrzanych filmów"
-                            },
-                            "setPagesToHideWatchedVideos": "Ukrywaj obejrzane na stronach"
-                        }
+                        "title": "Ukryj obejrzane filmy"
                     },
                     "screenDimming": {
                         "title": "Przyciemnianie ekranu",
                         "options": {
-                            "enableScreenDimming": "Włącz przyciemnianie ekranu",
                             "dimmingTimeout": {
-                                "title": "Czas do przyciemnienia",
-                                "subtitle": "Ustaw czas bezczynności przed przyciemnieniem ekranu"
+                                "title": "Czas do przyciemnienia"
                             },
                             "dimmingOpacity": {
-                                "title": "Krycie przyciemnienia",
-                                "subtitle": "Ustaw poziom krycia (nieprzezroczystości) przyciemnienia ekranu"
+                                "title": "Krycie przyciemnienia"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Wyłącz zawartość paska bocznego",
-                        "subtitle": "Wybierz elementy do ukrycia"
-                    },
                     "launchToOnStartup": {
-                        "title": "Strona startowa",
-                        "subtitle": "Wybierz domyślną stronę, która otwiera się po uruchomieniu TizenTube Cobalt Enhanced"
+                        "title": "Strona startowa"
                     },
                     "categories": {
                         "search": "Szukaj",
@@ -155,7 +105,6 @@
                     "disableChannelsOnSidebar": "Wyłącz kanały na pasku bocznym",
                     "clock": {
                         "title": "Zegar",
-                        "subtitle": "Wyświetlaj zegar na ekranie",
                         "options": {
                             "enableClock": "Włącz zegar",
                             "isClock12HourFormat": "Format 12-godzinny",

@@ -8,50 +8,18 @@
                 "title": "Настройки SponsorBlock",
                 "options": {
                     "enableSB": "Включить SponsorBlock",
-                    "manualSkip": "Ручной пропуск сегментов",
-                    "segments": "Сегменты",
-                    "categories": {
-                        "sponsor": "Пропускать спонсорские сегменты",
-                        "intro": "Пропустить интро",
-                        "outro": "Пропустить аутро",
-                        "interaction": "Пропускать напоминание о взаимодействии",
-                        "selfpromo": "Пропускать саморекламу",
-                        "preview": "Пропускать превью/рекап",
-                        "filler": "Пропускать оффтоп/шутки",
-                        "music_offtopic": "Пропускать оффтоп-музыку",
-                        "highlights": "Включить ключевые моменты"
-                    },
                     "showSBToasts": "Показывать уведомления SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Настройки DeArrow",
-                "options": {
-                    "enableDA": "Включить DeArrow",
-                    "enableDAThumbnails": "Миниатюры DeArrow"
-                }
+                "title": "Настройки DeArrow"
             },
             "misc": {
                 "title": "Разное",
                 "options": {
-                    "endScreenCards": "Скрыть карточки в конце видео",
-                    "youThereRenderer": "Включить сообщение «Вы ещё смотрите?»",
-                    "paidPromoOverlay": "Включить сообщение «Содержит рекламу»",
-                    "whosWatching": {
-                        "title": "Меню «Кто смотрит?»",
-                        "options": {
-                            "enableWW": "Включить меню «Кто смотрит»",
-                            "permaEnableWW": "Всегда включать меню «Кто смотрит»",
-                            "enableWWOnExit": "Показывать меню «Кто смотрит» при выходе"
-                        }
-                    },
                     "fixUI": "Исправить интерфейс",
                     "hqThumbnails": "Включить миниатюры HD",
-                    "longPress": "Долгое нажатие",
-                    "shorts": "Shorts",
-                    "videoPreviews": "Предпросмотр видео",
-                    "guestSignInReminder": "Напоминания о гостевом входе",
-                    "reloadHomeOnStartup": "Обновлять главную при запуске"
+                    "longPress": "Долгое нажатие"
                 }
             },
             "subtitles": {
@@ -69,9 +37,7 @@
                         "title": "Патч интерфейса",
                         "options": {
                             "enableVPUIPatching": "Включить патч интерфейса",
-                            "showSpeedCtrlBtn": "Кнопка скорости",
-                            "addMPBtn": "Отображать мини-плеер",
-                            "swapMPWithPIP": "Заменить мини-плеер на PiP"
+                            "showSpeedCtrlBtn": "Кнопка скорости"
                         }
                     },
                     "preferredVideoQuality": {
@@ -91,51 +57,33 @@
                         "subtitle": "Установите длительность (в секундах) паузы воспроизведения при изменении частоты кадров"
                     },
                     "codecAny": "Любой",
-                    "qualityAuto": "Авто",
-                    "hideRelatedVideosPlayer": "Скрывать похожие видео"
+                    "qualityAuto": "Авто"
                 }
             },
             "uiSettings": {
                 "title": "Настройки интерфейса",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Скрыть просмотренные видео",
-                        "options": {
-                            "enableHideWatchedVideos": "Включить скрытие",
-                            "watchedVideosThreshold": {
-                                "title": "Порог скрытия видео",
-                                "subtitle": "Укажите процент, после которого видео будет скрываться"
-                            },
-                            "setPagesToHideWatchedVideos": "Где скрывать просмотренные"
-                        }
+                        "title": "Скрыть просмотренные видео"
                     },
                     "screenDimming": {
                         "title": "Затемнение экрана",
                         "options": {
-                            "enableScreenDimming": "Включить затемнение экрана",
                             "dimmingTimeout": {
-                                "title": "Задержка затемнения",
-                                "subtitle": "Установите время бездействия (в секундах), после которого экран затемняется"
+                                "title": "Задержка затемнения"
                             },
                             "dimmingOpacity": {
-                                "title": "Прозрачность затемнения",
-                                "subtitle": "Установите уровень затемнения экрана"
+                                "title": "Прозрачность затемнения"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Отключить разделы бокового меню",
-                        "subtitle": "Выберите разделы бокового меню, которые нужно отключить"
-                    },
                     "launchToOnStartup": {
-                        "title": "Открыть при запуске",
-                        "subtitle": "Выберите страницу, которая будет открываться при запуске TizenTube Cobalt Enhanced"
+                        "title": "Открыть при запуске"
                     },
                     "sortSubscriptionsByAlphabet": "Сортировать подписки по алфавиту",
                     "disableChannelsOnSidebar": "Отключить каналы в боковой панели",
                     "clock": {
                         "title": "Часы",
-                        "subtitle": "Отображать часы на экране",
                         "options": {
                             "enableClock": "Включить часы",
                             "isClock12HourFormat": "12-часовой формат",
@@ -164,12 +112,10 @@
                         "title": "Сортировка бокового меню",
                         "subtitle": "Настройте порядок разделов бокового меню",
                         "moveUp": {
-                            "title": "Переместить выше",
-                            "subtitle": "Переместить этот раздел выше в боковом меню"
+                            "title": "Переместить выше"
                         },
                         "moveDown": {
-                            "title": "Переместить ниже",
-                            "subtitle": "Переместить этот раздел ниже в боковом меню"
+                            "title": "Переместить ниже"
                         },
                         "addToSidebar": "Добавить канал в боковое меню",
                         "removeFromSidebar": "Удалить канал из бокового меню"

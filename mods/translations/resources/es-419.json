@@ -8,50 +8,18 @@
                 "title": "Configuraciones de SponsorBlock",
                 "options": {
                     "enableSB": "Habilitar SponsorBlock",
-                    "manualSkip": "Omitir segmentos de SponsorBlock manualmente",
-                    "segments": "Segmentos",
-                    "categories": {
-                        "sponsor": "Saltar segmentos patrocinados",
-                        "intro": "Saltar segmentos de Introducción",
-                        "outro": "Saltar segmentos de Tarjetas/Créditos",
-                        "interaction": "Saltar segmentos de recordatorio de interacción",
-                        "selfpromo": "Saltar segmentos de Promoción Propia",
-                        "preview": "Saltar segmentos de Vista previa/Recapitulación",
-                        "filler": "Saltar segmentos de Tangentes/Bromas",
-                        "music_offtopic": "Saltar segmentos de Música fuera de tema",
-                        "highlights": "Habilitar Destacados"
-                    },
                     "showSBToasts": "Mostrar avisos de SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Configuraciones de DeArrow",
-                "options": {
-                    "enableDA": "Habilitar DeArrow",
-                    "enableDAThumbnails": "Habilitar miniaturas de DeArrow"
-                }
+                "title": "Configuraciones de DeArrow"
             },
             "misc": {
                 "title": "Configuraciones Varias",
                 "options": {
-                    "endScreenCards": "Ocultar Tarjetas de Pantalla Final",
-                    "youThereRenderer": "Habilitar '¿Sigues viendo?'",
-                    "paidPromoOverlay": "Habilitar Superposición de 'Incluye promoción pagada'",
-                    "whosWatching": {
-                        "title": "Menú de Quién Está Viendo",
-                        "options": {
-                            "enableWW": "Habilitar Menú de Quién Está Viendo",
-                            "permaEnableWW": "Habilitar Permanentemente el Menú de Quién Está Viendo",
-                            "enableWWOnExit": "Habilitar Menú de Quién Está Viendo al Salir de la Aplicación"
-                        }
-                    },
                     "fixUI": "Arreglar UI",
                     "hqThumbnails": "Habilitar Miniaturas de Alta Calidad",
-                    "longPress": "Habilitar Acciones de Pulsación Larga",
-                    "shorts": "Habilitar Shorts",
-                    "videoPreviews": "Habilitar Vista Previa de Videos",
-                    "guestSignInReminder": "Mostrar Recordatorio de Inicio de Sesión de Invitado",
-                    "reloadHomeOnStartup": "Recargar Inicio al Iniciar"
+                    "longPress": "Habilitar Acciones de Pulsación Larga"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "Configuraciones de Interfaz de Usuario",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Ocultar Videos Vistos",
-                        "options": {
-                            "enableHideWatchedVideos": "Habilitar Ocultar Videos Vistos",
-                            "watchedVideosThreshold": {
-                                "title": "Umbral de Videos Vistos",
-                                "subtitle": "Establece el umbral de porcentaje para ocultar videos vistos"
-                            },
-                            "setPagesToHideWatchedVideos": "Establecer Páginas para Ocultar Videos Vistos"
-                        }
+                        "title": "Ocultar Videos Vistos"
                     },
                     "screenDimming": {
                         "title": "Oscurecer Pantalla",
                         "options": {
-                            "enableScreenDimming": "Habilitar Oscurecimiento de Pantalla",
                             "dimmingTimeout": {
-                                "title": "Tiempo de Espera para Oscurecimiento",
-                                "subtitle": "Establece el tiempo de inactividad (en segundos) antes de que la pantalla se oscurezca"
+                                "title": "Tiempo de Espera para Oscurecimiento"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacidad de Oscurecimiento",
-                                "subtitle": "Establece el nivel de opacidad para el oscurecimiento de la pantalla"
+                                "title": "Opacidad de Oscurecimiento"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Desactivar Contenidos de la Barra Lateral",
-                        "subtitle": "Selecciona los contenidos de la barra lateral para desactivar"
-                    },
                     "launchToOnStartup": {
-                        "title": "Abrir en Inicio",
-                        "subtitle": "Elige la página predeterminada que TizenTube Cobalt Enhanced abre al iniciar"
+                        "title": "Abrir en Inicio"
                     }
                 }
             },

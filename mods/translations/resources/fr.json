@@ -11,49 +11,18 @@
                 "title": "Paramètres SponsorBlock",
                 "options": {
                     "enableSB": "Activer SponsorBlock",
-                    "manualSkip": "Passage manuel des segments SponsorBlock",
-                    "categories": {
-                        "sponsor": "Passer les segments sponsorisés",
-                        "intro": "Passer les segments d'introduction",
-                        "outro": "Passer les segments de conclusion",
-                        "interaction": "Passer les segments de rappel d'interaction",
-                        "selfpromo": "Passer les segments d'autopromotion",
-                        "preview": "Passer les segments d'aperçu/récapitulatif",
-                        "filler": "Passer les segments de digressions/blagues",
-                        "music_offtopic": "Passer les segments musicaux hors sujet",
-                        "highlights": "Activer les moments forts"
-                    },
                     "showSBToasts": "Afficher les notifications SponsorBlock"
                 }
             },
             "dearrow": {
-                "title": "Paramètres DeArrow",
-                "options": {
-                    "enableDA": "Activer DeArrow",
-                    "enableDAThumbnails": "Activer les miniatures DeArrow"
-                }
+                "title": "Paramètres DeArrow"
             },
             "misc": {
                 "title": "Paramètres divers",
                 "options": {
-                    "endScreenCards": "Masquer les cartes d'écran de fin",
-                    "youThereRenderer": "Activer la fenêtre « Êtes-vous toujours là ? »",
-                    "paidPromoOverlay": "Activer l'overlay « Contient une promotion payante »",
-                    "whosWatching": {
-                        "title": "Menu Qui regarde",
-                        "options": {
-                            "enableWW": "Activer le menu Qui regarde",
-                            "permaEnableWW": "Activer le menu Qui regarde en permanence",
-                            "enableWWOnExit": "Activer le menu Qui regarde à la fermeture de l'application"
-                        }
-                    },
                     "fixUI": "Corriger l'interface utilisateur",
                     "hqThumbnails": "Activer les miniatures haute qualité",
-                    "longPress": "Activer les actions par appui long",
-                    "shorts": "Activer les Shorts",
-                    "videoPreviews": "Activer les aperçus vidéo",
-                    "guestSignInReminder": "Afficher le rappel de connexion invité",
-                    "reloadHomeOnStartup": "Recharger l'accueil au démarrage"
+                    "longPress": "Activer les actions par appui long"
                 }
             },
             "subtitles": {
@@ -70,9 +39,7 @@
                         "title": "Modifier l'interface du lecteur vidéo",
                         "options": {
                             "enableVPUIPatching": "Activer la modification de l'interface du lecteur vidéo",
-                            "showSpeedCtrlBtn": "Afficher le bouton des contrôles de vitesse",
-                            "addMPBtn": "Afficher le bouton du mini lecteur",
-                            "swapMPWithPIP": "Remplacer le bouton du mini lecteur par celui de l'incrustation d'image"
+                            "showSpeedCtrlBtn": "Afficher le bouton des contrôles de vitesse"
                         }
                     },
                     "preferredVideoQuality": {
@@ -92,8 +59,7 @@
                         "title": "Durée de pause pour la fréquence d'images automatique",
                         "subtitle": "Définissez la durée (en secondes) de la pause de lecture vidéo lors de l'ajustement de la fréquence d'images"
                     },
-                    "codecAny": "Tous",
-                    "hideRelatedVideosPlayer": "Masquer les vidéos associées"
+                    "codecAny": "Tous"
                 }
             },
             "time": {
@@ -104,37 +70,21 @@
                 "title": "Paramètres de l'interface utilisateur",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Masquer les vidéos regardées",
-                        "options": {
-                            "enableHideWatchedVideos": "Activer le masquage des vidéos regardées",
-                            "watchedVideosThreshold": {
-                                "title": "Seuil des vidéos regardées",
-                                "subtitle": "Définissez le pourcentage seuil pour masquer les vidéos regardées"
-                            },
-                            "setPagesToHideWatchedVideos": "Définir les pages où masquer les vidéos regardées"
-                        }
+                        "title": "Masquer les vidéos regardées"
                     },
                     "screenDimming": {
                         "title": "Assombrissement de l'écran",
                         "options": {
-                            "enableScreenDimming": "Activer l'assombrissement de l'écran",
                             "dimmingTimeout": {
-                                "title": "Délai d'assombrissement",
-                                "subtitle": "Définissez le délai d'inactivité (en secondes) avant l'assombrissement de l'écran"
+                                "title": "Délai d'assombrissement"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacité de l'assombrissement",
-                                "subtitle": "Définissez le niveau d'opacité pour l'assombrissement de l'écran"
+                                "title": "Opacité de l'assombrissement"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Désactiver le contenu de la barre latérale",
-                        "subtitle": "Sélectionnez le contenu de la barre latérale à désactiver"
-                    },
                     "launchToOnStartup": {
-                        "title": "Page de lancement au démarrage",
-                        "subtitle": "Choisissez la page par défaut sur laquelle TizenTube Cobalt Enhanced s'ouvre au démarrage"
+                        "title": "Page de lancement au démarrage"
                     },
                     "categories": {
                         "search": "Recherche",
@@ -154,7 +104,6 @@
                     "disableChannelsOnSidebar": "Désactiver les chaînes dans la barre latérale",
                     "clock": {
                         "title": "Horloge",
-                        "subtitle": "Afficher une horloge à l'écran",
                         "options": {
                             "enableClock": "Activer l'horloge",
                             "isClock12HourFormat": "Utiliser le format 12 heures pour l'horloge",
@@ -166,12 +115,10 @@
                         "title": "Trier le contenu de la barre latérale",
                         "subtitle": "Réorganisez le contenu de la barre latérale à votre convenance",
                         "moveUp": {
-                            "title": "Déplacer vers le haut",
-                            "subtitle": "Déplacer cet élément vers le haut dans la barre latérale"
+                            "title": "Déplacer vers le haut"
                         },
                         "moveDown": {
-                            "title": "Déplacer vers le bas",
-                            "subtitle": "Déplacer cet élément vers le bas dans la barre latérale"
+                            "title": "Déplacer vers le bas"
                         },
                         "addToSidebar": "Ajouter la chaîne à la barre latérale",
                         "removeFromSidebar": "Retirer la chaîne de la barre latérale"

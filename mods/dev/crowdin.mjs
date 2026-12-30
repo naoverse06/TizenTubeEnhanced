@@ -18,22 +18,52 @@ function sourceId(english) {
     return createHash('sha256').update(JSON.stringify([GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT, english])).digest('hex');
 }
 
+async function languageFiles(source) {
+    const files = await readdir(source);
+    return new Set(files.filter(name => name !== 'en.json' && name.endsWith('.json')));
+}
+
+async function englishSource(source) {
+    const english = await read(join(source, 'en.json'));
+    if (!english || typeof english !== 'object' || Array.isArray(english)) throw Error('Invalid English source');
+    delete english.__contributors;
+    if (!Object.keys(english).length) throw Error('Empty English source');
+    return english;
+}
+
 export async function prepare(source, stage, seed) {
     const locales = join(stage, 'locales');
     await mkdir(locales, { recursive: true });
     if ((await readdir(locales)).length) throw Error('Use an empty Crowdin staging folder');
     if ((await readdir(stage)).includes(marker)) throw Error('Previous Crowdin download is still pending');
     await copyFile(config, join(stage, 'crowdin.yml'));
-    for (const file of await readdir(source)) {
-        if (!file.endsWith('.json') || (!seed && file !== 'en.json')) continue;
+    const english = await englishSource(source);
+    await writeFile(join(stage, 'en.json'), encode(english));
+    if (!seed) {
+        await writeFile(join(stage, marker), sourceId(english), { flag: 'wx' });
+        return;
+    }
+    for (const file of await languageFiles(source)) {
         const strings = await read(join(source, file));
         delete strings.__contributors;
-        await writeFile(join(file === 'en.json' ? stage : locales, file), encode(strings));
+        await writeFile(join(locales, file), encode(retainedTranslations(english, strings)));
     }
-    if (!seed) {
-        const english = await read(join(stage, 'en.json'));
-        await writeFile(join(stage, marker), sourceId(english), { flag: 'wx' });
+}
+
+// A missing export can mean "untranslated". Only the English source determines
+// which saved translations have been retired. Never filter incoming keys here.
+function retainedTranslations(english, saved) {
+    const retained = { ...saved };
+    for (const [key, value] of Object.entries(saved)) {
+        if (key === '__contributors') continue;
+        if (!Object.hasOwn(english, key) || typeof value !== typeof english[key]) {
+            delete retained[key];
+        } else if (typeof value === 'object') {
+            retained[key] = retainedTranslations(english[key], value);
+            if (!Object.keys(retained[key]).length) delete retained[key];
+        }
     }
+    return retained;
 }
 
 function merge(reference, current, incoming, path) {
@@ -65,8 +95,7 @@ function merge(reference, current, incoming, path) {
 
 // Validate the entire download before writing any language file.
 export async function importTranslations(source, stage) {
-    const english = await read(join(source, 'en.json'));
-    delete english.__contributors;
+    const english = await englishSource(source);
     const stamp = await readFile(join(stage, marker), 'utf8').catch(error => {
         if (error.code !== 'ENOENT') throw error;
     });
@@ -79,18 +108,23 @@ export async function importTranslations(source, stage) {
         }
     }
     const locales = join(stage, 'locales');
-    const allowed = new Set(await readdir(source));
-    const pending = [];
+    const languages = await languageFiles(source);
+    const downloaded = new Set();
     for (const entry of await readdir(locales, { withFileTypes: true })) {
-        const name = entry.name;
-        if (!entry.isFile() || name === 'en.json' || !name.endsWith('.json') || !allowed.has(name)) {
-            throw Error('Unexpected language file ' + name);
+        if (!entry.isFile() || !languages.has(entry.name)) {
+            throw Error('Unexpected language file ' + entry.name);
         }
+        downloaded.add(entry.name);
+    }
+
+    const pending = [];
+    for (const name of languages) {
         const path = join(source, name);
         const original = await readFile(path, 'utf8');
         const current = JSON.parse(original);
-        const merged = merge(english, current, await read(join(locales, name)), name);
-        if (merged !== current) {
+        const incoming = downloaded.has(name) ? await read(join(locales, name)) : {};
+        const merged = merge(english, retainedTranslations(english, current), incoming, name);
+        if (!isDeepStrictEqual(merged, current)) {
             const indent = original.match(/\n([ \t]+)"/)?.[1] || '    ';
             const text = JSON.stringify(merged, null, indent) + (original.endsWith('\n') ? '\n' : '');
             pending.push([path, original.includes('\r\n') ? text.replaceAll('\n', '\r\n') : text]);

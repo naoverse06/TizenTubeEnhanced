@@ -18,7 +18,6 @@
         "options": {
             "adBlock": "Hide ads",
             "aiChannelFilter": {
-                "label": "AI channel filter",
                 "title": "AI channel filter",
                 "enable": "Enable",
                 "description": "Checks AiSList locally on this TV.",
@@ -57,19 +56,6 @@
                 "title": "SponsorBlock Settings",
                 "options": {
                     "enableSB": "Enable",
-                    "manualSkip": "Manual SponsorBlock Segment Skip",
-                    "segments": "Segments",
-                    "categories": {
-                        "sponsor": "Skip Sponsor Segments",
-                        "intro": "Skip Intro Segments",
-                        "outro": "Skip Outro Segments",
-                        "interaction": "Skip Interaction Reminder Segments",
-                        "selfpromo": "Skip Self-Promotion Segments",
-                        "preview": "Skip Preview/Recap Segments",
-                        "filler": "Skip Tangents/Jokes Segments",
-                        "music_offtopic": "Skip Off-Topic Music Segments",
-                        "highlights": "Enable Highlights"
-                    },
                     "segmentLabels": {
                         "sponsor": "Sponsors",
                         "intro": "Intro",
@@ -99,9 +85,7 @@
                 "label": "DeArrow",
                 "title": "DeArrow Settings",
                 "options": {
-                    "enableDA": "Enable DeArrow",
                     "privacy": "Send video IDs to SponsorBlock",
-                    "enableDAThumbnails": "Enable DeArrow Thumbnails",
                     "thumbnailPrivacy": "Also send IDs and frame times",
                     "description": "Community titles and thumbnails",
                     "originals": "Keep the originals",
@@ -124,25 +108,10 @@
                 "label": "General",
                 "title": "Miscellaneous Settings",
                 "options": {
-                    "endScreenCards": "Hide End Screen Cards",
-                    "youThereRenderer": "Enable 'Are you still watching?' Renderer",
-                    "paidPromoOverlay": "Enable 'Includes paid promotion' Overlay",
-                    "whosWatching": {
-                        "title": "Who's Watching Menu",
-                        "options": {
-                            "enableWW": "Enable Who's Watching Menu",
-                            "permaEnableWW": "Permanently Enable Who's Watching Menu",
-                            "enableWWOnExit": "Enable Who's Watching Menu on App Exit"
-                        }
-                    },
                     "fixUI": "Full animations",
                     "fixUISubtitle": "Restart to apply",
                     "hqThumbnails": "HQ thumbnails",
                     "longPress": "Long-press menu",
-                    "shorts": "Enable Shorts",
-                    "videoPreviews": "Enable Video Previews",
-                    "guestSignInReminder": "Show Guest Sign In Reminder",
-                    "reloadHomeOnStartup": "Reload Home on Startup",
                     "skipProfilesOnExit": "Skip profiles on exit",
                     "skipProfilesOnExitHint": "Close the app directly",
                     "hideSignIn": "Hide sign-in reminder",
@@ -182,8 +151,6 @@
                             "hideSuperThanksButton": "Super Thanks",
                             "hideAIAskButton": "Ask AI",
                             "showSpeedCtrlBtn": "Playback speed",
-                            "addMPBtn": "Show Mini Player Button",
-                            "swapMPWithPIP": "Swap Mini Player Button with PiP Button",
                             "enableVPUIPatchingHint": "Restart to apply this setting",
                             "showSpeedCtrlBtnHint": "Add to player controls",
                             "mini": "Mini player button",
@@ -228,7 +195,6 @@
                     },
                     "codecAny": "Any",
                     "qualityAuto": "Auto",
-                    "hideRelatedVideosPlayer": "Hide Related Videos",
                     "overlays": {
                         "title": "Player overlays",
                         "description": "Related videos, end screens",
@@ -255,35 +221,20 @@
                 "title": "User Interface Settings",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Hide watched videos",
-                        "options": {
-                            "enableHideWatchedVideos": "Enable Hide Watched Videos",
-                            "watchedVideosThreshold": {
-                                "title": "Watched Videos Threshold",
-                                "subtitle": "Set the percentage threshold for hiding watched videos"
-                            },
-                            "setPagesToHideWatchedVideos": "Set Pages to Hide Watched Videos"
-                        }
+                        "title": "Hide watched videos"
                     },
                     "screenDimming": {
                         "title": "Auto dimming",
                         "options": {
-                            "enableScreenDimming": "Enable Screen Dimming",
                             "dimmingTimeout": {
-                                "title": "Dim after",
-                                "subtitle": "Set the inactivity timeout (in seconds) before the screen dims"
+                                "title": "Dim after"
                             },
                             "dimmingOpacity": {
-                                "title": "Dimming level",
-                                "subtitle": "Set the opacity level for screen dimming"
+                                "title": "Dimming level"
                             },
                             "description": "Dim the screen when idle"
                         },
                         "subtitle": "No dimming during playback."
-                    },
-                    "disableSidebarContents": {
-                        "title": "Disable Sidebar Contents",
-                        "subtitle": "Select sidebar contents to disable"
                     },
                     "customizeSidebar": {
                         "title": "Sidebar items",
@@ -293,19 +244,16 @@
                         "title": "Sidebar order",
                         "subtitle": "Select an item to move.",
                         "moveUp": {
-                            "title": "Move up",
-                            "subtitle": "Move this item up in the sidebar"
+                            "title": "Move up"
                         },
                         "moveDown": {
-                            "title": "Move down",
-                            "subtitle": "Move this item down in the sidebar"
+                            "title": "Move down"
                         },
                         "addToSidebar": "Add Channel to Sidebar",
                         "removeFromSidebar": "Remove Channel from Sidebar"
                     },
                     "launchToOnStartup": {
-                        "title": "Startup page",
-                        "subtitle": "Choose the page TizenTube Cobalt Enhanced opens on startup"
+                        "title": "Startup page"
                     },
                     "categories": {
                         "search": "Search",
@@ -320,14 +268,12 @@
                         "subscriptions": "Subscriptions",
                         "library": "Library",
                         "more": "More",
-                        "shorts": "Shorts",
                         "searchResults": "Search results"
                     },
                     "sortSubscriptionsByAlphabet": "Sort by name",
                     "disableChannelsOnSidebar": "Hide channels",
                     "clock": {
                         "title": "Clock",
-                        "subtitle": "Display a clock on the screen",
                         "options": {
                             "enableClock": "Enable",
                             "isClock12HourFormat": "12-hour clock",

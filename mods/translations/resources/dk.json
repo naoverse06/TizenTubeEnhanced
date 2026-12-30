@@ -8,50 +8,18 @@
                 "title": "SponsorBlock-indstillinger",
                 "options": {
                     "enableSB": "Aktivér SponsorBlock",
-                    "manualSkip": "Spring SponsorBlock Segmenter Over Manuelt",
-                    "segments": "Segmenter",
-                    "categories": {
-                        "sponsor": "Spring Sponsorsegmenter Over",
-                        "intro": "Spring Introsegmenter Over",
-                        "outro": "Spring Outrosegmenter Over",
-                        "interaction": "Spring Segmenter med Interaktionspåmindelser Over",
-                        "selfpromo": "Spring Selvpromoveringssegmenter Over",
-                        "preview": "Spring Preview-/Opsummeringssegmenter Over",
-                        "filler": "Spring Sidespor/Jokes Over",
-                        "music_offtopic": "Spring Segmenter uden Musik Over (gælder kun musikvideoer)",
-                        "highlights": "Aktivér Højdepunkter"
-                    },
                     "showSBToasts": "Vis SponsorBlock-beskeder"
                 }
             },
             "dearrow": {
-                "title": "DeArrow-indstillinger",
-                "options": {
-                    "enableDA": "Aktivér DeArrow",
-                    "enableDAThumbnails": "Aktivér DeArrow Thumbnails"
-                }
+                "title": "DeArrow-indstillinger"
             },
             "misc": {
                 "title": "Diverse Indstillinger",
                 "options": {
-                    "endScreenCards": "Skjul Slutskærmskort",
-                    "youThereRenderer": "Aktivér 'Ser du stadig med?'-renderer",
-                    "paidPromoOverlay": "Aktivér 'Indeholder betalt promovering'-overlay",
-                    "whosWatching": {
-                        "title": "Hvem Ser Med-menu",
-                        "options": {
-                            "enableWW": "Aktivér Hvem Ser Med-menu",
-                            "permaEnableWW": "Aktivér Hvem Ser Med-menu Permanent",
-                            "enableWWOnExit": "Aktivér Hvem Ser Med-menu ved Afslutning af App"
-                        }
-                    },
                     "fixUI": "Reparér UI",
                     "hqThumbnails": "Aktivér Højkvalitets-thumbnails",
-                    "longPress": "Aktivér handlinger ved langt tryk",
-                    "shorts": "Aktivér Shorts",
-                    "videoPreviews": "Aktivér Videoforhåndsvisninger",
-                    "guestSignInReminder": "Vis Gæstelogin-påmindelse",
-                    "reloadHomeOnStartup": "Genindlæs Hjem ved Opstart"
+                    "longPress": "Aktivér handlinger ved langt tryk"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "Brugerfladeindstillinger",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Skjul Sete Videoer",
-                        "options": {
-                            "enableHideWatchedVideos": "Aktivér Skjulning af Sete Videoer",
-                            "watchedVideosThreshold": {
-                                "title": "Grænse for Sete Videoer",
-                                "subtitle": "Angiv procentgrænsen, hvor sete videoer skjules"
-                            },
-                            "setPagesToHideWatchedVideos": "Vælg Sider, Hvor Sete Videoer Skal Skjules"
-                        }
+                        "title": "Skjul Sete Videoer"
                     },
                     "screenDimming": {
                         "title": "Skærmdæmpning",
                         "options": {
-                            "enableScreenDimming": "Aktivér Skærmdæmpning",
                             "dimmingTimeout": {
-                                "title": "Timeout for Skærmdæmpning",
-                                "subtitle": "Angiv inaktivitetstimeout (i sekunder), før skærmen dæmpes"
+                                "title": "Timeout for Skærmdæmpning"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacitet for Skærmdæmpning",
-                                "subtitle": "Angiv opacitetsniveauet for skærmdæmpning"
+                                "title": "Opacitet for Skærmdæmpning"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Deaktivér Sidepanelindhold",
-                        "subtitle": "Vælg sidepanelindhold, der skal deaktiveres"
-                    },
                     "launchToOnStartup": {
-                        "title": "Startside ved Opstart",
-                        "subtitle": "Vælg den standardside, TizenTube Cobalt Enhanced åbner ved opstart"
+                        "title": "Startside ved Opstart"
                     }
                 }
             },

@@ -8,50 +8,18 @@
                 "title": "SponsorBlock-Einstellungen",
                 "options": {
                     "enableSB": "SponsorBlock aktivieren",
-                    "manualSkip": "Manuelles Überspringen von SponsorBlock-Segmenten",
-                    "segments": "Segmente",
-                    "categories": {
-                        "sponsor": "Sponsor-Segmente überspringen",
-                        "intro": "Intro-Segmente überspringen",
-                        "outro": "Outro-Segmente überspringen",
-                        "interaction": "Interaktionsaufforderungen überspringen",
-                        "selfpromo": "Eigenwerbung überspringen",
-                        "preview": "Vorschau-/Zusammenfassungs-Segmente überspringen",
-                        "filler": "Abschweifungen/Witze überspringen",
-                        "music_offtopic": "Off-Topic-Musiksegmente überspringen",
-                        "highlights": "Highlights aktivieren"
-                    },
                     "showSBToasts": "SponsorBlock-Pop-Ups anzeigen"
                 }
             },
             "dearrow": {
-                "title": "DeArrow-Einstellungen",
-                "options": {
-                    "enableDA": "DeArrow aktivieren",
-                    "enableDAThumbnails": "DeArrow-Thumbnails aktivieren"
-                }
+                "title": "DeArrow-Einstellungen"
             },
             "misc": {
                 "title": "Sonstige Einstellungen",
                 "options": {
-                    "endScreenCards": "Endbildschirm-Karten ausblenden",
-                    "youThereRenderer": "'Schaust du noch?' anzeigen",
-                    "paidPromoOverlay": "'Enthält bezahlte Werbung'-Overlay anzeigen",
-                    "whosWatching": {
-                        "title": "„Wer schaut?“ Menü",
-                        "options": {
-                            "enableWW": "„Wer schaut?“ Menü aktivieren",
-                            "permaEnableWW": "„Wer schaut?“ Menü dauerhaft aktivieren",
-                            "enableWWOnExit": "„Wer schaut?“ Menü beim Beenden der App anzeigen"
-                        }
-                    },
                     "fixUI": "UI korrigieren",
                     "hqThumbnails": "Hochqualitative Thumbnails aktivieren",
-                    "longPress": "Aktionen bei langem Drücken aktivieren",
-                    "shorts": "Shorts aktivieren",
-                    "videoPreviews": "Videovorschauen aktivieren",
-                    "guestSignInReminder": "Gast-Anmeldeerinnerung anzeigen",
-                    "reloadHomeOnStartup": "Startseite beim Start neu laden"
+                    "longPress": "Aktionen bei langem Drücken aktivieren"
                 }
             },
             "subtitles": {
@@ -68,9 +36,7 @@
                         "title": "Videoplayer-UI patchen",
                         "options": {
                             "enableVPUIPatching": "Videoplayer-UI-Patching aktivieren",
-                            "showSpeedCtrlBtn": "Geschwindigkeitssteuerungs-Button anzeigen",
-                            "addMPBtn": "Miniplayer-Schaltfläche anzeigen",
-                            "swapMPWithPIP": "Miniplayer-Schaltfläche durch PiP ersetzen"
+                            "showSpeedCtrlBtn": "Geschwindigkeitssteuerungs-Button anzeigen"
                         }
                     },
                     "preferredVideoQuality": {
@@ -104,37 +70,21 @@
                 "title": "Benutzeroberflächen-Einstellungen",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Angesehene Videos ausblenden",
-                        "options": {
-                            "enableHideWatchedVideos": "Ausblenden angesehener Videos aktivieren",
-                            "watchedVideosThreshold": {
-                                "title": "Schwellenwert für angesehene Videos",
-                                "subtitle": "Lege den Prozentsatz fest, ab dem Videos als angesehen gelten und ausgeblendet werden"
-                            },
-                            "setPagesToHideWatchedVideos": "Seiten festlegen, auf denen angesehene Videos ausgeblendet werden"
-                        }
+                        "title": "Angesehene Videos ausblenden"
                     },
                     "screenDimming": {
                         "title": "Bildschirmabdunklung",
                         "options": {
-                            "enableScreenDimming": "Bildschirmabdunklung aktivieren",
                             "dimmingTimeout": {
-                                "title": "Timeout für Abdunklung",
-                                "subtitle": "Lege die Inaktivitätszeit (in Sekunden) fest, bevor der Bildschirm abgedunkelt wird"
+                                "title": "Timeout für Abdunklung"
                             },
                             "dimmingOpacity": {
-                                "title": "Abdunklungs-Deckkraft",
-                                "subtitle": "Lege die Deckkraft der Bildschirmabdunklung fest"
+                                "title": "Abdunklungs-Deckkraft"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Seitenleisten-Inhalte deaktivieren",
-                        "subtitle": "Wähle Seitenleisten-Inhalte aus, die deaktiviert werden sollen"
-                    },
                     "launchToOnStartup": {
-                        "title": "Startseite beim Start",
-                        "subtitle": "Wähle die Standardseite, die TizenTube Cobalt Enhanced beim Start öffnet"
+                        "title": "Startseite beim Start"
                     },
                     "categories": {
                         "search": "Suchen",
@@ -152,7 +102,6 @@
                     "disableChannelsOnSidebar": "Kanäle in der Seitenleiste deaktivieren",
                     "clock": {
                         "title": "Uhr",
-                        "subtitle": "Die Uhr auf dem Bildschirm anzeigen",
                         "options": {
                             "enableClock": "Uhr aktivieren",
                             "isClock12HourFormat": "12-Stunden-Format",

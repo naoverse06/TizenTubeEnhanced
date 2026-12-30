@@ -8,50 +8,18 @@
                 "title": "SponsorBlock postavke",
                 "options": {
                     "enableSB": "Omogući SponsorBlock",
-                    "manualSkip": "Ručno preskakanje SponsorBlock segmenta",
-                    "segments": "Segmenti",
-                    "categories": {
-                        "sponsor": "Preskoči sponzorske segmente",
-                        "intro": "Preskoči uvodne segmente (Intro)",
-                        "outro": "Preskoči završne segmente (Outro)",
-                        "interaction": "Preskoči podsjetnike za interakciju",
-                        "selfpromo": "Preskoči segmente samopromocije",
-                        "preview": "Preskoči najave/sažetke",
-                        "filler": "Preskoči skretanja sa teme/šale",
-                        "music_offtopic": "Preskoči vanmuzičke dijelove",
-                        "highlights": "Omogući istaknute dijelove (Highlights)"
-                    },
                     "showSBToasts": "Prikaži SponsorBlock obavijesti"
                 }
             },
             "dearrow": {
-                "title": "DeArrow postavke",
-                "options": {
-                    "enableDA": "Omogući DeArrow",
-                    "enableDAThumbnails": "Omogući DeArrow sličice (thumbnails)"
-                }
+                "title": "DeArrow postavke"
             },
             "misc": {
                 "title": "Razne postavke",
                 "options": {
-                    "endScreenCards": "Sakrij završne kartice na ekranu",
-                    "youThereRenderer": "Omogući 'Jeste li još uvijek tu?' prozor",
-                    "paidPromoOverlay": "Omogući 'Uključuje plaćenu promociju' sloj",
-                    "whosWatching": {
-                        "title": "Meni 'Ko gleda?'",
-                        "options": {
-                            "enableWW": "Omogući 'Ko gleda?' meni",
-                            "permaEnableWW": "Trajno omogući 'Ko gleda?' meni",
-                            "enableWWOnExit": "Prikaži 'Ko gleda?' meni pri izlasku"
-                        }
-                    },
                     "fixUI": "Popravi korisnički interfejs (UI)",
                     "hqThumbnails": "Omogući sličice visokog kvaliteta",
-                    "longPress": "Omogući radnje na dugi pritisak",
-                    "shorts": "Omogući Shorts videe",
-                    "videoPreviews": "Omogući pregled videa",
-                    "guestSignInReminder": "Prikaži podsjetnik za prijavu gosta",
-                    "reloadHomeOnStartup": "Osvježi početnu stranicu pri pokretanju"
+                    "longPress": "Omogući radnje na dugi pritisak"
                 }
             },
             "subtitles": {
@@ -68,9 +36,7 @@
                         "title": "Zakrpe za interfejs plejera",
                         "options": {
                             "enableVPUIPatching": "Omogući zakrpe za UI plejera",
-                            "showSpeedCtrlBtn": "Prikaži kontrole brzine",
-                            "addMPBtn": "Prikaži tipku za mini plejer",
-                            "swapMPWithPIP": "Zamijeni tipku mini plejera sa PiP tipkom"
+                            "showSpeedCtrlBtn": "Prikaži kontrole brzine"
                         }
                     },
                     "preferredVideoQuality": {
@@ -96,43 +62,26 @@
                 "title": "Postavke korisničkog interfejsa",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Sakrij pogledane videe",
-                        "options": {
-                            "enableHideWatchedVideos": "Omogući skrivanje pogledanih videa",
-                            "watchedVideosThreshold": {
-                                "title": "Prag pogledanog videa",
-                                "subtitle": "Postavite procenat nakon kojeg se video smatra pogledanim"
-                            },
-                            "setPagesToHideWatchedVideos": "Postavi stranice za skrivanje pogledanih videa"
-                        }
+                        "title": "Sakrij pogledane videe"
                     },
                     "screenDimming": {
                         "title": "Zatamnjenje ekrana",
                         "options": {
-                            "enableScreenDimming": "Omogući zatamnjenje ekrana",
                             "dimmingTimeout": {
-                                "title": "Vrijeme do zatamnjenja",
-                                "subtitle": "Postavite vrijeme neaktivnosti (u sekundama) prije zatamnjenja ekrana"
+                                "title": "Vrijeme do zatamnjenja"
                             },
                             "dimmingOpacity": {
-                                "title": "Nivo zatamnjenja",
-                                "subtitle": "Postavite nivo prozirnosti za zatamnjenje ekrana"
+                                "title": "Nivo zatamnjenja"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Onemogući sadržaj bočne trake",
-                        "subtitle": "Odaberite sadržaje bočne trake koje želite isključiti"
-                    },
                     "launchToOnStartup": {
-                        "title": "Početna stranica pri pokretanju",
-                        "subtitle": "Odaberite zadanu stranicu koja se otvara pri pokretanju aplikacije TizenTube Cobalt Enhanced"
+                        "title": "Početna stranica pri pokretanju"
                     },
                     "sortSubscriptionsByAlphabet": "Sortiraj pretplate abecedno",
                     "disableChannelsOnSidebar": "Onemogući kanale na bočnoj traci",
                     "clock": {
                         "title": "Sat",
-                        "subtitle": "Prikaži sat na ekranu",
                         "options": {
                             "enableClock": "Omogući sat",
                             "isClock12HourFormat": "Koristi 12-satni format za sat",

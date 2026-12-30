@@ -8,50 +8,18 @@
                 "title": "SponsorBlock iestatījumi",
                 "options": {
                     "enableSB": "Iespējot SponsorBlock",
-                    "manualSkip": "Manuāla SponsorBlock segmentu izlaišana",
-                    "segments": "Segmenti",
-                    "categories": {
-                        "sponsor": "Izlaist sponsoru segmentus",
-                        "intro": "Izlaist ievada segmentus",
-                        "outro": "Izlaist beigu segmentus",
-                        "interaction": "Izlaist aicinājumus uz mijiedarbību",
-                        "selfpromo": "Izlaist pašreklāmas segmentus",
-                        "preview": "Izlaist priekšskatījuma/kopsavilkuma segmentus",
-                        "filler": "Izlaist liekvārdību/jokus",
-                        "music_offtopic": "Izlaist nesaistītas mūzikas segmentus",
-                        "highlights": "Iespējot izcēlumus"
-                    },
                     "showSBToasts": "Rādīt SponsorBlock paziņojumus"
                 }
             },
             "dearrow": {
-                "title": "DeArrow iestatījumi",
-                "options": {
-                    "enableDA": "Iespējot DeArrow",
-                    "enableDAThumbnails": "Iespējot DeArrow sīktēlus"
-                }
+                "title": "DeArrow iestatījumi"
             },
             "misc": {
                 "title": "Dažādi iestatījumi",
                 "options": {
-                    "endScreenCards": "Slēpt beigu ekrāna kartītes",
-                    "youThereRenderer": "Iespējot 'Vai jūs joprojām skatāties?' logu",
-                    "paidPromoOverlay": "Iespējot 'Ietver apmaksātu reklāmu' pārklājumu",
-                    "whosWatching": {
-                        "title": "Izvēlne 'Kas skatās?'",
-                        "options": {
-                            "enableWW": "Iespējot 'Kas skatās?' izvēlni",
-                            "permaEnableWW": "Pastāvīgi iespējot 'Kas skatās?' izvēlni",
-                            "enableWWOnExit": "Rādīt 'Kas skatās?' izvēlni, aizverot lietotni"
-                        }
-                    },
                     "fixUI": "Labot saskarni (UI)",
                     "hqThumbnails": "Iespējot augstas kvalitātes sīktēlus",
-                    "longPress": "Iespējot garā nospiediena darbības",
-                    "shorts": "Iespējot Shorts",
-                    "videoPreviews": "Iespējot video priekšskatījumus",
-                    "guestSignInReminder": "Rādīt viesa pieteikšanās atgādinājumu",
-                    "reloadHomeOnStartup": "Pārlādēt sākumlapu palaišanas brīdī"
+                    "longPress": "Iespējot garā nospiediena darbības"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "Lietotāja saskarnes iestatījumi",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Slēpt noskatītos video",
-                        "options": {
-                            "enableHideWatchedVideos": "Iespējot noskatīto video slēpšanu",
-                            "watchedVideosThreshold": {
-                                "title": "Noskatīto video slieksnis",
-                                "subtitle": "Iestatiet procentuālo slieksni noskatīto video slēpšanai"
-                            },
-                            "setPagesToHideWatchedVideos": "Izvēlēties lapas, kurās slēpt noskatītos video"
-                        }
+                        "title": "Slēpt noskatītos video"
                     },
                     "screenDimming": {
                         "title": "Ekrāna aptumšošana",
                         "options": {
-                            "enableScreenDimming": "Iespējot ekrāna aptumšošanu",
                             "dimmingTimeout": {
-                                "title": "Aptumšošanas noildze",
-                                "subtitle": "Iestatiet bezdarbības laiku (sekundēs), pirms ekrāns aptumšojas"
+                                "title": "Aptumšošanas noildze"
                             },
                             "dimmingOpacity": {
-                                "title": "Aptumšošanas intensitāte",
-                                "subtitle": "Iestatiet ekrāna aptumšošanas caurspīdīguma līmeni"
+                                "title": "Aptumšošanas intensitāte"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "Atspējot sānjoslas saturu",
-                        "subtitle": "Izvēlieties sānjoslas elementus, kurus atspējot"
-                    },
                     "launchToOnStartup": {
-                        "title": "Sākumlapa palaišanas brīdī",
-                        "subtitle": "Izvēlieties noklusējuma lapu, kuru TizenTube Cobalt Enhanced atvērs palaišanas brīdī"
+                        "title": "Sākumlapa palaišanas brīdī"
                     }
                 }
             },

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -87,6 +88,56 @@ test('Crowdin empty strings preserve existing translations and leave missing key
     });
 });
 
+test('an empty English source cannot retire every translation', async t => {
+    const source = await mkdtemp(join(tmpdir(), 'tce-empty-source-'));
+    t.after(() => rm(source, { recursive: true, force: true }));
+    await writeFile(join(source, 'en.json'), '{"__contributors":["credit"]}');
+    await assert.rejects(prepare(source, join(source, 'download'), false), /empty English source/i);
+});
+
+test('a verified Crowdin import removes deleted English keys even in languages omitted from the download', async t => {
+    const source = await mkdtemp(join(tmpdir(), 'tce-removed-'));
+    t.after(() => rm(source, { recursive: true, force: true }));
+    const stage = join(source, 'download');
+    const en = join(source, 'en.json');
+    const ja = join(source, 'ja.json');
+    const es = join(source, 'es.json');
+    const saved = {
+        __contributors: ['credit'],
+        page: { title: 'Existing', note: 'Keep', old: 'Removed' },
+        previous: { old: 'Obsolete group' }
+    };
+    const english = { page: { title: 'Title', note: 'Note' }, another: { title: 'Other title' } };
+    await writeFile(en, JSON.stringify(english));
+    await writeFile(ja, JSON.stringify(saved));
+    await writeFile(es, JSON.stringify(saved));
+    const seed = join(source, 'seed');
+    await prepare(source, seed, true);
+    assert.deepEqual(JSON.parse(await readFile(join(seed, 'locales/ja.json'), 'utf8')), {
+        page: { title: 'Existing', note: 'Keep' }
+    });
+    await prepare(source, stage, false);
+    for (const folder of ['source-before', 'source-after']) {
+        await mkdir(join(stage, folder));
+        await copyFile(en, join(stage, folder, 'en.json'));
+    }
+
+    const incoming = join(stage, 'locales/ja.json');
+    await writeFile(incoming, '{"page":{"old":"Outdated"}}');
+    await assert.rejects(importTranslations(source, stage), /Unknown key/);
+    for (const file of [ja, es]) assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), saved);
+
+    await writeFile(incoming, '{"page":{"title":"Updated","note":""}}');
+    assert.equal(await importTranslations(source, stage), 2);
+    for (const file of [ja, es]) {
+        assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), {
+            __contributors: ['credit'], page: { title: file === ja ? 'Updated' : 'Existing', note: 'Keep' }
+        });
+    }
+    assert.equal(await importTranslations(source, stage), 0);
+    assert.deepEqual(JSON.parse(await readFile(en, 'utf8')), english);
+});
+
 test('Crowdin excludes credits, validates partial translations and keeps existing text', async t => {
     const temp = await mkdtemp(join(tmpdir(), 'tce-crowdin-'));
     t.after(() => rm(temp, { recursive: true, force: true }));
@@ -139,7 +190,7 @@ async function messages(file) {
             const variables = [...value.matchAll(/{{([^{}]+)}}/g)].map(m => m[1].trim()).sort();
             assert.doesNotMatch(value.replace(/{{[^{}]+}}/g, ''), /{{|}}/, file + ' invalid variable at ' + path);
             assert.ok(!result.has(path), file + ' conflicting key ' + path);
-            result.set(path, variables);
+            result.set(path, { value, variables });
             return;
         }
         assert.ok(value && typeof value === 'object' && !Array.isArray(value), file + ' invalid value at ' + path);
@@ -261,26 +312,49 @@ test('the TV uses the YouTube or device language and falls back to English for m
     }
 });
 
-test('translated strings preserve the English keys and variables', async () => {
+// A retired translation must be unchanged since it was last saved, when the
+// English key still existed. A shallow checkout may start after the deletion.
+function savedTranslations(file) {
+    function git(...args) {
+        const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+        return result.status === 0 ? result.stdout.trim() : '';
+    }
+    const [revision, parent] = git('log', '-1', '--format=%H %P', '--', file).split(' ');
+    if (!revision) return () => false;
+    const saved = JSON.parse(git('show', revision + ':./' + file));
+    const boundary = !parent && git('rev-parse', '--is-shallow-repository') === 'true';
+    const english = boundary ? null : JSON.parse(git('show', revision + ':./en.json'));
+    return (key, value) => {
+        const lookup = data => key.split('.').reduce((entry, part) => entry?.[part], data);
+        return lookup(saved) === value && (boundary || typeof lookup(english) === 'string');
+    };
+}
+
+test('translated strings preserve the English keys and variables', async t => {
     const reference = await messages('en.json');
     assert.ok(reference.size && files.includes('ja.json'));
     const problems = [];
+    const retired = new Set();
     for (const file of files) {
         if (file === 'en.json') continue;
-        let localized;
+        let localized, wasTranslated;
         try {
             localized = await messages(file);
         } catch (error) {
             problems.push(file + ' ' + error.message);
             continue;
         }
-        for (const [key, variables] of localized) {
-            const expected = reference.get(key);
-            if (!expected) problems.push(file + ' unknown key ' + key);
-            else if (JSON.stringify(variables) !== JSON.stringify(expected)) {
+        for (const [key, { value, variables }] of localized) {
+            const expected = reference.get(key)?.variables;
+            if (!expected) {
+                wasTranslated ??= savedTranslations(file);
+                if (wasTranslated(key, value)) retired.add(key);
+                else problems.push(file + ' unknown key ' + key);
+            } else if (JSON.stringify(variables) !== JSON.stringify(expected)) {
                 problems.push(file + ' variables at ' + key + ' [' + variables + '] / en [' + expected + ']');
             }
         }
     }
+    if (retired.size) t.diagnostic(retired.size + ' retired keys pending Crowdin import');
     assert.equal(problems.length, 0, problems.join('\n'));
 });

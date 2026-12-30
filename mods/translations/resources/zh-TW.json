@@ -8,50 +8,18 @@
                 "title": "SponsorBlock(贊助商阻擋) 設定",
                 "options": {
                     "enableSB": "啟用 SponsorBlock",
-                    "manualSkip": "手動略過 SponsorBlock 區段",
-                    "segments": "區段類型",
-                    "categories": {
-                        "sponsor": "略過贊助片段",
-                        "intro": "略過片頭",
-                        "outro": "略過片尾",
-                        "interaction": "略過互動提醒片段",
-                        "selfpromo": "略過自我宣傳片段",
-                        "preview": "略過預覽／回顧片段",
-                        "filler": "略過閒聊/玩笑的段落",
-                        "music_offtopic": "跳過無關的音樂片段",
-                        "highlights": "啟用精華片段"
-                    },
                     "showSBToasts": "顯示 SponsorBlock 提示通知"
                 }
             },
             "dearrow": {
-                "title": "DeArrow(標題去誤導) 設定",
-                "options": {
-                    "enableDA": "啟用 DeArrow",
-                    "enableDAThumbnails": "啟用 DeArrow 縮圖"
-                }
+                "title": "DeArrow(標題去誤導) 設定"
             },
             "misc": {
                 "title": "其他設定",
                 "options": {
-                    "endScreenCards": "隱藏片尾小卡",
-                    "youThereRenderer": "啟用'是否繼續觀看'提醒",
-                    "paidPromoOverlay": "啟用'包含付費推廣'標示",
-                    "whosWatching": {
-                        "title": "誰在觀看選單",
-                        "options": {
-                            "enableWW": "啟用誰在觀看選單",
-                            "permaEnableWW": "永久啟用",
-                            "enableWWOnExit": "程式離開時顯示"
-                        }
-                    },
                     "fixUI": "修復介面",
                     "hqThumbnails": "啟用高畫質縮圖",
-                    "longPress": "啟用長按操作",
-                    "shorts": "啟用 Shorts(短影音)",
-                    "videoPreviews": "啟用影片預覽",
-                    "guestSignInReminder": "顯示訪客登入提醒",
-                    "reloadHomeOnStartup": "啟動時重新載入首頁"
+                    "longPress": "啟用長按操作"
                 }
             },
             "subtitles": {
@@ -94,37 +62,21 @@
                 "title": "使用者介面設定",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "隱藏已觀看影片",
-                        "options": {
-                            "enableHideWatchedVideos": "啟用隱藏已觀看影片",
-                            "watchedVideosThreshold": {
-                                "title": "已觀看影片進度條門檻",
-                                "subtitle": "設定進度條達到百分之幾時候，將影片視為已觀看並隱藏"
-                            },
-                            "setPagesToHideWatchedVideos": "設定隱藏已觀看影片的頁面"
-                        }
+                        "title": "隱藏已觀看影片"
                     },
                     "screenDimming": {
                         "title": "螢幕調暗",
                         "options": {
-                            "enableScreenDimming": "啟用螢幕調暗功能",
                             "dimmingTimeout": {
-                                "title": "調暗等待時間",
-                                "subtitle": "設定在沒操作幾(秒)後，調暗螢幕"
+                                "title": "調暗等待時間"
                             },
                             "dimmingOpacity": {
-                                "title": "調暗透明度",
-                                "subtitle": "設定調暗螢幕時的透明"
+                                "title": "調暗透明度"
                             }
                         }
                     },
-                    "disableSidebarContents": {
-                        "title": "停用側邊欄內容",
-                        "subtitle": "選擇要停用的側邊欄項目"
-                    },
                     "launchToOnStartup": {
-                        "title": "啟動時預設頁面",
-                        "subtitle": "選擇 TizenTube Cobalt Enhanced 啟動時預設開啟的頁面"
+                        "title": "啟動時預設頁面"
                     },
                     "sortSubscriptionsByAlphabet": "訂閱依字母排序"
                 }
