@@ -1,7 +1,8 @@
 import { extractAssignedFunctions } from "../utils/ASTParser.js";
 import { configChangeEmitter, configRead } from "../config.js";
+import { supportsAndroidPip } from '../features/pictureInPicture.js';
 import { createButtonRenderer } from './components/buttons.js';
-import { refreshComponents } from './refreshComponents.js';
+import { refreshComponent, refreshComponents } from './refreshComponents.js';
 import { t } from 'i18next';
 
 const FEATURED_ACTION = 'TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION';
@@ -12,6 +13,7 @@ const PIP_BUTTON = 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP';
 export const playerButtonPatchingEnabled = configRead('enablePatchingVideoPlayer');
 
 function installPlayerButtons() {
+    if (!playerButtonPatchingEnabled) return;
     if (!window._yttv) return setTimeout(installPlayerButtons, 250);
     if (!document.querySelector('video')) return setTimeout(installPlayerButtons, 250);
     const constructorKey = Object.keys(window._yttv).find(key => {
@@ -25,7 +27,6 @@ function installPlayerButtons() {
         return;
     }
 
-    if (!playerButtonPatchingEnabled) return;
     let methods;
     try {
         methods = findPlayerButtonMethods(originalConstructor);
@@ -36,10 +37,15 @@ function installPlayerButtons() {
     const template = originalConstructor.prototype?.template;
     installRatingButtons(mappings?.get?.('YtlrLikeButtonRenderer')?.value?.prototype);
     configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-        if (['hidePreviousNextButtons', 'hideSubscribeButton', 'hideSaveButton'].includes(detail.key)) {
-            updateButtonFocus(detail.key, detail.value);
-            refreshComponents('ytlr-player-actions-container');
-        } else if (detail.key === 'hideSuperThanksButton' || detail.key === 'hideAIAskButton') {
+        if (['hidePreviousNextButtons', 'hideSubscribeButton', 'hideSaveButton',
+            'enableSpeedControlsButton', 'enableMPButton'].includes(detail.key)) {
+            for (const element of document.querySelectorAll('ytlr-player-actions-container')) {
+                const player = element.__instance;
+                if (!actionLayouts.has(player)) continue;
+                updateButtonFocus(player, detail.key, detail.value);
+                refreshComponent(player);
+            }
+        } else if (['hideSuperThanksButton', 'hideAIAskButton', 'enableSwapMPWithPIP'].includes(detail.key)) {
             refreshComponents('ytlr-player-actions-container');
         } else if (detail.key === 'hideLikeButton' || detail.key === 'hideDislikeButton') {
             refreshComponents('ytlr-player-actions-container, ytlr-player-actions-container ytlr-like-button-renderer');
@@ -48,12 +54,8 @@ function installPlayerButtons() {
 
     // YouTube may already have the constructor or a live player when TCE starts.
     if (typeof template === 'function') {
-        const configured = new WeakSet();
         originalConstructor.prototype.template = function () {
-            if (!configured.has(this)) {
-                configured.add(this);
-                configureButtons(this);
-            }
+            if (!actionLayouts.has(this)) configureButtons(this);
             return template.apply(this, arguments);
         };
         return;
@@ -92,9 +94,11 @@ function installPlayerButtons() {
 
     function configureButtons(instance) {
         const { promoted, subscription, engagement, settings, previous, next } = methods;
+        const layout = { engagementCount: 0 };
+        actionLayouts.set(instance, layout);
         if (promoted) configureSubscribeButton(instance, promoted, subscription);
-        if (engagement) configureEngagementButtons(instance, engagement);
-        configureMiniPlayerButton(instance, settings);
+        if (engagement) configureEngagementButtons(instance, engagement, layout);
+        configureMiniPlayerButton(instance, settings, layout);
         configureNavigationButtons(instance, previous, next);
     }
 }
@@ -122,26 +126,30 @@ function findPlayerButtonMethods(constructor) {
     };
 }
 
-function configureMiniPlayerButton(instance, method) {
-    const usePip = configRead('enableSwapMPWithPIP');
+function configureMiniPlayerButton(instance, method, layout) {
     const original = instance[method];
-    if (typeof original !== 'function' || !configRead('enableMPButton')) return;
-
-    const buttonRenderer = createButtonRenderer(
-        false,
-        usePip ? t('player.pictureInPicture') : t('player.miniPlayer'),
-        'CLEAR_COOKIES',
-        { customAction: { action: usePip ? 'ENTER_PIP' : 'ENTER_MP' } }
-    );
-    const miniPlayer = { type: PIP_BUTTON, button: { buttonRenderer } };
-
+    if (typeof original !== 'function') return;
     instance[method] = function () {
         const actions = original.apply(this, arguments);
-        if (!actions.some(item => item.type === PIP_BUTTON)) {
-            const settingsIndex = actions.findIndex(item => item.type === PLAYBACK_SETTINGS);
-            actions.splice(settingsIndex, 0, miniPlayer);
-        }
-        return actions;
+        layout.mini = undefined;
+        if (!Array.isArray(actions) || actions.some(item => item.type === PIP_BUTTON)) return actions;
+        const settingsIndex = actions.findIndex(item => item.type === PLAYBACK_SETTINGS);
+        const offset = settingsIndex < 0 ? actions.length : settingsIndex;
+        layout.mini = { offset, shown: configRead('enableMPButton') };
+        if (!layout.mini.shown) return actions;
+
+        const usePip = configRead('enableSwapMPWithPIP') && supportsAndroidPip();
+        const buttonRenderer = createButtonRenderer(
+            false,
+            usePip ? t('player.pictureInPicture') : t('player.miniPlayer'),
+            'CLEAR_COOKIES',
+            { customAction: { action: usePip ? 'ENTER_PIP' : 'ENTER_MP' } }
+        );
+        const buttons = actions.slice();
+        buttons.splice(offset, 0, {
+            type: PIP_BUTTON, button: { buttonRenderer }
+        });
+        return buttons;
     };
 }
 
@@ -195,33 +203,54 @@ function installRatingButtons(prototype) {
 }
 
 const subscribeIndexByPlayer = new WeakMap();
-const saveIndexByPlayer = new WeakMap();
+const actionLayouts = new WeakMap();
 
 function playButtonIndex(player) {
     return Array.from(player.buttons || []).findIndex(item => item.__instance?.props?.idomKey === 'playPause');
 }
 
-function updateButtonFocus(key, hidden) {
+function updateButtonFocus(player, key, value) {
     // The player numbers all controls from the channel button, including Previous and Play.
-    for (const element of document.querySelectorAll('ytlr-player-actions-container')) {
-        const player = element.__instance;
-        const selected = player?.state?.selectedIndex;
-        if (!Number.isInteger(selected) || selected < 0) continue;
+    const selected = player.state?.selectedIndex;
+    if (!Number.isInteger(selected) || selected < 0) return;
 
-        if (key === 'hidePreviousNextButtons') {
-            const current = player.buttons?.[selected]?.__instance?.props?.idomKey;
-            if (!hidden || (current !== 'skipPrevious' && current !== 'skipNext')) continue;
-            const play = playButtonIndex(player);
-            if (play >= 0) player.state.selectedIndex = play;
-            continue;
-        }
-
-        const indexes = key === 'hideSubscribeButton' ? subscribeIndexByPlayer : saveIndexByPlayer;
-        const index = indexes.get(player)?.();
-        if (index >= 0 && selected >= index) {
-            player.state.selectedIndex = Math.max(0, selected + (hidden ? -1 : 1));
-        }
+    if (key === 'hidePreviousNextButtons') {
+        const current = player.buttons?.[selected]?.__instance?.props?.idomKey;
+        if (!value || (current !== 'skipPrevious' && current !== 'skipNext')) return;
+        const play = playButtonIndex(player);
+        if (play >= 0) player.state.selectedIndex = play;
+        return;
     }
+
+    const show = key === 'enableSpeedControlsButton' || key === 'enableMPButton' ? value : !value;
+    const index = key === 'hideSubscribeButton' ? subscribeIndexByPlayer.get(player)?.()
+        : actionButtonIndex(player, key, show);
+    if (!Number.isInteger(index) || index < 0 || selected < index) return;
+    player.state.selectedIndex = !show && selected === index
+        ? focusAfterRemoval(player, index)
+        : selected + (show ? 1 : -1);
+}
+
+function focusAfterRemoval(player, index) {
+    const usable = position => {
+        const props = player.buttons?.[position]?.__instance?.props;
+        return props && !props.data?.isDisabled;
+    };
+    if (usable(index - 1)) return index - 1;
+    // A hidden Next is an empty slot. The following control moves into the removed slot.
+    if (usable(index + 1)) return index;
+    return playButtonIndex(player);
+}
+
+function actionButtonIndex(player, key, show) {
+    const layout = actionLayouts.get(player);
+    const slot = key === 'enableMPButton' ? layout.mini
+        : key === 'enableSpeedControlsButton' ? layout.speed : layout.save;
+    if (!slot || slot.shown === show) return -1;
+    const play = playButtonIndex(player);
+    // Next keeps its slot even when hidden. The settings group follows all engagement buttons.
+    const preceding = key === 'enableMPButton' ? layout.engagementCount : 0;
+    return play < 0 ? -1 : play + 2 + preceding + slot.offset;
 }
 
 function configureSubscribeButton(instance, method, subscription) {
@@ -244,19 +273,13 @@ function configureSubscribeButton(instance, method, subscription) {
     };
 }
 
-function configureEngagementButtons(instance, method) {
+function configureEngagementButtons(instance, method, layout) {
     const original = instance[method];
     if (typeof original !== 'function') return;
-    let saveOffset = -1;
-    saveIndexByPlayer.set(instance, () => {
-        if (saveOffset < 0) return -1;
-        // YouTube keeps a placeholder after Play when Next is hidden. It has no button ID.
-        const play = playButtonIndex(instance);
-        return play < 0 ? -1 : play + 2 + saveOffset;
-    });
     instance[method] = function () {
         const actions = original.apply(this, arguments);
-        saveOffset = -1;
+        layout.save = layout.speed = undefined;
+        layout.engagementCount = 0;
         if (!Array.isArray(actions)) return actions;
         const hideThanks = configRead('hideSuperThanksButton');
         const hideAsk = configRead('hideAIAskButton');
@@ -273,9 +296,15 @@ function configureEngagementButtons(instance, method) {
                 || type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING')) return false;
             return !hideAsk || type !== 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON';
         });
-        saveOffset = buttons.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_ADD_TO_PLAYLIST');
-        if (saveOffset >= 0 && configRead('hideSaveButton')) buttons.splice(saveOffset, 1);
-        if (configRead('enableSpeedControlsButton') && !buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
+        const saveOffset = buttons.findIndex(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_ADD_TO_PLAYLIST');
+        if (saveOffset >= 0) {
+            layout.save = { offset: saveOffset, shown: !configRead('hideSaveButton') };
+            if (!layout.save.shown) buttons.splice(saveOffset, 1);
+        }
+        if (!buttons.some(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED')) {
+            layout.speed = { offset: buttons.length, shown: configRead('enableSpeedControlsButton') };
+        }
+        if (layout.speed?.shown) {
             buttons.push({
                 type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
                 button: {
@@ -285,6 +314,7 @@ function configureEngagementButtons(instance, method) {
                 }
             });
         }
+        layout.engagementCount = buttons.length;
         return buttons;
     };
 }

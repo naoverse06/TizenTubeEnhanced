@@ -1,26 +1,35 @@
-import { configRead } from '../config.js';
+import { configRead, configChangeEmitter } from '../config.js';
 
-const style = document.createElement('style');
-let css = '';
+let style;
+
+export function watchThemeColors() {
+    updateStyle();
+    configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+        if (detail.key === 'focusContainerColor' || detail.key === 'routeColor') updateStyle();
+    });
+}
 
 function updateStyle() {
-    css = `
-    ytlr-guide-response yt-focus-container {
-        background-color: ${configRead('focusContainerColor')};
+    const sidebar = configRead('focusContainerColor');
+    const page = configRead('routeColor');
+    const rules = [];
+    if (sidebar && CSS.supports('color', sidebar)) {
+        rules.push(`ytlr-guide-response yt-focus-container { background-color: ${sidebar}; }`);
+    }
+    if (page && CSS.supports('color', page)) {
+        rules.push(`#container { background-color: ${page} !important; }`);
     }
 
-    #container {
-        background-color: ${configRead('routeColor')} !important;
+    if (!rules.length) {
+        style?.remove();
+        style = undefined;
+        return;
     }
-`;
-    const existingStyle = document.querySelector('style[nonce]');
-    if (existingStyle) {
-        existingStyle.textContent += css;
-    } else {
-        style.textContent = css;
+    if (!style) {
+        style = document.createElement('style');
+        const nonce = document.querySelector('style[nonce]')?.nonce;
+        if (nonce) style.nonce = nonce;
+        document.head.appendChild(style);
     }
-};
-
-document.head.appendChild(style);
-updateStyle();
-export default updateStyle;
+    style.textContent = rules.join('\n');
+}

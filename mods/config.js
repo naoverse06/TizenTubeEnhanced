@@ -22,10 +22,16 @@ export function configRead(key) {
 }
 
 export function configWrite(key, value) {
-  console.info('Setting key', key, 'to', value);
-  localConfig[key] = value;
+  configWriteMany({ [key]: value });
+}
+
+// One choice can change several keys. Listeners must see the complete selection.
+export function configWriteMany(changes) {
+  Object.assign(localConfig, changes);
   window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
-  configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
+  for (const [key, value] of Object.entries(changes)) {
+    configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
+  }
 }
 
 export const configChangeEmitter = {

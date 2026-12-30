@@ -1,6 +1,6 @@
 import { fetchSegments } from './sponsorBlockApi.js';
 import { SponsorBlockOverlay } from '../ui/sponsorBlockOverlay.js';
-import { configRead } from '../config.js';
+import { configChangeEmitter, configRead } from '../config.js';
 import { skipCategories } from './sponsorBlockCategories.js';
 import { showToast } from '../ui/components/toast.js';
 import { t } from 'i18next';
@@ -18,6 +18,7 @@ const segmentNames = {
 };
 
 const skipEvents = ['play', 'pause', 'timeupdate', 'seeking', 'seeked'];
+const categorySettings = new Map(skipCategories.map(({ id, setting }) => [id, setting]));
 const SEGMENT_START_TOLERANCE_SECONDS = 0.3;
 const REPEAT_SKIP_WINDOW_MS = 1000;
 const END_BUFFER_SECONDS = 1;
@@ -32,8 +33,6 @@ class SponsorBlockHandler {
   overlay = null;
   scheduleSkipHandler = null;
   segments = null;
-  skippableCategories = [];
-  manualSkippableCategories = [];
   skippedSegments = new Map();
 
   constructor(videoID) {
@@ -45,10 +44,6 @@ class SponsorBlockHandler {
     if (!this.active || !segments.length) return;
 
     this.segments = segments;
-    this.manualSkippableCategories = configRead('sponsorBlockManualSkips');
-    this.skippableCategories = skipCategories
-      .filter(category => configRead(category.setting))
-      .map(category => category.id);
 
     this.scheduleSkipHandler = event => {
       this.overlay.updatePosition();
@@ -100,7 +95,9 @@ class SponsorBlockHandler {
   }
 
   isAutomatic(category) {
-    return this.skippableCategories.includes(category) && !this.manualSkippableCategories.includes(category);
+    // The viewer can change this category while a skip is already scheduled.
+    const setting = categorySettings.get(category);
+    return setting && configRead(setting) && !configRead('sponsorBlockManualSkips').includes(category);
   }
 
   skipSegment(segment) {
@@ -165,7 +162,7 @@ class SponsorBlockHandler {
 window.sponsorblock = null;
 
 function updateSponsorBlock() {
-  const videoID = location.hash.match(/[?&]v=([\w-]{11})(?:&|$)/)?.[1];
+  const videoID = configRead('enableSponsorBlock') ? location.hash.match(/[?&]v=([\w-]{11})(?:&|$)/)?.[1] : undefined;
   if (window.sponsorblock?.videoID === videoID) return;
 
   // Discard the previous handler on exit so a failed request can retry on the next visit.
@@ -178,10 +175,13 @@ function updateSponsorBlock() {
     window.sponsorblock = null;
   }
 
-  if (!videoID || !configRead('enableSponsorBlock')) return;
+  if (!videoID) return;
   window.sponsorblock = new SponsorBlockHandler(videoID);
   window.sponsorblock.init();
 }
 
 window.addEventListener('hashchange', updateSponsorBlock);
+configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+  if (detail.key === 'enableSponsorBlock') updateSponsorBlock();
+});
 updateSponsorBlock();

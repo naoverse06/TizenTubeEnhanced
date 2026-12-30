@@ -2,7 +2,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
@@ -73,7 +73,7 @@ const index = `<!doctype html>
 <title>TizenTube Enhanced</title>
 <h1>TizenTube Enhanced</h1>
 <p>This site serves the JavaScript for TizenTube Cobalt Enhanced on Android TV and Google TV.</p>
-<p><a href="v1/manifest.json">Release manifest</a> · <a href="v1/userScript.js">JavaScript</a> · <a href="${revision}">Source code</a> · <a href="LICENSE.txt">GPL-3.0</a></p>
+<p><a href="v1/manifest.json">Release manifest</a> · <a href="v1/userScript.js">JavaScript</a> · <a href="${revision}">Source code</a> · <a href="LICENSE.txt">Licenses</a></p>
 </html>
 `;
 
@@ -83,5 +83,6 @@ await mkdir(`${site}/v1`, { recursive: true });
 await writeFile(`${site}/v1/userScript.js`, body);
 await writeFile(`${site}/v1/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
 await writeFile(`${site}/index.html`, index);
-await copyFile('../LICENSE', `${site}/LICENSE.txt`);
+const licenses = await Promise.all(['../LICENSE', 'ui/settings/icon-licenses.txt'].map(path => readFile(path, 'utf8')));
+await writeFile(`${site}/LICENSE.txt`, licenses.join('\n\n'));
 console.log(JSON.stringify(manifest, null, 2));

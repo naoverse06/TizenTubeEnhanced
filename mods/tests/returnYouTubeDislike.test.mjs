@@ -107,7 +107,7 @@ test('only the current watch video gets inline counts, including after replacing
         querySelector: selector => selector.includes('dislike-button') ? down : up
     };
     globalThis.window = Object.assign(new EventTarget(), {
-        localStorage: { 'ytaf-configuration': '{}' }, yt: { config_: { HL: 'en-US' } }
+        localStorage: { 'ytaf-configuration': '{"enablePatchingVideoPlayer":true}' }, yt: { config_: { HL: 'en-US' } }
     });
     globalThis.location = { hash: '#/' };
     globalThis.document = {

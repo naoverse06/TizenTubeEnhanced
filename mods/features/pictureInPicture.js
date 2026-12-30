@@ -5,6 +5,11 @@ import { tvServices } from '../youtube/innerTube.js';
 
 let PlayerService = null;
 
+export function supportsAndroidPip() {
+    const app = window.h5vcc?.tizentube;
+    return typeof app?.EnterPIP === 'function' && !!app.HasSystemFeature?.('android.software.picture_in_picture');
+}
+
 function pipLoad() {
     // A blocked page can load without the player while Cobalt retries a TV profile.
     const services = tvServices();

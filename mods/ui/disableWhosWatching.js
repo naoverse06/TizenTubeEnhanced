@@ -11,63 +11,91 @@ const accountCooldowns = [
     'whosWatchingMultiAccountCooldownInMinutes',
     'whosWatchingGuestCooldownInMinutes'
 ];
+// The APK also records its early startup override here, before YouTube caches the visit.
+const backupKey = 'tce-profile-overrides';
 let savedCooldowns;
 let refreshTimer;
 
-function updateAccountCooldowns(enabled) {
+function profileMode() {
+    if (!configRead('enableWhoIsWatchingMenu')) return 'never';
+    return configRead('permanentlyEnableWhoIsWatchingMenu') ? 'always' : 'default';
+}
+
+function updateAccountCooldowns(mode) {
     const switches = window.tectonicConfig?.featureSwitches;
     if (!switches || Object.isFrozen(switches)) return;
+    if (savedCooldowns?.switches !== switches) savedCooldowns = undefined;
 
-    // On resume YouTube uses its cached visit times. A negative cooldown disables
-    // automatic selection prompts without disabling the separate parent code check.
-    if (enabled) {
-        if (savedCooldowns?.switches === switches) Object.assign(switches, savedCooldowns.values);
+    // Resume uses cached visit times. Leave parent code checks and exit timing alone.
+    if (mode === 'default') {
+        if (!savedCooldowns) return;
+        for (const key of accountCooldowns) {
+            if (switches[key] !== savedCooldowns.applied) continue;
+            if (savedCooldowns.values[key] === undefined) delete switches[key];
+            else switches[key] = savedCooldowns.values[key];
+        }
         savedCooldowns = undefined;
         return;
     }
-    if (savedCooldowns?.switches !== switches) savedCooldowns = { switches, values: {} };
+
+    const cooldown = mode === 'never' ? -1 : 0;
+    savedCooldowns ??= { switches, values: {} };
     for (const key of accountCooldowns) {
-        if (switches[key] === -1) continue;
-        savedCooldowns.values[key] = switches[key];
-        switches[key] = -1;
+        if (switches[key] !== savedCooldowns.applied) savedCooldowns.values[key] = switches[key];
+        switches[key] = cooldown;
     }
+    savedCooldowns.applied = cooldown;
 }
 
-function updateProfileActions(enabled, alwaysShow) {
-    // YouTube may add records between ticks. Never write back a cached snapshot.
-    let record;
+function updateProfileActions(mode) {
+    let record, backup;
     try {
-        const saved = localStorage[storageKey];
-        if (!saved) return;
-        record = JSON.parse(saved);
+        const overrides = localStorage[backupKey];
+        if (mode === 'default' && !overrides) return;
+        backup = JSON.parse(overrides || '{}');
+        record = JSON.parse(localStorage[storageKey]);
     } catch {
         return;
     }
     const actions = record?.data?.data;
-    if (!actions) return;
+    if (!actions || typeof actions !== 'object' || !backup || typeof backup !== 'object') return;
 
-    const date = new Date();
-    const elapsed = date.getTime() - actions[guestSelector]?.lastFired;
-    if (enabled && !alwaysShow && elapsed > 0 && elapsed < 2 * 60 * 60 * 1000) return;
-
-    // YouTube uses lastFired to decide whether to offer the profile selector.
-    if (!enabled) date.setDate(date.getDate() + 7);
-    else if (alwaysShow) date.setDate(date.getDate() - 7);
-
+    const applied = Date.now() + (mode === 'never' ? 1 : -1) * 7 * 24 * 60 * 60 * 1000;
+    let changed = false;
     for (const key of profileActions) {
-        if (actions[key]) actions[key].lastFired = date.getTime();
+        const action = actions[key];
+        if (!action || typeof action !== 'object') continue;
+        // The TV may have recorded a real visit or added a new entry since the last tick.
+        const previous = backup[key];
+        const ours = previous && previous.applied === action.lastFired;
+        if (mode === 'default') {
+            if (!ours) continue;
+            if (previous.created && action.timesFired === 0 && action.dailiesBitSet === 0
+                && Object.keys(action).length === 3) delete actions[key];
+            else if (previous.original === undefined) delete action.lastFired;
+            // An earlier override can already have placed the timestamp in the future.
+            else action.lastFired = previous.original > Date.now() ? Date.now() : previous.original;
+        } else {
+            if (!ours) backup[key] = { original: action.lastFired };
+            backup[key].applied = applied;
+            action.lastFired = applied;
+        }
+        changed = true;
     }
-    localStorage[storageKey] = JSON.stringify(record);
+    if (changed) {
+        if (mode !== 'default') localStorage[backupKey] = JSON.stringify(backup);
+        localStorage[storageKey] = JSON.stringify(record);
+    }
+    if (mode === 'default') delete localStorage[backupKey];
 }
 
 function applyProfileSettings() {
     clearInterval(refreshTimer);
-    const enabled = configRead('enableWhoIsWatchingMenu');
-    const alwaysShow = enabled && configRead('permanentlyEnableWhoIsWatchingMenu');
-    updateAccountCooldowns(enabled);
-    updateProfileActions(enabled, alwaysShow);
-    if (alwaysShow) {
-        refreshTimer = setInterval(() => updateProfileActions(enabled, alwaysShow), 60000);
+    const mode = profileMode();
+    updateAccountCooldowns(mode);
+    updateProfileActions(mode);
+    if (mode === 'always') {
+        refreshTimer = setInterval(() => updateProfileActions(mode), 60000);
     }
 }
 
@@ -78,7 +106,7 @@ configChangeEmitter.addEventListener('configChange', ({ detail }) => {
 });
 
 document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) updateAccountCooldowns(configRead('enableWhoIsWatchingMenu'));
+    if (!document.hidden) updateAccountCooldowns(profileMode());
 }, true);
 
 applyProfileSettings();

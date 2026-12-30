@@ -1,56 +1,52 @@
-import { t } from 'i18next';
-import { skipCategories } from '../../features/sponsorBlockCategories.js';
+// SPDX-License-Identifier: GPL-3.0-only
 
-const categoryIcons = { sponsor: 'MONEY_HEART', intro: 'PLAY_CIRCLE' };
+import { t } from 'i18next';
+import { configRead } from '../../config.js';
+import { skipCategories } from '../../features/sponsorBlockCategories.js';
+import { choiceMenu, toggle } from './optionMenu.js';
+
+const label = key => t('settings.options.sponsorblock.options.' + key);
+const categoryIcons = {
+    sponsor: 'MONEY_HAND',
+    selfpromo: 'ads',
+    interaction: 'LIKE',
+    intro: 'PLAY_CIRCLE',
+    outro: 'stop_circle',
+    preview: 'CLAPPERBOARD',
+    filler: 'comment',
+    music_offtopic: 'music_off'
+};
 
 export function sponsorBlockSettings() {
-    const manualSkips = [];
-    const enabledSegments = [];
+    return [
+        toggle(label('enableSB'), 'SponsorBlock', 'enableSponsorBlock', label('enableSBHint')),
+        { name: label('behavior'), icon: 'SKIP_NEXT', subtitle: label('behaviorHint'), options: skipSettings },
+        toggle(label('highlight'), 'STAR', 'enableSponsorBlockHighlight', label('highlightHint')),
+        toggle(label('showSBToasts'), 'NOTIFICATIONS', 'enableSponsorBlockToasts', label('showSBToastsHint'))
+    ];
+}
 
-    for (const { id, setting } of skipCategories) {
-        const label = { name: t(`settings.options.sponsorblock.options.categories.${id}`) };
-        if (categoryIcons[id]) label.icon = categoryIcons[id];
-
-        // Manual skips store category IDs in an array. Each enabled segment has its own switch.
-        manualSkips.push({ ...label, value: id });
-        enabledSegments.push({ ...label, value: setting });
-    }
-
-    enabledSegments.push({
-        name: t('settings.options.sponsorblock.options.categories.highlights'),
-        icon: 'LOCATION_POINT',
-        value: 'enableSponsorBlockHighlight'
+function skipSettings() {
+    const manual = configRead('sponsorBlockManualSkips');
+    const choices = [
+        { name: label('auto'), icon: 'SKIP_NEXT', subtitle: label('autoHint'), value: 'auto' },
+        { name: label('manual'), icon: 'SETTINGS_REMOTE', subtitle: label('manualHint'), value: 'manual' },
+        { name: label('marker'), icon: 'LOCATION_POINT', subtitle: label('markerHint'), value: 'marker' }
+    ];
+    return Object.entries(categoryIcons).map(([id, icon]) => {
+        const { setting } = skipCategories.find(category => category.id === id);
+        // A saved manual choice wins even if the old automatic switch was checked.
+        const current = manual.includes(id) ? 'manual' : configRead(setting) ? 'auto' : 'marker';
+        const others = manual.filter(value => value !== id);
+        // Older switch labels say "Skip" even when this segment is only marked.
+        const key = 'settings.options.sponsorblock.options.segmentLabels.' + id;
+        const name = t([key, 'sponsorblock.segments.' + id], { fallbackLng: false, defaultValue: t(key) });
+        return choiceMenu(name, icon, {
+            current,
+            changes: value => ({
+                [setting]: value === 'auto',
+                sponsorBlockManualSkips: value === 'manual' ? [...others, id] : others
+            })
+        }, choices);
     });
-
-    return {
-        icon: 'MONEY_HAND',
-        value: null,
-        menuId: 'tt-sponsorblock-settings',
-        options: [
-            {
-                name: t('settings.options.sponsorblock.options.enableSB'),
-                icon: 'MONEY_HAND',
-                value: 'enableSponsorBlock'
-            },
-            {
-                name: t('settings.options.sponsorblock.options.manualSkip'),
-                icon: 'DOLLAR_SIGN',
-                value: null,
-                arrayToEdit: 'sponsorBlockManualSkips',
-                menuId: 'tt-sponsorblock-manual-segment-skip',
-                options: manualSkips
-            },
-            {
-                name: t('settings.options.sponsorblock.options.segments'),
-                icon: 'SETTINGS',
-                value: null,
-                menuId: 'tt-sponsorblock-segments',
-                options: enabledSegments
-            },
-            {
-                name: t('settings.options.sponsorblock.options.showSBToasts'),
-                value: 'enableSponsorBlockToasts'
-            }
-        ]
-    };
 }

@@ -94,9 +94,14 @@ function processShelves(sections, showPreviews = true) {
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
 
-    if (!shelf.tvhtml5Style) shelf.tvhtml5Style = { effects: {} };
-    if (configRead('disableEnlargingThumbnails')) shelf.tvhtml5Style.effects.enlarge = false;
-    if (configRead('enableShrinkingThumbnails')) shelf.tvhtml5Style.effects.shrink = true;
+    const noZoom = configRead('disableEnlargingThumbnails');
+    const shrink = configRead('enableShrinkingThumbnails');
+    if (noZoom || shrink) {
+      shelf.tvhtml5Style ??= {};
+      const effects = shelf.tvhtml5Style.effects ??= {};
+      if (noZoom) effects.enlarge = false;
+      if (shrink) effects.shrink = true;
+    }
 
     const row = shelf.content?.horizontalListRenderer;
     if (row?.items) updateRow(row, showPreviews);
@@ -163,7 +168,7 @@ function updateRow(row, showPreviews) {
 }
 
 function addPreviews(items) {
-  if (!configRead('enablePreviews')) return;
+  if (configRead('enablePreviews') !== true) return;
   for (const item of items) {
     if (item?.tileRenderer?.onSelectCommand) {
       const watchEndpoint = item.tileRenderer.onSelectCommand;

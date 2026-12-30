@@ -337,3 +337,49 @@ test('Home resolves missing uploaders once, waits at most 1.5 seconds and skips 
     await setImmediate();
     assert.equal(sent.length, 5);
 });
+
+test('default feeds leave native focus commands and thumbnail effects untouched', () => {
+    const { parse, configWrite } = startResponses();
+    const video = { onSelectCommand: { watchEndpoint: { videoId: 'example' } } };
+    const native = { ...video, onFocusCommand: { native: true } };
+    const row = { items: [{ tileRenderer: native }, { tileRenderer: video }] };
+    const shelf = { content: { horizontalListRenderer: row } };
+    const input = { contents: { sectionListRenderer: { contents: [{ shelfRenderer: shelf }] } } };
+    assert.deepEqual(structuredClone(parse(input)), input);
+    configWrite('enablePreviews', true);
+    const item = parse(input).contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items[1];
+    assert.equal(item.tileRenderer.onFocusCommand.startInlinePlaybackCommand.playbackEndpoint.watchEndpoint.videoId, 'example');
+    configWrite('enablePreviews', null);
+    assert.deepEqual(structuredClone(parse(input)), input);
+});
+
+test('shopping, watermark, end cards, paid labels and prompts survive on a fresh install', () => {
+    const { parse, configWrite } = startResponses();
+    const actions = ['SHOPPING', 'NFL_WATERMARK', 'CUSTOM'].map(type => ({
+        timelyActionRenderer: { type: 'TIMELY_ACTION_TYPE_' + type }
+    }));
+    const input = {
+        playerOverlays: { playerOverlayRenderer: { timelyActionRenderers: actions } },
+        endscreen: { cards: [] }, paidContentOverlay: { show: true }, messages: [{ youThereRenderer: {} }]
+    };
+    assert.deepEqual(structuredClone(parse(input)), input);
+    configWrite('hideSuperThanksButton', true);
+    assert.deepEqual(structuredClone(parse(input)), input);
+    configWrite('enablePatchingVideoPlayer', true);
+    const output = parse(input);
+    assert.deepEqual(structuredClone(output.playerOverlays.playerOverlayRenderer.timelyActionRenderers), actions.slice(1));
+});
+
+test('sign-in reminders stay in Home and related videos until explicitly hidden', () => {
+    const { parse, configWrite } = startResponses({}, { queuedVideos: { videos: [] } });
+    const home = { contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: {
+        content: { sectionListRenderer: { contents: [{ feedNudgeRenderer: {} }] } }
+    } } } } };
+    const related = { contents: { singleColumnWatchNextResults: { pivot: {
+        sectionListRenderer: { contents: [{ alertWithActionsRenderer: {} }] }
+    } } } };
+    for (const input of [home, related]) assert.deepEqual(structuredClone(parse(input)), input);
+    configWrite('enableSigninReminder', false);
+    assert.equal(parse(home).contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents.length, 0);
+    assert.equal(parse(related).contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.length, 0);
+});

@@ -120,12 +120,52 @@ test('a late player applies quality per video and changes frame rate using the c
     for (id of ['first', 'first', 'short', 'second']) player.dispatchEvent(new Event('onStateChange'));
     assert.deepEqual(qualities, [['first', 'hd720', 'hd720'], ['second', 'hd720', 'hd720']]);
 
+    id = 'large';
+    player.getAvailableQualityData = () => [];
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.equal(qualities.length, 2, 'wait until the player has quality options');
+    const lower = { qualityLabel: '480p', quality: 'large' };
+    const higher = { qualityLabel: '1080p60', quality: 'hd1080' };
+    for (const [available, expected] of [
+        [[higher, lower, { quality: 'auto' }], 'large'],
+        [[{ qualityLabel: '144p', quality: 'tiny' }, higher], 'hd1080'],
+        [[higher, { qualityLabel: '360p', quality: 'medium' }], 'medium']
+    ]) {
+        id = expected;
+        player.getAvailableQualityData = () => available;
+        player.dispatchEvent(new Event('onStateChange'));
+        assert.deepEqual(qualities.at(-1), [id, expected, expected]);
+    }
+
     video = { pause: () => playback.push('pause'), play: () => playback.push('play') };
     player.dispatchEvent(new Event('onPlaybackStartExternal'));
     assert.deepEqual(rates, [23.976]);
     assert.deepEqual(playback, ['pause']);
     t.mock.timers.tick(500);
     assert.deepEqual(playback, ['pause', 'play']);
+});
+
+test('a quality change retries on the same video when the available resolutions arrive late', async t => {
+    const requests = [];
+    const player = Object.assign(new EventTarget(), {
+        getPlayerStateObject: () => ({ isPlaying: true }),
+        getVideoData: () => ({ video_id: 'same-video' }),
+        getVideoStats: () => ({ page: 'watch' }),
+        getAvailableQualityData: () => [],
+        setPlaybackQualityRange: (low, high) => requests.push([low, high])
+    });
+    globalThis.window = { localStorage: { 'ytaf-configuration': JSON.stringify({ preferredVideoQuality: 'auto' }) } };
+    globalThis.document = { querySelector: () => player };
+    t.after(() => { delete globalThis.document; delete globalThis.window; });
+    const { configWrite } = await import('../config.js');
+    await import('../features/preferredVideoQuality.js');
+
+    configWrite('preferredVideoQuality', '480p');
+    assert.deepEqual(requests, []);
+    player.getAvailableQualityData = () => [{ qualityLabel: '360p', quality: 'medium' }];
+    player.dispatchEvent(new Event('onStateChange'));
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(requests, [['medium', 'medium']]);
 });
 
 test('verify the TV requests and reject incorrect deployments', async t => {

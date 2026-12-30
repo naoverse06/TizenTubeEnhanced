@@ -6,8 +6,8 @@ import { setImmediate } from 'node:timers/promises';
 import { en, startTV } from './helpers/tvCommands.mjs';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
-test('additional rows keep the original menus and add queue actions to both video formats', () => {
-    const { parse } = startResponses();
+test('additional rows add queue actions to existing menus only when long-press actions are enabled', () => {
+    const { parse, configWrite } = startResponses();
     const menu = { showMenuCommand: { menu: { menuRenderer: { items: [{ original: true }] } } } };
     const items = [
         { tileRenderer: { style: 'TILE_STYLE_YTLR_DEFAULT', onLongPressCommand: menu } },
@@ -16,7 +16,10 @@ test('additional rows keep the original menus and add queue actions to both vide
             rendererContext: { commandContext: { onLongPress: { innertubeCommand: menu } } }
         } }
     ];
-    const data = parse({ continuationContents: { horizontalListContinuation: { items } } });
+    const row = { continuationContents: { horizontalListContinuation: { items } } };
+    assert.deepEqual(structuredClone(parse(row)), row);
+    configWrite('enableLongPress', true);
+    const data = parse(row);
     const [tile, result] = data.continuationContents.horizontalListContinuation.items;
     const menus = [
         tile.tileRenderer.onLongPressCommand,

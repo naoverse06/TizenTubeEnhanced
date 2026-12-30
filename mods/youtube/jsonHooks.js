@@ -1,6 +1,6 @@
 import { configRead } from '../config.js';
 import { browseSurface } from './videoRows.js';
-import { removePlayerAds, removeBrowseAds, removeShortsAds, removePromotedActions } from '../features/adblock.js';
+import { removePlayerAds, removeBrowseAds, removeShortsAds } from '../features/adblock.js';
 import { updateBrowseContent, updateVideoLists } from '../features/videoLists.js';
 import { filterAiChannels } from '../features/aiChannelFilter.js';
 import { addTceSettingsEntry } from '../ui/settings/youtubeSettingsEntry.js';
@@ -45,11 +45,17 @@ function updateResponse(response) {
   configureShortsButtons(response.overlay?.reelPlayerOverlayRenderer);
 
   const overlay = response.playerOverlays?.playerOverlayRenderer;
-  if (overlay) removePromotedActions(overlay);
+  if (Array.isArray(overlay?.timelyActionRenderers) && configRead('enablePatchingVideoPlayer')
+      && configRead('hideSuperThanksButton')) {
+    overlay.timelyActionRenderers = overlay.timelyActionRenderers.filter(item =>
+      item?.timelyActionRenderer?.type !== 'TIMELY_ACTION_TYPE_SHOPPING');
+  }
   addSponsorBlockButtons(overlay, response.transportControls?.transportControlsRenderer?.promotedActions);
 
   const channel = surface?.header?.channelHeaderRenderer;
-  if (channel?.buttons) addSidebarButton(channel, response.responseContext);
+  if (Array.isArray(channel?.buttons) && configRead('showChannelSidebarButton')) {
+    addSidebarButton(channel, response.responseContext);
+  }
 }
 
 function selectVideoCodec(streamingData) {

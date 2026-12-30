@@ -10,7 +10,7 @@ import { installed, stable, preview } from './releases.mjs';
 const require = createRequire(import.meta.url);
 export const en = JSON.parse(await readFile(new URL('../../translations/resources/en.json', import.meta.url)));
 await require('i18next').init({ lng: 'en', resources: { en: { translation: en } } });
-export function startTV(t, settings = {}, document = {}) {
+export function startTV(t, settings = {}, document = {}, globals = {}) {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const popups = [];
     const downloads = [];
@@ -32,7 +32,7 @@ export function startTV(t, settings = {}, document = {}) {
     };
     const request = t.mock.fn(async () => Response.json([stable, preview]));
     const exports = startRuntime(window, {
-        require, localStorage, document, AbortController, fetch: request, setTimeout, clearTimeout
+        require, localStorage, document, AbortController, fetch: request, setTimeout, clearTimeout, ...globals
     });
     exports.installCommandHandler();
     const run = (action, parameters) => player.resolveCommand({ customAction: { action, parameters } });

@@ -27,7 +27,7 @@ class PreferredQualityHandler {
     #setupConfigListener() {
         configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, (ev) => {
             if (ev.detail?.key === CONFIG_KEYS.QUALITY) {
-                this.#applyQuality();
+                this.#hasAppliedQuality = this.#applyQuality();
             }
         });
     }
@@ -45,35 +45,41 @@ class PreferredQualityHandler {
         if (!state?.isPlaying || this.#hasAppliedQuality) return;
         const stats = this.#player.getVideoStats?.();
         if (!stats || Object.values(stats).includes('shortspage')) return;
-        this.#applyQuality();
-        this.#hasAppliedQuality = true;
+        this.#hasAppliedQuality = this.#applyQuality();
     };
 
     #applyQuality() {
         const preferredQuality = configRead(CONFIG_KEYS.QUALITY);
-        if (!preferredQuality || preferredQuality === 'auto' || !this.#player) return;
+        if (!preferredQuality || preferredQuality === 'auto') return true;
+        if (!this.#player) return false;
 
         try {
             const quality = this.#determineQuality(preferredQuality);
 
-            if (quality) {
-                this.#player.setPlaybackQualityRange(quality, quality);
-            }
+            if (!quality) return false;
+            this.#player.setPlaybackQualityRange(quality, quality);
+            return true;
         } catch (e) {
             console.warn('[PreferredQuality] Failed to apply quality:', e);
+            return false;
         }
     }
 
     #determineQuality(preference) {
-        const availableQualities = this.#player.getAvailableQualityData();
-        if (!availableQualities?.length) return 'highres';
-
-        const getQualityValue = (label) => parseInt(label, 10) || 0;
-        const targetValue = getQualityValue(preference);
-
-        const match = availableQualities.find(q => getQualityValue(q.qualityLabel) === targetValue);
-
-        return match ? match.quality : 'highres';
+        const target = parseInt(preference, 10);
+        let closest;
+        let distance = Infinity;
+        for (const option of this.#player.getAvailableQualityData() ?? []) {
+            const height = parseInt(option?.qualityLabel, 10);
+            if (!option?.quality || !(height > 0)) continue;
+            const gap = Math.abs(height - target);
+            // Prefer the lower resolution on a tie, regardless of the order YouTube returns.
+            if (gap < distance || (gap === distance && height < target)) {
+                closest = option.quality;
+                distance = gap;
+            }
+        }
+        return closest;
     }
 }
 

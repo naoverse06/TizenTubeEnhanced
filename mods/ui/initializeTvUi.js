@@ -3,6 +3,7 @@ import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { installCommandHandler } from '../youtube/commandHandler.js';
 import { createThemePanel } from './themePanel.js';
+import { watchThemeColors } from './theme.js';
 import { listenForRemoteKeys } from './remoteKeys.js';
 import { refreshSidebar } from './customGuideAction.js';
 
@@ -15,6 +16,7 @@ const interval = setInterval(() => {
 
 function initializeTvUi() {
   installStyles();
+  watchThemeColors();
   enableTvAnimations();
   const themePanel = createThemePanel();
   listenForRemoteKeys(themePanel);

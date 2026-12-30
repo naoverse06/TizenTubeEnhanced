@@ -5,6 +5,7 @@ export function buttonItem(title, icon, commands) {
     if (title) compactLinkRenderer.title = { simpleText: title.title };
     if (title?.subtitle) compactLinkRenderer.subtitle = { simpleText: title.subtitle };
     if (icon?.icon) compactLinkRenderer.icon = { iconType: icon.icon };
+    if (icon?.thumbnail) compactLinkRenderer.thumbnail = icon.thumbnail;
     if (icon?.secondaryIcon) compactLinkRenderer.secondaryIcon = { iconType: icon.secondaryIcon };
     return { compactLinkRenderer };
 }

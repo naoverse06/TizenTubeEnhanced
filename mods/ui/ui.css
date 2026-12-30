@@ -28,6 +28,61 @@
   font-size: 1.4rem;
 }
 
+.tce-editing-color {
+  z-index: 10001;
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: auto;
+  left: 24%;
+  right: 24%;
+  text-align: center;
+  background: #202124;
+  box-shadow: 0 0 0 100vw rgb(0 0 0 / 65%);
+  outline: none;
+}
+
+.tce-editing-color > :not(div) {
+  display: none;
+}
+
+.tce-editing-color h1 {
+  font-size: 1.75rem;
+}
+
+.tce-editing-color p {
+  margin: .75rem 0;
+  color: #ddd;
+  font-size: 1.15rem;
+}
+
+.tce-hex-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  margin: 1.2rem auto;
+  font: 500 2.25rem monospace;
+}
+
+.tce-hex-code span {
+  width: 1.25em;
+  line-height: 1.65;
+  border-radius: .35rem;
+  background: #414245;
+}
+
+.tce-hex-code .active {
+  color: #111;
+  background: #fff;
+}
+
+.tce-hex-code .tce-color-sample {
+  margin-right: .5em;
+  height: 1.25em;
+  border-radius: 50%;
+  border: 2px solid #aaa;
+}
+
 /* Fixes transparency effect for the video player */
 
 .ytLrWatchDefaultShadow,
@@ -61,6 +116,30 @@ div[idomkey="shadow"] {
 /* YouTube reserves space for several lines of description even without a summary. */
 ytlr-setting-action-renderer > [style*="#tce-settings"] + div {
   min-height: 0 !important;
+}
+
+ytlr-compact-link-renderer.zylon-focus yt-avatar-icon image[style*="#tce-settings-"] {
+  filter: brightness(.06);
+}
+
+/* A title with a subtitle normally has only one line, even for longer translations. */
+yt-formatted-string[data-tce-fit="small"],
+yt-formatted-string[data-tce-fit="balance"] {
+  font-size: 1rem !important;
+  text-wrap: balance;
+}
+
+yt-formatted-string[data-tce-fit="wrap"] {
+  display: block !important;
+  font-size: 1rem !important;
+  line-height: 1.2rem !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+yt-formatted-string[data-tce-fit="wrap"] + div yt-formatted-string {
+  line-height: 1rem !important;
 }
 
 /* Fixes SponsorBlock segments overlapping with the playhead */

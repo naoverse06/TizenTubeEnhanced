@@ -2,15 +2,16 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { playbackSettings } from '../ui/settings/playbackSettings.js';
+import { startTV } from './helpers/tvCommands.mjs';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 const { configRead, configWrite } = await import('../config.js');
 
-test('playback settings offer 5, 10 and 15 second steps and default to 10 for existing users', () => {
-    const choices = playbackSettings().options.flatMap(menu => menu?.options ?? [])
-        .filter(option => option.key === 'seekInterval');
-    assert.deepEqual(choices.map(option => option.value), [5, 10, 15]);
+test('playback settings offer 5, 10 and 15 second steps and default to 10 for existing users', t => {
+    const tv = startTV(t);
+    tv.openSettings('Player', 'Seek interval');
+    assert.deepEqual(Array.from(tv.buttons(), item => item.compactLinkRenderer.title.simpleText),
+        ['5 seconds', '10 seconds', '15 seconds']);
     assert.equal(configRead('seekInterval'), 10);
 });
 

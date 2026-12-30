@@ -24,7 +24,7 @@ export function startRuntime(window, globals) {
     const exports = {};
     script.runInNewContext({
         document: {}, addEventListener() {}, setInterval() {}, setTimeout() {},
-        MutationObserver: class { observe() {} }, CustomEvent,
+        MutationObserver: class { observe() {} }, CustomEvent, structuredClone,
         ...globals, exports, window, JSON: window.JSON
     });
     return exports;

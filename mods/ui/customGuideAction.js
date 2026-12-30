@@ -22,15 +22,28 @@ export function sidebarEntryKey(entry) {
 }
 
 export function isHiddenSidebarChannel(entry) {
-    return entry?.thumbnail && configRead('disableChannelsOnSidebar');
+    if (!entry?.thumbnail || !configRead('disableChannelsOnSidebar')) return false;
+    const key = sidebarEntryKey(entry);
+    return !key || !configRead('sidebarContentsOrder').some(item => item?.browseId === key);
 }
 
 function isHomeEntry(key) {
     return key === 'FEtopics' || key === 'FEwhat_to_watch';
 }
 
+export function hasManualSidebarOrder(order) {
+    return order.some(item => typeof item === 'string');
+}
+
 export function sidebarOrder(availableKeys) {
     const order = configRead('sidebarContentsOrder').slice();
+    if (!hasManualSidebarOrder(order)) {
+        // Only pins exist. Build the first manual order from the profile being edited.
+        return availableKeys.map(key => {
+            const pin = order.find(item => item.browseId === key);
+            return pin ? { ...pin, ordered: true } : key;
+        });
+    }
     if (order.includes('refresh')) return order;
 
     // Follow the current profile's Home until the viewer saves a custom order.
@@ -45,12 +58,24 @@ export function orderedSidebarItems(guideSection) {
     // Rebuild cached guides from the unfiltered list without duplicating Refresh.
     const items = Array.isArray(guideSection?.originalItems) ? guideSection.originalItems : guideSection?.items;
     if (!Array.isArray(items)) return;
-    const remaining = items.filter(item => !item?.guideEntryRenderer?.tceRefresh);
+    const remaining = items.filter(item =>
+        !item?.guideEntryRenderer?.tceRefresh && !item?.guideEntryRenderer?.tcePinned);
     const order = configRead('sidebarContentsOrder');
     if (!Array.isArray(order)) return items;
     const keys = new Set(order.map(item => item?.browseId || item));
     const oldLength = order.length;
     const availableKeys = remaining.map(item => sidebarEntryKey(item?.guideEntryRenderer));
+    if (!hasManualSidebarOrder(order)) {
+        // Keep unknown items (including Kids) in place until the viewer explicitly sorts.
+        for (const pin of order) {
+            if (pin?.browseId && !availableKeys.includes(pin.browseId)) remaining.push(pinnedChannel(pin));
+        }
+        const disabled = configRead('disabledSidebarContents');
+        const home = availableKeys.findIndex(key => isHomeEntry(key) && !disabled.includes(key));
+        const refresh = refreshButton(availableKeys.find(isHomeEntry));
+        remaining.splice(home < 0 ? remaining.length : home + 1, 0, refresh);
+        return remaining;
+    }
     for (const key of availableKeys) {
         if (key && !keys.has(key)) {
             order.push(key);
@@ -68,18 +93,23 @@ export function orderedSidebarItems(guideSection) {
         if (index !== -1) {
             ordered.push(remaining.splice(index, 1)[0]);
         } else if (setting?.browseId) {
-            ordered.push({
-                guideEntryRenderer: {
-                    navigationEndpoint: { browseEndpoint: { browseId: key } },
-                    trackingParams: null,
-                    formattedTitle: { simpleText: setting.title },
-                    icon: { iconType: 'PERSON' }
-                }
-            });
+            ordered.push(pinnedChannel(setting));
         }
     }
     // The saved order is shared across profiles. Kids entries may have no known endpoint (#643, #648).
     return ordered.concat(remaining);
+}
+
+function pinnedChannel({ browseId, title }) {
+    return {
+        guideEntryRenderer: {
+            tcePinned: true,
+            navigationEndpoint: { browseEndpoint: { browseId } },
+            trackingParams: null,
+            formattedTitle: { simpleText: title },
+            icon: { iconType: 'PERSON' }
+        }
+    };
 }
 
 function applyGuideSettings(sections) {

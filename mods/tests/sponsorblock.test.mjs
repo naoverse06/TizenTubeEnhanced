@@ -12,8 +12,10 @@ async function startVideo(t, videoID, segments, { direct = false } = {}) {
     const video = Object.assign(new EventTarget(), { currentTime: 0, paused: false });
     const toasts = [];
     const player = { resolveCommand: command => toasts.push(command.openPopupAction) };
-    // The default manual list also includes filler, which would mask a broken category switch.
-    const settings = { sponsorBlockManualSkips: ['intro'], enableSponsorBlockFiller: false };
+    const settings = {
+        enableSponsorBlock: true, enableSponsorBlockToasts: true, enableSponsorBlockMusicOfftopic: true,
+        enableSponsorBlockIntro: true, sponsorBlockManualSkips: ['intro'], enableSponsorBlockFiller: false
+    };
     globalThis.window = Object.assign(new EventTarget(), {
         localStorage: { 'ytaf-configuration': JSON.stringify(settings) },
         _yttv: { test: { instance: player } }
@@ -265,7 +267,10 @@ test('a malformed segment cannot break playback or hide valid segments', async t
 });
 
 test('manual skips target the segment end and highlights target the start, even without ad blocking', () => {
-    const { tv, parse } = startResponses({ enableAdBlock: false, sponsorBlockManualSkips: ['intro'] });
+    const { tv, parse } = startResponses({
+        enableAdBlock: false, enableSponsorBlock: true, enableSponsorBlockHighlight: true,
+        sponsorBlockManualSkips: ['intro']
+    });
     tv.sponsorblock = { segments: [
         { category: 'intro', segment: [2, 7] },
         { category: 'sponsor', segment: [9, 14] },
@@ -355,4 +360,26 @@ test('a late or replaced slider gets one overlay and leaving cancels all pending
     assert.equal(observers.size, 0);
     assert.equal(getEventListeners(video, 'durationchange').length, 0);
     assert.equal(host.children.size, 0);
+});
+
+test('a pending automatic skip honors new manual and marker choices without changing video', async t => {
+    const { video, playAt } = await startVideo(t, 'skipchanges', [
+        { UUID: 'ad', category: 'sponsor', segment: [10, 15] }
+    ]);
+    const { configWriteMany } = await import('../config.js');
+    const change = (enabled, manual) => configWriteMany({
+        enableSponsorBlockSponsor: enabled, sponsorBlockManualSkips: manual ? ['sponsor'] : ['intro']
+    });
+    playAt(9);
+    change(true, true);
+    video.currentTime = 10;
+    t.mock.timers.tick(1000);
+    assert.equal(video.currentTime, 10);
+    change(false, false);
+    assert.equal(playAt(10), 10);
+    change(true, false);
+    assert.equal(playAt(10), 15);
+    configWriteMany({ enableSponsorBlock: false });
+    assert.equal(window.sponsorblock, null);
+    assert.equal(getEventListeners(video, 'timeupdate').length, 0);
 });

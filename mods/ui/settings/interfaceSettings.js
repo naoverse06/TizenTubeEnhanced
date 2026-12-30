@@ -1,252 +1,63 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 import { t } from 'i18next';
+import { configRead } from '../../config.js';
+import { choiceMenu, toggle } from './optionMenu.js';
+import { themeSettings } from './themeSettings.js';
+
+const label = key => t('settings.options.uiSettings.options.' + key);
+const status = key => t(configRead(key) ? 'common.on' : 'common.off');
 
 export function interfaceSettings() {
-    return {
-        icon: 'SETTINGS',
-        value: null,
-        options: [
-            hideWatchedSettings(),
-            dimmingSettings(),
-            {
-                name: t('settings.options.uiSettings.options.customizeSidebar.title'),
-                icon: 'MENU',
-                value: null,
-                action: {
-                    customAction: {
-                        action: 'SHOW_GUIDE_SETTINGS',
-                        parameters: 'disabledSidebarContents'
-                    }
-                }
-            },
-            {
-                name: t('settings.options.uiSettings.options.sortSidebarContents.title'),
-                icon: 'MENU',
-                value: null,
-                action: {
-                    customAction: {
-                        action: 'SHOW_GUIDE_SETTINGS',
-                        parameters: 'sortSidebarContents'
-                    }
-                }
-            },
-            startupPageSettings(),
-            {
-                name: t('settings.options.uiSettings.options.sortSubscriptionsByAlphabet'),
-                icon: 'SUBSCRIPTIONS',
-                value: 'sortSubscriptionsByAlphabet'
-            },
-            {
-                name: t('settings.options.uiSettings.options.disableChannelsOnSidebar'),
-                value: 'disableChannelsOnSidebar'
-            },
-            clockSettings(),
-            {
-                name: t('settings.options.uiSettings.options.disableEnlargingThumbnails'),
-                value: 'disableEnlargingThumbnails',
-                icon: null,
-            },
-            {
-                name: t('settings.options.uiSettings.options.enableShrinkingThumbnails'),
-                value: 'enableShrinkingThumbnails',
-                icon: null,
-            },
-            {
-                name: t('settings.options.uiSettings.options.hideVoiceSearchButton'),
-                icon: 'VISIBILITY_OFF',
-                value: 'hideVoiceSearchButton'
-            }
-        ]
-    };
-}
-
-function hideWatchedSettings() {
-    return {
-        name: t('settings.options.uiSettings.options.hideWatchedVideos.title'),
-        icon: 'VISIBILITY_OFF',
-        value: null,
-        menuId: 'tt-hide-watched-videos-settings',
-        options: [
-            {
-                name: t('settings.options.uiSettings.options.hideWatchedVideos.options.enableHideWatchedVideos'),
-                icon: 'VISIBILITY_OFF',
-                value: 'enableHideWatchedVideos'
-            },
-            {
-                name: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.title'),
-                value: null,
-                menuId: 'tt-hide-watched-videos-threshold',
-                menuHeader: {
-                    title: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.title'),
-                    subtitle: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.subtitle')
-                },
-                options: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((percent) => {
-                    return {
-                        name: `${percent}%`,
-                        key: 'hideWatchedVideosThreshold',
-                        value: percent
-                    }
-                })
-            },
-            {
-                name: t('settings.options.uiSettings.options.hideWatchedVideos.options.setPagesToHideWatchedVideos'),
-                value: null,
-                arrayToEdit: 'hideWatchedVideosPages',
-                menuId: 'tt-hide-watched-videos-pages',
-                options: [
-                    {
-                        name: t('settings.options.uiSettings.options.categories.searchResults'),
-                        value: 'search'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.home'),
-                        value: 'home'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.music'),
-                        value: 'music'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.gaming'),
-                        value: 'gaming'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.subscriptions'),
-                        value: 'subscriptions'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.library'),
-                        value: 'library'
-                    },
-                    {
-                        name: t('settings.options.uiSettings.options.categories.more'),
-                        value: 'more'
-                    }
-                ]
-            }
-        ]
-    };
-}
-
-function dimmingSettings() {
-    return {
-        name: t('settings.options.uiSettings.options.screenDimming.title'),
-        icon: 'EYE_OFF',
-        value: null,
-        menuId: 'tt-screen-dimming-settings',
-        options: [
-            {
-                name: t('settings.options.uiSettings.options.screenDimming.options.enableScreenDimming'),
-                icon: 'EYE_OFF',
-                value: 'enableScreenDimming'
-            },
-            {
-                name: t('settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title'),
-                icon: 'TIMER',
-                value: null,
-                menuId: 'tt-dimming-timeout',
-                menuHeader: {
-                    title: t('settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title'),
-                    subtitle: t('settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle')
-                },
-                options: [10, 20, 30, 60, 120, 180, 240, 300].map((seconds) => {
-                    const title = seconds >= 60
-                        ? t(`settings.options.time.minute${seconds / 60 > 1 ? 's' : ''}`, { count: seconds / 60 })
-                        : t('settings.options.time.seconds', { count: seconds });
-                    return {
-                        name: title,
-                        key: 'dimmingTimeout',
-                        value: seconds
-                    }
-                })
-            },
-            {
-                name: t('settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title'),
-                icon: 'LENS_BLUE',
-                value: null,
-                menuId: 'tt-dimming-opacity',
-                menuHeader: {
-                    title: t('settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title'),
-                    subtitle: t('settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle')
-                },
-                options: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0].map((opacity) => {
-                    return {
-                        name: `${Math.round(opacity * 100)}%`,
-                        key: 'dimmingOpacity',
-                        value: opacity
-                    }
-                })
-            }
-        ]
-    };
-}
-
-function startupPageSettings() {
-    const pages = [
-        { name: 'search', icon: 'SEARCH' },
-        { name: 'home', icon: 'WHAT_TO_WATCH', browseId: 'FEtopics' },
-        { name: 'sports', icon: 'TROPHY', browseId: 'FEtopics_sports' },
-        { name: 'news', icon: 'NEWS', browseId: 'FEtopics_news' },
-        { name: 'music', icon: 'YOUTUBE_MUSIC', browseId: 'FEtopics_music' },
-        { name: 'podcasts', icon: 'BROADCAST', browseId: 'FEtopics_podcasts' },
-        { name: 'moviesAndTv', icon: 'CLAPPERBOARD', browseId: 'FEtopics_movies' },
-        { name: 'gaming', icon: 'GAMING', browseId: 'FEtopics_gaming' },
-        { name: 'live', icon: 'LIVE', browseId: 'FEtopics_live' },
-        { name: 'subscriptions', icon: 'SUBSCRIPTIONS', browseId: 'FEsubscriptions' },
-        { name: 'library', icon: 'TAB_LIBRARY', browseId: 'FElibrary' },
-        { name: 'more', icon: 'TAB_MORE', browseId: 'FEtopics_more' }
-    ];
-
-    return {
-        name: t('settings.options.uiSettings.options.launchToOnStartup.title'),
-        icon: 'TV',
-        value: null,
-        menuId: 'tt-launch-to-on-startup',
-        menuHeader: {
-            title: t('settings.options.uiSettings.options.launchToOnStartup.title'),
-            subtitle: t('settings.options.uiSettings.options.launchToOnStartup.subtitle')
+    return [
+        themeSettings(),
+        { name: label('clock.title'), icon: 'schedule', subtitle: status('enableClock'), options: clockSettings },
+        {
+            name: label('screenDimming.title'),
+            icon: 'dark_mode',
+            subtitle: status('enableScreenDimming'),
+            menuHeader: { title: label('screenDimming.title'), subtitle: label('screenDimming.subtitle') },
+            options: dimmingSettings
         },
-        options: pages.map(({ name, icon, browseId }) => ({
-            name: t(`settings.options.uiSettings.options.categories.${name}`),
-            icon,
-            key: 'launchToOnStartup',
-            // An unset page reloads Home without sending an explicit browse command.
-            defaultWhenUnset: name === 'home',
-            value: JSON.stringify(browseId ? { browseEndpoint: { browseId } } : { searchEndpoint: { query: '' } })
-        }))
-    };
+        toggle(label('hideVoiceSearchButton'), 'mic', 'hideVoiceSearchButton', label('microphoneHint')),
+        toggle(t('settings.options.misc.options.fixUI'), 'animation', 'enableFixedUI',
+            t('settings.options.misc.options.fixUISubtitle'))
+    ];
 }
 
 function clockSettings() {
-    return {
-        name: t('settings.options.uiSettings.options.clock.title'),
-        value: null,
-        icon: 'TIMER',
-        menuId: 'tt-clock-settings',
-        menuHeader: {
-            title: t('settings.options.uiSettings.options.clock.title'),
-            subtitle: t('settings.options.uiSettings.options.clock.subtitle')
-        },
-        options: [
-            {
-                name: t('settings.options.uiSettings.options.clock.options.enableClock'),
-                icon: 'TIMER',
-                value: 'enableClock'
-            },
-            {
-                name: t('settings.options.uiSettings.options.clock.options.isClock12HourFormat'),
-                icon: 'TIMER',
-                value: 'isClock12HourFormat'
-            },
-            {
-                name: t('settings.options.uiSettings.options.clock.options.clockShowSeconds'),
-                icon: 'TIMER',
-                value: 'clockShowSeconds'
-            },
-            {
-                name: t('settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying'),
-                icon: 'EYE_OFF',
-                value: 'clockHideWhenVideoPlaying'
-            }
-        ]
-    };
+    const text = key => label('clock.options.' + key);
+    return [
+        ['enableClock', 'schedule'], ['isClock12HourFormat', 'routine'],
+        ['clockShowSeconds', 'TIMER'], ['clockHideWhenVideoPlaying', 'VISIBILITY_OFF']
+    ].map(([key, icon]) => toggle(text(key), icon, key, key === 'clockHideWhenVideoPlaying' ? undefined : text(key + 'Hint')));
+}
+
+function dimmingSettings() {
+    const text = key => label('screenDimming.options.' + key);
+    const timeouts = [10, 20, 30, 60, 120, 180, 240, 300].map(value => {
+        const unit = value < 60 ? 'seconds' : value === 60 ? 'minute' : 'minutes';
+        return { name: t('settings.options.time.' + unit, { count: value < 60 ? value : value / 60 }), value };
+    });
+    const levels = Array.from({ length: 10 }, (_, i) => ({ name: (i + 1) * 10 + '%', value: (i + 1) / 10 }));
+    return [
+        toggle(t('common.enable'), 'dark_mode', 'enableScreenDimming', text('description')),
+        choiceMenu(text('dimmingTimeout.title'), 'TIMER', 'dimmingTimeout', timeouts),
+        choiceMenu(text('dimmingOpacity.title'), 'contrast', 'dimmingOpacity', levels)
+    ];
+}
+
+export function navigationSettings() {
+    const text = key => t('settings.options.navigation.' + key);
+    const guideMenu = (name, subtitle, icon, parameters) => ({
+        name, subtitle, icon, link: true,
+        commands: [{ customAction: { action: 'SHOW_GUIDE_SETTINGS', parameters } }]
+    });
+    return [
+        guideMenu(label('customizeSidebar.title'), text('itemsHint'), 'view_sidebar', 'disabledSidebarContents'),
+        guideMenu(label('sortSidebarContents.title'), text('orderHint'), 'swap_vert', 'sortSidebarContents'),
+        toggle(label('disableChannelsOnSidebar'), 'PEOPLE', 'disableChannelsOnSidebar', text('channelsHint')),
+        toggle(text('pinButton'), 'PERSON_ADD', 'showChannelSidebarButton', text('pinHint')),
+        toggle(label('sortSubscriptionsByAlphabet'), 'sort_by_alpha', 'sortSubscriptionsByAlphabet', text('sortHint'))
+    ];
 }

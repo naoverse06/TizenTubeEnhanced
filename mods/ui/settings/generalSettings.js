@@ -1,79 +1,67 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { t } from 'i18next';
+import { configRead } from '../../config.js';
+import { choiceMenu, toggle } from './optionMenu.js';
+
+const label = key => t('settings.options.misc.options.' + key);
 
 export function generalSettings() {
-    return {
-        icon: 'SETTINGS',
-        value: null,
-        options: [
-            {
-                name: t('settings.options.misc.options.endScreenCards'),
-                icon: 'VISIBILITY_OFF',
-                value: 'enableHideEndScreenCards'
-            },
-            {
-                name: t('settings.options.misc.options.youThereRenderer'),
-                icon: 'HELP',
-                value: 'enableYouThereRenderer'
-            },
-            {
-                name: t('settings.options.misc.options.paidPromoOverlay'),
-                icon: 'MONEY_HAND',
-                value: 'enablePaidPromotionOverlay'
-            },
-            {
-                name: t('settings.options.misc.options.whosWatching.title'),
-                icon: 'ACCOUNT_CIRCLE',
-                menuId: 'tt-whos-watching-menu-settings',
-                value: null,
-                options: [
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.enableWW'),
-                        value: 'enableWhoIsWatchingMenu'
-                    },
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.permaEnableWW'),
-                        value: 'permanentlyEnableWhoIsWatchingMenu'
-                    },
-                    {
-                        name: t('settings.options.misc.options.whosWatching.options.enableWWOnExit'),
-                        value: 'enableWhosWatchingMenuOnAppExit'
-                    }
-                ]
-            },
-            {
-                name: t('settings.options.misc.options.fixUI'),
-                subtitle: t('settings.options.misc.options.fixUISubtitle'),
-                icon: 'STAR',
-                value: 'enableFixedUI'
-            },
-            {
-                name: t('settings.options.misc.options.hqThumbnails'),
-                icon: 'VIDEO_QUALITY',
-                value: 'enableHqThumbnails'
-            },
-            {
-                name: t('settings.options.misc.options.longPress'),
-                value: 'enableLongPress'
-            },
-            {
-                name: t('settings.options.misc.options.shorts'),
-                icon: 'YOUTUBE_SHORTS_FILL_24',
-                value: 'enableShorts'
-            },
-            {
-                name: t('settings.options.misc.options.videoPreviews'),
-                value: 'enablePreviews'
-            },
-            {
-                name: t('settings.options.misc.options.guestSignInReminder'),
-                value: 'enableSigninReminder'
-            },
-            {
-                name: t('settings.options.misc.options.reloadHomeOnStartup'),
-                value: 'reloadHomeOnStartup'
-            }
-        ]
-    };
+    const hide = { on: false, off: true };
+    return [
+        startupPageSettings(),
+        profileSettings(),
+        toggle(label('skipProfilesOnExit'), 'EXIT_TO_APP', 'enableWhosWatchingMenuOnAppExit', label('skipProfilesOnExitHint'), hide),
+        toggle(label('hideSignIn'), 'NOTIFICATIONS', 'enableSigninReminder', label('hideSignInHint'), hide)
+    ];
+}
+
+function profileSettings() {
+    const title = label('profiles');
+    const current = !configRead('enableWhoIsWatchingMenu') ? 'never'
+        : configRead('permanentlyEnableWhoIsWatchingMenu') ? 'always' : 'default';
+    const menu = choiceMenu(title, 'ACCOUNT_CIRCLE', {
+        current,
+        changes: value => ({
+            enableWhoIsWatchingMenu: value !== 'never',
+            permanentlyEnableWhoIsWatchingMenu: value === 'always'
+        })
+    }, [
+        { name: label('neverShow'), icon: 'VISIBILITY_OFF', value: 'never' },
+        { name: t('common.youtubeDefault'), icon: 'VIDEO_YOUTUBE', value: 'default' },
+        { name: label('alwaysShow'), icon: 'ACCOUNT_CIRCLE', value: 'always' }
+    ]);
+    return { ...menu, menuHeader: { title, subtitle: label('resume') } };
+}
+
+function startupPageSettings() {
+    const pages = [
+        ['home', 'HOME', 'FEtopics'],
+        ['subscriptions', 'SUBSCRIPTIONS', 'FEsubscriptions'],
+        ['library', 'TAB_LIBRARY', 'FElibrary'],
+        ['search', 'SEARCH'],
+        ['music', 'YOUTUBE_MUSIC', 'FEtopics_music'],
+        ['live', 'LIVE', 'FEtopics_live'],
+        ['gaming', 'GAMING', 'FEtopics_gaming'],
+        ['news', 'NEWS', 'FEtopics_news'],
+        ['sports', 'TROPHY', 'FEtopics_sports'],
+        ['moviesAndTv', 'CLAPPERBOARD', 'FEtopics_movies'],
+        ['podcasts', 'BROADCAST', 'FEtopics_podcasts'],
+        ['more', 'TAB_MORE', 'FEtopics_more']
+    ].map(([key, icon, browseId]) => ({
+        name: t('settings.options.uiSettings.options.categories.' + key),
+        icon,
+        value: JSON.stringify(browseId ? { browseEndpoint: { browseId } } : { searchEndpoint: { query: '' } })
+    }));
+
+    // Both a saved Home endpoint and a reload without an endpoint mean Home.
+    const home = pages[0].value;
+    const current = configRead('reloadHomeOnStartup') ? configRead('launchToOnStartup') ?? home : null;
+    return choiceMenu(t('settings.options.uiSettings.options.launchToOnStartup.title'), 'HOME', {
+        current,
+        changes: value => ({ reloadHomeOnStartup: value !== null, launchToOnStartup: value === home ? null : value })
+    }, [
+        { name: t('common.youtubeDefault'), icon: 'VIDEO_YOUTUBE', subtitle: label('noReload'), value: null },
+        ...pages
+    ]);
 }

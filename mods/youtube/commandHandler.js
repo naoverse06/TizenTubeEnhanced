@@ -1,11 +1,10 @@
 import { configRead } from '../config.js';
 import { enablePip } from '../features/pictureInPicture.js';
 import { showSettingsMenu } from '../ui/settings/settingsMenu.js';
-import { showOptionMenu } from '../ui/settings/optionMenu.js';
 import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { turnScreenOff } from '../ui/screenDimming.js';
-import { speedSettings } from '../ui/speedUI.js';
-import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
+import { setPlayerSpeed, speedSettings } from '../ui/speedUI.js';
+import { playbackMenuCommand, showShareCode } from '../ui/playbackMenu.js';
 import { updateSubtitleMenu } from '../ui/subtitleMenu.js';
 import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
@@ -70,8 +69,9 @@ function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
                 if (applySettings(command.setClientSettingEndpoint.settingDatas)) return true;
             } else if (handleCustomAction(command)) {
                 return true;
-            } else if (command.openPopupAction?.uniqueId === 'playback-settings') {
-                updatePlaybackMenu(command.openPopupAction.popup);
+            } else if (command.openPopupAction?.uniqueId === 'playback-settings'
+                || command.openPopupAction?.uniqueId === 'playback-speed') {
+                return originalResolveCommand.call(this, playbackMenuCommand(command), context);
             } else if (command.openPopupAction?.uniqueId === 'CLIENT_OVERLAY_TYPE_CAPTIONS_AUTO_TRANSLATE') {
                 updateSubtitleMenu(command.openPopupAction.popup);
             } else if (command.watchEndpoint?.videoId) {
@@ -116,11 +116,8 @@ function handleCustomAction(command) {
 
 function runAction(action, parameters) {
     switch (action) {
-        case 'SETTINGS_UPDATE':
-            showSettingsMenu(true, parameters);
-            break;
         case 'OPTIONS_SHOW':
-            showOptionMenu(parameters, parameters.update);
+            showSettingsMenu(parameters);
             break;
         case 'AI_CHANNEL_PANEL':
             showAiChannelPanel(parameters);
@@ -145,8 +142,7 @@ function runAction(action, parameters) {
             respondToUpdate(parameters, action === 'UPDATE_DOWNLOAD');
             break;
         case 'SET_PLAYER_SPEED':
-            const speed = Number(parameters);
-            document.querySelector('video').playbackRate = speed;
+            setPlayerSpeed(Number(parameters));
             break;
         case 'ENTER_MP':
             enablePip();
@@ -182,7 +178,7 @@ function runAction(action, parameters) {
             showGuideSettings('SHOW_GUIDE_BUTTONS', parameters);
             break;
         case 'RELOAD_GUIDE_OPTIONS':
-            showGuideSettings(parameters.settingType, true);
+            showGuideSettings(parameters.settingType, parameters);
             break;
         case 'MOVE_GUIDE_BUTTON':
             showGuideSettings('MOVE_GUIDE_BUTTON', parameters);

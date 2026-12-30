@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { configRead, configWrite } from '../config.js';
+import { setPlayerSpeed } from '../ui/speedUI.js';
 import { sendCommand } from './sendCommand.js';
 
 export function settingCommand(item, value) {
@@ -11,6 +12,7 @@ export function settingCommand(item, value) {
 export function applySettings(settings) {
     for (const setting of settings) {
         const key = setting.clientSettingEnum?.item;
+        if (key === 'PLAYBACK_SPEED') setPlayerSpeed();
         if (key === 'I18N_LANGUAGE') {
             const expiry = new Date();
             expiry.setFullYear(expiry.getFullYear() + 10);

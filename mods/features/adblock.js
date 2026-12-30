@@ -37,11 +37,3 @@ export function removeShortsAds(response) {
     response.entries = response.entries.filter(entry => !entry?.command?.reelWatchEndpoint?.adClientParams?.isAd);
   }
 }
-
-export function removePromotedActions(overlay) {
-  const actions = overlay.timelyActionRenderers || [];
-  overlay.timelyActionRenderers = actions.filter(({ timelyActionRenderer }) =>
-    timelyActionRenderer.type !== 'TIMELY_ACTION_TYPE_SHOPPING' &&
-    timelyActionRenderer.type !== 'TIMELY_ACTION_TYPE_NFL_WATERMARK'
-  );
-}

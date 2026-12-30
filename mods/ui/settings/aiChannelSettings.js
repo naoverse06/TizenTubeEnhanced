@@ -2,6 +2,8 @@
 
 import { t } from 'i18next';
 import { filterStatus, toggleAllowed, updateLists } from '../../features/aiChannelFilter.js';
+import { configRead } from '../../config.js';
+import { toggle } from './optionMenu.js';
 import { buttonItem } from '../components/buttons.js';
 import { showModal, overlayPanelItemListRenderer } from '../components/dialog.js';
 
@@ -14,30 +16,37 @@ function panelButton(title, subtitle, icon, parameters) {
 }
 
 export function aiChannelSettings() {
-    const locations = prefix => ['Home', 'Search', 'Suggestions'].map(page => ({
-        name: label(page.toLowerCase()),
-        value: prefix + page,
-        subtitle: page === 'Home' && prefix === 'aiChannel' ? label('privacy') : undefined
-    }));
-    const panelIcon = { icon: 'CHEVRON_DOWN', secondaryIcon: 'CHEVRON_RIGHT' };
+    const locations = prefix => [['Home', 'HOME'], ['Search', 'SEARCH'], ['Suggestions', 'PLAY_CIRCLE']]
+        .map(([page, icon]) => toggle(label(page.toLowerCase()), icon, prefix + page,
+            page === 'Home' && prefix === 'aiChannel' ? label('privacy') : undefined));
+    function panel(key, icon) {
+        return {
+            name: label(key), icon, link: true,
+            commands: [{ customAction: { action: 'AI_CHANNEL_PANEL', parameters: { panel: key } } }]
+        };
+    }
+
+    const status = t(configRead('aiChannelIncludeWarnlist') ? 'common.on' : 'common.off');
     return {
-        icon: 'VISIBILITY_OFF',
+        name: label('title'),
+        icon: 'filter_alt',
         menuId: 'tt-ai-channel-filter',
-        value: null,
+        menuHeader: { title: label('title'), subtitle: label('reopen') },
         options: [
-            { name: label('enable'), subtitle: label('description'), value: 'enableAiChannelFilter' },
-            { name: label('warnlist'), subtitle: label('warnlistDescription'), value: 'aiChannelIncludeWarnlist' },
+            toggle(label('enable'), 'filter_alt', 'enableAiChannelFilter', label('description')),
             ...locations('aiChannel'),
             {
                 name: label('locations'),
-                subtitle: label('locationsHelp'),
-                menuId: 'tt-ai-locations',
-                menuHeader: label('locations'),
-                value: null,
-                options: locations('aiChannelWarn')
+                icon: 'tune',
+                subtitle: label('moderate', { status }),
+                menuHeader: { title: label('locations'), subtitle: label('locationsHelp') },
+                options: [
+                    toggle(label('warnlist'), 'tune', 'aiChannelIncludeWarnlist', label('warnlistDescription')),
+                    ...locations('aiChannelWarn')
+                ]
             },
-            panelButton(label('exceptions'), '', panelIcon, { panel: 'exceptions' }),
-            panelButton(label('lists'), label('credit'), panelIcon, { panel: 'lists' })
+            panel('exceptions', 'PERSON_ADD'),
+            panel('lists', 'bar_chart')
         ]
     };
 }

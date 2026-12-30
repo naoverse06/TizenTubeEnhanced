@@ -1,16 +1,31 @@
-// Enable features that aren't enabled by default due to YT seeing the TV as a low-end device
 import { configRead, configChangeEmitter } from '../config.js';
 
-configChangeEmitter.addEventListener('configChange', enableFeatures);
+const previewKey = 'ENABLE_PREVIEWS_WITH_SOUND';
+let override;
 
-function enableFeatures() {
-    if (!window._yttv) return setTimeout(enableFeatures, 250);
-    const yttvValues = Object.values(window._yttv);
+function updatePreviews() {
+    const enabled = configRead('enablePreviews');
+    if (enabled == null) {
+        if (override && override.map.get(previewKey) === override.applied) {
+            override.map.set(previewKey, override.original);
+        }
+        override = undefined;
+        return;
+    }
 
-    // Enable preview mode
-    yttvValues.find(a => a instanceof Map && a.has("ENABLE_PREVIEWS_WITH_SOUND"))?.set("ENABLE_PREVIEWS_WITH_SOUND", configRead('enablePreviews'));
+    if (!window._yttv) return setTimeout(updatePreviews, 250);
+    const map = Object.values(window._yttv).find(item => item instanceof Map && item.has(previewKey));
+    if (!map) return;
+    if (override?.map !== map || map.get(previewKey) !== override.applied) {
+        override = { map, original: map.get(previewKey) };
+    }
+    override.applied = enabled;
+    map.set(previewKey, enabled);
 }
 
-if (document.readyState === 'complete') {
-    enableFeatures();
-} else window.addEventListener('load', enableFeatures);
+configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+    if (detail.key === 'enablePreviews') updatePreviews();
+});
+
+if (document.readyState === 'complete') updatePreviews();
+else window.addEventListener('load', updatePreviews);

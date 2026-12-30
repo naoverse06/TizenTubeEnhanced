@@ -1,82 +1,82 @@
-import { settingCommand } from '../../youtube/settingCommands.js';
-import { configRead } from '../../config.js';
+// SPDX-License-Identifier: GPL-3.0-only
+
+import { configRead, configWriteMany } from '../../config.js';
 import { sendCommand } from '../../youtube/sendCommand.js';
-import { APP_NAME } from '../appName.js';
 import { buttonItem } from '../components/buttons.js';
 import { showModal, overlayPanelItemListRenderer } from '../components/dialog.js';
+import { settingsIcon } from './settingsIcons.js';
 
-export function showOptionMenu(menu, update) {
-    if (menu.action) return sendCommand(menu.action);
-
-    const buttons = [];
-    for (const option of menu.options) {
-        if (!option) continue;
-        buttons.push(option.compactLinkRenderer ? option : optionButton(option, menu, buttons.length));
-    }
-
-    showModal(
-        menu.menuHeader || APP_NAME,
-        overlayPanelItemListRenderer(buttons, menu.selectedIndex),
-        menu.menuId || 'tt-settings-options',
-        update
-    );
+export function toggle(name, icon, key, subtitle, { on = true, off = false } = {}) {
+    const checked = configRead(key) === on;
+    return { name, icon, subtitle, checked, changes: { [key]: checked ? off : on } };
 }
 
-export function showOptionsCommand(menu, selectedIndex, update) {
-    return {
-        customAction: {
-            action: 'OPTIONS_SHOW',
-            parameters: {
-                options: menu.options,
-                selectedIndex,
-                update,
-                menuId: menu.menuId,
-                arrayToEdit: menu.arrayToEdit,
-                menuHeader: menu.menuHeader,
-                action: menu.action
-            }
-        }
-    };
+export function choiceMenu(name, icon, key, choices) {
+    const current = typeof key === 'string' ? configRead(key) : key.current;
+    const options = choices.map(choice => ({
+        ...choice,
+        icon: choice.icon || icon,
+        selected: choice.value === current,
+        changes: typeof key === 'string' ? { [key]: choice.value } : key.changes(choice.value)
+    }));
+    return { name, icon, options, subtitle: options.find(option => option.selected)?.name };
 }
 
-function checkboxIcon(checked) {
-    return checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+function menuCommand(parameters) {
+    return { customAction: { action: 'OPTIONS_SHOW', parameters } };
 }
 
-function optionButton(option, menu, index) {
+function optionButton(option, path, index) {
     const label = { title: option.name, subtitle: option.subtitle };
-    const icon = option.icon || 'CHEVRON_DOWN';
-    if (option.value === null) {
-        return buttonItem(label, { icon, secondaryIcon: 'CHEVRON_RIGHT' }, [showOptionsCommand(option, 0, false)]);
-    }
+    let secondaryIcon;
+    if (option.options || option.link) secondaryIcon = 'CHEVRON_RIGHT';
+    else if (option.checked !== undefined) secondaryIcon = option.checked ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK';
+    else if (option.selected) secondaryIcon = 'CHECK';
 
-    function settingButton(item, secondaryIcon, change) {
-        return buttonItem(label, { icon, secondaryIcon }, [
-            settingCommand(item, change),
-            showOptionsCommand(menu, index, true)
-        ]);
-    }
+    const commands = option.commands || [menuCommand(option.options
+        ? { path: [...path, index] }
+        : { path, index, select: true })];
+    return buttonItem(label, { ...settingsIcon(option.icon), secondaryIcon }, commands);
+}
 
-    if (menu.arrayToEdit !== undefined) {
-        const checked = configRead(menu.arrayToEdit).includes(option.value);
-        return settingButton(menu.arrayToEdit, checkboxIcon(checked), { arrayValue: option.value });
-    }
+function rows(menu) {
+    const options = typeof menu.options === 'function' ? menu.options() : menu.options;
+    return options.filter(Boolean);
+}
 
-    if (option.key != null) {
-        const current = configRead(option.key);
-        const checked = current === option.value;
-        if (option.offValue === undefined) {
-            const selected = checked || (current === null && option.defaultWhenUnset);
-            const radioIcon = selected ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED';
-            // The TV command also carries numeric choices such as seek seconds in stringValue.
-            return settingButton(option.key, radioIcon, { stringValue: option.value });
+// Pass the path, not a snapshot of every submenu, through YouTube's command router.
+// Rebuild the visible rows after a change so dependent labels and check marks stay current.
+export function showOptionMenu(root, { path = [], index = 0, select = false, update = false } = {}) {
+    let menu = root;
+    for (const position of path) {
+        menu = rows(menu)[position];
+        if (!menu?.options) return;
+    }
+    const options = rows(menu);
+    if (select) {
+        const option = options[index];
+        if (option?.onSelect) {
+            return option.onSelect(() => showOptionMenu(root, { path, index, update: true }));
         }
-
-        const next = checked ? option.offValue : option.value;
-        return settingButton(option.key, checkboxIcon(checked), { stringValue: next });
+        if (!option?.changes) return;
+        configWriteMany(option.changes);
+        if (option.close) {
+            sendCommand({ signalAction: { signal: 'POPUP_BACK' } });
+            return showOptionMenu(root, { path: path.slice(0, -1), index: path.at(-1), update: true });
+        }
+        return showOptionMenu(root, { path, index, update: true });
     }
 
-    const settingKey = option.value;
-    const enabled = configRead(settingKey);
-    return settingButton(settingKey, checkboxIcon(enabled), { boolValue: !enabled });
+    const buttons = options.map((option, i) => optionButton(option, path, i));
+    const back = path.length ? { commandExecutorCommand: { commands: [
+        { signalAction: { signal: 'POPUP_BACK' } },
+        menuCommand({ path: path.slice(0, -1), index: path.at(-1), update: true })
+    ] } } : undefined;
+    showModal(
+        menu.menuHeader || menu.name,
+        overlayPanelItemListRenderer(buttons, index),
+        menu.menuId || 'tt-settings-' + path.join('-'),
+        update,
+        back
+    );
 }

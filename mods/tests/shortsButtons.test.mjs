@@ -79,7 +79,7 @@ test('Shorts only hide the unsubscribed channel button when player patching is e
         [{ hideSubscribeButton: true }, undefined, true],
         [{ hideSubscribeButton: true, enablePatchingVideoPlayer: false }, false, true]
     ]) {
-        const { parse } = startResponses(settings);
+        const { parse } = startResponses({ enablePatchingVideoPlayer: true, ...settings });
         const subscribe = { subscribeButtonRenderer: { subscribed } };
         const overlay = { reelPlayerOverlayRenderer: { subscribeButtonRenderer: subscribe } };
         const result = parse({ overlay }).overlay.reelPlayerOverlayRenderer;
@@ -115,7 +115,7 @@ test('Shorts respect the Like, Dislike, Save and Ask settings independently', ()
         [hideAll, [comments, remix]],
         [{ ...hideAll, enablePatchingVideoPlayer: false }, buttons]
     ]) {
-        const { parse } = startResponses(settings);
+        const { parse } = startResponses({ enablePatchingVideoPlayer: true, ...settings });
         const result = parse(response).overlay.reelPlayerOverlayRenderer.buttonBar;
         assert.equal(JSON.stringify(result.reelActionBarViewModel.buttonViewModels), JSON.stringify(expected));
     }

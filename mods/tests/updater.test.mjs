@@ -60,7 +60,8 @@ test('an old APK with no TCE installer never checks for updates', async t => {
     const tv = startTV(t);
     delete tv.window.TceUpdater;
     tv.openSettings();
-    assert.equal(tv.buttons().length, 10);
+    assert.equal(tv.buttons().length, 11);
+    assert.ok(!tv.buttons().some(item => item.compactLinkRenderer.title.simpleText === en.settings.options.updater.label));
     assert.equal(tv.buttons().at(-1).compactLinkRenderer.title.simpleText, en.settings.options.restart.title);
     await tv.startup();
     tv.run('CHECK_FOR_UPDATES');
@@ -157,6 +158,7 @@ test('a saved delay blocks automatic checks but permits manual checks', async t 
 test('switching channels saves the choice, clears the delay and discards an in-flight result', async t => {
     const tv = startTV(t, { dontCheckUpdateUntil: 123 });
     tv.openUpdateSettings();
+    assert.equal(tv.buttons()[0].compactLinkRenderer.subtitle.simpleText, 'Installed version ' + installed.version);
     const previewSwitch = () => tv.buttons()[2].compactLinkRenderer;
     assert.equal(tv.buttons().length, 3);
     assert.equal(previewSwitch().title.simpleText, en.settings.options.updater.options.dev);

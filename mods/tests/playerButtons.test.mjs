@@ -3,7 +3,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
+globalThis.window = { localStorage: { 'ytaf-configuration': JSON.stringify({
+    enablePatchingVideoPlayer: true, enableSpeedControlsButton: true, enableMPButton: true
+}) } };
 globalThis.document = { readyState: 'complete', querySelector: selector => selector === 'video' };
 const { configWrite } = await import('../config.js');
 
@@ -264,6 +266,76 @@ test('a shared rating control keeps only the requested native buttons and their 
     assert.deepEqual(render(), { idomKey: 'like-button', focused: true });
     configWrite('hideDislikeButton', false);
     assert.equal(render().idomKey, 'like-dislike-container');
+});
+
+test('adding and removing optional controls keeps Settings focused and skips existing native buttons', async () => {
+    class Actions {
+        constructor() {
+            this.props = { data: { engagementActions: [button('COMMENTS')] } };
+            this.engagement = () => this.props.data.engagementActions;
+            this.settings = () => [...this.native,
+                { type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS', button: {} }];
+            this.native = [button('CAPTIONS')];
+            this.next = button('NEXT');
+            this.state = { selectedIndex: 4 };
+        }
+
+        template() {
+            return [button('PLAY'), this.next, ...this.engagement(), ...this.settings()];
+        }
+
+        refresh() {
+            const update = { nextState: this.state };
+            const row = this.template();
+            this.buttons = row.map((item, i) => item ? { __instance: { props: { idomKey: i ? item.type : 'playPause' } } } : {});
+            this.focused = row[update.nextState.selectedIndex];
+        }
+    }
+    window._yttv = { registry: { mappings: new Map([['YtlrPlayerActionsContainer', { value: Actions }]]) } };
+    configWrite('enableSpeedControlsButton', false);
+    configWrite('enableMPButton', false);
+    await import('../ui/playerButtons.js?optional');
+    const player = new Actions();
+    document.querySelectorAll = () => [{ __instance: player }];
+    player.refresh();
+    const check = (key, value) => {
+        configWrite(key, value);
+        assert.deepEqual(player.focused, button('PLAYBACK_SETTINGS'));
+    };
+    check('enableSpeedControlsButton', true);
+    check('enableMPButton', true);
+    check('enableMPButton', true);
+    check('enableSwapMPWithPIP', true);
+    check('enableSpeedControlsButton', false);
+    check('enableMPButton', false);
+
+    player.props.data.engagementActions.push(button('SPEED'));
+    player.native.push(button('PIP'));
+    player.state.selectedIndex = 6;
+    player.refresh();
+    check('enableSpeedControlsButton', true);
+    check('enableMPButton', true);
+    check('enableSpeedControlsButton', false);
+    check('enableMPButton', false);
+
+    // Next still occupies an empty slot when hidden. Neither optional control can focus it on removal.
+    player.next = undefined;
+    player.native = [];
+    player.props.data.engagementActions = [];
+    for (const key of ['enableSpeedControlsButton', 'enableMPButton']) {
+        configWrite(key, true);
+        player.state.selectedIndex = 2;
+        player.refresh();
+        assert.ok(player.focused);
+        check(key, false);
+    }
+
+    player.settings = () => [];
+    configWrite('enableSpeedControlsButton', true);
+    player.state.selectedIndex = 2;
+    player.refresh();
+    configWrite('enableSpeedControlsButton', false);
+    assert.deepEqual(player.focused, button('PLAY'));
 });
 
 test('an open Short keeps its action row selected when hiding and restoring Subscribe', async () => {

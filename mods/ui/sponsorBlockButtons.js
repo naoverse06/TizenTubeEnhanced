@@ -4,13 +4,14 @@ import { createButtonRenderer } from './components/buttons.js';
 
 export function addSponsorBlockButtons(overlay, promotedActions) {
     const segments = window.sponsorblock?.segments;
-    if (!segments) return;
+    if (!segments || !configRead('enableSponsorBlock')) return;
 
     if (overlay) {
         const manual = configRead('sponsorBlockManualSkips');
         for (const { category, segment } of segments) {
             if (!manual.includes(category)) continue;
             const [start, end] = segment;
+            overlay.timelyActionRenderers ??= [];
             overlay.timelyActionRenderers.push(skipButton(category, start, end));
         }
     }

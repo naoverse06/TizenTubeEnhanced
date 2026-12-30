@@ -9,6 +9,7 @@ import { configRead } from '../config.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 
 export function addVideoMenu(items) {
+  if (!configRead('enableLongPress')) return;
   for (const item of items) {
     const tile = item?.tileRenderer;
     const video = item?.lockupViewModel;
@@ -17,7 +18,7 @@ export function addVideoMenu(items) {
     const commands = video?.rendererContext?.commandContext;
     const longPress = tile ? tile.onLongPressCommand : commands?.onLongPress?.innertubeCommand;
     const existingItems = longPress?.showMenuCommand?.menu?.menuRenderer?.items;
-    if (existingItems) {
+    if (Array.isArray(existingItems)) {
       // The queue needs a copy without its own menu entry.
       const copy = JSON.parse(JSON.stringify(item));
       existingItems.push(videoMenuAction(t('videoMenu.addToQueue'), 'ADD_TO_QUEUE', copy));
@@ -25,7 +26,6 @@ export function addVideoMenu(items) {
       continue;
     }
 
-    if (!configRead('enableLongPress')) continue;
     if (!tile?.metadata?.tileMetadataRenderer && !video?.metadata?.lockupMetadataViewModel) continue;
     if (!videoImage(item)?.[tile ? 'thumbnails' : 'sources']) continue;
     if (!videoCommand(item)?.watchEndpoint) continue;
