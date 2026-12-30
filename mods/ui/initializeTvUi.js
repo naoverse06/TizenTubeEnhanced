@@ -60,7 +60,7 @@ function openStartupPage() {
 function watchAppQuality() {
   if (configRead('enableFixedUI')) {
     try {
-      const observer = new MutationObserver((_, _2) => {
+      const observer = new MutationObserver(() => {
         const body = document.body;
         if (body.classList.contains('app-quality-root')) {
           body.classList.remove('app-quality-root');

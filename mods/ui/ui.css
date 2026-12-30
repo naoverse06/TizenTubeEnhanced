@@ -86,10 +86,6 @@ ytlr-setting-action-renderer > [style*="#tce-settings"] + div {
 }
 
 .ytLrSearchVoiceMicButtonHost {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.ytLrSearchVoiceMicButtonHost {
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 50%;
     color: #f1f1f1;
@@ -102,8 +98,6 @@ ytlr-setting-action-renderer > [style*="#tce-settings"] + div {
 .ytLrSearchVoiceMicButtonIcon {
     display: inline-block;
     font-size: .5em;
-    height: .5em;
-    width: .5em;
     height: 1em;
     width: 1em;
     margin-top: .5em;
