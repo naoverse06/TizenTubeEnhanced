@@ -55,8 +55,8 @@ if (import.meta.main) {
             // The APK planner supplies a single version heading for both repositories.
             console.log(JSON.stringify({ bump, notes: notes.replace(/^#+ Unreleased\b.*\n/, '').trim() }));
         } else {
-            console.log('# ' + repo + ' (' + (bump || '変更なし') + ')\n');
-            console.log(notes || '変更履歴の対象となるコミットはありません。');
+            console.log('# ' + repo + ' (' + (bump || 'no version change') + ')\n');
+            console.log(notes || 'No commits qualify for the changelog.');
         }
     } catch (error) {
         console.error(error.message);

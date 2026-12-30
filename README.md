@@ -15,7 +15,7 @@
 
 ## Translations
 
-[![Crowdin](https://img.shields.io/badge/Crowdin-1B263B?style=for-the-badge&logo=crowdin&logoColor=white)](https://ja.crowdin.com/project/tizentube-cobalt-enhanced)
+[![Crowdin](https://img.shields.io/badge/Crowdin-1B263B?style=for-the-badge&logo=crowdin&logoColor=white)](https://crowdin.com/project/tizentube-cobalt-enhanced)
 
 ## Acknowledgments
 

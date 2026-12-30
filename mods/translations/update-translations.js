@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 if (process.argv[2] !== '--legacy-upstream') {
-    console.error('TizenTube Cobalt Enhanced では Crowdin を使用します。全言語の書き換えを中止しました。');
+    console.error('TizenTube Cobalt Enhanced uses Crowdin. No translation files were changed.');
     process.exit(1);
 }
 

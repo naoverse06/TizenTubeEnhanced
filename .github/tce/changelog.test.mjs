@@ -32,6 +32,7 @@ test('the APK planner can read the release type and the note body without a date
     ], { cwd: import.meta.dirname, encoding: 'utf8' });
     const result = JSON.parse(json);
     assert.equal(result.bump, 'patch');
+    assert.match(result.notes, /^### Bug Fixes$/m);
     assert.match(result.notes, /Restore playback/);
     assert.doesNotMatch(result.notes, /Unreleased/);
 });
@@ -43,6 +44,7 @@ test('TCE improvements appear in the patch notes alongside fixes', async () => {
         commit('docs(readme): Explain local builds')
     ]);
     assert.equal(bump, 'patch');
+    assert.match(notes, /^### Improvements$/m);
     assert.match(notes, /Clarify the preview option/);
     assert.match(notes, /Restore playback/);
     assert.doesNotMatch(notes, /Explain local builds/);
@@ -51,6 +53,7 @@ test('TCE improvements appear in the patch notes alongside fixes', async () => {
 test('features, breaking changes and maintenance are distinguished', async () => {
     const feature = await preview([commit('feat(tv): Add subtitles')], 'TizenTubeCobaltEnhanced');
     assert.equal(feature.bump, 'minor');
+    assert.match(feature.notes, /^### Features$/m);
     assert.match(feature.notes, /TizenTubeCobaltEnhanced\/commit\//);
     const breaking = await preview([commit('improve(api): Replace the bridge\n\nBREAKING CHANGE: Require the new bridge')]);
     assert.equal(breaking.bump, 'major');

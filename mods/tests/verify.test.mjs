@@ -16,6 +16,9 @@ const hash = createHash('sha256').update(bytes).digest('hex');
 
 test('the Pages directory contains only the intended script, release data and attribution', async () => {
     assert.deepEqual((await readdir(root)).sort(), ['LICENSE.txt', 'index.html', 'v1']);
+    const index = await readFile(new URL('index.html', root), 'utf8');
+    assert.match(index, /<html lang="en">/);
+    assert.doesNotMatch(index, /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u);
     assert.deepEqual((await readdir(new URL('v1/', root))).sort(), ['manifest.json', 'userScript.js']);
     assert.equal(manifest.version, JSON.parse(await readFile(new URL('../../package.json', import.meta.url))).version);
     assert.equal(manifest.sha256, hash);

@@ -3,12 +3,12 @@
 // .github/tce/changelog.mjs only previews changes. No publishing, tag or backmerge plugins.
 const preset = 'conventionalcommits';
 const types = [
-    { type: 'feat', section: '新機能' },
-    { type: 'fix', section: '不具合修正' },
-    { type: 'improve', section: '改善' },
-    { type: 'docs', section: '文書', effect: 'hidden' },
-    { type: 'refactor', section: '内部変更', effect: 'hidden' },
-    { type: 'chore', section: '保守', effect: 'hidden' }
+    { type: 'feat', section: 'Features' },
+    { type: 'fix', section: 'Bug Fixes' },
+    { type: 'improve', section: 'Improvements' },
+    { type: 'docs', section: 'Documentation', effect: 'hidden' },
+    { type: 'refactor', section: 'Code Refactoring', effect: 'hidden' },
+    { type: 'chore', section: 'Miscellaneous Chores', effect: 'hidden' }
 ];
 
 export default {

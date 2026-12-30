@@ -9,7 +9,8 @@ function checkSubject(message, hash) {
     const subject = message.split(/\r?\n/, 1)[0];
     const format = /^(feat|fix|improve|docs|refactor|chore)\([A-Za-z0-9][A-Za-z0-9._/-]*\): [A-Z].*$/;
     if (!format.test(subject) || /[.\s]$/.test(subject)) {
-        throw Error((hash?.slice(0, 10) || '件名') + ' は type(scope): Description 形式で指定してください。');
+        const name = hash ? 'Commit ' + hash.slice(0, 10) : 'The commit';
+        throw Error(name + ' must have a subject in the format "type(scope): Description".');
     }
 }
 

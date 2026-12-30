@@ -1,3 +1,4 @@
+import i18next from 'i18next';
 import { offerUpdate, showUpdateStatus } from '../ui/updatePrompt.js';
 import { configRead, configWrite, configChangeEmitter } from '../config.js';
 import { fetchReleases, selectUpdate } from './releases.js';
@@ -94,7 +95,10 @@ export function respondToUpdate(code, download) {
         return;
     }
     try {
-        const accepted = window.TceUpdater.download(update.version, update.code, update.sha256);
+        const updater = window.TceUpdater;
+        const accepted = typeof updater.downloadWithLanguage === 'function'
+            ? updater.downloadWithLanguage(update.version, update.code, update.sha256, i18next.resolvedLanguage || 'en')
+            : updater.download(update.version, update.code, update.sha256);
         if (accepted === true) return showUpdateStatus('downloading');
     } catch (error) {
         console.warn('TCE download request failed', error);

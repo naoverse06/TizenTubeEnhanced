@@ -80,6 +80,20 @@ test('startup checks only for stable releases by default and waits for confirmat
     assert.deepEqual(tv.downloads, [['1.10.0', 41, hash]]);
 });
 
+test('an APK with language support gets the TV language on the confirmed download only', async t => {
+    const tv = startTV(t);
+    const download = t.mock.fn(() => true);
+    tv.window.TceUpdater.downloadWithLanguage = download;
+    await tv.startup();
+    assert.equal(download.mock.callCount(), 0);
+    const button = tv.buttons()[0];
+    tv.press(button);
+    tv.press(button);
+    assert.equal(download.mock.callCount(), 1);
+    assert.deepEqual([...download.mock.calls[0].arguments], ['1.10.0', 41, hash, 'en']);
+    assert.deepEqual(tv.downloads, []);
+});
+
 test('disabled startup checks make no request even on the first launch', async t => {
     const tv = startTV(t, { enableUpdater: false });
     await tv.startup();

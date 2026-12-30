@@ -67,13 +67,13 @@ const sha256 = createHash('sha256').update(body).digest('hex');
 const manifest = { version: pkg.version, commit, sha256, bytes: body.length };
 const revision = commit ? `${source}/tree/${commit}` : source;
 const index = `<!doctype html>
-<html lang="ja">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TizenTube Enhanced</title>
 <h1>TizenTube Enhanced</h1>
-<p>Android TV と Google TV で動作する TizenTube Cobalt Enhanced 用の JavaScript を配信しています。</p>
-<p><a href="v1/manifest.json">配布情報</a> · <a href="v1/userScript.js">JavaScript</a> · <a href="${revision}">ソースコード</a> · <a href="LICENSE.txt">GPL-3.0</a></p>
+<p>This site serves the JavaScript for TizenTube Cobalt Enhanced on Android TV and Google TV.</p>
+<p><a href="v1/manifest.json">Release manifest</a> · <a href="v1/userScript.js">JavaScript</a> · <a href="${revision}">Source code</a> · <a href="LICENSE.txt">GPL-3.0</a></p>
 </html>
 `;
 

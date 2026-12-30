@@ -32,7 +32,7 @@ test('Crowdin rejects seed data, old unmarked downloads and a changed English so
     await prepare(source, download, false);
     await writeFile(en, '{"text":"Revised"}');
     for (const folder of [seed, old, download]) {
-        await writeFile(join(folder, 'locales/ja.json'), '{"text":"古い訳"}');
+        await writeFile(join(folder, 'locales/ja.json'), '{"text":"Outdated translation"}');
         await assert.rejects(importTranslations(source, folder), /missing or stale/i);
         assert.equal(await readFile(ja, 'utf8'), '{}');
     }
@@ -48,7 +48,7 @@ test('Crowdin must have the same English text before and after downloading trans
     await writeFile(join(source, 'en.json'), current);
     await writeFile(ja, '{}');
     await prepare(source, stage, false);
-    await writeFile(join(stage, 'locales/ja.json'), '{"text":"{{name}}を隠す"}');
+    await writeFile(join(stage, 'locales/ja.json'), '{"text":"{{name}} (hidden)"}');
     for (const folder of ['source-before', 'source-after']) await mkdir(join(stage, folder));
     for (const [before, after] of [[stale, current], [current, stale], [current, '{}']]) {
         await writeFile(join(stage, 'source-before/en.json'), before);
@@ -98,7 +98,7 @@ test('Crowdin excludes credits, validates partial translations and keeps existin
         const copy = await readFile(join(seed, name === 'en.json' ? '' : 'locales', name), 'utf8');
         assert.ok(!('__contributors' in JSON.parse(copy)));
     }
-    const original = { __contributors: ['credit'], page: { text: '旧 {{name}}', other: '保持' } };
+    const original = { __contributors: ['credit'], page: { text: 'Old {{name}}', other: 'Keep this translation' } };
     const ja = join(temp, 'ja.json');
     await writeFile(ja, JSON.stringify(original));
     await writeFile(join(temp, 'en.json'), '{"__contributors":["credit"],"page":{"text":"Hi {{name}}","other":"Keep"}}');
@@ -118,9 +118,9 @@ test('Crowdin excludes credits, validates partial translations and keeps existin
         await assert.rejects(importTranslations(temp, stage), /Invalid translation|Unknown key/);
         assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
     }
-    await writeFile(incoming, '{"page":{"text":"新（{{name}}）"}}');
+    await writeFile(incoming, '{"page":{"text":"Updated — {{name}}"}}');
     assert.equal(await importTranslations(temp, stage), 1);
-    original.page.text = '新（{{name}}）';
+    original.page.text = 'Updated — {{name}}';
     assert.deepEqual(JSON.parse(await readFile(ja, 'utf8')), original);
     assert.equal(await importTranslations(temp, stage), 0);
 });
@@ -231,15 +231,26 @@ test('the TV uses the YouTube or device language and falls back to English for m
         const { output: [script] } = await bundle.generate({
             format: 'iife', name: 'tvTranslations', globals: { i18next: 'i18next' }
         });
+        const reference = await messages('en.json');
+        const english = createInstance();
+        runInNewContext(script.code, {
+            i18next: english, window: { yt: { config_: { HL: 'en-US' } } }, navigator: { language: 'ja-JP' }
+        });
+        for (const key of reference.keys()) {
+            const { usedLng, res } = displayedMessage(english, key, english.language);
+            assert.equal(usedLng, 'en', key);
+            assert.doesNotMatch(res, /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, key);
+        }
+
         const i18next = createInstance();
         runInNewContext(script.code, {
             i18next, window: { yt: { config_: { HL: 'ja' } } }, navigator: { language: 'zh-HK' }
         });
-        reportFallbacks(t, i18next, await messages('en.json'));
+        reportFallbacks(t, i18next, reference);
         i18next.addResource('en', 'translation', 'newMessage', 'New message');
         assert.equal(i18next.t('newMessage'), 'New message');
-        i18next.addResource('ja', 'translation', 'newMessage', '新しいメッセージ');
-        assert.equal(i18next.t('newMessage'), '新しいメッセージ');
+        i18next.addResource('ja', 'translation', 'newMessage', 'ja');
+        assert.equal(i18next.t('newMessage'), 'ja');
 
         for (const [language, locale] of [['hi-IN', 'hi'], ['zh-HK', 'zh-HK']]) {
             const tv = createInstance();

@@ -17,10 +17,10 @@ function isTV(url) {
 
 export function selectPage(targets, port) {
     const pages = targets.filter(p => p.type === 'page' && isTV(p.url));
-    if (pages.length !== 1) throw Error('開発版TCEでYouTube TVの画面を1つ開いてください。');
+    if (pages.length !== 1) throw Error('Open exactly one YouTube TV page in the TCE development build.');
     const socket = pages[0].webSocketDebuggerUrl;
     if (!socket?.startsWith('ws://127.0.0.1:' + port + '/devtools/page/')) {
-        throw Error('ADBで転送したページを確認できません。');
+        throw Error('Could not verify the page forwarded through ADB.');
     }
     return socket;
 }
@@ -59,7 +59,7 @@ function protocol(socket, onEvent, fail) {
         pending.get(id)?.(result, error);
     });
     socket.addEventListener('close', () => {
-        for (const finish of pending.values()) finish(null, { message: 'Cobaltとの接続が終了しました。' });
+        for (const finish of pending.values()) finish(null, { message: 'The connection to Cobalt closed.' });
     });
     return (method, params = {}) => new Promise((resolve, reject) => {
         const id = ++nextId;
@@ -86,7 +86,7 @@ async function develop(socket) {
         }
         if (method === 'Runtime.consoleAPICalled' && marker && params.args[0]?.value === marker) {
             clearTimeout(reportTimer);
-            console.log('ローカルJSの末尾まで実行を確認しました。SHA-256 ' + hash);
+            console.log('The local script ran to completion. SHA-256 ' + hash);
         }
     }, session.reject);
     await send('Page.enable');
@@ -96,7 +96,9 @@ async function develop(socket) {
     const bridge = await send('Runtime.evaluate', {
         expression: '!!window.h5vcc?.tizentube && typeof window.TceUpdater?.getVersionCode === "function"'
     });
-    if (!isTV(main.url) || !bridge.result.value) throw Error('TCEを確認できません。本家のアプリが開いていないか確認してください。');
+    if (!isTV(main.url) || !bridge.result.value) {
+        throw Error('Could not verify TCE. Check whether the upstream app is open.');
+    }
 
     async function reload() {
         const bytes = await readFile(config.output.file);
@@ -104,20 +106,20 @@ async function develop(socket) {
         hash = createHash('sha256').update(bytes).digest('hex');
         marker = 'TCE-dev-' + randomUUID();
         body = localScriptBody(bytes, marker);
-        if (!isTV(main.url)) throw Error('YouTube TVの画面を離れたため停止します。');
+        if (!isTV(main.url)) throw Error('Stopping because the page navigated away from YouTube TV.');
         clearTimeout(reportTimer);
-        reportTimer = setTimeout(() => console.warn('ローカルJSの実行はまだ確認できません。画面を確認してください。'), 30000);
+        reportTimer = setTimeout(() => console.warn('Could not confirm script execution yet. Check the TV.'), 30000);
         await send('Page.reload', { ignoreCache: true });
     }
 
     await send('Fetch.enable', { patterns: [{ urlPattern: bundle + '*' }] });
-    console.log('ビルド中です。保存すると再ビルドします。終了はEnterまたはCtrl+Cです。');
+    console.log('Building the script. Save changes to rebuild. Press Enter or Ctrl+C to stop.');
     const watcher = watch(config);
-    socket.addEventListener('close', () => session.reject(Error('Cobaltとの接続が終了しました。')));
+    socket.addEventListener('close', () => session.reject(Error('The connection to Cobalt closed.')));
     watcher.on('event', async event => {
         try {
             await event.result?.close();
-            if (event.code === 'ERROR') console.error('ビルド失敗。画面を更新しません。', event.error.message);
+            if (event.code === 'ERROR') console.error('Build failed. Skipping reload.', event.error.message);
             if (event.code === 'BUNDLE_END') await reload();
         } catch (error) {
             session.reject(error);
@@ -136,7 +138,7 @@ async function develop(socket) {
 }
 
 async function run(serial) {
-    if (!serial) throw Error('npm run dev -- <ADBの端末名> で検証先を指定してください。');
+    if (!serial) throw Error('Specify the target device with npm run dev -- <adb-serial>.');
     const adb = (...args) => execFileSync('adb', ['-s', serial, ...args],
         { encoding: 'utf8', timeout: 10000, windowsHide: true }).trim();
     let pid, uid;
@@ -144,9 +146,9 @@ async function run(serial) {
         pid = adb('shell', 'pidof', app);
         uid = adb('shell', 'run-as', app, 'id', '-u');
     } catch {
-        throw Error('ADBの接続と端末名を確認し、対象の端末で開発版TCEを起動してください。');
+        throw Error('Check the ADB connection and device serial, then launch the TCE development build.');
     }
-    if (!pid || !/^\d+$/.test(uid)) throw Error('起動中の開発版APKが必要です。');
+    if (!pid || !/^\d+$/.test(uid)) throw Error('The TCE development build must be running.');
     await forwardSession(adb);
 }
 
@@ -163,7 +165,7 @@ export async function forwardSession(adb, signals = process) {
     signals.on('SIGTERM', stop);
     try {
         const assigned = adb('forward', 'tcp:0', 'localabstract:content_shell_devtools_remote');
-        if (!/^\d+$/.test(assigned)) throw Error('ADBの転送を開始できません。');
+        if (!/^\d+$/.test(assigned)) throw Error('Could not start ADB port forwarding.');
         port = assigned;
         const targets = await fetch('http://127.0.0.1:' + port + '/json/list',
             { redirect: 'error', signal: timeout() });
@@ -177,7 +179,7 @@ export async function forwardSession(adb, signals = process) {
             socket?.close();
             if (port) {
                 adb('forward', '--remove', 'tcp:' + port);
-                console.log('転送を終了しました。アプリを再起動するとTCEの配信版または同梱版に戻ります。');
+                console.log('Port forwarding stopped. Restart TCE to use the published or bundled script.');
             }
         } finally {
             signals.off('SIGINT', stop);
