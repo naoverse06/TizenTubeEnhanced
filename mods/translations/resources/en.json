@@ -96,7 +96,8 @@
                             "enableWWOnExit": "Enable Who's Watching Menu on App Exit"
                         }
                     },
-                    "fixUI": "Fix UI",
+                    "fixUI": "Remove UI Restrictions",
+                    "fixUISubtitle": "Enable full animations. Restart to apply",
                     "hqThumbnails": "Enable High Quality Thumbnails",
                     "longPress": "Enable Long Press Actions",
                     "shorts": "Enable Shorts",

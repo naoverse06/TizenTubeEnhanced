@@ -44,6 +44,7 @@ export function generalSettings() {
             },
             {
                 name: t('settings.options.misc.options.fixUI'),
+                subtitle: t('settings.options.misc.options.fixUISubtitle'),
                 icon: 'STAR',
                 value: 'enableFixedUI'
             },
