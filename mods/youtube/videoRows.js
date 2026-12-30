@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
+// The Home footer replaces the whole feed, unlike a continuation that appends rows.
+export function browseSurface(response) {
+    return response.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer
+        ?? response.continuationContents?.tvSurfaceContentContinuation;
+}
+
 export function filterItems(list, key, keep) {
     const rows = list?.[key];
     if (!Array.isArray(rows)) return;

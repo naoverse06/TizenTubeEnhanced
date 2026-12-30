@@ -40,6 +40,10 @@ test('AiSList filters before the queue is added and respects per-page switches a
         assert.equal(remaining.length, 1, hash);
         assert.equal(remaining[0].continuationItemRenderer.token, 'more');
     }
+    const home = { content: { gridRenderer: { items } } };
+    const refreshed = parse({ continuationContents: { tvSurfaceContentContinuation: home } });
+    const remaining = refreshed.continuationContents.tvSurfaceContentContinuation.content.gridRenderer.items;
+    assert.equal(JSON.stringify(remaining), JSON.stringify(items.slice(2)));
     location.hash = '#/watch?v=a-b_1234567';
     const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [tile(high)] } } } };
     const watch = { pivot: { sectionListRenderer: { contents: [shelf] } }, playlist: { contents: [tile(high)] } };
@@ -99,6 +103,12 @@ test('watched videos are hidden only when enabled on the current page and select
         const list = result.continuationContents.horizontalListContinuation;
         assert.equal(JSON.stringify(list.items), JSON.stringify(expected));
         assert.equal(list.items[list.selectedIndex]?.tileRenderer.contentId, 'B');
+
+        const shelf = { shelfRenderer: { content: { horizontalListRenderer: row } } };
+        const home = { content: { sectionListRenderer: { contents: [shelf] } } };
+        const refreshed = parse({ continuationContents: { tvSurfaceContentContinuation: home } });
+        const rows = refreshed.continuationContents.tvSurfaceContentContinuation.content.sectionListRenderer;
+        assert.equal(JSON.stringify(rows.contents[0].shelfRenderer.content.horizontalListRenderer), JSON.stringify(list));
     }
 });
 
@@ -158,13 +168,16 @@ test('refreshing Home from the bottom filters the masthead and keeps the selecte
     ] } } } };
     const continuations = [{ nextContinuationData: { continuation: 'next' } }];
     const sectionListRenderer = { contents: [masthead, shelf], selectedIndex: 1, continuations };
-    const refresh = { continuationContents: { tvSurfaceContentContinuation: { content: { sectionListRenderer } } } };
+    const surface = { content: { sectionListRenderer } };
+    const refresh = { continuationContents: { tvSurfaceContentContinuation: surface } };
     for (const enableAdBlock of [true, false]) {
         const { parse } = startResponses({ enableAdBlock });
+        const initial = parse({ contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: surface } } } });
         const rows = parse(refresh).continuationContents.tvSurfaceContentContinuation.content.sectionListRenderer;
+        assert.deepEqual(rows, initial.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer);
         assert.equal(rows.contents.length, enableAdBlock ? 1 : 2);
         assert.equal(rows.selectedIndex, enableAdBlock ? 0 : 1);
-        assert.equal(JSON.stringify(rows.contents[rows.selectedIndex]), JSON.stringify(shelf));
+        assert.equal(JSON.stringify(rows.contents[rows.selectedIndex].shelfRenderer.content), JSON.stringify(shelf.shelfRenderer.content));
         assert.equal(JSON.stringify(rows.continuations), JSON.stringify(continuations));
     }
 });

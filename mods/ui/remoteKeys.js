@@ -2,8 +2,9 @@
 
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import { handleSeekKey } from '../features/seekInterval.js';
-import { restoreScreenOnInput } from './screenDimming.js';
+import { isHome } from '../youtube/aiChannels.js';
 import { sendCommand } from '../youtube/sendCommand.js';
+import { restoreScreenOnInput } from './screenDimming.js';
 import { showSettingsMenu } from './settings/settingsMenu.js';
 import { handleThemeKey, toggleThemePanel } from './themePanel.js';
 
@@ -11,27 +12,32 @@ const RED = 403;
 const GREEN = 404;
 const RIGHT = 39;
 const ENTER = 13;
-const HOME_REFRESH_KEY = 'tce-refresh-home';
 
-function refreshHome() {
-  // RELOAD_PAGE keeps the current route, even when it is a different feed.
-  window.history.replaceState(null, '', '#/');
-  try {
-    window.sessionStorage.setItem(HOME_REFRESH_KEY, '1');
-  } catch {
-    // The page can still reload when session storage is unavailable.
+function homeRefreshEndpoint() {
+  const surface = document.querySelector('ytlr-tv-surface-content-renderer')?.__instance?.props?.data;
+  if (!surface?.targetId) return;
+
+  // YouTube only supplies the Refresh button with the last row of Home.
+  const rows = surface.content?.sectionListRenderer?.contents;
+  if (!Array.isArray(rows)) return;
+  const items = rows.at(-1)?.shelfRenderer?.content?.horizontalListRenderer?.items;
+  if (!Array.isArray(items)) return;
+  for (const item of items) {
+    const endpoint = item?.gridButtonRenderer?.navigationEndpoint;
+    const reload = endpoint?.loadReloadContinuationCommand;
+    if (reload?.continuation && reload.targetId === surface.targetId) return endpoint;
   }
-  sendCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
 }
 
-export function consumeHomeRefresh() {
-  try {
-    if (!window.sessionStorage.getItem(HOME_REFRESH_KEY)) return false;
-    window.sessionStorage.removeItem(HOME_REFRESH_KEY);
-    return true;
-  } catch {
-    return false;
+function refreshHome({ browseId }) {
+  if (isHome(window.location.hash)) {
+    const endpoint = homeRefreshEndpoint();
+    if (endpoint) return sendCommand(endpoint);
+  } else {
+    // Opening Home alone can restore a cached feed.
+    sendCommand({ browseEndpoint: { browseId } });
   }
+  sendCommand({ signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
 }
 
 export function listenForRemoteKeys(themePanel) {
@@ -54,13 +60,14 @@ export function listenForRemoteKeys(themePanel) {
     restoreScreenOnInput();
     if (keyCode === ENTER) {
       const entry = document.querySelector('ytlr-guide-entry-renderer.zylon-focus');
-      if (refreshHeld || entry?.__instance?.props?.data?.tceRefresh) {
+      const refresh = entry?.__instance?.props?.data?.tceRefresh;
+      if (refreshHeld || refresh) {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (type === 'keyup') refreshHeld = false;
         if (type === 'keydown' && !refreshHeld && !event.repeat) {
           refreshHeld = true;
-          refreshHome();
+          refreshHome(refresh);
         }
         return;
       }

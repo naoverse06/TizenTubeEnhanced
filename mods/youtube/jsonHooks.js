@@ -1,4 +1,5 @@
 import { configRead } from '../config.js';
+import { browseSurface } from './videoRows.js';
 import { removePlayerAds, removeBrowseAds, removeShortsAds, removePromotedActions } from '../features/adblock.js';
 import { updateBrowseContent, updateVideoLists } from '../features/videoLists.js';
 import { filterAiChannels } from '../features/aiChannelFilter.js';
@@ -21,7 +22,7 @@ function updateResponse(response) {
   }
   if (response.streamingData?.adaptiveFormats) selectVideoCodec(response.streamingData);
 
-  const surface = response.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer;
+  const surface = browseSurface(response);
   const sections = surface?.content?.sectionListRenderer;
   if (blockAds) removeBrowseAds(sections, response);
   if (!showSignInReminder && sections?.contents) {

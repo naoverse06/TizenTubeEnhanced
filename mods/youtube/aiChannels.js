@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { isChannelId, normalizeHandle } from '../features/aiLists.js';
-import { filterAppendedRows, filterVideoRows } from './videoRows.js';
+import { browseSurface, filterAppendedRows, filterVideoRows } from './videoRows.js';
 
 function inPlaylist(command, contentId) {
     const watch = command?.watchEndpoint;
@@ -134,7 +134,7 @@ export function isHome(hash) {
 
 function feedLocation(response, hash) {
     if (response.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer) return 'Suggestions';
-    if (response.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.header?.channelHeaderRenderer) return;
+    if (browseSurface(response)?.header?.channelHeaderRenderer) return;
     if (/^#\/search(?:[/?]|$)/.test(hash)) return 'Search';
     if (isHome(hash)) return 'Home';
     if (/^#\/watch\?/.test(hash) && (response.continuationContents || response.onResponseReceivedActions)) {
@@ -160,7 +160,7 @@ export function filterFeed(response, hash, enabled, blocked, index) {
         filterVideoRows(pivot, 'contents', keep);
         return;
     }
-    const page = contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content || contents;
+    const page = browseSurface(response)?.content || contents;
     const sections = page?.sectionListRenderer || more?.sectionListContinuation;
     filterVideoRows(sections, 'contents', keep);
     const list = page?.gridRenderer || more?.gridContinuation || more?.horizontalListContinuation;

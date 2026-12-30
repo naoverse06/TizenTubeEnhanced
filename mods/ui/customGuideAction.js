@@ -25,6 +25,10 @@ export function isHiddenSidebarChannel(entry) {
     return entry?.thumbnail && configRead('disableChannelsOnSidebar');
 }
 
+function isHomeEntry(key) {
+    return key === 'FEtopics' || key === 'FEwhat_to_watch';
+}
+
 export function sidebarOrder(availableKeys) {
     const order = configRead('sidebarContentsOrder').slice();
     if (order.includes('refresh')) return order;
@@ -32,7 +36,7 @@ export function sidebarOrder(availableKeys) {
     // Follow the current profile's Home until the viewer saves a custom order.
     const disabled = configRead('disabledSidebarContents');
     const home = order.findIndex(key =>
-        (key === 'FEtopics' || key === 'FEwhat_to_watch') && availableKeys.includes(key) && !disabled?.includes(key));
+        isHomeEntry(key) && availableKeys.includes(key) && !disabled?.includes(key));
     if (home !== -1) order.splice(home + 1, 0, 'refresh');
     return order;
 }
@@ -56,7 +60,7 @@ export function orderedSidebarItems(guideSection) {
     if (order.length !== oldLength) configWrite('sidebarContentsOrder', order);
 
     // Without Home or a saved position, Refresh stays last, even after unknown entries.
-    remaining.push(refreshButton());
+    remaining.push(refreshButton(availableKeys.find(isHomeEntry)));
     const ordered = [];
     for (const setting of sidebarOrder(availableKeys)) {
         const key = setting?.browseId || setting;
@@ -94,10 +98,10 @@ function applyGuideSettings(sections) {
     }
 }
 
-function refreshButton() {
+function refreshButton(browseId = 'FEtopics') {
     return {
         guideEntryRenderer: {
-            tceRefresh: true,
+            tceRefresh: { browseId },
             formattedTitle: { simpleText: t('sidebar.refresh') },
             icon: { iconType: 'REPLAY' },
             // YouTube runs this endpoint on focus. Only OK should reload the feed.

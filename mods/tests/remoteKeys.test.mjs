@@ -5,7 +5,7 @@ import test from 'node:test';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 globalThis.document = { createElement: () => ({}), head: { appendChild() {} }, querySelector: () => null };
-const { consumeHomeRefresh, listenForRemoteKeys } = await import('../ui/remoteKeys.js');
+const { listenForRemoteKeys } = await import('../ui/remoteKeys.js');
 const { updateGuide } = await import('../ui/customGuideAction.js');
 const { configWrite } = await import('../config.js');
 const ENTER = 13;
@@ -35,38 +35,62 @@ function startRemote() {
     return { panel, key, tap };
 }
 
-test('OK on Refresh reloads Home once from another page and leaves normal entries alone', () => {
+function startSidebar(hash, browseId = 'FEtopics') {
     const { key, tap } = startRemote();
-    const signals = [];
-    const url = new URL('https://www.youtube.com/tv#/browse?c=FEsubscriptions');
-    window.history = { replaceState(state, title, path) { url.hash = path; } };
-    const session = new Map();
-    window.sessionStorage = {
-        getItem: key => session.get(key),
-        setItem: (key, value) => session.set(key, value),
-        removeItem: key => session.delete(key)
-    };
-    const router = { resolveCommand(command) { signals.push([url.hash, command.signalAction.signal]); } };
+    const commands = [];
+    window.location = { hash };
+    window.history = { replaceState() { commands.push('replaceState'); } };
+    const router = { resolveCommand(command) { commands.push(command); } };
     window._yttv = { router: { instance: router } };
     configWrite('showRefreshButtonOnSidebar', true);
-    const home = { navigationEndpoint: { browseEndpoint: { browseId: 'FEtopics' } } };
+    const home = { navigationEndpoint: { browseEndpoint: { browseId } } };
     const section = { items: [{ guideEntryRenderer: home }] };
     updateGuide({ items: [{ guideSectionRenderer: section }] });
-    const props = { data: home };
-    document.querySelector = selector => selector === 'ytlr-guide-entry-renderer.zylon-focus'
-        ? { __instance: { props } } : null;
-    tap(ENTER);
-    assert.deepEqual(signals, []);
-    assert.equal(consumeHomeRefresh(), false);
-    assert.equal(url.hash, '#/browse?c=FEsubscriptions');
+    const guide = { data: section.items.find(item => item.guideEntryRenderer.tceRefresh).guideEntryRenderer };
+    const contents = [];
+    const surface = { data: { targetId: 'browse-feed' + browseId, content: { sectionListRenderer: { contents } } } };
+    document.querySelector = selector => {
+        if (selector === 'ytlr-guide-entry-renderer.zylon-focus') return { __instance: { props: guide } };
+        if (selector === 'ytlr-tv-surface-content-renderer') return { __instance: { props: surface } };
+    };
+    return { key, tap, commands, guide, home, contents };
+}
 
-    props.data = section.items[1].guideEntryRenderer;
+test('OK uses the current Home footer command once, even when held, and leaves other entries alone', () => {
+    const { key, tap, commands, contents, guide, home } = startSidebar('#/');
+    const refresh = { loadReloadContinuationCommand: { targetId: 'browse-feedFEtopics', continuation: 'latest' } };
+    const buttons = [
+        { gridButtonRenderer: { navigationEndpoint: { signalAction: { signal: 'GO_TO_TOP' } } } },
+        { gridButtonRenderer: { navigationEndpoint: refresh } }
+    ];
+    contents.push({ shelfRenderer: { content: { horizontalListRenderer: { items: buttons } } } });
     key('keydown', ENTER);
     key('keydown', ENTER);
     key('keyup', ENTER);
-    assert.deepEqual(signals, [['#/', 'RELOAD_PAGE']]);
-    assert.equal(consumeHomeRefresh(), true);
-    assert.equal(consumeHomeRefresh(), false, 'the next launch keeps its normal startup page');
+    assert.deepEqual(commands, [refresh]);
+    guide.data = home;
+    tap(ENTER);
+    assert.deepEqual(commands, [refresh]);
+});
+
+test('Refresh updates only the feed before the footer loads or when its command targets another feed', () => {
+    const { tap, commands, contents } = startSidebar('#/browse?c=FEtopics');
+    tap(ENTER);
+    const wrong = { loadReloadContinuationCommand: { targetId: 'other', continuation: 'wrong' } };
+    const items = [{ gridButtonRenderer: { navigationEndpoint: wrong } }];
+    contents.push({ shelfRenderer: { content: { horizontalListRenderer: { items } } } });
+    tap(ENTER);
+    const soft = { signalAction: { signal: 'SOFT_RELOAD_PAGE' } };
+    assert.deepEqual(commands, [soft, soft]);
+});
+
+test('Refresh opens Home for the current profile and refreshes its cached feed', () => {
+    const { tap, commands } = startSidebar('#/browse?c=FEsubscriptions', 'FEwhat_to_watch');
+    tap(ENTER);
+    assert.deepEqual(commands, [
+        { browseEndpoint: { browseId: 'FEwhat_to_watch' } },
+        { signalAction: { signal: 'SOFT_RELOAD_PAGE' } }
+    ]);
 });
 
 test('holding Red toggles the theme panel only once even without a repeat flag', () => {
