@@ -98,8 +98,6 @@ jobs:
   commit:
     needs: translations
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'import-dev')
-    outputs:
-      updated: ${{ steps.apply.outputs.updated }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -114,7 +112,6 @@ jobs:
           name: tce-translations
           path: ${{ runner.temp }}/crowdin
       - name: Save the preview on crowdin or apply a manual import to dev
-        id: apply
         shell: bash
         env:
           CHECKED_DEV: ${{ needs.translations.outputs.revision }}
@@ -157,13 +154,3 @@ jobs:
           fi
           commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "chore(translations): Update translations from Crowdin")
           git push origin "$commit:refs/heads/$branch"
-          echo "updated=$branch" >> "$GITHUB_OUTPUT"
-
-  # A push made with GITHUB_TOKEN does not trigger the usual dev workflow.
-  draft:
-    needs: commit
-    if: needs.commit.outputs.updated == 'dev'
-    permissions:
-      contents: read
-      pull-requests: write
-    uses: ./.github/workflows/open_pull_request.yml
