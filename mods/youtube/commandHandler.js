@@ -15,14 +15,45 @@ import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModificati
 import { applySettings } from './settingCommands.js';
 
 const COMMAND_RETRY_MS = 250;
+const COMMAND_RECHECK_MS = 1000;
 const installedHandlers = new WeakSet();
+const clientKeys = new Set();
+let watching = false;
 
 export function installCommandHandler(onReady) {
+    // YouTube can create the video and the service registry before its command router.
+    if (!refreshCommandHandlers()) {
+        setTimeout(() => installCommandHandler(onReady), COMMAND_RETRY_MS);
+        return;
+    }
+    if (!watching) {
+        watching = true;
+        // The first key can reach YouTube before the next check after a profile or page change.
+        window.addEventListener('keydown', refreshCommandHandlers, true);
+        setInterval(refreshCommandHandlers, COMMAND_RECHECK_MS);
+    }
+    onReady?.();
+}
+
+function refreshCommandHandlers() {
+    // Check known keys first. One router can disappear temporarily while another stays active.
+    let ready = false;
+    for (const key of clientKeys) {
+        const resolve = window._yttv?.[key]?.instance?.resolveCommand;
+        if (typeof resolve !== 'function') continue;
+        if (!installedHandlers.has(resolve)) return registerCommandHandlers();
+        ready = true;
+    }
+    return ready || registerCommandHandlers();
+}
+
+function registerCommandHandlers() {
     let ready = false;
     for (const key in window._yttv) {
         const client = window._yttv[key]?.instance;
         if (typeof client?.resolveCommand !== 'function') continue;
         ready = true;
+        clientKeys.add(key);
         if (installedHandlers.has(client.resolveCommand)) continue;
 
         const originalResolveCommand = client.resolveCommand;
@@ -61,12 +92,7 @@ export function installCommandHandler(onReady) {
         installedHandlers.add(client.resolveCommand);
     }
 
-    // YouTube can create the video and the service registry before its command router.
-    if (!ready) {
-        setTimeout(() => installCommandHandler(onReady), COMMAND_RETRY_MS);
-        return;
-    }
-    onReady?.();
+    return ready;
 }
 
 function handleCustomAction(command) {

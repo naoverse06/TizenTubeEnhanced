@@ -305,6 +305,52 @@ test('settings and subtitle choices work when YouTube prepares commands after th
     assert.deepEqual(disabled, []);
 });
 
+test('settings and subtitle choices survive a replacement command router without repeating startup', t => {
+    t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+    const router = { instance: { resolveCommand() {} } };
+    const other = { instance: { resolveCommand() {} } };
+    const { installCommandHandler } = startResponses({}, {
+        _yttv: { router, other }, yt: { config_: { GL: 'JP' } },
+        document: { querySelector: () => null }, setTimeout, clearTimeout, setInterval, clearInterval
+    });
+    const startup = t.mock.fn();
+    installCommandHandler(startup);
+
+    router.instance = null;
+    t.mock.timers.tick(2000);
+    const received = [];
+    router.instance = { resolveCommand: command => received.push(command.openPopupAction?.uniqueId) };
+    t.mock.timers.tick(2000);
+    router.instance.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
+    assert.deepEqual(received, ['tt-settings']);
+
+    const forward = t.mock.fn();
+    router.instance.resolveCommand = forward;
+    t.mock.timers.tick(2000);
+    const items = [];
+    const menu = subtitleMenu(items);
+    router.instance.resolveCommand(menu);
+    assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
+    assert.deepEqual(forward.mock.calls.map(call => call.arguments), [[menu]]);
+    assert.equal(startup.mock.callCount(), 1);
+});
+
+test('the first remote key after a router change can open settings', () => {
+    const input = new EventTarget();
+    const { tv, installCommandHandler } = startResponses({}, {
+        _yttv: { first: { instance: { resolveCommand() {} } } },
+        addEventListener: input.addEventListener.bind(input)
+    });
+    installCommandHandler();
+
+    const received = [];
+    const client = { resolveCommand: command => received.push(command.openPopupAction?.uniqueId) };
+    tv._yttv = { next: { instance: client } };
+    input.addEventListener('keydown', () => client.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } }));
+    input.dispatchEvent(new Event('keydown'));
+    assert.deepEqual(received, ['tt-settings']);
+});
+
 test('the subtitle menu and nested TV commands reach the intended client once', t => {
     const first = { resolveCommand: t.mock.fn(() => 'first') };
     const second = { resolveCommand: t.mock.fn(() => 'second') };
