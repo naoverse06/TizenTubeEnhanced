@@ -103,8 +103,8 @@
     "sponsorblock": {
         "segments": {
             "sponsor": "sponzorski segment",
-            "intro": "uvod (intro)",
-            "outro": "završetak (outro)",
+            "intro": "uvod",
+            "outro": "završetak",
             "interaction": "podsjetnik za interakciju",
             "selfpromo": "samopromocija",
             "preview": "najava ili sažetak",

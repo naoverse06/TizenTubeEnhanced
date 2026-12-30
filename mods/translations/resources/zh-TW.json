@@ -5,14 +5,14 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock(贊助商阻擋) 設定",
+                "title": "SponsorBlock 設定",
                 "options": {
                     "enableSB": "啟用 SponsorBlock",
                     "showSBToasts": "顯示 SponsorBlock 提示通知"
                 }
             },
             "dearrow": {
-                "title": "DeArrow(標題去誤導) 設定"
+                "title": "DeArrow 設定"
             },
             "misc": {
                 "title": "其他設定",

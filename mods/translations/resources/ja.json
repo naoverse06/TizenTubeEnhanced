@@ -5,97 +5,192 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock の設定",
+                "title": "SponsorBlockの設定",
                 "options": {
-                    "enableSB": "SponsorBlock を有効にする",
-                    "showSBToasts": "SponsorBlock のトーストを表示"
-                }
+                    "enableSB": "有効にする",
+                    "showSBToasts": "スキップ通知",
+                    "segmentLabels": {
+                        "sponsor": "スポンサー紹介",
+                        "intro": "イントロ",
+                        "outro": "アウトロ",
+                        "interaction": "登録・高評価のお願い",
+                        "selfpromo": "自己宣伝",
+                        "preview": "予告・振り返り",
+                        "filler": "余談・ジョーク",
+                        "music_offtopic": "曲以外の部分（MV）"
+                    },
+                    "enableSBHint": "視聴者が登録した区間を利用",
+                    "behavior": "スキップ方法",
+                    "behaviorHint": "自動・手動・目印のみ",
+                    "highlight": "ハイライトボタン",
+                    "highlightHint": "動画の見どころに移動",
+                    "showSBToastsHint": "自動スキップの結果を表示",
+                    "auto": "自動スキップ",
+                    "autoHint": "区間の終わりまで自動で移動",
+                    "manual": "手動スキップ",
+                    "manualHint": "スキップボタンを表示",
+                    "marker": "目印のみ",
+                    "markerHint": "再生バーに区間を表示"
+                },
+                "label": "SponsorBlock"
             },
             "dearrow": {
-                "title": "DeArrow の設定"
+                "title": "DeArrowの設定",
+                "label": "DeArrow",
+                "options": {
+                    "privacy": "動画IDをSponsorBlockに送信",
+                    "thumbnailPrivacy": "動画IDと画像の切り出し位置も送信",
+                    "description": "視聴者の提案を使う範囲",
+                    "originals": "元のタイトルとサムネイルを表示",
+                    "titles": "タイトルのみ",
+                    "both": "タイトルとサムネイル"
+                }
             },
             "misc": {
-                "title": "その他の設定",
+                "title": "全般設定",
                 "options": {
-                    "fixUI": "UI の修正",
-                    "hqThumbnails": "高画質なサムネイルを有効にする",
-                    "longPress": "長押し時のアクションを有効にする"
-                }
+                    "fixUI": "フルアニメーション",
+                    "hqThumbnails": "高画質サムネイル",
+                    "longPress": "長押しメニュー",
+                    "fixUISubtitle": "再起動後に反映",
+                    "skipProfilesOnExit": "終了時のユーザー選択を省略",
+                    "skipProfilesOnExitHint": "アプリを直接終了",
+                    "hideSignIn": "ログインの案内を非表示",
+                    "hideSignInHint": "ゲスト利用時のみ",
+                    "profiles": "起動時のユーザー選択",
+                    "resume": "再開時にも適用されます",
+                    "neverShow": "表示しない",
+                    "alwaysShow": "常に表示",
+                    "noReload": "起動時に再読み込みしない"
+                },
+                "label": "全般"
             },
             "subtitles": {
                 "title": "字幕の設定",
                 "options": {
-                    "showLocalSubtitle": "ローカルの字幕を表示する",
-                    "showHiddenSubtitles": "非表示されている字幕を表示する"
-                }
+                    "showLocalSubtitle": "地域の言語",
+                    "showHiddenSubtitles": "その他の言語",
+                    "persistCaptionStyle": "字幕スタイルを記憶",
+                    "showLocalSubtitleHint": "自動翻訳のおすすめに追加",
+                    "showHiddenSubtitlesHint": "自動翻訳の候補を増やす",
+                    "persistCaptionStyleHint": "文字サイズや色を次回も使用"
+                },
+                "label": "字幕"
             },
             "videoPlayer": {
                 "title": "動画プレーヤーの設定",
                 "options": {
                     "patching": {
-                        "title": "動画プレーヤー UI のパッチ",
+                        "title": "操作ボタン",
                         "options": {
-                            "enableVPUIPatching": "動画プレーヤー UI のパッチを有効にする",
-                            "showSpeedCtrlBtn": "再生速度ボタンを表示する"
-                        }
+                            "enableVPUIPatching": "カスタマイズ",
+                            "showSpeedCtrlBtn": "再生速度ボタン",
+                            "hidePreviousNextButtons": "前へ・次へ",
+                            "hideSubscribeButton": "チャンネル登録",
+                            "hideLikeButton": "高評価",
+                            "hideDislikeButton": "低評価",
+                            "hideSaveButton": "保存",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "AIに質問",
+                            "enableVPUIPatchingHint": "オン・オフは再起動後に反映",
+                            "showSpeedCtrlBtnHint": "操作バーに追加",
+                            "mini": "小窓再生ボタン",
+                            "hideSubscribeButtonHint": "未登録のチャンネルのみ",
+                            "hideSuperThanksButtonHint": "ショッピングも非表示",
+                            "noButton": "追加しない",
+                            "miniPlayer": "ミニプレーヤー",
+                            "miniPlayerHint": "YouTube内で小窓再生",
+                            "androidPip": "AndroidのPiP",
+                            "androidPipHint": "他のアプリの上でも再生"
+                        },
+                        "description": "ボタンの追加と非表示",
+                        "hide": "非表示にするボタン",
+                        "hideHint": "チェックしたボタンを隠します",
+                        "gear": "歯車メニュー",
+                        "screenOff": "画面オフボタン",
+                        "share": "共有",
+                        "customSpeed": "独自の再生速度メニュー",
+                        "customSpeedHint": "標準の再生速度メニューを置き換え"
                     },
                     "preferredVideoQuality": {
-                        "title": "優先する動画の画質",
-                        "subtitle": "動画再生で優先する画質または、次に最適な画質を選択してください"
+                        "title": "優先画質",
+                        "subtitle": "指定に最も近い画質で再生します"
                     },
                     "speedSettings": {
-                        "title": "速度の増分幅の設定",
-                        "subtitle": "動画再生の速度調整の増分幅を設定します"
+                        "title": "再生速度の刻み幅",
+                        "subtitle": "再生速度を何倍ずつ変えるか選びます"
                     },
                     "preferredVideoCodec": {
-                        "title": "優先する動画のコーデック",
-                        "subtitle": "動画再生で優先するコーデックを選択してください"
+                        "title": "優先コーデック",
+                        "subtitle": "利用できる場合に優先します"
                     },
                     "afr": "自動フレームレート",
                     "afrPauseDuration": {
-                        "title": "自動フレームレート時の一時停止の長さ",
-                        "subtitle": "フレームレートの調整時で動画再生を一時停止する時間 (秒単位) を設定します"
+                        "title": "切り替え時の一時停止",
+                        "subtitle": "画面の切り替え中は再生を一時停止します"
                     },
-                    "qualityAuto": "自動"
-                }
+                    "qualityAuto": "自動",
+                    "seekInterval": {
+                        "title": "早送り・巻き戻し",
+                        "subtitle": "左右キーで何秒ずつ移動するか選びます",
+                        "perPress": "1回につき{{count}}秒"
+                    },
+                    "codecAny": "指定なし",
+                    "overlays": {
+                        "title": "再生画面の表示",
+                        "description": "関連動画、終了画面など",
+                        "related": "関連動画",
+                        "relatedHint": "再生中のおすすめ一覧",
+                        "endCards": "終了画面のカード",
+                        "endCardsHint": "動画の最後に表示されるリンク",
+                        "paidPromo": "プロモーション表記",
+                        "paidPromoHint": "「プロモーションを含みます」",
+                        "inactivity": "視聴継続の確認",
+                        "inactivityHint": "「続きを視聴しますか？」"
+                    },
+                    "afrHint": "画面の更新頻度を動画に合わせる"
+                },
+                "label": "プレーヤー"
             },
             "time": {
-                "second": "{{count}} 秒",
-                "seconds": "{{count}} 秒",
-                "minute": "{{count}} 分",
-                "minutes": "{{count}} 分"
+                "second": "{{count}}秒",
+                "seconds": "{{count}}秒",
+                "minute": "{{count}}分",
+                "minutes": "{{count}}分"
             },
             "uiSettings": {
-                "title": "ユーザーインターフェースの設定",
+                "title": "外観の設定",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "視聴した動画を非表示にする"
+                        "title": "視聴済み動画を非表示"
                     },
                     "screenDimming": {
-                        "title": "画面の減光",
+                        "title": "自動減光",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "減光までのタイムアウト"
+                                "title": "減光までの時間"
                             },
                             "dimmingOpacity": {
-                                "title": "減光の不透明度"
-                            }
-                        }
+                                "title": "減光の強さ"
+                            },
+                            "description": "操作がないと画面を暗くする"
+                        },
+                        "subtitle": "動画の再生中は減光しません"
                     },
                     "sortSidebarContents": {
-                        "title": "サイドバーのコンテンツを並べ替える",
-                        "subtitle": "サイドバーのコンテンツを好みに合わせて並べ替えます",
+                        "title": "サイドバーの並び順",
+                        "subtitle": "移動する項目を選んでください",
                         "moveUp": {
                             "title": "上に移動"
                         },
                         "moveDown": {
                             "title": "下に移動"
                         },
-                        "addToSidebar": "チャンネルをサイドバーに追加",
-                        "removeFromSidebar": "サイドバーからチャンネルを削除"
+                        "addToSidebar": "サイドバーに追加",
+                        "removeFromSidebar": "サイドバーから削除"
                     },
                     "launchToOnStartup": {
-                        "title": "起動時に開くページ"
+                        "title": "起動ページ"
                     },
                     "categories": {
                         "search": "検索",
@@ -112,42 +207,76 @@
                         "more": "さらに表示",
                         "searchResults": "検索結果"
                     },
-                    "sortSubscriptionsByAlphabet": "登録しているチャンネルをアルファベット順に並べ替える",
-                    "disableChannelsOnSidebar": "サイドバーのチャンネルを無効にする",
+                    "sortSubscriptionsByAlphabet": "名前順に並べる",
+                    "disableChannelsOnSidebar": "チャンネルを非表示",
                     "clock": {
                         "title": "時計",
                         "options": {
-                            "enableClock": "時計を有効にする",
-                            "isClock12HourFormat": "12 時間制の時計を使用する",
-                            "clockShowSeconds": "時計に秒数を表示する",
-                            "clockHideWhenVideoPlaying": "動画再生中に時計を非表示にする"
+                            "enableClock": "有効にする",
+                            "isClock12HourFormat": "12時間表示",
+                            "clockShowSeconds": "秒を表示",
+                            "clockHideWhenVideoPlaying": "再生画面で非表示",
+                            "enableClockHint": "画面の右上に表示",
+                            "isClock12HourFormatHint": "14:05 → 02:05 PM",
+                            "clockShowSecondsHint": "14:05 → 14:05:30"
                         }
                     },
-                    "disableEnlargingThumbnails": "サムネイルの拡大表示を無効にする",
-                    "enableShrinkingThumbnails": "縮小したサムネイルを有効にする"
-                }
+                    "disableEnlargingThumbnails": "サムネイルを拡大しない",
+                    "enableShrinkingThumbnails": "サムネイルを縮小",
+                    "customizeSidebar": {
+                        "title": "サイドバーの項目",
+                        "subtitle": "チェックした項目を表示します"
+                    },
+                    "hideVoiceSearchButton": "マイクボタンを非表示",
+                    "microphoneHint": "検索画面の音声検索ボタン",
+                    "theme": {
+                        "title": "テーマカラー",
+                        "description": "サイドバーとメイン画面の背景色",
+                        "sidebar": "サイドバー",
+                        "main": "メイン画面",
+                        "reset": "標準色に戻す",
+                        "resetHint": "サイドバーとメイン画面",
+                        "resetTitle": "両方の色を標準に戻しますか？",
+                        "resetDescription": "YouTubeの標準色に戻ります",
+                        "nearBlack": "黒に近いグレー",
+                        "black": "ブラック",
+                        "charcoal": "チャコール",
+                        "navy": "ネイビー",
+                        "green": "フォレストグリーン",
+                        "purple": "パープル",
+                        "red": "ワインレッド",
+                        "custom": "カスタムカラー",
+                        "customHint": "カラーコードを入力",
+                        "hex": "6桁の16進数を入力",
+                        "editHint": "← → で桁を選択　↑ ↓ で値を変更",
+                        "saveHint": "決定で適用　戻るでキャンセル"
+                    }
+                },
+                "label": "外観"
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced の更新",
+                "title": "TizenTube Cobalt Enhancedの更新",
                 "versionSubtitle": "現在のバージョン {{version}}",
                 "options": {
-                    "checkForUpdates": "更新を確認する",
-                    "checkForUpdatesOnStartup": "起動時に更新を確認する"
+                    "checkForUpdates": "今すぐ確認",
+                    "checkForUpdatesOnStartup": "起動時に確認",
+                    "dev": "先行版も含める"
                 },
                 "updateAvailable": {
-                    "title": "更新が利用可能です"
+                    "title": "更新があります",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
-                "releaseDate": "リリース日: {{date}}",
+                "releaseDate": "公開日 {{date}}",
                 "updateNow": {
-                    "title": "更新をダウンロードする",
-                    "subtitle": "ダウンロード後に Android のインストール確認画面が開きます。"
+                    "title": "更新をダウンロード",
+                    "subtitle": "ダウンロード後にAndroidの確認画面でインストールします。"
                 },
                 "remindLater": {
                     "title": "後で確認する",
                     "subtitle": "起動時の更新確認を24時間停止します。"
                 },
                 "upToDate": {
-                    "title": "利用できる更新はありません"
+                    "title": "最新バージョンです"
                 },
                 "checkFailed": {
                     "title": "更新を確認できませんでした",
@@ -155,61 +284,166 @@
                 },
                 "downloadFailed": {
                     "title": "ダウンロードを開始できませんでした",
-                    "subtitle": "ほかの更新が終わってから、もう一度お試しください。"
+                    "subtitle": "他のダウンロードが終わってから、もう一度お試しください。"
                 },
                 "downloading": {
-                    "title": "更新をダウンロードしています",
+                    "title": "更新をダウンロード中",
                     "subtitle": "ファイルの確認が終わるまでお待ちください。"
+                },
+                "label": "更新"
+            },
+            "adBlock": "広告を非表示",
+            "aiChannelFilter": {
+                "title": "AIチャンネルを除外",
+                "enable": "有効にする",
+                "description": "このテレビでAiSListと照合",
+                "warnlist": "確度「中」も除外",
+                "warnlistDescription": "誤って除外する場合があります",
+                "home": "ホーム",
+                "search": "検索結果",
+                "suggestions": "再生中のおすすめ",
+                "locations": "追加フィルター",
+                "locationsHelp": "両方で選んだページにのみ適用します",
+                "privacy": "必要に応じて動画IDをYouTubeに送信",
+                "lists": "リストと統計",
+                "credit": "AiSList · Override92ほか · CC BY-NC 4.0",
+                "exceptions": "除外しないチャンネル",
+                "guide": "最近の除外を解除したらページを開き直す",
+                "empty": "最近除外したチャンネルはありません",
+                "allow": "{{name}}の除外を解除",
+                "remove": "{{name}}を除外対象に戻す",
+                "refresh": "今すぐ更新",
+                "check": "選択して更新状況を確認",
+                "help": "取得後に再読み込み。投稿者不明の動画は表示",
+                "last": "前回の全件更新 · {{time}}",
+                "never": "リストの取得はまだ完了していません",
+                "counts": "非表示　24時間で{{daily}}回・計{{total}}回",
+                "scope": "同じ動画を複数回除外した場合も含みます",
+                "ready": "リストは最新です",
+                "off": "フィルター停止中",
+                "loading": "リストを更新中…",
+                "unavailable": "リストを取得できません",
+                "stale": "更新に失敗・保存済みリストを使用中",
+                "reopen": "ページを開き直すと反映されます",
+                "moderate": "確度「中」のチャンネル・{{status}}"
+            },
+            "ryd": {
+                "label": "Return YouTube Dislike",
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "評価数を表示",
+                    "privacy": "オンにすると動画IDを送信",
+                    "full": "全桁を表示",
+                    "estimate": "低評価数は推定値です",
+                    "example": "1.2万 → 12,345"
                 }
+            },
+            "restart": {
+                "title": "再起動",
+                "confirm": "アプリを再起動しますか？"
+            },
+            "feed": {
+                "label": "フィード",
+                "title": "フィード",
+                "hideShorts": "ショートを非表示",
+                "previews": "プレビューの自動再生",
+                "watched": "再生済みの割合",
+                "over": "{{percent}}%超",
+                "pages": "対象ページ"
+            },
+            "navigation": {
+                "label": "ナビゲーション",
+                "title": "ナビゲーション",
+                "itemsHint": "表示する項目を選択",
+                "orderHint": "項目を上下に移動",
+                "channelsHint": "固定したチャンネルを除く",
+                "pinButton": "「サイドバーに追加」ボタン",
+                "pinHint": "チャンネルページに表示",
+                "sortHint": "登録チャンネルの一覧に適用",
+                "hidden": "非表示"
             }
+        },
+        "ttSettings": {
+            "open": "設定を開く"
         }
     },
     "sponsorblock": {
         "segments": {
-            "sponsor": "スポンサーのセグメント",
+            "sponsor": "スポンサー紹介",
             "intro": "イントロ",
             "outro": "アウトロ",
-            "interaction": "チャンネル登録のリマインダー",
-            "selfpromo": "セルフプロモーション",
-            "preview": "プレビューまたはダイジェスト",
-            "filler": "本筋に関係ない話",
-            "music_offtopic": "音楽以外のパート",
+            "interaction": "登録・高評価のお願い",
+            "selfpromo": "自己宣伝",
+            "preview": "予告・振り返り",
+            "filler": "余談",
+            "music_offtopic": "曲以外の部分",
             "poi_highlight": "ハイライト"
         },
         "toasts": {
             "skipping": "{{segment}}をスキップしました",
-            "notSkipping": "{{segment}}をスキップしません ({{count}} 回スキップ済み)",
+            "notSkipping": "{{segment}}はスキップしません（{{count}}回スキップ済み）",
             "skip": "{{segment}}をスキップ",
-            "skipToHighlight": "ハイライトへスキップ"
+            "skipToHighlight": "ハイライトに移動"
         }
     },
     "player": {
         "playbackSpeed": {
             "title": "再生速度",
-            "button": "速度のコントロール",
-            "fixStuttering": "スタッタリングを修正 (1.0001x)"
+            "button": "再生速度の調整",
+            "fixStuttering": "カクつきを軽減（1.0001倍）"
         },
         "miniPlayer": "ミニプレーヤー",
-        "pictureInPicture": "ピクチャーインピクチャー",
+        "pictureInPicture": "ピクチャー イン ピクチャー",
         "withTizenTube": "TizenTube Cobalt Enhanced",
         "share": {
             "title": "共有",
             "button": "共有",
-            "qrCodeScanMessage": "下の QR コードをスキャンして、この動画を共有します"
+            "qrCodeScanMessage": "下のQRコードを読み取って動画を共有できます。"
         },
-        "screenOff": "画面をオフにする"
+        "screenOff": "画面をオフにする",
+        "like": "高評価",
+        "queue": {
+            "title": "キュー内の動画",
+            "clear": "キューを空にする"
+        },
+        "subtitles": {
+            "otherLanguages": "その他の言語"
+        }
     },
     "toasts": {
         "videoAddedToQueue": "動画をキューに追加しました",
-        "videoQueueCleared": "動画のキューを削除しました",
+        "videoQueueCleared": "キューを空にしました",
         "sidebarContentsUpdated": {
-            "title": "サイドバーのコンテンツを更新しました",
-            "subtitle": "サイドバーのコンテンツが更新されました"
+            "title": "サイドバーを更新",
+            "subtitle": "サイドバーの表示項目を変更しました"
         },
-        "feedbackSent": "フィードバックを送信しました。"
+        "feedbackSent": "フィードバックを送信しました",
+        "feedbackUnavailable": "この動画では利用できない操作です"
     },
     "videoMenu": {
-        "notInterested": "興味がない",
-        "dontRecommendChannel": "このチャンネルをおすすめに表示しません"
+        "notInterested": "興味なし",
+        "dontRecommendChannel": "このチャンネルをおすすめから除外",
+        "play": "再生",
+        "saveToWatchLater": "「後で見る」に保存",
+        "removeFromWatchLater": "「後で見る」から削除",
+        "saveToPlaylist": "再生リストに保存",
+        "addToQueue": "キューに追加",
+        "goToChannel": "チャンネルを表示",
+        "videoOptions": "動画のオプション"
+    },
+    "common": {
+        "back": "戻る",
+        "cancel": "キャンセル",
+        "enable": "有効にする",
+        "on": "オン",
+        "off": "オフ",
+        "youtubeDefault": "YouTubeに任せる",
+        "showChecked": "チェックした項目を表示します",
+        "noneSelected": "選択なし",
+        "selected": "{{count}}件を選択中",
+        "default": "標準"
+    },
+    "sidebar": {
+        "refresh": "ホームを更新"
     }
 }
