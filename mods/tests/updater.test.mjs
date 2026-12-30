@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { fetchReleases, selectUpdate } from '../features/releases.js';
@@ -91,6 +92,29 @@ test('an APK with language support gets the TV language on the confirmed downloa
     tv.press(button);
     assert.equal(download.mock.callCount(), 1);
     assert.deepEqual([...download.mock.calls[0].arguments], ['1.10.0', 41, hash, 'en']);
+    assert.deepEqual(tv.downloads, []);
+});
+
+test('confirming an update on a ja-JP TV passes the resolved language ja to Android', async t => {
+    const require = createRequire(import.meta.url);
+    const i18next = require('i18next');
+    const ja = require('../translations/resources/ja.json');
+    const previousLanguage = i18next.language;
+    t.after(async () => {
+        await i18next.changeLanguage(previousLanguage);
+        i18next.removeResourceBundle('ja', 'translation');
+    });
+    i18next.addResourceBundle('ja', 'translation', ja);
+    await i18next.changeLanguage('ja-JP');
+
+    const tv = startTV(t);
+    const download = t.mock.fn(() => true);
+    tv.window.TceUpdater.downloadWithLanguage = download;
+    await tv.startup();
+    assert.equal(download.mock.callCount(), 0);
+    tv.press(ja.settings.options.updater.updateNow.title);
+    assert.equal(download.mock.callCount(), 1);
+    assert.deepEqual([...download.mock.calls[0].arguments], ['1.10.0', 41, hash, 'ja']);
     assert.deepEqual(tv.downloads, []);
 });
 
