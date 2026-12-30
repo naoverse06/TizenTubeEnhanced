@@ -151,7 +151,25 @@ test('browse rows preserve incomplete tiles and filter ads without removing norm
     }
 });
 
-test('Home refreshes and additional sections keep the same ad filtering as the initial page', () => {
+test('refreshing Home from the bottom filters the masthead and keeps the selected shelf', () => {
+    const masthead = { adSlotRenderer: { adSlotMetadata: { slotType: 'SLOT_TYPE_PAGE_TOP' } } };
+    const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [
+        { tileRenderer: { contentId: 'regular' } }
+    ] } } } };
+    const continuations = [{ nextContinuationData: { continuation: 'next' } }];
+    const sectionListRenderer = { contents: [masthead, shelf], selectedIndex: 1, continuations };
+    const refresh = { continuationContents: { tvSurfaceContentContinuation: { content: { sectionListRenderer } } } };
+    for (const enableAdBlock of [true, false]) {
+        const { parse } = startResponses({ enableAdBlock });
+        const rows = parse(refresh).continuationContents.tvSurfaceContentContinuation.content.sectionListRenderer;
+        assert.equal(rows.contents.length, enableAdBlock ? 1 : 2);
+        assert.equal(rows.selectedIndex, enableAdBlock ? 0 : 1);
+        assert.equal(JSON.stringify(rows.contents[rows.selectedIndex]), JSON.stringify(shelf));
+        assert.equal(JSON.stringify(rows.continuations), JSON.stringify(continuations));
+    }
+});
+
+test('direct and additional sections keep the same ad filtering as the initial page', () => {
     const ad = { adSlotRenderer: {} };
     const video = { tileRenderer: { contentId: 'regular' } };
     const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items: [ad, ad, video] } } } };

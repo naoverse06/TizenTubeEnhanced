@@ -16,6 +16,7 @@ export function removePlayerAds(response) {
 export function removeBrowseAds(surfaceSections, { contents, continuationContents }) {
   removeSectionAds(surfaceSections);
   removeSectionAds(contents?.sectionListRenderer);
+  removeSectionAds(continuationContents?.tvSurfaceContentContinuation?.content?.sectionListRenderer);
   removeSectionAds(continuationContents?.sectionListContinuation);
   removeRowAds(continuationContents?.horizontalListContinuation);
 }
