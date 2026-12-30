@@ -90,6 +90,7 @@ test('watched videos are hidden only when enabled on the current page and select
         [{}, '#/', [watched, a, b, c]],
         [{ enableHideWatchedVideos: false }, '#/', [watched, a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/', [a, b, c]],
+        [{ enableHideWatchedVideos: true, hideWatchedVideosThreshold: 100 }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEwhat_to_watch', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics_gaming', [watched, a, b, c]],

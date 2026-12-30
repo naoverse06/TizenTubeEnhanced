@@ -46,7 +46,7 @@ function rows(menu) {
 
 // Pass the path, not a snapshot of every submenu, through YouTube's command router.
 // Rebuild the visible rows after a change so dependent labels and check marks stay current.
-export function showOptionMenu(root, { path = [], index = 0, select = false, update = false } = {}) {
+export function showOptionMenu(root, { path = [], index, select = false, update = false } = {}) {
     let menu = root;
     for (const position of path) {
         menu = rows(menu)[position];
@@ -67,6 +67,7 @@ export function showOptionMenu(root, { path = [], index = 0, select = false, upd
         return showOptionMenu(root, { path, index, update: true });
     }
 
+    const selectedIndex = index ?? Math.max(0, options.findIndex(option => option.selected));
     const buttons = options.map((option, i) => optionButton(option, path, i));
     const back = path.length ? { commandExecutorCommand: { commands: [
         { signalAction: { signal: 'POPUP_BACK' } },
@@ -74,7 +75,7 @@ export function showOptionMenu(root, { path = [], index = 0, select = false, upd
     ] } } : undefined;
     showModal(
         menu.menuHeader || menu.name,
-        overlayPanelItemListRenderer(buttons, index),
+        overlayPanelItemListRenderer(buttons, selectedIndex),
         menu.menuId || 'tt-settings-' + path.join('-'),
         update,
         back

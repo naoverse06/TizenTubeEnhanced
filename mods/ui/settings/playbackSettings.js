@@ -48,11 +48,14 @@ function playerChoice(text, icon, key, values, format) {
 }
 
 function playerButtonSettings() {
+    const customize = toggle(buttonLabel('enableVPUIPatching'), 'tune', 'enablePatchingVideoPlayer',
+        buttonLabel('enableVPUIPatchingHint'));
     return [
-        toggle(buttonLabel('enableVPUIPatching'), 'tune', 'enablePatchingVideoPlayer', buttonLabel('enableVPUIPatchingHint')),
-        toggle(buttonLabel('showSpeedCtrlBtn'), 'speed', 'enableSpeedControlsButton', buttonLabel('showSpeedCtrlBtnHint')),
-        miniPlayerSettings(),
-        hiddenButtons(),
+        customize,
+        customize.checked && toggle(buttonLabel('showSpeedCtrlBtn'), 'speed', 'enableSpeedControlsButton',
+            buttonLabel('showSpeedCtrlBtnHint')),
+        customize.checked && miniPlayerSettings(),
+        customize.checked && hiddenButtons(),
         { name: label('patching.gear'), icon: 'SETTINGS', options: gearSettings }
     ];
 }

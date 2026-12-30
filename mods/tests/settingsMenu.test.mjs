@@ -46,8 +46,23 @@ test('each section repeats its menu label and only the relevant sections include
     }
 });
 
+test('turning off button customization keeps the gear menu and remembers hidden controls', t => {
+    const tv = startTV(t);
+    const titles = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText);
+    tv.openSettings('Player', 'Player buttons');
+    assert.deepEqual(titles(), ['Customize buttons', 'Gear menu']);
+    tv.press('Customize buttons');
+    tv.expectButton('Mini player button');
+    tv.expectButton('Buttons to hide');
+    tv.press('Playback speed');
+    tv.press('Customize buttons');
+    assert.deepEqual(titles(), ['Customize buttons', 'Gear menu']);
+    tv.openSettings('Player', 'Player buttons', 'Customize buttons');
+    assert.equal(tv.expectButton('Playback speed').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX');
+});
+
 test('Hide Previous and Next starts unchecked and saves the switch when the menu reopens', t => {
-    const tv = startTV(t, { enablePreviousNextButtons: true });
+    const tv = startTV(t, { enablePatchingVideoPlayer: true, enablePreviousNextButtons: true });
     const player = en.settings.options.videoPlayer;
     const open = () => tv.openSettings(player.label, player.options.patching.title, player.options.patching.hide);
     const title = 'Previous and next';
@@ -64,7 +79,7 @@ test('Hide Previous and Next starts unchecked and saves the switch when the menu
 });
 
 test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
-    const tv = startTV(t);
+    const tv = startTV(t, { enablePatchingVideoPlayer: true });
     const player = en.settings.options.videoPlayer;
     const open = () => tv.openSettings(player.label, player.options.patching.title, player.options.patching.hide);
     open();
@@ -348,7 +363,20 @@ function checkedRadioLabels(tv) {
         .map(item => item.title.simpleText);
 }
 
-test('the seek menu saves seconds as numbers and keeps the check mark when reopened', t => {
+test('opening preferred quality focuses the checked resolution and returning keeps the parent row', t => {
+    const tv = startTV(t, { preferredVideoQuality: '1080p' });
+    const focused = () => tv.buttons()[tv.panel().content.overlayPanelItemListRenderer.selectedIndex]
+        .compactLinkRenderer.title.simpleText;
+    tv.openSettings('Player', 'Preferred quality');
+    assert.deepEqual(checkedRadioLabels(tv), ['1080p']);
+    assert.equal(focused(), '1080p');
+    tv.window._yttv.test.instance.resolveCommand(tv.popups.at(-1).popup.overlaySectionRenderer.dismissalCommand);
+    assert.equal(focused(), 'Preferred quality');
+    tv.press('Preferred quality');
+    assert.equal(focused(), '1080p');
+});
+
+test('the seek menu saves seconds as numbers and focuses the checked interval when reopened', t => {
     const tv = startTV(t);
     const player = en.settings.options.videoPlayer;
     const open = () => tv.openSettings(player.label, player.options.seekInterval.title);
@@ -356,6 +384,7 @@ test('the seek menu saves seconds as numbers and keeps the check mark when reope
 
     open();
     assert.deepEqual(checkedRadioLabels(tv), ['10 seconds']);
+    assert.equal(focus(), 1);
     for (const [seconds, index] of [[5, 0], [15, 2]]) {
         const label = `${seconds} seconds`;
         tv.press(label);
@@ -363,7 +392,7 @@ test('the seek menu saves seconds as numbers and keeps the check mark when reope
         assert.equal(focus(), index);
         assert.deepEqual(checkedRadioLabels(tv), [label]);
         open();
-        assert.equal(focus(), 0);
+        assert.equal(focus(), index);
         assert.deepEqual(checkedRadioLabels(tv), [label]);
     }
 });
@@ -401,6 +430,18 @@ test('feed switches keep Shorts and previews native and preselect only Home for 
         assert.equal(tv.saved().enablePreviews, value);
         assert.deepEqual(checkedRadioLabels(tv), [choice]);
     }
+});
+
+test('the watched percentage shows 100% for finished videos and keeps lower thresholds exclusive', t => {
+    const tv = startTV(t);
+    const open = () => tv.openSettings('Feed', 'Hide watched videos');
+    const summary = () => tv.expectButton('Watched percentage').compactLinkRenderer.subtitle.simpleText;
+    open();
+    assert.equal(summary(), 'Over 80%');
+    tv.press('Watched percentage');
+    tv.press('100%');
+    open();
+    assert.equal(summary(), '100%');
 });
 
 test('changing an option refreshes the parent summary and returns focus to the selected row', t => {
@@ -468,7 +509,7 @@ test('DeArrow has one opt-in choice for titles and thumbnails and keeps original
 });
 
 test('the mini player button starts off and records a single supported mode', t => {
-    const tv = startTV(t);
+    const tv = startTV(t, { enablePatchingVideoPlayer: true });
     const open = () => tv.openSettings('Player', 'Player buttons', 'Mini player button');
     open();
     assert.equal(tv.buttons().length, 2);

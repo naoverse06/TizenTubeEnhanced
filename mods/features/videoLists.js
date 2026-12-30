@@ -219,7 +219,8 @@ function isWatched(item) {
   const progress = overlays.find(overlay => overlay?.thumbnailOverlayResumePlaybackRenderer)
     ?.thumbnailOverlayResumePlaybackRenderer;
   if (!progress) return false;
-  return (progress.percentDurationWatched || progress.startPercent || 0) > configRead('hideWatchedVideosThreshold');
+  const percent = progress.percentDurationWatched || progress.startPercent || 0;
+  return percent >= 100 || percent > configRead('hideWatchedVideosThreshold');
 }
 
 function currentPage() {

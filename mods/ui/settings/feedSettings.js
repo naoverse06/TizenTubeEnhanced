@@ -26,6 +26,7 @@ export function feedSettings() {
 }
 
 function hideWatchedSettings() {
+    const percent = configRead('hideWatchedVideosThreshold');
     return {
         name: uiLabel('hideWatchedVideos.title'),
         icon: 'WATCH_HISTORY',
@@ -35,7 +36,7 @@ function hideWatchedSettings() {
             {
                 ...choiceMenu(label('watched'), 'percent', 'hideWatchedVideosThreshold',
                     Array.from({ length: 11 }, (_, i) => ({ name: `${i * 10}%`, value: i * 10 }))),
-                subtitle: label('over', { percent: configRead('hideWatchedVideosThreshold') })
+                subtitle: percent === 100 ? '100%' : label('over', { percent })
             }
         ]
     };
