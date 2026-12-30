@@ -4,7 +4,7 @@ export function buttonItem(title, icon, commands) {
     const compactLinkRenderer = { serviceEndpoint: { commandExecutorCommand: { commands } } };
     if (title) compactLinkRenderer.title = { simpleText: title.title };
     if (title?.subtitle) compactLinkRenderer.subtitle = { simpleText: title.subtitle };
-    if (icon) compactLinkRenderer.icon = { iconType: icon.icon };
+    if (icon?.icon) compactLinkRenderer.icon = { iconType: icon.icon };
     if (icon?.secondaryIcon) compactLinkRenderer.secondaryIcon = { iconType: icon.secondaryIcon };
     return { compactLinkRenderer };
 }

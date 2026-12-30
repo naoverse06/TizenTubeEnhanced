@@ -18,10 +18,11 @@ function initializeTvUi() {
   enableTvAnimations();
   const themePanel = createThemePanel();
   listenForRemoteKeys(themePanel);
-  openStartupPage();
-  refreshSidebar();
   watchAppQuality();
-  installCommandHandler();
+  installCommandHandler(() => {
+    openStartupPage();
+    refreshSidebar();
+  });
 }
 
 function installStyles() {

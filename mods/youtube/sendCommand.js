@@ -2,6 +2,6 @@
 export function sendCommand(command, context) {
     for (const key in window._yttv) {
         const client = window._yttv[key]?.instance;
-        if (client?.resolveCommand) return client.resolveCommand(command, context);
+        if (typeof client?.resolveCommand === 'function') return client.resolveCommand(command, context);
     }
 }

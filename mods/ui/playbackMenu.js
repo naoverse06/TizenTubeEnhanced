@@ -1,5 +1,6 @@
 import { t } from 'i18next';
 import qrcode from 'qrcode-npm';
+import { getPlayer } from '../utils/Player.js';
 import { buttonItem } from './components/buttons.js';
 import { showModal, overlayPanelItemListRenderer, overlayMessageRenderer } from './components/dialog.js';
 
@@ -39,9 +40,8 @@ export function updatePlaybackMenu(popup) {
 }
 
 export function showShareCode() {
-    const videoPlayer = document.querySelector('.html5-video-player');
-    const videoData = videoPlayer.getVideoData();
-    const videoId = videoData.video_id;
+    const videoId = getPlayer()?.getVideoData?.()?.video_id;
+    if (!videoId) return;
     const shareUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
     const qr = qrcode.qrcode(6, 'H');

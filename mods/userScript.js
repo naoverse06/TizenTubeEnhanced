@@ -5,7 +5,6 @@ import "./startup.js";
 import "./features/sponsorblock.js";
 import "./ui/initializeTvUi.js";
 import "./ui/disableWhosWatching.js";
-import "./features/moreSubtitles.js";
 import "./features/captionStylePersistence.js";
 import "./features/preferredVideoQuality.js";
 import { startVideoQueue } from "./features/videoQueuing.js";

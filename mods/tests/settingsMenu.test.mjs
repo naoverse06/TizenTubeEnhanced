@@ -269,31 +269,53 @@ test('saved empty manual skips stay empty and disabling a category keeps its man
     assert.deepEqual(tv.saved().sponsorBlockManualSkips, ['intro']);
 });
 
-test('the subtitle menu and nested TV commands reach the intended client once', async t => {
-    const first = { resolveCommand: t.mock.fn(() => 'first') };
-    const second = { resolveCommand: t.mock.fn(() => 'second') };
-    const { tv, installCommandHandler } = startResponses({
-        enableShowUserLanguage: false, enableShowOtherLanguages: true
-    }, { _yttv: { first: { instance: first }, second: { instance: second } } });
-    const original = first.resolveCommand;
-    installCommandHandler();
-
-    // The unmodified subtitle module wraps the active client after the player appears.
-    t.mock.timers.enable({ apis: ['setInterval'] });
-    globalThis.window = tv;
-    globalThis.document = { querySelector: () => ({}) };
-    t.after(() => { delete globalThis.window; delete globalThis.document; });
-    await import('../features/moreSubtitles.js');
-    t.mock.timers.tick(1000);
-
-    const items = [];
+function subtitleMenu(items) {
     const overlayPanelRenderer = { content: { overlayPanelItemListRenderer: { items } } };
-    const subtitle = { openPopupAction: {
+    return { openPopupAction: {
         uniqueId: 'CLIENT_OVERLAY_TYPE_CAPTIONS_AUTO_TRANSLATE',
         popup: { overlaySectionRenderer: { overlay: {
             overlayTwoPanelRenderer: { actionPanel: { overlayPanelRenderer } }
         } } }
     } };
+}
+
+test('settings and subtitle choices work when YouTube prepares commands after the player', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { tv, installCommandHandler, configWrite } = startResponses({}, {
+        yt: { config_: { GL: 'JP' } }, setTimeout, clearTimeout
+    });
+    const received = [];
+    const client = {};
+    tv._yttv.router = { instance: client };
+    installCommandHandler();
+    t.mock.timers.tick(1200);
+    client.resolveCommand = command => received.push(command.openPopupAction?.uniqueId);
+    t.mock.timers.tick(250);
+
+    client.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
+    assert.deepEqual(received, ['tt-settings']);
+    const items = [];
+    client.resolveCommand(subtitleMenu(items));
+    assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
+    client.resolveCommand(subtitleMenu(items));
+    assert.equal(items.length, 1);
+    configWrite('enableShowUserLanguage', false);
+    const disabled = [];
+    client.resolveCommand(subtitleMenu(disabled));
+    assert.deepEqual(disabled, []);
+});
+
+test('the subtitle menu and nested TV commands reach the intended client once', t => {
+    const first = { resolveCommand: t.mock.fn(() => 'first') };
+    const second = { resolveCommand: t.mock.fn(() => 'second') };
+    const { installCommandHandler } = startResponses({
+        enableShowUserLanguage: false, enableShowOtherLanguages: true
+    }, { _yttv: { first: { instance: first }, second: { instance: second } } });
+    const original = first.resolveCommand;
+    installCommandHandler();
+
+    const items = [];
+    const subtitle = subtitleMenu(items);
     const context = {};
     const ordinary = { signalAction: { signal: 'POPUP_BACK' } };
     assert.equal(first.resolveCommand({ commandExecutorCommand: { commands: [subtitle, ordinary] } }, context), true);

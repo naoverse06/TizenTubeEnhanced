@@ -2,15 +2,15 @@ import { t } from 'i18next';
 import { APP_NAME } from '../ui/appName.js';
 import { showToast } from '../ui/components/toast.js';
 import { restoreBrightness } from '../ui/screenDimming.js';
+import { getPlayer, onPlayer } from '../utils/Player.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { videoCardId, videoCommand } from '../youtube/videoCard.js';
 
-const PLAYER_RETRY_MS = 250;
 const NEXT_VIDEO_DELAY_MS = 500;
 
 export function startVideoQueue() {
     window.queuedVideos = { videos: [], index: -1, nextTimer: null };
-    listenForPlayback();
+    onPlayer(listenForPlayback);
 }
 
 export function addToQueue(item) {
@@ -30,7 +30,7 @@ export function handleQueueWatch(watchEndpoint) {
 
     // YouTube can start autoplay during the queue delay. A manual selection of
     // the same video has a different endpoint and should take precedence.
-    const player = document.querySelector('.html5-video-player');
+    const player = getPlayer();
     const results = player?.getWatchNextResponse?.()?.contents?.singleColumnWatchNextResults;
     const sets = results?.autoplay?.autoplay?.sets;
     if (Array.isArray(sets) && sets.some(set =>
@@ -54,13 +54,7 @@ function queuedVideoId(item) {
     return videoCommand(item)?.watchEndpoint?.videoId || videoCardId(item);
 }
 
-function listenForPlayback() {
-    const player = document.querySelector('.html5-video-player');
-    if (!player) {
-        setTimeout(listenForPlayback, PLAYER_RETRY_MS);
-        return;
-    }
-
+function listenForPlayback(player) {
     player.addEventListener('onStateChange', () => {
         const queue = window.queuedVideos;
         if (!queue.videos.length) return;

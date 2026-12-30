@@ -86,6 +86,48 @@ test('the TV script tries each profile once on a blocked page without YouTube pl
     assert.equal(visit(true, first), undefined);
 });
 
+test('a late player applies quality per video and changes frame rate using the current video element', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const qualities = [], rates = [], playback = [];
+    const settings = { preferredVideoQuality: '720p', autoFrameRate: true, autoFrameRatePauseVideoFor: 500 };
+    let player, video;
+    const window = {
+        localStorage: { 'ytaf-configuration': JSON.stringify(settings) },
+        navigator: { language: 'en' }, location: { hash: '', href: 'https://www.youtube.com/tv#/watch' },
+        document: {
+            querySelector: selector => selector === '.html5-video-player' ? player : selector === 'video' ? video : null,
+            getElementById() {}, addEventListener() {}, createElement() { return {}; }, head: { appendChild() {} }
+        },
+        addEventListener() {}, setTimeout, clearTimeout, setInterval() {}, clearInterval() {},
+        MutationObserver: class { observe() {} },
+        h5vcc: { tizentube: { SetFrameRate: fps => rates.push(fps) } }
+    };
+    window.window = window;
+    runInNewContext(bytes.toString(), window, { timeout: 2000 });
+
+    // The player element can appear before its methods or video are available.
+    player = new EventTarget();
+    t.mock.timers.tick(500);
+    let id = 'first';
+    Object.assign(player, {
+        getPlayerStateObject: () => ({ isPlaying: true }),
+        getVideoData: () => ({ video_id: id }),
+        getVideoStats: () => ({ page: id === 'short' ? 'shortspage' : 'watch' }),
+        getAvailableQualityData: () => [{ qualityLabel: '720p', quality: 'hd720' }],
+        setPlaybackQualityRange: (low, high) => qualities.push([id, low, high]),
+        getStatsForNerds: () => ({ resolution: '1280x720@23.976' })
+    });
+    for (id of ['first', 'first', 'short', 'second']) player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(qualities, [['first', 'hd720', 'hd720'], ['second', 'hd720', 'hd720']]);
+
+    video = { pause: () => playback.push('pause'), play: () => playback.push('play') };
+    player.dispatchEvent(new Event('onPlaybackStartExternal'));
+    assert.deepEqual(rates, [23.976]);
+    assert.deepEqual(playback, ['pause']);
+    t.mock.timers.tick(500);
+    assert.deepEqual(playback, ['pause', 'play']);
+});
+
 test('verify the TV requests and reject incorrect deployments', async t => {
     let cors = '*';
     let scriptCors = '*';

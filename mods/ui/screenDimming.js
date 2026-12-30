@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { configRead } from '../config.js';
+import { getPlayer } from '../utils/Player.js';
 
 const WAKE_DELAY_MS = 1000;
 const hiddenChildren = new WeakMap();
@@ -47,7 +48,7 @@ export function restoreScreenOnInput() {
   if (!container) return;
   restoreBrightness(container);
   dimTimer = setTimeout(() => {
-    const player = document.querySelector('.html5-video-player');
+    const player = getPlayer();
     if (player?.getPlayerStateObject?.()?.isPlaying) return;
     container.style.setProperty('opacity', String(1 - configRead('dimmingOpacity')), 'important');
   }, configRead('dimmingTimeout') * 1000);

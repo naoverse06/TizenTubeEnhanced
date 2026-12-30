@@ -6,6 +6,7 @@ import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { turnScreenOff } from '../ui/screenDimming.js';
 import { speedSettings } from '../ui/speedUI.js';
 import { updatePlaybackMenu, showShareCode } from '../ui/playbackMenu.js';
+import { updateSubtitleMenu } from '../ui/subtitleMenu.js';
 import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
 import { addToQueue, clearQueue, handleQueueWatch } from '../features/videoQueuing.js';
@@ -13,10 +14,16 @@ import { requestNextAndNavigateChannel } from './videoChannel.js';
 import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModification.js';
 import { applySettings } from './settingCommands.js';
 
-export function installCommandHandler() {
+const COMMAND_RETRY_MS = 250;
+const installedHandlers = new WeakSet();
+
+export function installCommandHandler(onReady) {
+    let ready = false;
     for (const key in window._yttv) {
         const client = window._yttv[key]?.instance;
-        if (!client?.resolveCommand) continue;
+        if (typeof client?.resolveCommand !== 'function') continue;
+        ready = true;
+        if (installedHandlers.has(client.resolveCommand)) continue;
 
         const originalResolveCommand = client.resolveCommand;
         client.resolveCommand = function (command, context) {
@@ -26,6 +33,8 @@ export function installCommandHandler() {
                 return true;
             } else if (command.openPopupAction?.uniqueId === 'playback-settings') {
                 updatePlaybackMenu(command.openPopupAction.popup);
+            } else if (command.openPopupAction?.uniqueId === 'CLIENT_OVERLAY_TYPE_CAPTIONS_AUTO_TRANSLATE') {
+                updateSubtitleMenu(command.openPopupAction.popup);
             } else if (command.watchEndpoint?.videoId) {
                 if (handleQueueWatch(command.watchEndpoint)) return true;
                 window.isPipPlaying = false;
@@ -36,7 +45,7 @@ export function installCommandHandler() {
             if (commands) {
                 // A setting must be saved before the next command redraws the menu.
                 for (const child of commands) {
-                    if (!handleCustomAction(child)) window._yttv[key].instance.resolveCommand(child, context);
+                    client.resolveCommand(child, context);
                 }
                 return true;
             }
@@ -47,9 +56,17 @@ export function installCommandHandler() {
                 return false;
             }
 
-            return originalResolveCommand.call(this, command, context);
+            return originalResolveCommand.apply(this, arguments);
         };
+        installedHandlers.add(client.resolveCommand);
     }
+
+    // YouTube can create the video and the service registry before its command router.
+    if (!ready) {
+        setTimeout(() => installCommandHandler(onReady), COMMAND_RETRY_MS);
+        return;
+    }
+    onReady?.();
 }
 
 function handleCustomAction(command) {

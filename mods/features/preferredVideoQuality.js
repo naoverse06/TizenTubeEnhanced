@@ -1,8 +1,5 @@
-import { configRead, configChangeEmitter } from "../config.js";
-
-const SELECTORS = {
-    PLAYER: '.html5-video-player',
-};
+import { configRead, configChangeEmitter } from '../config.js';
+import { onPlayer } from '../utils/Player.js';
 
 const EVENTS = {
     YT_STATE_CHANGE: 'onStateChange',
@@ -15,34 +12,16 @@ const CONFIG_KEYS = {
 
 class PreferredQualityHandler {
     #player = null;
-    #attachTimeout = null;
     #lastVideoId = null;
     #hasAppliedQuality = false;
 
     constructor() {
-        this.init();
-    }
-
-    init() {
-        this.#pollForPlayer();
+        onPlayer(player => {
+            this.#player = player;
+            player.addEventListener(EVENTS.YT_STATE_CHANGE, this.#handleStateChange);
+            this.#handleStateChange();
+        });
         this.#setupConfigListener();
-    }
-
-    #pollForPlayer() {
-        clearTimeout(this.#attachTimeout);
-
-        const playerElement = document.querySelector(SELECTORS.PLAYER);
-
-        if (!playerElement) {
-            this.#attachTimeout = setTimeout(() => this.#pollForPlayer(), 100);
-            return;
-        }
-
-        this.#player = playerElement;
-
-        this.#player.addEventListener(EVENTS.YT_STATE_CHANGE, this.#handleStateChange);
-
-        this.#handleStateChange();
     }
 
     #setupConfigListener() {
@@ -63,11 +42,11 @@ class PreferredQualityHandler {
             this.#hasAppliedQuality = false;
         }
 
-        const isShorts = Object.values(this.#player.getVideoStats()).find(a => a && a === 'shortspage');
-        if (state?.isPlaying && !this.#hasAppliedQuality && !isShorts) {
-            this.#applyQuality();
-            this.#hasAppliedQuality = true;
-        }
+        if (!state?.isPlaying || this.#hasAppliedQuality) return;
+        const stats = this.#player.getVideoStats?.();
+        if (!stats || Object.values(stats).includes('shortspage')) return;
+        this.#applyQuality();
+        this.#hasAppliedQuality = true;
     };
 
     #applyQuality() {
@@ -78,7 +57,7 @@ class PreferredQualityHandler {
             const quality = this.#determineQuality(preferredQuality);
 
             if (quality) {
-              this.#player.setPlaybackQualityRange(quality, quality)
+                this.#player.setPlaybackQualityRange(quality, quality);
             }
         } catch (e) {
             console.warn('[PreferredQuality] Failed to apply quality:', e);
