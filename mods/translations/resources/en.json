@@ -51,8 +51,7 @@
                 "moderate": "Moderate confidence · {{status}}"
             },
             "sponsorblock": {
-                "label": "SponsorBlock",
-                "title": "SponsorBlock Settings",
+                "title": "SponsorBlock",
                 "options": {
                     "enableSB": "Enable",
                     "segmentLabels": {
@@ -81,8 +80,7 @@
                 }
             },
             "dearrow": {
-                "label": "DeArrow",
-                "title": "DeArrow Settings",
+                "title": "DeArrow",
                 "options": {
                     "privacy": "Send video IDs to SponsorBlock",
                     "thumbnailPrivacy": "Also send IDs and frame times",
@@ -104,8 +102,7 @@
                 }
             },
             "misc": {
-                "label": "General",
-                "title": "Miscellaneous Settings",
+                "title": "General",
                 "options": {
                     "fixUI": "Full animations",
                     "fixUISubtitle": "Restart to apply",
@@ -124,8 +121,7 @@
                 }
             },
             "subtitles": {
-                "label": "Subtitles",
-                "title": "Subtitle Settings",
+                "title": "Subtitles",
                 "options": {
                     "showLocalSubtitle": "Local language",
                     "showHiddenSubtitles": "More languages",
@@ -136,8 +132,7 @@
                 }
             },
             "videoPlayer": {
-                "label": "Player",
-                "title": "Video Player Settings",
+                "title": "Player",
                 "options": {
                     "patching": {
                         "title": "Player buttons",
@@ -217,8 +212,7 @@
                 "minutes": "{{count}} minutes"
             },
             "uiSettings": {
-                "label": "Appearance",
-                "title": "User Interface Settings",
+                "title": "Appearance",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Hide watched videos"

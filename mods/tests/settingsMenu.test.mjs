@@ -15,9 +15,9 @@ test('the settings menu starts with the saved ad switch and ends with updates an
 
     const options = en.settings.options;
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
-        options.adBlock, options.feed.label, options.videoPlayer.label, options.subtitles.label,
-        options.sponsorblock.label, options.dearrow.label, options.ryd.label, options.misc.label,
-        options.uiSettings.label, options.navigation.label, options.updater.label,
+        options.adBlock, options.feed.label, 'Player', 'Subtitles',
+        'SponsorBlock', 'DeArrow', options.ryd.label, 'General',
+        'Appearance', options.navigation.label, options.updater.label,
         options.restart.title
     ]);
     const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
@@ -27,7 +27,7 @@ test('the settings menu starts with the saved ad switch and ends with updates an
     assert.equal(tv.saved().apkUpdateChannel, 'dev');
     assert.equal(adSwitch(), 'CHECK_BOX');
     assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 0);
-    tv.press(options.sponsorblock.label);
+    tv.press(options.sponsorblock.title);
     assert.equal(tv.popups.at(-1).uniqueId, 'tt-sponsorblock-settings');
 });
 
@@ -40,7 +40,7 @@ test('each section repeats its menu label and only the relevant sections include
         tv.press({ compactLinkRenderer: row });
         const header = tv.panel().header.overlayPanelHeaderRenderer;
         const name = row.title.simpleText;
-        const notes = { [dearrow.label]: dearrow.options.description, [ryd.label]: ryd.options.estimate };
+        const notes = { [dearrow.title]: dearrow.options.description, [ryd.label]: ryd.options.estimate };
         assert.equal(header.title.simpleText, name);
         assert.equal(header.subtitle?.simpleText, notes[name]);
     }
@@ -64,7 +64,7 @@ test('turning off button customization keeps the gear menu and remembers hidden 
 test('Hide Previous and Next starts unchecked and saves the switch when the menu reopens', t => {
     const tv = startTV(t, { enablePatchingVideoPlayer: true, enablePreviousNextButtons: true });
     const player = en.settings.options.videoPlayer;
-    const open = () => tv.openSettings(player.label, player.options.patching.title, player.options.patching.hide);
+    const open = () => tv.openSettings(player.title, player.options.patching.title, player.options.patching.hide);
     const title = 'Previous and next';
     const icon = () => tv.expectButton(title).compactLinkRenderer.secondaryIcon.iconType;
     open();
@@ -81,7 +81,7 @@ test('Hide Previous and Next starts unchecked and saves the switch when the menu
 test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
     const tv = startTV(t, { enablePatchingVideoPlayer: true });
     const player = en.settings.options.videoPlayer;
-    const open = () => tv.openSettings(player.label, player.options.patching.title, player.options.patching.hide);
+    const open = () => tv.openSettings(player.title, player.options.patching.title, player.options.patching.hide);
     open();
     const thanks = 'Super Thanks';
     const ask = 'Ask AI';
@@ -379,7 +379,7 @@ test('opening preferred quality focuses the checked resolution and returning kee
 test('the seek menu saves seconds as numbers and focuses the checked interval when reopened', t => {
     const tv = startTV(t);
     const player = en.settings.options.videoPlayer;
-    const open = () => tv.openSettings(player.label, player.options.seekInterval.title);
+    const open = () => tv.openSettings(player.title, player.options.seekInterval.title);
     const focus = () => tv.panel().content.overlayPanelItemListRenderer.selectedIndex;
 
     open();
