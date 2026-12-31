@@ -27,11 +27,20 @@ function existingLanguages(items) {
     return existing;
 }
 
-function recommendationIndex(items) {
-    const section = title => items.findIndex(item => item?.overlayMessageRenderer?.subtitle?.simpleText === title);
-    const recommended = section('Recommended languages');
-    if (recommended >= 0) return recommended + 1;
-    return Math.max(0, section('Other languages'));
+function languageSections(items, otherTitle) {
+    const headings = items.flatMap((item, index) => {
+        const row = item?.overlayMessageRenderer;
+        if (!row?.subtitle?.simpleText || (row.style && row.style !== 'OVERLAY_MESSAGE_STYLE_SUBSECTION_TITLE')) return [];
+        return [index];
+    });
+    // YouTube places recommendations first. The section titles vary with the TV language.
+    if (headings.length === 2) return { insertAt: headings[0] + 1, hasOthers: true };
+    const other = headings.find(index => {
+        const title = items[index].overlayMessageRenderer.subtitle.simpleText;
+        return title === otherTitle || title === 'Other languages';
+    });
+    if (other !== undefined) return { insertAt: other, hasOthers: true };
+    return { insertAt: headings.length ? headings[0] + 1 : 0, hasOthers: false };
 }
 
 export function updateSubtitleMenu(popup) {
@@ -40,13 +49,16 @@ export function updateSubtitleMenu(popup) {
     if (!Array.isArray(items)) return;
 
     const { recommended, others } = additionalSubtitleLanguages(existingLanguages(items));
-    if (recommended) items.splice(recommendationIndex(items), 0, languageOption(recommended));
+    if (!recommended && !others.length) return;
+    const otherTitle = t('player.subtitles.otherLanguages');
+    const { insertAt, hasOthers } = languageSections(items, otherTitle);
+    if (recommended) items.splice(insertAt, 0, languageOption(recommended));
     if (!others.length) return;
 
-    items.push({
+    if (!hasOthers) items.push({
         overlayMessageRenderer: {
             title: { simpleText: '' },
-            subtitle: { simpleText: t('player.subtitles.otherLanguages') },
+            subtitle: { simpleText: otherTitle },
             style: 'OVERLAY_MESSAGE_STYLE_SUBSECTION_TITLE'
         }
     });

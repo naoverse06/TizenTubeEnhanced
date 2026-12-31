@@ -31,7 +31,7 @@ function startSidebar(t, settings, source = guide, document = {}) {
 test('Sidebar items checks visible entries and restores hidden ones without changing other choices', async t => {
     const tv = startSidebar(t, { disabledSidebarContents: ['search'] });
     const { section } = tv;
-    tv.openSettings(en.settings.options.navigation.label, 'Sidebar items');
+    tv.openSettings(en.settings.options.navigation.title, 'Sidebar items');
     await setImmediate();
 
     const checked = () => Array.from(tv.buttons(), item => item.compactLinkRenderer)
@@ -71,14 +71,14 @@ test('hiding all channels removes their checkboxes but preserves individual choi
         sidebarContentsOrder: ['FEtopics', 'UCexample', { browseId: 'UCpinned', title: 'Pinned' }]
     }, guideWith([items[1], channel]));
     const customize = async () => {
-        tv.openSettings(en.settings.options.navigation.label, 'Sidebar items');
+        tv.openSettings(en.settings.options.navigation.title, 'Sidebar items');
         await setImmediate();
     };
     await customize();
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText),
         ['Home', 'Refresh Home', 'Pinned']);
     assert.deepEqual(titles(tv.section().items), ['Home', 'Pinned']);
-    tv.openSettings(en.settings.options.navigation.label, 'Hide channels');
+    tv.openSettings(en.settings.options.navigation.title, 'Hide channels');
     await customize();
     assert.equal(tv.expectButton('Channel').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
     assert.deepEqual(tv.saved().disabledSidebarContents, ['UCexample']);
@@ -122,7 +122,7 @@ test('the sort menu keeps hidden Refresh available when moving other entries', a
     };
     const tv = startSidebar(t, {}, guide, { querySelectorAll: () => [panel] });
     tv.window.requestAnimationFrame = callback => callback();
-    tv.openSettings(en.settings.options.navigation.label, 'Sidebar order');
+    tv.openSettings(en.settings.options.navigation.title, 'Sidebar order');
     await setImmediate();
     assert.equal(tv.expectButton('Refresh Home').compactLinkRenderer.subtitle.simpleText, 'Hidden');
     const move = async direction => {
@@ -150,7 +150,7 @@ test('Refresh follows the current Home and moves past an unavailable profile ent
     const { section } = tv;
     assert.deepEqual(titles(section().items), ['Search', 'Home', 'Refresh Home', 'Shorts', 'Kids']);
 
-    tv.openSettings(en.settings.options.navigation.label, 'Sidebar order');
+    tv.openSettings(en.settings.options.navigation.title, 'Sidebar order');
     await setImmediate();
     tv.press('Refresh Home');
     tv.press('Move down');
@@ -208,11 +208,11 @@ test('a separate client can show and sort Refresh without changing the raw guide
     const raw = JSON.parse(guide);
     const client = { fetch: () => ({ subscribe: receive => receive(raw) }) };
     tv.window._yttv.services = { mappings: true, get: () => client };
-    tv.openSettings(en.settings.options.navigation.label, 'Sidebar items');
+    tv.openSettings(en.settings.options.navigation.title, 'Sidebar items');
     await setImmediate();
     tv.press('Refresh Home');
     await setImmediate();
-    tv.openSettings(en.settings.options.navigation.label, 'Sidebar order');
+    tv.openSettings(en.settings.options.navigation.title, 'Sidebar order');
     await setImmediate();
     tv.press('Refresh Home');
     tv.press('Move up');

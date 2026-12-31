@@ -269,7 +269,7 @@ test('a malformed segment cannot break playback or hide valid segments', async t
 test('manual skips target the segment end and highlights target the start, even without ad blocking', () => {
     const { tv, parse } = startResponses({
         enableAdBlock: false, enableSponsorBlock: true, enableSponsorBlockHighlight: true,
-        sponsorBlockManualSkips: ['intro']
+        sponsorBlockManualSkips: ['intro', 'poi_highlight']
     });
     tv.sponsorblock = { segments: [
         { category: 'intro', segment: [2, 7] },

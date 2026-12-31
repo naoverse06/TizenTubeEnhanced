@@ -204,9 +204,8 @@ async function messages(file) {
 }
 
 function displayedMessage(i18next, key, lng) {
-    // sectionTitles in ui/settings/settingsMenu.js keeps the translated title until the
-    // shorter label exists in this language or its parent.
-    if (/^settings\.options\.[^.]+\.label$/.test(key) &&
+    // Match the Updates heading in ui/settings/settingsMenu.js.
+    if (key === 'settings.options.updater.label' &&
         !i18next.exists(key, { lng, fallbackLng: false })) {
         key = key.replace(/\.label$/, '.title');
     }
@@ -245,7 +244,7 @@ function reportFallbacks(t, i18next, reference) {
 test('menu counts use the translated title before English and prefer a new short label', async () => {
     const i18next = createInstance();
     await i18next.init({ lng: 'es-419', fallbackLng: 'en', resources: {} });
-    const section = 'settings.options.sample';
+    const section = 'settings.options.updater';
     const label = section + '.label';
     const title = section + '.title';
     i18next.addResource('en', 'translation', label, 'Short');
@@ -263,6 +262,41 @@ test('menu counts use the translated title before English and prefer a new short
     check('es', label);
     i18next.addResource('es-419', 'translation', label, 'Breve');
     check('es-419', label);
+});
+
+test('the clock follows time zone changes and keeps the selected localized format', async t => {
+    const bundle = await rollup({ input: fileURLToPath(new URL('../ui/clock.js', import.meta.url)) });
+    t.after(() => bundle.close());
+    const { output: [script] } = await bundle.generate({ format: 'iife' });
+    const previousZone = process.env.TZ;
+    t.after(() => {
+        if (previousZone === undefined) delete process.env.TZ;
+        else process.env.TZ = previousZone;
+    });
+    process.env.TZ = 'Asia/Tokyo';
+    t.mock.timers.enable({ apis: ['Date', 'setInterval'], now: Date.parse('2026-01-01T05:05:30Z') });
+    function clock(isClock12HourFormat, clockShowSeconds) {
+        const settings = { enableClock: true, isClock12HourFormat, clockShowSeconds, clockHideWhenVideoPlaying: false };
+        const localStorage = { 'ytaf-configuration': JSON.stringify(settings) };
+        const element = () => ({ style: {}, appendChild(child) { this.child = child; } });
+        const document = { body: element(), createElement: element, getElementById() {}, querySelector() {} };
+        runInNewContext(script.code, {
+            window: { localStorage, yt: { config_: { HL: 'ja' } }, navigator: { language: 'en-US' } },
+            document, Date, setInterval
+        });
+        return document.body.child.child;
+    }
+    const twelveHour = clock(true, false);
+    const withSeconds = clock(false, true);
+    assert.equal(twelveHour.textContent, '午後02:05');
+    assert.equal(withSeconds.textContent, '14:05:30');
+    process.env.TZ = 'Asia/Singapore';
+    t.mock.timers.tick(1000);
+    assert.equal(twelveHour.textContent, '午後01:05');
+    assert.equal(withSeconds.textContent, '13:05:31');
+    t.mock.timers.setTime(new Date(2026, 0, 2, 0, 5).getTime());
+    assert.equal(clock(true, true).textContent, '午前12:05:00');
+    assert.equal(clock(false, false).textContent, '00:05');
 });
 
 test('the TV uses the YouTube or device language and falls back to English for missing messages', async t => {

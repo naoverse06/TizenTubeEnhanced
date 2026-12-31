@@ -9,7 +9,7 @@ export function addSponsorBlockButtons(overlay, promotedActions) {
     if (overlay) {
         const manual = configRead('sponsorBlockManualSkips');
         for (const { category, segment } of segments) {
-            if (!manual.includes(category)) continue;
+            if (category === 'poi_highlight' || !manual.includes(category)) continue;
             const [start, end] = segment;
             overlay.timelyActionRenderers ??= [];
             overlay.timelyActionRenderers.push(skipButton(category, start, end));

@@ -2,6 +2,7 @@
 
 import { t } from 'i18next';
 import { configRead } from '../../config.js';
+import { formatClock } from '../clockFormat.js';
 import { choiceMenu, toggle } from './optionMenu.js';
 import { themeSettings } from './themeSettings.js';
 
@@ -27,10 +28,14 @@ export function interfaceSettings() {
 
 function clockSettings() {
     const text = key => label('clock.options.' + key);
+    const sample = new Date(2000, 0, 1, 14, 5, 30);
+    const time = formatClock(sample, false, false);
     return [
-        ['enableClock', 'schedule'], ['isClock12HourFormat', 'routine'],
-        ['clockShowSeconds', 'TIMER'], ['clockHideWhenVideoPlaying', 'VISIBILITY_OFF']
-    ].map(([key, icon]) => toggle(text(key), icon, key, key === 'clockHideWhenVideoPlaying' ? undefined : text(key + 'Hint')));
+        ['enableClock', 'schedule', text('enableClockHint')],
+        ['isClock12HourFormat', 'routine', time + ' → ' + formatClock(sample, true, false)],
+        ['clockShowSeconds', 'TIMER', time + ' → ' + formatClock(sample, false, true)],
+        ['clockHideWhenVideoPlaying', 'VISIBILITY_OFF']
+    ].map(([key, icon, hint]) => toggle(text(key), icon, key, hint));
 }
 
 function dimmingSettings() {

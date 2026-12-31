@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { configRead } from '../config.js';
-import languages from '../translations/language-names.js';
+import englishNames from '../translations/language-names.js';
 
 const LANGUAGE_CODES = [
     'af', 'sq', 'am', 'ar', 'hy', 'as', 'az', 'eu', 'be', 'bn', 'bs', 'bg',
@@ -13,10 +13,16 @@ const LANGUAGE_CODES = [
     'th', 'tr', 'uk', 'ur', 'uz', 'vi', 'cy', 'yi', 'yo', 'zu'
 ];
 
-function languageName(code) {
-    const [language, region] = code.split('-');
-    const name = languages.language.standard.long[language] || language;
-    return region ? `${name} (${languages.region.long[region] || region})` : name;
+function localizedNames(codes) {
+    if (typeof window.TceScript?.getLanguageNames !== 'function') return [];
+    const language = window.yt?.config_?.HL || window.navigator?.language || 'en';
+    try {
+        const names = JSON.parse(window.TceScript.getLanguageNames(language, codes.join(',')));
+        if (Array.isArray(names) && names.length === codes.length) return names;
+    } catch {
+        // Older APKs and unavailable bridges use the same English names as before.
+    }
+    return [];
 }
 
 function countryLanguage() {
@@ -34,17 +40,19 @@ function countryLanguage() {
 }
 
 export function additionalSubtitleLanguages(existing) {
-    function missing(code) {
-        const name = languageName(code);
-        if (existing.has(code) || existing.has(name)) return;
-        return { languageCode: code, languageName: name };
-    }
-
     const localCode = configRead('enableShowUserLanguage') && countryLanguage();
-    const recommended = localCode && missing(localCode);
-    const others = configRead('enableShowOtherLanguages')
-        ? LANGUAGE_CODES.filter(code => code !== localCode).map(missing).filter(Boolean)
-            .sort((a, b) => a.languageName.localeCompare(b.languageName))
-        : [];
+    const codes = configRead('enableShowOtherLanguages') ? [...LANGUAGE_CODES] : [];
+    if (localCode && !codes.includes(localCode)) codes.push(localCode);
+    const names = codes.length ? localizedNames(codes) : [];
+    let recommended;
+    const others = [];
+    for (const [index, languageCode] of codes.entries()) {
+        const languageName = names[index] || englishNames[languageCode] || languageCode;
+        if (existing.has(languageCode) || existing.has(languageName)) continue;
+        const choice = { languageCode, languageName };
+        if (languageCode === localCode) recommended = choice;
+        else others.push(choice);
+    }
+    others.sort((a, b) => a.languageName.localeCompare(b.languageName));
     return { recommended, others };
 }

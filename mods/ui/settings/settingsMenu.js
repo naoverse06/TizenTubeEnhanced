@@ -38,8 +38,9 @@ function settings() {
 
 function section(section, icon, options, hint) {
     const key = `settings.options.${section}`;
-    // Keep the translated title until a shorter menu label is available in this language.
-    const name = t(`${key}.label`, { fallbackLng: false, defaultValue: t(`${key}.title`) });
+    const title = t(`${key}.title`);
+    // Only Updates has a shorter label. Keep its translated title until the label is available.
+    const name = section === 'updater' ? t(`${key}.label`, { fallbackLng: false, defaultValue: title }) : title;
     const menuHeader = hint ? { title: name, subtitle: t(`${key}.options.${hint}`) } : name;
     return { name, icon, menuHeader, options };
 }

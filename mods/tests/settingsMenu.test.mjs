@@ -15,9 +15,9 @@ test('the settings menu starts with the saved ad switch and ends with updates an
 
     const options = en.settings.options;
     assert.deepEqual(Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText), [
-        options.adBlock, options.feed.label, 'Player', 'Subtitles',
-        'SponsorBlock', 'DeArrow', options.ryd.label, 'General',
-        'Appearance', options.navigation.label, options.updater.label,
+        options.adBlock, options.feed.title, 'Player', 'Subtitles',
+        'SponsorBlock', 'DeArrow', options.ryd.title, 'General',
+        'Appearance', options.navigation.title, options.updater.label,
         options.restart.title
     ]);
     const adSwitch = () => tv.buttons()[0].compactLinkRenderer.secondaryIcon.iconType;
@@ -40,7 +40,7 @@ test('each section repeats its menu label and only the relevant sections include
         tv.press({ compactLinkRenderer: row });
         const header = tv.panel().header.overlayPanelHeaderRenderer;
         const name = row.title.simpleText;
-        const notes = { [dearrow.title]: dearrow.options.description, [ryd.label]: ryd.options.estimate };
+        const notes = { [dearrow.title]: dearrow.options.description, [ryd.title]: ryd.options.estimate };
         assert.equal(header.title.simpleText, name);
         assert.equal(header.subtitle?.simpleText, notes[name]);
     }
@@ -167,6 +167,15 @@ test('restart defaults to Cancel and only reloads the app after confirmation, ke
     tv.press(tv.buttons()[1]);
     assert.deepEqual(tv.signals, ['POPUP_BACK', 'RELOAD_PAGE']);
     assert.deepEqual(tv.saved(), saved);
+});
+
+test('clock examples use the same localized time as the on-screen clock', t => {
+    const tv = startTV(t);
+    tv.window.yt = { config_: { HL: 'ja' } };
+    tv.openSettings('Appearance', 'Clock');
+    const hint = title => tv.expectButton(title).compactLinkRenderer.subtitle.simpleText;
+    assert.equal(hint('12-hour clock'), '14:05 → 午後02:05');
+    assert.equal(hint('Show seconds'), '14:05 → 14:05:30');
 });
 
 function startSpeedMenu(t, video, settings) {
@@ -1009,6 +1018,48 @@ function subtitleMenu(items) {
         } } }
     } };
 }
+
+test('added subtitle names follow the TV language and keep the original track codes', () => {
+    const router = { resolveCommand() {} };
+    const { installCommandHandler } = startResponses({
+        enableShowUserLanguage: true, enableShowOtherLanguages: true
+    }, {
+        _yttv: { router: { instance: router } }, yt: { config_: { HL: 'ja', GL: 'JP' } },
+        TceScript: {
+            getLanguageNames(locale, codes) {
+                const names = new Intl.DisplayNames(locale, { type: 'language' });
+                return JSON.stringify(codes.split(',').map(code => names.of(code)));
+            }
+        }
+    });
+    installCommandHandler();
+    const items = [];
+    router.resolveCommand(subtitleMenu(items));
+    const rows = items.flatMap(item => item.compactLinkRenderer || []);
+    assert.equal(rows[0].title.simpleText, '日本語');
+    const labels = new Map(rows.map(row => {
+        const [command] = row.serviceEndpoint.commandExecutorCommand.commands;
+        return [command.selectSubtitlesTrackCommand.translationLanguage.languageCode, row.title.simpleText];
+    }));
+    assert.equal(labels.get('en'), '英語');
+    assert.match(labels.get('zh-TW'), /台湾/);
+    assert.notEqual(labels.get('zh-HK'), labels.get('zh-TW'));
+    router.resolveCommand(subtitleMenu(items));
+    assert.equal(items.filter(item => item.compactLinkRenderer).length, labels.size);
+
+    const heading = simpleText => ({
+        overlayMessageRenderer: { subtitle: { simpleText }, style: 'OVERLAY_MESSAGE_STYLE_SUBSECTION_TITLE' }
+    });
+    const native = [heading('推奨言語'), heading('その他の言語')];
+    router.resolveCommand(subtitleMenu(native));
+    assert.equal(native[1].compactLinkRenderer?.title.simpleText, '日本語');
+    assert.equal(native.filter(row => row.overlayMessageRenderer).length, 2);
+
+    const otherOnly = [heading('Other languages')];
+    router.resolveCommand(subtitleMenu(otherOnly));
+    assert.equal(otherOnly[0].compactLinkRenderer?.title.simpleText, '日本語');
+    assert.equal(otherOnly.filter(row => row.overlayMessageRenderer).length, 1);
+});
 
 test('settings and subtitle choices work when YouTube prepares commands after the player', t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });

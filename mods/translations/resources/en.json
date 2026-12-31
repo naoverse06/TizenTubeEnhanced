@@ -91,7 +91,6 @@
                 }
             },
             "ryd": {
-                "label": "Return YouTube Dislike",
                 "title": "Return YouTube Dislike",
                 "options": {
                     "enable": "Show rating counts",
@@ -273,9 +272,7 @@
                             "isClock12HourFormat": "12-hour clock",
                             "clockShowSeconds": "Show seconds",
                             "clockHideWhenVideoPlaying": "Hide in player",
-                            "enableClockHint": "Top right of the screen",
-                            "isClock12HourFormatHint": "14:05 → 02:05 PM",
-                            "clockShowSecondsHint": "14:05 → 14:05:30"
+                            "enableClockHint": "Top right of the screen"
                         }
                     },
                     "disableEnlargingThumbnails": "No thumbnail zoom",
@@ -349,7 +346,6 @@
                 "confirm": "Restart the app?"
             },
             "feed": {
-                "label": "Feed",
                 "title": "Feed",
                 "hideShorts": "Hide Shorts",
                 "expandPreviews": "Preview more videos",
@@ -358,7 +354,6 @@
                 "pages": "Pages"
             },
             "navigation": {
-                "label": "Navigation",
                 "title": "Navigation",
                 "itemsHint": "Choose what to show",
                 "orderHint": "Move items up or down",
@@ -382,8 +377,7 @@
             "selfpromo": "self-promotion",
             "preview": "recap or preview",
             "filler": "tangents",
-            "music_offtopic": "non-music part",
-            "poi_highlight": "highlight"
+            "music_offtopic": "non-music part"
         },
         "toasts": {
             "skipping": "Skipping {{segment}}",

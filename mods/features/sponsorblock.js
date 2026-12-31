@@ -5,18 +5,6 @@ import { skipCategories } from './sponsorBlockCategories.js';
 import { showToast } from '../ui/components/toast.js';
 import { t } from 'i18next';
 
-const segmentNames = {
-  sponsor: t('sponsorblock.segments.sponsor') || 'sponsored segment',
-  intro: t('sponsorblock.segments.intro') || 'intro',
-  outro: t('sponsorblock.segments.outro') || 'outro',
-  interaction: t('sponsorblock.segments.interaction') || 'interaction reminder',
-  selfpromo: t('sponsorblock.segments.selfpromo') || 'self-promotion',
-  preview: t('sponsorblock.segments.preview') || 'recap or preview',
-  filler: t('sponsorblock.segments.filler') || 'tangents',
-  music_offtopic: t('sponsorblock.segments.music_offtopic') || 'non-music part',
-  poi_highlight: t('sponsorblock.segments.poi_highlight') || 'highlight'
-};
-
 const skipEvents = ['play', 'pause', 'timeupdate', 'seeking', 'seeked'];
 const categorySettings = new Map(skipCategories.map(({ id, setting }) => [id, setting]));
 const SEGMENT_START_TOLERANCE_SECONDS = 0.3;
@@ -109,7 +97,7 @@ class SponsorBlockHandler {
     const target = nearEnd ? end - END_BUFFER_SECONDS : end;
     if (this.video.currentTime < start || this.video.currentTime >= target) return;
 
-    const name = segmentNames[category] || category;
+    const name = t(`sponsorblock.segments.${category}`);
     if (this.suppressRepeatedSkip(UUID, name)) return;
 
     console.info(this.videoID, 'Skipping', segment);
