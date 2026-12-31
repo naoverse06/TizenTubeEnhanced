@@ -25,16 +25,22 @@ export function filterItems(list, key, keep) {
 }
 
 // Follow only feed containers. Menus and playback commands can contain their own copies of videos.
+export function nestedVideoList(row) {
+    if (row?.itemSectionRenderer) return { list: row.itemSectionRenderer, key: 'contents' };
+    const content = row?.shelfRenderer?.content || row;
+    const list = content?.horizontalListRenderer || content?.gridRenderer;
+    if (list) return { list, key: 'items' };
+}
+
 export function filterVideoRows(list, key, keep) {
     filterItems(list, key, row => {
         if (!keep(row)) return false;
-        const section = row?.itemSectionRenderer;
-        const content = row?.shelfRenderer?.content || row;
-        const nested = section || content?.horizontalListRenderer || content?.gridRenderer;
-        const field = section ? 'contents' : 'items';
-        if (!Array.isArray(nested?.[field]) || !nested[field].length) return true;
-        filterVideoRows(nested, field, keep);
-        return nested[field].length || nested.continuations?.length;
+        const nested = nestedVideoList(row);
+        if (!nested) return true;
+        const { list: child, key: field } = nested;
+        if (!Array.isArray(child[field]) || !child[field].length) return true;
+        filterVideoRows(child, field, keep);
+        return child[field].length || child.continuations?.length;
     });
 }
 

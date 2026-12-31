@@ -282,6 +282,47 @@ test('a cached inline menu applies the latest order and checkboxes each time it 
     assert.equal(opened.at(-1), unrelated);
 });
 
+test('search sections and appended results apply the same long-press preferences to each video', () => {
+    const opened = [];
+    const player = { resolveCommand: command => opened.push(command) };
+    const { parse, installCommandHandler } = startResponses({
+        hideShortsPages: [], hiddenVideoMenuItems: ['play'], videoMenuOrder: ['addToQueue', 'goToChannel', 'play']
+    }, { location: { hash: '#/search?q=videos' }, _yttv: { player: { instance: player } } });
+    installCommandHandler();
+    const channel = { menuNavigationItemRenderer: { navigationEndpoint: { browseEndpoint: { browseId: 'UC-host' } } } };
+    function video(videoId) {
+        const play = { watchEndpoint: { videoId } };
+        const items = [{ menuNavigationItemRenderer: { navigationEndpoint: play } }, channel];
+        return { tileRenderer: {
+            style: 'TILE_STYLE_YTLR_DEFAULT', onSelectCommand: play,
+            onLongPressCommand: { showMenuCommand: { menu: { menuRenderer: { items } } } }
+        } };
+    }
+    function checkMenu(card, videoId) {
+        player.resolveCommand(card.tileRenderer.onLongPressCommand);
+        const items = opened.at(-1).showMenuCommand.menu.menuRenderer.items;
+        assert.equal(items.length, 2);
+        const queue = items[0].menuServiceItemRenderer?.serviceEndpoint.playlistEditEndpoint.customAction;
+        assert.equal(queue?.action, 'ADD_TO_QUEUE');
+        assert.deepEqual(structuredClone(queue.parameters), video(videoId));
+        assert.deepEqual(structuredClone(items[1]), channel);
+    }
+    const section = contents => ({ itemSectionRenderer: { contents } });
+    const initial = parse({ contents: { sectionListRenderer: { contents: [section([video('first')])] } } });
+    checkMenu(initial.contents.sectionListRenderer.contents[0].itemSectionRenderer.contents[0], 'first');
+
+    const row = { shelfRenderer: { content: { horizontalListRenderer: { items: [video('nested')] } } } };
+    const next = { continuationItemRenderer: { token: 'next' } };
+    const append = { appendContinuationItemsAction: { continuationItems: [video('more'), section([row]), next] } };
+    const other = { unrelatedAction: { items: [video('other')] } };
+    const { onResponseReceivedActions } = parse({ onResponseReceivedActions: [other, append] });
+    const [more, nested, token] = onResponseReceivedActions[1].appendContinuationItemsAction.continuationItems;
+    checkMenu(more, 'more');
+    checkMenu(nested.itemSectionRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items[0], 'nested');
+    assert.deepEqual(structuredClone(token), next);
+    assert.deepEqual(structuredClone(onResponseReceivedActions[0]), other);
+});
+
 test('Watch Later rows and continuations apply removal preferences without changing the native action', () => {
     const opened = [];
     const player = { resolveCommand: command => opened.push(command) };

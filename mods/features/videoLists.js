@@ -7,7 +7,7 @@ import { refreshComponent } from '../ui/refreshComponents.js';
 import { getPlayer } from '../utils/Player.js';
 import { isHome } from '../youtube/aiChannels.js';
 import { holdEarlyBrowse } from '../youtube/uploaderLookup.js';
-import { browseSurface, filterAppendedRows, filterItems, filterVideoRows } from '../youtube/videoRows.js';
+import { browseSurface, filterAppendedRows, filterItems, filterVideoRows, nestedVideoList } from '../youtube/videoRows.js';
 import { removeRowAds } from './adblock.js';
 import { updateBranding } from './deArrow.js';
 
@@ -42,9 +42,13 @@ export function updateVideoLists(response, showSignInReminder) {
   if (moreVideos?.items) updateRow(moreVideos, false, videoFilter());
   if (continuationContents?.gridContinuation) updateGrid(continuationContents.gridContinuation, videoFilter());
   updatePlaylist(continuationContents?.playlistVideoListContinuation);
-  if (response.onResponseReceivedActions) {
+  const actions = response.onResponseReceivedActions;
+  if (Array.isArray(actions)) {
     const keep = videoFilter();
-    if (keep) filterAppendedRows(response.onResponseReceivedActions, keep);
+    if (keep) filterAppendedRows(actions, keep);
+    for (const action of actions) {
+      updateNestedMenus(action?.appendContinuationItemsAction?.continuationItems);
+    }
   }
 
   const sections = contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
@@ -170,12 +174,22 @@ export function refreshQueueShelf() {
   refreshComponent(list);
 }
 
+function updateNestedMenus(items) {
+  if (!Array.isArray(items)) return;
+  addQueueToVideoMenus(items);
+  for (const item of items) {
+    const nested = nestedVideoList(item);
+    if (nested) updateNestedMenus(nested.list[nested.key]);
+  }
+}
+
 function processShelves(sections, page) {
   if (!Array.isArray(sections?.contents)) return;
   page ??= currentPage();
   if (hideShortsOn(page)) filterShorts(sections, 'contents');
   const keep = hideWatchedOn(page) ? item => !isWatched(item) : undefined;
   for (const entry of sections.contents) {
+    if (entry?.itemSectionRenderer) updateNestedMenus(entry.itemSectionRenderer.contents);
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
 
