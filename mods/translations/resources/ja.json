@@ -346,7 +346,6 @@
                 "label": "フィード",
                 "title": "フィード",
                 "hideShorts": "ショートを非表示",
-                "previews": "プレビューの自動再生",
                 "watched": "再生済みの割合",
                 "over": "{{percent}}%超",
                 "pages": "対象ページ"
@@ -437,7 +436,6 @@
         "enable": "有効にする",
         "on": "オン",
         "off": "オフ",
-        "youtubeDefault": "YouTubeに任せる",
         "showChecked": "チェックした項目を表示します",
         "noneSelected": "選択なし",
         "selected": "{{count}}件を選択中",
