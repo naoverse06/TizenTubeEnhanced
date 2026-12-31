@@ -2,8 +2,9 @@ import { t } from 'i18next';
 import { configRead } from '../config.js';
 import { tvServices } from '../youtube/innerTube.js';
 import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
-import { addVideoMenu } from '../ui/videoMenu.js';
+import { addQueueToVideoMenus } from '../ui/videoMenu.js';
 import { refreshComponent } from '../ui/refreshComponents.js';
+import { getPlayer } from '../utils/Player.js';
 import { isHome } from '../youtube/aiChannels.js';
 import { holdEarlyBrowse } from '../youtube/uploaderLookup.js';
 import { browseSurface, filterAppendedRows, filterItems, filterVideoRows } from '../youtube/videoRows.js';
@@ -96,6 +97,7 @@ function queueShelf(videos, index = -1) {
     }
   };
   const items = [clearQueue, ...videos];
+  addQueueToVideoMenus(items);
   // Clear Queue occupies index zero, including when there is no current video.
   const selectedIndex = index + 1;
   return {
@@ -107,6 +109,65 @@ function queueShelf(videos, index = -1) {
       }
     }
   };
+}
+
+function watchSections() {
+  return document.querySelector?.('ytlr-watch-default ytlr-pivot ytlr-section-list-renderer');
+}
+
+function queueRow(sections) {
+  const row = sections.contents[0]?.shelfRenderer?.content?.horizontalListRenderer;
+  if (row?.items?.[0]?.tileRenderer?.onSelectCommand?.customAction?.action === 'CLEAR_QUEUE') return row;
+}
+
+export function selectedQueueIndex(watchEndpoint) {
+  const sections = watchSections()?.__instance?.props?.data;
+  if (!sections?.contents || (sections.selectedIndex ?? 0) !== 0) return -1;
+  const row = queueRow(sections);
+  const selected = row?.selectedIndex;
+  if (!selected) return -1;
+  if (videoCommand(row.items[selected])?.watchEndpoint === watchEndpoint) return selected - 1;
+
+  // Play in the long-press menu uses the button's own endpoint.
+  const button = document.activeElement;
+  if (button?.tagName !== 'YTLR-BUTTON') return -1;
+  const commands = button.__instance?.props?.command?.commandExecutorCommand?.commands;
+  return commands?.some(command => command?.watchEndpoint === watchEndpoint) ? selected - 1 : -1;
+}
+
+export function refreshQueueShelf() {
+  const element = watchSections();
+  const list = element?.__instance;
+  // The player keeps the response when the viewer closes the suggestions.
+  const sections = list?.props?.data ?? (currentPage() === 'related'
+    ? getPlayer()?.getWatchNextResponse?.()?.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer
+    : null);
+  if (!Array.isArray(sections?.contents)) return;
+
+  const { videos, index } = window.queuedVideos;
+  const row = queueRow(sections);
+  if (row && videos.length) {
+    // Preserve the selected card and the Clear Queue button at index zero.
+    const added = videos.slice(row.items.length - 1);
+    addQueueToVideoMenus(added);
+    row.items = [...row.items, ...added];
+    for (const child of element?.querySelectorAll('ytlr-horizontal-list-renderer') ?? []) {
+      if (child.__instance?.props?.data === row) refreshComponent(child.__instance);
+    }
+    return;
+  }
+
+  // Inserting or removing the first shelf shifts all the suggestions by one.
+  const selected = sections.contents[sections.selectedIndex ?? 0];
+  if (row) {
+    sections.contents = sections.contents.slice(1);
+  } else if (videos.length) {
+    sections.contents = [queueShelf(videos, index), ...sections.contents];
+  } else {
+    return;
+  }
+  sections.selectedIndex = Math.max(0, sections.contents.indexOf(selected));
+  refreshComponent(list);
 }
 
 function processShelves(sections, page) {
@@ -199,7 +260,7 @@ function applyDeArrow(items) {
 function updateGrid(grid, keep) {
   if (!Array.isArray(grid?.items)) return;
   if (keep) filterItems(grid, 'items', keep);
-  addVideoMenu(grid.items);
+  addQueueToVideoMenus(grid.items);
   applyDeArrow(grid.items);
 }
 
@@ -208,7 +269,7 @@ function updateRow(row, showPreviews, keep) {
   // Row-level ad removal also runs when player ad blocking is disabled.
   removeRowAds(row);
   useHighQualityThumbnails(row.items);
-  addVideoMenu(row.items);
+  addQueueToVideoMenus(row.items);
   if (showPreviews) addPreviews(row.items);
   applyDeArrow(row.items);
 }

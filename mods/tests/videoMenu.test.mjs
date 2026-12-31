@@ -2,190 +2,238 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { setImmediate } from 'node:timers/promises';
-import { en, startTV } from './helpers/tvCommands.mjs';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
-test('additional rows add queue actions to existing menus only when long-press actions are enabled', () => {
-    const { parse, configWrite } = startResponses();
-    const menu = { showMenuCommand: { menu: { menuRenderer: { items: [{ original: true }] } } } };
+function panelItem(...commands) {
+    const innertubeCommand = { commandExecutorCommand: { commands } };
+    return { listItemViewModel: { rendererContext: { commandContext: { onTap: { innertubeCommand } } } } };
+}
+
+function videoPanel(listItems) {
+    return { content: { engagementPanelSectionListRenderer: {
+        header: { overlayPanelHeaderRenderer: { style: 'OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL' } },
+        content: { listViewModel: { listItems } }
+    } } };
+}
+
+test('a collaboration keeps the native channel link and queues the video from the long-press panel', () => {
+    const panel = { showEngagementPanelEndpoint: {
+        identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params: 'video-menu' }
+    } };
+    const video = { tileRenderer: {
+        style: 'TILE_STYLE_YTLR_DEFAULT', contentId: 'collaboration',
+        metadata: { tileMetadataRenderer: {
+            lines: [{ lineRenderer: { items: [{ lineItemRenderer: { text: { simpleText: 'Host and 2 more' } } }] } }]
+        } },
+        header: { tileHeaderRenderer: { thumbnail: { thumbnails: [] } } },
+        onSelectCommand: { watchEndpoint: { videoId: 'collaboration' } },
+        onLongPressCommand: panel
+    } };
+    const cards = [];
+    const opened = [];
+    const queuedVideos = { videos: [] };
+    const player = { resolveCommand(command) {
+        if (command.browseEndpoint) opened.push(command.browseEndpoint.browseId);
+    } };
+    const { parse, installCommandHandler } = startResponses({ enableLongPress: true }, {
+        document: { querySelectorAll: () => cards }, queuedVideos, _yttv: { player: { instance: player } }
+    });
+    installCommandHandler();
+    const feed = parse({ contents: { gridRenderer: { items: [video] } } });
+    const data = feed.contents.gridRenderer.items[0].tileRenderer;
+    assert.deepEqual(structuredClone(data.onLongPressCommand), panel);
+    cards.push({ tagName: 'YTLR-TILE-RENDERER', __instance: { props: { data } } });
+
+    const close = { signalAction: { signal: 'CLOSE_POPUP' } };
+    const items = [
+        panelItem(close, video.tileRenderer.onSelectCommand),
+        panelItem(close, { browseEndpoint: { browseId: 'host' } }),
+        panelItem({ feedbackEndpoint: { feedbackToken: 'not-interested' } })
+    ];
+    const result = parse(videoPanel(items));
+    const menu = result.content.engagementPanelSectionListRenderer.content.listViewModel.listItems;
+    assert.deepEqual(structuredClone(menu.slice(0, 3)), items);
+    assert.equal(menu.length, 4);
+    assert.equal(menu[3].listItemViewModel.title.content, 'videoMenu.addToQueue');
+    const press = item => player.resolveCommand(item.listItemViewModel.rendererContext.commandContext.onTap.innertubeCommand);
+    press(menu[1]);
+    assert.deepEqual(opened, ['host']);
+    press(menu[3]);
+    assert.deepEqual(structuredClone(queuedVideos.videos), [video]);
+});
+
+test('a delayed panel only offers the matching video once, even if the focused card changed', () => {
+    const play = videoId => ({ watchEndpoint: { videoId } });
+    const card = (videoId, tag) => ({
+        tagName: 'YT-LOCKUP-VIEW-MODEL',
+        __instance: { props: { data: {
+            contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: videoId,
+            rendererContext: { commandContext: {
+                onTap: { innertubeCommand: play(videoId) },
+                onLongPress: { innertubeCommand: { showEngagementPanelEndpoint: { identifier: { tag } } } }
+            } }
+        } } }
+    });
+    const cards = [card('other', 'PAcontext_menu'), card('video', 'unrelated')];
+    const { parse } = startResponses({}, { document: { querySelectorAll: () => cards } });
+    const panel = videoPanel([panelItem(play('video'))]);
+    assert.deepEqual(structuredClone(parse(panel)), panel);
+    cards.push(card('video', 'PAcontext_menu'));
+    const result = parse(panel);
+    const menu = result.content.engagementPanelSectionListRenderer.content.listViewModel.listItems;
+    assert.equal(menu.length, 2);
+    const tap = menu[1].listItemViewModel.rendererContext.commandContext.onTap.innertubeCommand;
+    const queue = tap.commandExecutorCommand.commands.find(command => command.customAction);
+    assert.equal(queue.customAction.parameters.lockupViewModel.contentId, 'video');
+    assert.deepEqual(structuredClone(parse(result)), structuredClone(result));
+});
+
+function duplicateVideoMenu(laterParams = 'later') {
+    const cards = [];
+    const queuedVideos = { videos: [] };
+    const player = { resolveCommand() {} };
+    const { parse, installCommandHandler } = startResponses({}, {
+        document: { querySelectorAll: () => cards }, queuedVideos, _yttv: { player: { instance: player } }
+    });
+    installCommandHandler();
+    const videoId = 'same-video';
+    const card = (params, watchEndpoint) => ({
+        tagName: 'YTLR-TILE-RENDERER',
+        __instance: { props: { data: {
+            style: 'TILE_STYLE_YTLR_DEFAULT', contentId: videoId, onSelectCommand: { watchEndpoint },
+            onLongPressCommand: { showEngagementPanelEndpoint: {
+                identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params }
+            } }
+        } } }
+    });
+    const home = card('home', { videoId });
+    const later = card(laterParams, { videoId, playlistId: 'WL' });
+    cards.push(home, later);
+    const panel = videoPanel([panelItem({ watchEndpoint: { videoId } })]);
+    const open = (card, copy = false) => {
+        const command = card.__instance.props.data.onLongPressCommand;
+        player.resolveCommand(copy ? structuredClone(command) : command);
+    };
+    const close = () => player.resolveCommand({ signalAction: { signal: 'CLOSE_POPUP' } });
+    const readMenu = () => parse(panel).content.engagementPanelSectionListRenderer.content.listViewModel.listItems;
+    const queue = menu => {
+        assert.equal(menu.length, 2);
+        player.resolveCommand(menu[1].listItemViewModel.rendererContext.commandContext.onTap.innertubeCommand);
+    };
+    return { cards, home, later, videoId, open, close, readMenu, queue, queuedVideos };
+}
+
+test('long-pressing the same video inside and outside Watch Later queues the selected playback command', () => {
+    const { cards, home, later, videoId, open, readMenu, queue, queuedVideos } = duplicateVideoMenu();
+    for (const [other, selected] of [[later, home], [home, later]]) {
+        cards.splice(0, cards.length, other, selected);
+        assert.equal(readMenu().length, 1);
+        open(selected, selected === later);
+        cards.pop();
+        queue(readMenu());
+    }
+    assert.deepEqual(queuedVideos.videos.map(item => item.tileRenderer.onSelectCommand.watchEndpoint),
+        [{ videoId }, { videoId, playlistId: 'WL' }]);
+});
+
+test('two queue entries from the same card can be queued again without losing the playlist', () => {
+    const { cards, home, later, open, readMenu, queue, queuedVideos } = duplicateVideoMenu('home');
+    for (let i = 0; i < 2; i++) {
+        open(later);
+        queue(readMenu());
+    }
+
+    const row = queuedVideos.videos.map(({ tileRenderer: data }) => ({
+        tagName: 'YTLR-TILE-RENDERER', __instance: { props: { data } }
+    }));
+    cards.splice(0, cards.length, home, ...row);
+    open(row[1]);
+    queue(readMenu());
+    assert.deepEqual(queuedVideos.videos.map(item => item.tileRenderer.onSelectCommand.watchEndpoint.playlistId),
+        ['WL', 'WL', 'WL']);
+});
+
+test('a canceled panel arriving first cannot consume the next long press of the same video', () => {
+    const { home, later, open, close, readMenu, queue, queuedVideos } = duplicateVideoMenu();
+    open(home);
+    close();
+    open(later);
+    readMenu(); // Simulate a late response that is parsed but never displayed.
+    queue(readMenu());
+    assert.equal(queuedVideos.videos[0].tileRenderer.onSelectCommand.watchEndpoint.playlistId, 'WL');
+});
+
+test('an ambiguous copied command cannot pick a different card when the pressed card disappears', () => {
+    const { cards, later, open, readMenu } = duplicateVideoMenu('home');
+    open(later, true);
+    cards.pop();
+    assert.equal(readMenu().length, 1);
+});
+
+test('inline menus on both card formats keep YouTube actions and one queue action when queued again', () => {
+    const play = { watchEndpoint: { videoId: 'video' } };
+    const channel = { menuNavigationItemRenderer: { navigationEndpoint: { browseEndpoint: { browseId: 'host' } } } };
+    const menu = { showMenuCommand: { menu: { menuRenderer: { items: [channel] } } } };
+    const items = [
+        { tileRenderer: {
+            style: 'TILE_STYLE_YTLR_DEFAULT', contentId: 'video', onSelectCommand: play, onLongPressCommand: menu
+        } },
+        { lockupViewModel: {
+            contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'video',
+            rendererContext: { commandContext: {
+                onTap: { innertubeCommand: play }, onLongPress: { innertubeCommand: menu }
+            } }
+        } }
+    ];
+    const row = { continuationContents: { horizontalListContinuation: { items } } };
+    for (const settings of [{}, { enableLongPress: false }]) {
+        const player = { resolveCommand() {} };
+        const queuedVideos = { videos: [] };
+        const { parse, installCommandHandler } = startResponses(settings, {
+            queuedVideos, _yttv: { player: { instance: player } }
+        });
+        installCommandHandler();
+        const result = parse(parse(row)).continuationContents.horizontalListContinuation.items;
+        function queueVideo(card, index) {
+            const entry = card.tileRenderer?.onLongPressCommand
+                ?? card.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand;
+            const actions = entry.showMenuCommand.menu.menuRenderer.items;
+            assert.equal(actions.length, 2);
+            assert.deepEqual(structuredClone(actions[0]), channel);
+            const service = actions[1].menuServiceItemRenderer.serviceEndpoint;
+            const custom = service.playlistEditEndpoint.customAction;
+            assert.equal(custom.action, 'ADD_TO_QUEUE');
+            assert.deepEqual(structuredClone(custom.parameters), items[index]);
+            player.resolveCommand(service);
+        }
+        result.forEach(queueVideo);
+
+        const pivot = { sectionListRenderer: { contents: [] } };
+        const watch = parse({ contents: { singleColumnWatchNextResults: { pivot } } });
+        const shelf = watch.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents[0];
+        shelf.shelfRenderer.content.horizontalListRenderer.items.slice(1).forEach(queueVideo);
+        assert.deepEqual(structuredClone(queuedVideos.videos), [...items, ...items]);
+    }
+});
+
+test('unplayable items and other menus stay unchanged', () => {
+    const { parse } = startResponses();
+    const menu = { showMenuCommand: { menu: { menuRenderer: { items: [] } } } };
+    const play = { watchEndpoint: { videoId: 'video' } };
     const items = [
         { tileRenderer: { style: 'TILE_STYLE_YTLR_DEFAULT', onLongPressCommand: menu } },
+        { tileRenderer: { style: 'TILE_STYLE_YTLR_DEFAULT', onSelectCommand: play } },
+        { tileRenderer: {
+            style: 'TILE_STYLE_YTLR_DEFAULT', contentType: 'TILE_CONTENT_TYPE_PLAYLIST',
+            onSelectCommand: play, onLongPressCommand: menu
+        } },
         { lockupViewModel: {
-            contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
-            rendererContext: { commandContext: { onLongPress: { innertubeCommand: menu } } }
+            contentType: 'LOCKUP_CONTENT_TYPE_PLAYLIST',
+            rendererContext: { commandContext: {
+                onTap: { innertubeCommand: play }, onLongPress: { innertubeCommand: menu }
+            } }
         } }
     ];
     const row = { continuationContents: { horizontalListContinuation: { items } } };
     assert.deepEqual(structuredClone(parse(row)), row);
-    configWrite('enableLongPress', true);
-    const data = parse(row);
-    const [tile, result] = data.continuationContents.horizontalListContinuation.items;
-    const menus = [
-        tile.tileRenderer.onLongPressCommand,
-        result.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand
-    ];
-    for (const entry of menus) {
-        const [original, queue] = entry.showMenuCommand.menu.menuRenderer.items;
-        assert.equal(original.original, true);
-        const endpoint = queue.menuServiceItemRenderer.serviceEndpoint;
-        assert.equal(endpoint.playlistEditEndpoint.customAction.action, 'ADD_TO_QUEUE');
-    }
-});
-
-test('long presses keep YouTube panels by default and expose both feedback actions when enabled', () => {
-    const panel = params => ({ showEngagementPanelEndpoint: {
-        identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params }
-    } });
-    const items = [
-        { tileRenderer: {
-            style: 'TILE_STYLE_YTLR_DEFAULT', contentId: 'tile',
-            metadata: { tileMetadataRenderer: {
-                lines: [{ lineRenderer: { items: [{ lineItemRenderer: { text: { simpleText: 'Channel' } } }] } }]
-            } },
-            header: { tileHeaderRenderer: { thumbnail: { thumbnails: [] } } },
-            onSelectCommand: { watchEndpoint: { videoId: 'tile' } },
-            onLongPressCommand: panel('tile-params')
-        } },
-        { lockupViewModel: {
-            contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'lockup',
-            metadata: { lockupMetadataViewModel: { metadata: { contentMetadataViewModel: {
-                metadataRows: [{ metadataParts: [{ text: { content: 'Channel' } }] }]
-            } } } },
-            contentImage: { thumbnailViewModel: { image: { sources: [] } } },
-            rendererContext: { commandContext: {
-                onTap: { innertubeCommand: { watchEndpoint: { videoId: 'lockup' } } },
-                onLongPress: { innertubeCommand: panel('lockup-params') }
-            } }
-        } }
-    ];
-    function menus(settings) {
-        const data = startResponses(settings).parse({ contents: { sectionListRenderer: { contents: [
-            { shelfRenderer: { content: { horizontalListRenderer: { items } } } }
-        ] } } });
-        const [tile, lockup] = data.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items;
-        return [
-            [tile.tileRenderer.onLongPressCommand, 'tile-params'],
-            [lockup.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand, 'lockup-params']
-        ];
-    }
-    for (const [command, params] of menus()) {
-        assert.deepEqual(structuredClone(command), panel(params));
-    }
-    items[1].lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand.watchEndpoint.playlistId = 'WL';
-    for (const [command, params] of menus({ enableLongPress: true })) {
-        const { contentId, menu } = command.showMenuCommand;
-        const inWatchLater = contentId === 'lockup';
-        const labels = Array.from(menu.menuRenderer.items, item =>
-            (item.menuServiceItemRenderer ?? item.menuNavigationItemRenderer).text.runs[0].text);
-        assert.deepEqual(labels, [
-            'videoMenu.play', inWatchLater ? 'videoMenu.removeFromWatchLater' : 'videoMenu.saveToWatchLater',
-            'videoMenu.saveToPlaylist', 'videoMenu.addToQueue', 'videoMenu.goToChannel',
-            'videoMenu.notInterested', 'videoMenu.dontRecommendChannel'
-        ]);
-        const edit = menu.menuRenderer.items[1].menuServiceItemRenderer.serviceEndpoint.playlistEditEndpoint;
-        assert.equal(edit.playlistId, 'WL');
-        assert.deepEqual(structuredClone(edit.actions), inWatchLater
-            ? [{ removedVideoId: contentId, action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID' }]
-            : [{ addedVideoId: contentId, action: 'ACTION_ADD_VIDEO' }]);
-
-        // Android TV skips service items with only a top-level customAction.
-        const actions = Array.from(command.showMenuCommand.menu.menuRenderer.items, item => {
-            const service = item.menuServiceItemRenderer;
-            const custom = service?.serviceEndpoint?.playlistEditEndpoint?.customAction;
-            if (!custom?.parameters?.panelId) return;
-            return [service.text.runs[0].text, custom.action, custom.parameters.panelId, custom.parameters.params];
-        }).filter(Boolean);
-        assert.deepEqual(actions, [
-            ['videoMenu.notInterested', 'NOT_INTERESTED', 'PAcontext_menu', params],
-            ['videoMenu.dontRecommendChannel', 'DONT_RECOMMEND_CHANNEL', 'PAcontext_menu', params]
-        ]);
-    }
-});
-
-test('video feedback shows selectable reasons and channel feedback sends only its own token', async t => {
-    const tv = startTV(t);
-    const feedback = feedbackToken => ({ feedbackEndpoint: { feedbackToken } });
-    const listItems = [
-        { listItemViewModel: { onTap: { innertubeCommand: feedback('video') } } },
-        { listItemViewModel: { onTap: { innertubeCommand: { openPopupAction: { popup: feedback('channel') } } } } }
-    ];
-    const panel = { content: { engagementPanelSectionListRenderer: { content: { listViewModel: { listItems } } } } };
-    const reasons = [
-        { dismissalReasonTextRenderer: { text: { simpleText: 'Already watched' }, feedback: feedback('watched') } },
-        { title: { runs: [{ text: 'Other' }] }, token: 'other' },
-        { dismissalReasonTextRenderer: { text: { simpleText: 'No token' } } }
-    ];
-    const reply = { feedbackResponses: [{ followUpDialog: { dismissalFollowUpRenderer: { reasons } } }] };
-    const sent = [];
-    const client = { fetch({ path, payload }) {
-        if (path === '/youtubei/v1/get_panel') return { subscribe: next => next(panel) };
-        sent.push(...payload.feedbackTokens);
-        return { subscribe: next => next(reply) };
-    } };
-    tv.window._yttv.services = { mappings: true, get: () => client };
-    const select = async action => {
-        const customAction = { action, parameters: { panelId: 'PAcontext_menu', params: 'video-params' } };
-        tv.window._yttv.test.instance.resolveCommand({ playlistEditEndpoint: { customAction } });
-        await setImmediate();
-    };
-    await select('DONT_RECOMMEND_CHANNEL');
-    assert.deepEqual(sent, ['channel']);
-    assert.equal(tv.popups.length, 0);
-    await select('NOT_INTERESTED');
-    assert.deepEqual(Array.from(tv.buttons(), b => b.compactLinkRenderer.title.simpleText), ['Already watched', 'Other']);
-    tv.press(tv.buttons()[0]);
-    await setImmediate();
-    assert.deepEqual(sent, ['channel', 'video', 'watched']);
-
-    // Signed-out panels can offer playback and navigation without any feedback tokens.
-    listItems.length = 0;
-    await select('NOT_INTERESTED');
-    assert.deepEqual(sent, ['channel', 'video', 'watched']);
-    const toast = tv.popups.at(-1).popup.overlayToastRenderer;
-    assert.equal(toast.subtitle.simpleText, en.toasts.feedbackUnavailable);
-});
-
-test('Go to channel uses the active identity and both card formats, even after a failed request', async () => {
-    const requests = [];
-    const opened = [];
-    const channel = { browseEndpoint: { browseId: 'channel' } };
-    const owner = { videoOwnerRenderer: { navigationEndpoint: channel } };
-    const section = { itemSectionRenderer: { contents: [{ videoMetadataRenderer: { owner } }] } };
-    const reply = { contents: { singleColumnWatchNextResults: { results: { results: { contents: [section] } } } } };
-    function services(identity) {
-        const client = { fetch(request) {
-            requests.push([request.identity, request.path, request.payload.videoId, request.payload.params]);
-            return { subscribe(resolve, reject) {
-                if (requests.length === 1) reject(new Error('offline'));
-                else resolve(reply);
-            } };
-        } };
-        return { mappings: true, get: key => key === 'CurrentIdentityService' ? { get: () => identity } : client };
-    }
-    const player = { resolveCommand: command => opened.push(command) };
-    const { tv, installCommandHandler } = startResponses({}, {
-        _yttv: { player: { instance: player }, services: services('first') }
-    });
-    installCommandHandler();
-    async function open(parameters) {
-        player.resolveCommand({ customAction: { action: 'GO_TO_CHANNEL', parameters } });
-        await setImmediate();
-    }
-    const tile = { tileRenderer: {
-        contentId: 'tile', onSelectCommand: { watchEndpoint: { params: 'tile-params' } }
-    } };
-    await open({ tileRenderer: { contentId: 'incomplete' } });
-    await open(tile);
-    assert.deepEqual(opened, []);
-    tv._yttv.services = services('second');
-    await open(tile);
-    const onTap = { innertubeCommand: { watchEndpoint: { params: 'lockup-params' } } };
-    await open({ lockupViewModel: { contentId: 'lockup', rendererContext: { commandContext: { onTap } } } });
-    assert.deepEqual(requests, [
-        ['first', '/youtubei/v1/next', 'tile', 'tile-params'],
-        ['second', '/youtubei/v1/next', 'tile', 'tile-params'],
-        ['second', '/youtubei/v1/next', 'lockup', 'lockup-params']
-    ]);
-    assert.deepEqual(opened, [channel, channel]);
 });

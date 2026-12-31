@@ -110,7 +110,6 @@
                     "fixUI": "Full animations",
                     "fixUISubtitle": "Restart to apply",
                     "hqThumbnails": "HQ thumbnails",
-                    "longPress": "Long-press menu",
                     "skipProfilesOnExit": "Skip profiles on exit",
                     "skipProfilesOnExitHint": "Close the app directly",
                     "hideSignIn": "Hide sign-in reminder",
@@ -427,21 +426,11 @@
         "refresh": "Refresh Home"
     },
     "videoMenu": {
-        "notInterested": "Not interested",
-        "dontRecommendChannel": "Don't recommend channel",
-        "play": "Play",
-        "saveToWatchLater": "Save to Watch Later",
-        "removeFromWatchLater": "Remove from Watch Later",
-        "saveToPlaylist": "Save to Playlist",
-        "addToQueue": "Add to Queue",
-        "goToChannel": "Go To Channel",
-        "videoOptions": "Video options"
+        "addToQueue": "Add to Queue"
     },
     "toasts": {
         "videoAddedToQueue": "Video added to queue.",
         "videoQueueCleared": "Video queue cleared.",
-        "feedbackSent": "Feedback sent.",
-        "feedbackUnavailable": "YouTube doesn't offer this option for this video.",
         "sidebarContentsUpdated": {
             "title": "Sidebar Contents Updated",
             "subtitle": "The sidebar contents have been updated."

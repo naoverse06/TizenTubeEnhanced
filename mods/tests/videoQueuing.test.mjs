@@ -18,16 +18,18 @@ function startQueue(t) {
     } };
     const player = new EventTarget();
     const container = { dataset: {}, style: { removeProperty() {} } };
+    let visibleSections;
     const document = {
         querySelector(selector) {
             if (selector === '.html5-video-player') return player;
             if (selector === 'ytlr-player-container') return container;
+            if (selector.includes('ytlr-section-list-renderer')) return visibleSections;
             return null;
         },
         getElementById: () => ({ style: { setProperty() {} } })
     };
     const { parse, startVideoQueue, installCommandHandler } = startResponses({}, {
-        _yttv: { player: { instance: client } }, document, setTimeout, clearTimeout
+        _yttv: { player: { instance: client } }, document, location: { hash: '#/watch' }, setTimeout, clearTimeout
     });
     installCommandHandler();
     startVideoQueue();
@@ -42,15 +44,61 @@ function startQueue(t) {
         t.mock.timers.tick(elapsed);
     }
     const add = parameters => client.resolveCommand({ customAction: { action: 'ADD_TO_QUEUE', parameters } });
-    function row() {
+    function row({ visible = false } = {}) {
         const watch = { pivot: { sectionListRenderer: { contents: [] } } };
         const result = parse({ contents: { singleColumnWatchNextResults: watch } });
         const sections = result.contents.singleColumnWatchNextResults.pivot.sectionListRenderer;
+        if (visible) {
+            sections.selectedIndex = 0;
+            visibleSections = { __instance: { props: { data: sections } }, querySelectorAll: () => [] };
+        }
         return sections.contents[0]?.shelfRenderer.content.horizontalListRenderer;
     }
     const clear = () => client.resolveCommand(row().items[0].tileRenderer.onSelectCommand);
-    return { add, clear, client, player, row, played, end, playing: id => state(id, true) };
+    return { add, clear, client, player, document, row, played, end, playing: id => state(id, true) };
 }
+
+test('adding and clearing update the visible queue without moving focus away from the selected video', t => {
+    const { add, clear, document, player } = startQueue(t);
+    const suggestions = { shelfRenderer: { content: { horizontalListRenderer: { items: [tile('other')] } } } };
+    const sections = { contents: [suggestions], selectedIndex: 0 };
+    const pivot = { sectionListRenderer: sections };
+    player.getWatchNextResponse = () => ({ contents: { singleColumnWatchNextResults: { pivot } } });
+    class List {
+        constructor(data) { this.props = { data }; }
+        refresh() {
+            this.rendered = this.props.data.items ?? this.props.data.contents;
+            return { nextState: this.state };
+        }
+    }
+    const list = new List(sections);
+    const rows = [];
+    const query = document.querySelector;
+    document.querySelector = selector => selector.includes('ytlr-section-list-renderer')
+        ? { __instance: list, querySelectorAll: () => rows } : query(selector);
+
+    add(tile('first'));
+    assert.equal(list.rendered[sections.selectedIndex], suggestions);
+    const queue = sections.contents[0].shelfRenderer.content.horizontalListRenderer;
+    const row = new List(queue);
+    rows.push({ __instance: row });
+    sections.selectedIndex = 0;
+    queue.selectedIndex = 1;
+    add(lockup('next'));
+    assert.equal(row.rendered.length, 3);
+    assert.equal(row.rendered[queue.selectedIndex].tileRenderer.contentId, 'first');
+    assert.equal(row.rendered[2].lockupViewModel.contentId, 'next');
+    assert.equal(sections.contents.length, 2);
+
+    clear();
+    assert.equal(list.rendered.length, 1);
+    assert.equal(list.rendered[sections.selectedIndex], suggestions);
+
+    document.querySelector = query;
+    add(tile('while-collapsed'));
+    const saved = sections.contents[0].shelfRenderer.content.horizontalListRenderer;
+    assert.equal(saved.items[1].tileRenderer.contentId, 'while-collapsed');
+});
 
 test('a queue starts outside the list, plays both card formats and clears after the last video', t => {
     const { add, end, played, row } = startQueue(t);
@@ -79,6 +127,57 @@ test('repeated videos advance in queue order and select the playing occurrence',
     }
     assert.deepEqual(played, ids);
     assert.equal(row(), undefined);
+});
+
+test('selecting the second occurrence of a video continues from that queue position', t => {
+    const { add, client, playing, end, played, row } = startQueue(t);
+    const repeated = tile('A');
+    add(repeated);
+    add(tile('B'));
+    playing('B');
+    const queue = row({ visible: true });
+    add(repeated);
+    add(tile('C'));
+
+    queue.selectedIndex = 3;
+    client.resolveCommand(queue.items[3].tileRenderer.onSelectCommand);
+    playing('A');
+    assert.equal(row().selectedIndex, 3);
+    end('A');
+    assert.deepEqual(played, ['A', 'C']);
+});
+
+test('Play in the long-press menu uses the selected queue position even with a separate endpoint', t => {
+    const { add, client, document, playing, end, played, row } = startQueue(t);
+    add(lockup('A'));
+    add(tile('B'));
+    add(lockup('A'));
+    add(tile('C'));
+    playing('A');
+    row({ visible: true }).selectedIndex = 3;
+    const command = { commandExecutorCommand: { commands: [
+        { signalAction: { signal: 'CLOSE_POPUP' } }, play('A')
+    ] } };
+    document.activeElement = { tagName: 'YTLR-BUTTON', __instance: { props: { command } } };
+    client.resolveCommand(command);
+    playing('A');
+    end('A');
+    assert.deepEqual(played, ['A', 'C']);
+});
+
+test('a highlighted duplicate does not redirect automatic queue playback', t => {
+    const { add, playing, end, played, row } = startQueue(t);
+    const repeated = lockup('A');
+    add(repeated);
+    add(tile('B'));
+    add(repeated);
+    add(tile('C'));
+    playing('B');
+    row({ visible: true }).selectedIndex = 1;
+    end('B');
+    playing('A');
+    end('A');
+    assert.deepEqual(played, ['A', 'C']);
 });
 
 test('clearing during the delay cancels playback even if a new queue is added', t => {

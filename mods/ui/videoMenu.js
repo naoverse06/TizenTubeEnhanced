@@ -1,196 +1,114 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 import { t } from 'i18next';
-import { APP_NAME } from './appName.js';
-import { buttonItem } from './components/buttons.js';
-import { showModal, overlayPanelItemListRenderer } from './components/dialog.js';
-import { showToast } from './components/toast.js';
-import { findFeedbackToken, getFeedbackPanelTokens, sendFeedbackToken } from '../youtube/videoFeedback.js';
-import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
-import { configRead } from '../config.js';
-import { sendCommand } from '../youtube/sendCommand.js';
+import { videoCommand } from '../youtube/videoCard.js';
 
-export function addVideoMenu(items) {
-  if (!configRead('enableLongPress')) return;
-  for (const item of items) {
-    const tile = item?.tileRenderer;
-    const video = item?.lockupViewModel;
-    if (tile?.style !== 'TILE_STYLE_YTLR_DEFAULT' && video?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-
-    const commands = video?.rendererContext?.commandContext;
-    const longPress = tile ? tile.onLongPressCommand : commands?.onLongPress?.innertubeCommand;
-    const existingItems = longPress?.showMenuCommand?.menu?.menuRenderer?.items;
-    if (Array.isArray(existingItems)) {
-      // The queue needs a copy without its own menu entry.
-      const copy = JSON.parse(JSON.stringify(item));
-      existingItems.push(videoMenuAction(t('videoMenu.addToQueue'), 'ADD_TO_QUEUE', copy));
-      restoreFeedbackMenuItems(item, existingItems);
-      continue;
-    }
-
-    if (!tile?.metadata?.tileMetadataRenderer && !video?.metadata?.lockupMetadataViewModel) continue;
-    if (!videoImage(item)?.[tile ? 'thumbnails' : 'sources']) continue;
-    if (!videoCommand(item)?.watchEndpoint) continue;
-
-    const menu = buildVideoMenu(JSON.parse(JSON.stringify(item)));
-    if (!menu) continue;
-    restoreFeedbackMenuItems(item, menu.showMenuCommand.menu.menuRenderer.items);
-    if (tile) tile.onLongPressCommand = menu;
-    else commands.onLongPress = { innertubeCommand: menu };
+function longPressCommand(item) {
+  const tile = item?.tileRenderer;
+  if (tile?.style === 'TILE_STYLE_YTLR_DEFAULT') {
+    if (tile.contentType && tile.contentType !== 'TILE_CONTENT_TYPE_VIDEO') return;
+    return tile.onLongPressCommand;
+  }
+  const video = item?.lockupViewModel;
+  if (video?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') {
+    const press = video.rendererContext?.commandContext?.onLongPress;
+    return press?.innertubeCommand ?? press;
   }
 }
 
-// Android TV skips menu items with a bare customAction. Use the same endpoint as Add to Queue.
-function videoMenuAction(text, action, parameters) {
-  return serviceItem(text, {
-    clickTrackingParams: null,
-    playlistEditEndpoint: {
-      customAction: { action, parameters }
-    }
-  });
+function inlineMenu(item) {
+  return longPressCommand(item)?.showMenuCommand?.menu?.menuRenderer?.items;
 }
 
-function buildVideoMenu(item) {
-  const tile = item.tileRenderer;
-  const video = item.lockupViewModel;
-  const metadata = tile?.metadata?.tileMetadataRenderer;
-  const videoMetadata = video?.metadata?.lockupMetadataViewModel;
-  const thumbnails = videoImage(item)[tile ? 'thumbnails' : 'sources'];
-  const { watchEndpoint } = videoCommand(item);
+export function addQueueToVideoMenus(items) {
+  for (const [index, item] of items.entries()) {
+    const menu = inlineMenu(item);
+    if (!Array.isArray(menu) || !videoCommand(item)?.watchEndpoint?.videoId) continue;
+    if (menu.some(entry => {
+      const endpoint = entry?.menuServiceItemRenderer?.serviceEndpoint;
+      return endpoint?.playlistEditEndpoint?.customAction?.action === 'ADD_TO_QUEUE';
+    })) continue;
 
-  const subtitle = tile
-    ? metadata?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text
-    : videoMetadata?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content;
-  if (!subtitle) return;
+    // Keep the original free of queue actions even when adding a queued card again.
+    const card = JSON.parse(JSON.stringify(item));
+    const customAction = { action: 'ADD_TO_QUEUE', parameters: item };
+    // Android TV skips menu items with a bare customAction.
+    inlineMenu(card).push({ menuServiceItemRenderer: {
+      text: { runs: [{ text: t('videoMenu.addToQueue') }] },
+      serviceEndpoint: { clickTrackingParams: null, playlistEditEndpoint: { customAction } },
+      trackingParams: null
+    } });
+    items[index] = card;
+  }
+}
 
-  const videoId = videoCardId(item);
+let menuVideos;
+
+// A canceled response can arrive after another press of the same video.
+// Keep the candidates from the press until the menu closes or is replaced.
+export function trackVideoMenu(command) {
+  const endpoint = command.showEngagementPanelEndpoint;
+  if (endpoint?.identifier?.tag === 'PAcontext_menu') {
+    menuVideos = panelVideos(endpoint);
+  } else if (command.signalAction?.signal === 'CLOSE_POPUP') {
+    menuVideos = undefined;
+  }
+}
+
+function panelVideos(pressed) {
+  const exact = [];
+  const candidates = [];
+  const seenData = new Set();
+  const params = pressed?.globalConfiguration?.params;
+  for (const card of document.querySelectorAll('ytlr-tile-renderer, yt-lockup-view-model')) {
+    const data = card.__instance?.props?.data;
+    // Repeated queue entries share card data. Different playlists can share just the video ID.
+    if (!data || seenData.has(data)) continue;
+    seenData.add(data);
+
+    const item = card.tagName === 'YT-LOCKUP-VIEW-MODEL' ? { lockupViewModel: data } : { tileRenderer: data };
+    const endpoint = longPressCommand(item)?.showEngagementPanelEndpoint;
+    if (endpoint?.identifier?.tag !== 'PAcontext_menu') continue;
+    if (endpoint === pressed) exact.push(item);
+    else if (!params || endpoint.globalConfiguration?.params === params) candidates.push(item);
+  }
+  // Copied commands may share request parameters across different playlists.
+  return exact.length ? exact : candidates;
+}
+
+export function addQueueToPanel(panel) {
+  if (panel?.header?.overlayPanelHeaderRenderer?.style !== 'OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL') return;
+  const items = panel?.content?.listViewModel?.listItems;
+  if (!Array.isArray(items)) return;
+
+  const videoId = queueablePanelVideoId(items);
   if (!videoId) return;
-  const title = metadata?.title?.simpleText || videoMetadata?.title?.content;
-  const items = [
-    navigationItem(t('videoMenu.play'), { clickTrackingParams: null, watchEndpoint }),
-    watchLaterItem(videoId, watchEndpoint.playlistId === 'WL'),
-    navigationItem(t('videoMenu.saveToPlaylist'), { clickTrackingParams: null, addToPlaylistEndpoint: { videoId } }),
-    videoMenuAction(t('videoMenu.addToQueue'), 'ADD_TO_QUEUE', item),
-    videoMenuAction(t('videoMenu.goToChannel'), 'GO_TO_CHANNEL', item)
+  const matches = (menuVideos ?? panelVideos()).filter(item => videoCommand(item)?.watchEndpoint?.videoId === videoId);
+  if (matches.length !== 1) return;
+
+  const commands = [
+    { signalAction: { signal: 'CLOSE_POPUP' } },
+    { customAction: { action: 'ADD_TO_QUEUE', parameters: matches[0] } }
   ];
+  const onTap = { innertubeCommand: { commandExecutorCommand: { commands } } };
+  items.push({ listItemViewModel: {
+    title: { content: t('videoMenu.addToQueue') },
+    rendererContext: { commandContext: { onTap } }
+  } });
+}
 
-  return {
-    clickTrackingParams: null,
-    showMenuCommand: {
-      contentId: videoId,
-      thumbnail: { thumbnails },
-      title: { simpleText: title },
-      subtitle: { simpleText: typeof subtitle === 'string' ? subtitle : subtitle.runs?.[0]?.text ?? subtitle.simpleText },
-      menu: {
-        menuRenderer: {
-          items,
-          trackingParams: null,
-          accessibility: { accessibilityData: { label: t('videoMenu.videoOptions') } }
-        }
-      }
+function queueablePanelVideoId(items) {
+  let videoId;
+  for (const item of items) {
+    const tap = item?.listItemViewModel?.rendererContext?.commandContext?.onTap?.innertubeCommand;
+    const commands = tap?.commandExecutorCommand?.commands;
+    if (!Array.isArray(commands)) continue;
+    for (const command of commands) {
+      if (command?.customAction?.action === 'ADD_TO_QUEUE') return;
+      const id = command?.watchEndpoint?.videoId;
+      if (id && videoId && id !== videoId) return;
+      if (id) videoId = id;
     }
-  };
-}
-
-function watchLaterItem(videoId, remove) {
-  const label = remove ? t('videoMenu.removeFromWatchLater') : t('videoMenu.saveToWatchLater');
-  const action = remove
-    ? { removedVideoId: videoId, action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID' }
-    : { addedVideoId: videoId, action: 'ACTION_ADD_VIDEO' };
-  return serviceItem(label, {
-    clickTrackingParams: null,
-    commandMetadata: { webCommandMetadata: { sendPost: true, apiUrl: '/youtubei/v1/browse/edit_playlist' } },
-    playlistEditEndpoint: { playlistId: 'WL', actions: [action] }
-  });
-}
-
-function navigationItem(text, navigationEndpoint) {
-  return { menuNavigationItemRenderer: { text: { runs: [{ text }] }, navigationEndpoint, trackingParams: null } };
-}
-
-function serviceItem(text, serviceEndpoint) {
-  return { menuServiceItemRenderer: { text: { runs: [{ text }] }, serviceEndpoint, trackingParams: null } };
-}
-
-// Newer menus point to a panel. Its feedback tokens are only needed when a user selects an action.
-function getFeedbackPanel(item) {
-  const onLongPress = item?.tileRenderer
-    ? item.tileRenderer.onLongPressCommand
-    : item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress;
-  const endpoint = onLongPress?.showEngagementPanelEndpoint
-    ?? onLongPress?.innertubeCommand?.showEngagementPanelEndpoint;
-  if (endpoint?.identifier?.tag && endpoint?.globalConfiguration?.params) {
-    return {
-      panelId: endpoint.identifier.tag,
-      params: endpoint.globalConfiguration.params
-    };
   }
-  return null;
-}
-
-function restoreFeedbackMenuItems(item, menuItems) {
-  const panel = getFeedbackPanel(item);
-  if (!panel || menuHasFeedbackItems(menuItems)) return;
-  menuItems.push(
-    videoMenuAction(t('videoMenu.notInterested'), 'NOT_INTERESTED', panel),
-    videoMenuAction(t('videoMenu.dontRecommendChannel'), 'DONT_RECOMMEND_CHANNEL', panel)
-  );
-}
-
-function menuHasFeedbackItems(menuItems) {
-  // Only look at the endpoints of the menu items themselves, not their
-  // parameters (which may embed a full copy of the video item).
-  return menuItems?.some((menuItem) =>
-    !!findFeedbackToken(menuItem?.menuServiceItemRenderer?.serviceEndpoint)
-      || !!findFeedbackToken(menuItem?.menuNavigationItemRenderer?.navigationEndpoint));
-}
-
-// The feedback panel supplies token 0 for "Not interested" and token 1 for "Don't recommend channel".
-export async function markFeedback(parameters, tokenIndex, showReasons) {
-  try {
-    const tokens = await getFeedbackPanelTokens(parameters.panelId, parameters.params);
-    const token = tokens[tokenIndex];
-    if (!token) {
-      showToast(APP_NAME, t('toasts.feedbackUnavailable'));
-      return;
-    }
-
-    const response = await sendFeedbackToken(token);
-    if (!showReasons) return;
-
-    const dismissal = response?.feedbackResponses?.[0]?.followUpDialog?.dismissalFollowUpRenderer;
-    const reasons = dismissal?.reasons;
-    if (!Array.isArray(reasons) || !reasons.length) return;
-
-    const buttons = [];
-    for (const entry of reasons) {
-      const reason = entry?.dismissalReasonTextRenderer ?? entry;
-      const title = extractText(reason?.text ?? reason?.title);
-      const reasonToken = reason?.feedback?.feedbackEndpoint?.feedbackToken ?? reason?.token;
-      if (!title || !reasonToken) continue;
-      buttons.push(buttonItem({ title }, null, [
-        { signalAction: { signal: 'POPUP_BACK' } },
-        { customAction: { action: 'FEEDBACK_REASON', parameters: { token: reasonToken } } }
-      ]));
-    }
-    if (!buttons.length) return;
-    showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
-  } catch (err) {
-    console.error('TizenTube: failed to mark feedback:', err);
-  }
-}
-
-function extractText(text) {
-  if (!text) return '';
-  if (text.simpleText) return text.simpleText;
-  if (text.content) return text.content;
-  if (Array.isArray(text.runs)) return text.runs.map((run) => run?.text ?? '').join('');
-  return String(text);
-}
-
-export function submitFeedbackReason(token) {
-  sendFeedbackToken(token)
-    .then(() => {
-      sendCommand({ signalAction: { signal: 'POPUP_BACK' } });
-      showToast(APP_NAME, t('toasts.feedbackSent'));
-    })
-    .catch(err => console.error('TizenTube: failed to send feedback:', err));
+  return videoId;
 }

@@ -6,10 +6,9 @@ import { turnScreenOff } from '../ui/screenDimming.js';
 import { setPlayerSpeed, speedSettings } from '../ui/speedUI.js';
 import { playbackMenuCommand, showShareCode } from '../ui/playbackMenu.js';
 import { updateSubtitleMenu } from '../ui/subtitleMenu.js';
-import { markFeedback, submitFeedbackReason } from '../ui/videoMenu.js';
+import { trackVideoMenu } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
 import { addToQueue, clearQueue, handleQueueWatch } from '../features/videoQueuing.js';
-import { requestNextAndNavigateChannel } from './videoChannel.js';
 import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModification.js';
 import { applySettings } from './settingCommands.js';
 
@@ -65,6 +64,7 @@ function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
 
         const originalResolveCommand = client.resolveCommand;
         client.resolveCommand = function (command, context) {
+            trackVideoMenu(command);
             if (command.setClientSettingEndpoint) {
                 if (applySettings(command.setClientSettingEndpoint.settingDatas)) return true;
             } else if (handleCustomAction(command)) {
@@ -158,18 +158,6 @@ function runAction(action, parameters) {
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);
-            break;
-        case 'GO_TO_CHANNEL':
-            requestNextAndNavigateChannel(parameters);
-            break;
-        case 'NOT_INTERESTED':
-            markFeedback(parameters, 0, true);
-            break;
-        case 'DONT_RECOMMEND_CHANNEL':
-            markFeedback(parameters, 1, false);
-            break;
-        case 'FEEDBACK_REASON':
-            submitFeedbackReason(parameters.token);
             break;
         case 'SHARE':
             showShareCode();

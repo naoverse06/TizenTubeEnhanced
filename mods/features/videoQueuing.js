@@ -5,6 +5,7 @@ import { restoreBrightness } from '../ui/screenDimming.js';
 import { getPlayer, onPlayer } from '../utils/Player.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { videoCardId, videoCommand } from '../youtube/videoCard.js';
+import { refreshQueueShelf, selectedQueueIndex } from './videoLists.js';
 
 const NEXT_VIDEO_DELAY_MS = 500;
 
@@ -15,6 +16,7 @@ export function startVideoQueue() {
 
 export function addToQueue(item) {
     window.queuedVideos.videos.push(item);
+    refreshQueueShelf();
     showToast(APP_NAME, t('toasts.videoAddedToQueue'));
 }
 
@@ -26,7 +28,14 @@ function cancelPendingQueuePlayback(queue) {
 
 export function handleQueueWatch(watchEndpoint) {
     const queue = window.queuedVideos;
-    if (queue?.nextTimer == null) return false;
+    if (!queue?.videos.length) return false;
+    const selected = selectedQueueIndex(watchEndpoint);
+    if (selected >= 0 && queuedVideoId(queue.videos[selected]) === watchEndpoint.videoId) {
+        queue.index = selected;
+        cancelPendingQueuePlayback(queue);
+        return false;
+    }
+    if (queue.nextTimer == null) return false;
 
     // YouTube can start autoplay during the queue delay. A manual selection of
     // the same video has a different endpoint and should take precedence.
@@ -47,6 +56,7 @@ export function clearQueue() {
     cancelPendingQueuePlayback(queue);
     queue.videos = [];
     queue.index = -1;
+    refreshQueueShelf();
     showToast(APP_NAME, t('toasts.videoQueueCleared'));
 }
 
@@ -85,6 +95,7 @@ function playNext(queue) {
     queue.nextTimer = setTimeout(() => {
         queue.nextTimer = null;
         queue.index = index;
-        sendCommand(command);
+        // A highlighted duplicate can share this endpoint. Only a click uses the card's own endpoint.
+        sendCommand({ ...command, watchEndpoint: { ...command.watchEndpoint } });
     }, NEXT_VIDEO_DELAY_MS);
 }

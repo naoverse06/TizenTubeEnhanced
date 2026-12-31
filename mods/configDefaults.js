@@ -31,7 +31,6 @@ export function createDefaultConfig() {
     routeColor: null,
     enableFixedUI: false,
     enableHqThumbnails: false,
-    enableLongPress: false,
     hideShortsPages: [],
     dontCheckUpdateUntil: 0,
     enableWhoIsWatchingMenu: true,

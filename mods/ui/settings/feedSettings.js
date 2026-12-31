@@ -16,8 +16,7 @@ export function feedSettings() {
         toggle(label('expandPreviews'), 'animated_images', 'enablePreviews'),
         toggle(t('settings.options.misc.options.hqThumbnails'), 'high_quality', 'enableHqThumbnails'),
         toggle(uiLabel('disableEnlargingThumbnails'), 'zoom_out_map', 'disableEnlargingThumbnails'),
-        toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails'),
-        toggle(t('settings.options.misc.options.longPress'), 'SETTINGS_REMOTE', 'enableLongPress')
+        toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails')
     ];
 }
 

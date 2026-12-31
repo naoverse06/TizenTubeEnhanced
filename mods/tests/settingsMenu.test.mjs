@@ -149,7 +149,7 @@ test('AiSList starts off and lets viewers choose scope, refresh lists and remove
 });
 
 test('restart defaults to Cancel and only reloads the app after confirmation, keeping saved settings', t => {
-    const tv = startTV(t, { enableLongPress: false });
+    const tv = startTV(t, { enablePreviews: true });
     const saved = tv.saved();
     tv.openSettings();
     const restart = tv.buttons().at(-1);
