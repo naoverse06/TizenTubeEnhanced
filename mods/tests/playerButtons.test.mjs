@@ -2,6 +2,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { startTV } from './helpers/tvCommands.mjs';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': JSON.stringify({
     enablePatchingVideoPlayer: true, enableSpeedControlsButton: true, enableMPButton: true
@@ -336,6 +337,43 @@ test('adding and removing optional controls keeps Settings focused and skips exi
     player.refresh();
     configWrite('enableSpeedControlsButton', false);
     assert.deepEqual(player.focused, button('PLAY'));
+});
+
+test('the YouTube mini player works when playback services appear after page load', t => {
+    const tv = startTV(t, {}, { readyState: 'complete', body: {}, querySelector: () => ({ currentTime: 42 }) });
+    const services = new Map();
+    tv.window._yttv.services = {
+        mappings: services,
+        get(name) {
+            if (!services.has(name)) throw new TypeError('Service is not registered');
+            return services.get(name);
+        }
+    };
+    tv.run('ENTER_MP');
+    services.set('PlayerService', {});
+    services.set('PlaybackPreviewService', undefined);
+    tv.run('ENTER_MP');
+    assert.deepEqual(tv.signals, [], 'stay in the player while services are unavailable');
+
+    const previews = { start: () => 'start', stop: () => 'stop' };
+    services.set('PlaybackPreviewService', previews);
+    tv.run('ENTER_MP');
+    assert.deepEqual(tv.signals, ['HISTORY_BACK']);
+    tv.window.isPipPlaying = true;
+    assert.equal(previews.start(), undefined);
+    assert.equal(previews.stop(), undefined);
+    tv.window.isPipPlaying = false;
+    assert.equal(previews.start(), 'start');
+    assert.equal(previews.stop(), 'stop');
+
+    // Some YouTube TV builds only expose start.
+    const startOnly = { start: () => 'start' };
+    services.set('PlaybackPreviewService', startOnly);
+    tv.run('ENTER_MP');
+    assert.deepEqual(tv.signals, ['HISTORY_BACK', 'HISTORY_BACK']);
+    tv.window.isPipPlaying = true;
+    assert.equal(startOnly.start(), undefined);
+    assert.equal(startOnly.stop, undefined);
 });
 
 test('an open Short keeps its action row selected when hiding and restoring Subscribe', async () => {

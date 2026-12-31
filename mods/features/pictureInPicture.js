@@ -4,50 +4,56 @@ import { sendCommand } from '../youtube/sendCommand.js';
 import { tvServices } from '../youtube/innerTube.js';
 
 let PlayerService = null;
+const patchedPreviews = new WeakSet();
 
 export function supportsAndroidPip() {
     const app = window.h5vcc?.tizentube;
     return typeof app?.EnterPIP === 'function' && !!app.HasSystemFeature?.('android.software.picture_in_picture');
 }
 
-function pipLoad() {
-    // A blocked page can load without the player while Cobalt retries a TV profile.
-    const services = tvServices();
-    if (typeof services?.get !== 'function') return;
-    PlayerService = services.get('PlayerService');
-    const PlaybackPreviewService = services.get('PlaybackPreviewService');
-    if (!PlaybackPreviewService) return;
-    const PlaybackPreviewServiceStart = PlaybackPreviewService.start;
-    const PlaybackPreviewServiceStop = PlaybackPreviewService.stop;
-
-
-    PlaybackPreviewService.start = function (...args) {
-        if (window.isPipPlaying) return;
-        return PlaybackPreviewServiceStart.apply(this, args);
+function suppressPreviewsDuringPip(previews) {
+    if (patchedPreviews.has(previews)) return;
+    for (const method of ['start', 'stop']) {
+        const original = previews[method];
+        if (typeof original !== 'function') continue;
+        previews[method] = function (...args) {
+            if (window.isPipPlaying) return;
+            return original.apply(this, args);
+        };
     }
-
-    PlaybackPreviewService.stop = function (...args) {
-        if (window.isPipPlaying) return;
-        return PlaybackPreviewServiceStop.apply(this, args);
-    }
+    patchedPreviews.add(previews);
 }
 
 export function startPictureInPicture() {
     window.isPipPlaying = false;
-    if (document.readyState === 'complete') pipLoad();
-    else window.addEventListener('load', pipLoad);
-
-    const observer = new MutationObserver(addPipButton);
-    observer.observe(document.body, { childList: true, subtree: true });
+    function observePipButton() {
+        const observer = new MutationObserver(addPipButton);
+        observer.observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) observePipButton();
+    else window.addEventListener('DOMContentLoaded', observePipButton, { once: true });
 }
 
 function enablePip() {
-    if (!PlayerService) return;
-    const timestamp = Math.floor(document.querySelector('video').currentTime);
-    const videoElement = document.querySelector('video');
+    const services = tvServices();
+    if (typeof services?.get !== 'function') return;
+    // YouTube can throw for services it hasn't registered yet, even after page load.
+    let player, previews;
+    try {
+        player = services.get('PlayerService');
+        previews = services.get('PlaybackPreviewService');
+    } catch {
+        return;
+    }
+    if (!player || !previews) return;
 
+    const videoElement = document.querySelector('video');
     const ytlrPlayer = document.querySelector('ytlr-player');
     const ytlrPlayerContainer = document.querySelector('ytlr-player-container');
+    if (!videoElement || !ytlrPlayer || !ytlrPlayerContainer) return;
+    suppressPreviewsDuringPip(previews);
+    PlayerService = player;
+    const timestamp = Math.floor(videoElement.currentTime);
 
     const observer = new MutationObserver((mutations) => {
         mutations.forEach((mutation) => {

@@ -57,7 +57,7 @@ export function listenForRemoteKeys(themePanel) {
       if (video) video.currentTime = (keyCode - 48) / 10 * video.duration;
     }
 
-    restoreScreenOnInput();
+    restoreScreenOnInput(event);
     if (keyCode === ENTER) {
       const entry = document.querySelector('ytlr-guide-entry-renderer.zylon-focus');
       const refresh = entry?.__instance?.props?.data?.tceRefresh;
@@ -102,7 +102,7 @@ export function listenForRemoteKeys(themePanel) {
     }
     // A seek key pressed before the panel opened may be released inside it.
     if (event.type === 'keyup') handleSeekKey(event);
-    restoreScreenOnInput();
+    restoreScreenOnInput(event);
     handleThemeKey(themePanel, event);
   }
 

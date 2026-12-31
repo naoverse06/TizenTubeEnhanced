@@ -6,6 +6,7 @@ import test from 'node:test';
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 globalThis.document = { createElement: () => ({}), head: { appendChild() {} }, querySelector: () => null };
 const { listenForRemoteKeys } = await import('../ui/remoteKeys.js');
+const { turnScreenOff } = await import('../ui/screenDimming.js');
 const { updateGuide } = await import('../ui/customGuideAction.js');
 const { configWrite } = await import('../config.js');
 const ENTER = 13;
@@ -91,6 +92,31 @@ test('Refresh opens Home for the current profile and refreshes its cached feed',
         { browseEndpoint: { browseId: 'FEwhat_to_watch' } },
         { signalAction: { signal: 'SOFT_RELOAD_PAGE' } }
     ]);
+});
+
+test('volume and mute keep the screen off until another remote key wakes it', () => {
+    const { panel, tap } = startRemote();
+    const style = {
+        display: 'flex',
+        getPropertyPriority: () => '',
+        setProperty(name, value) { this[name] = value; }
+    };
+    document.body = { children: [{ tagName: 'DIV', style }] };
+    turnScreenOff();
+    window.screenTurnedOffAt -= 1001;
+
+    for (const code of [175, 174, 173]) {
+        tap(code);
+        assert.equal(style.display, 'none');
+    }
+    panel.style.display = 'block';
+    for (const key of ['AudioVolumeUp', 'AudioVolumeDown', 'AudioVolumeMute']) {
+        window.dispatchEvent(Object.assign(new Event('keydown'), { key }));
+        assert.equal(style.display, 'none');
+    }
+    panel.style.display = 'none';
+    tap(38);
+    assert.equal(style.display, 'flex');
 });
 
 test('holding Red toggles the theme panel only once even without a repeat flag', () => {

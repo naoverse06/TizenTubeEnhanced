@@ -4,6 +4,8 @@ import { configRead } from '../config.js';
 import { getPlayer } from '../utils/Player.js';
 
 const WAKE_DELAY_MS = 1000;
+const VOLUME_KEYS = new Set(['AudioVolumeUp', 'AudioVolumeDown', 'AudioVolumeMute', 'VolumeUp', 'VolumeDown', 'VolumeMute']);
+const VOLUME_KEY_CODES = new Set([173, 174, 175]);
 const hiddenChildren = new WeakMap();
 let dimTimer;
 
@@ -36,9 +38,10 @@ export function restoreBrightness(container = document.getElementById('container
   container?.style.setProperty('opacity', '1', 'important');
 }
 
-export function restoreScreenOnInput() {
+export function restoreScreenOnInput({ key, keyCode } = {}) {
   // Ignore the key release that follows the Screen Off command.
-  if (window.screenTurnedOffAt && Date.now() - window.screenTurnedOffAt > WAKE_DELAY_MS) {
+  if (window.screenTurnedOffAt && Date.now() - window.screenTurnedOffAt > WAKE_DELAY_MS &&
+      !VOLUME_KEYS.has(key) && !VOLUME_KEY_CODES.has(keyCode)) {
     turnScreenOn();
   }
   if (!configRead('enableScreenDimming')) return;
