@@ -11,6 +11,7 @@ import { updateBranding } from './deArrow.js';
 export function updateBrowseContent(content) {
   processShelves(content?.sectionListRenderer);
   updateGrid(content?.gridRenderer);
+  filterPlaylist(content?.twoColumnRenderer?.rightColumn?.playlistVideoListRenderer);
 }
 
 export function updateVideoLists(response, showSignInReminder) {
@@ -21,6 +22,7 @@ export function updateVideoLists(response, showSignInReminder) {
   const moreVideos = continuationContents?.horizontalListContinuation;
   if (moreVideos?.items) updateRow(moreVideos, false);
   updateGrid(continuationContents?.gridContinuation);
+  filterPlaylist(continuationContents?.playlistVideoListContinuation);
   if (response.onResponseReceivedActions) {
     const keep = videoFilter();
     if (keep) filterAppendedRows(response.onResponseReceivedActions, keep);
@@ -136,6 +138,15 @@ function filterVideos(list) {
   if (keep) filterItems(list, 'items', keep);
 }
 
+function filterPlaylist(list) {
+  if (!Array.isArray(list?.contents) || !configRead('enableHideWatchedVideos')) return;
+  // A playlist URL contains the list ID, not the Library or More page that opened it.
+  const pages = configRead('hideWatchedVideosPages');
+  if (pages.includes('library') || pages.includes('more')) {
+    filterItems(list, 'contents', item => !isWatched(item));
+  }
+}
+
 function applyDeArrow(items) {
   if (configRead('enableDeArrow') !== true) return;
   for (const item of items) {
@@ -170,6 +181,8 @@ function updateRow(row, showPreviews) {
 
 function canExpandPreviews() {
   if (configRead('enablePreviews') !== true) return false;
+  // Additional rows look like Home shelves. Check again on focus before taking over the player.
+  if (/^#\/watch(?:\?|$)/.test(window.location?.hash)) return false;
   // The defaults map can still say true after the viewer turns previews off.
   try {
     return tvServices()?.get('ClientSettingService')?.isEnabled('ENABLE_PREVIEWS_WITH_SOUND') === true;

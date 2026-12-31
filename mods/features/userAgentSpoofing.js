@@ -35,28 +35,44 @@ function generateUserAgent(profile) {
 }
 
 const attemptsKey = 'tce-user-agent-attempts';
+const activeProfileKey = 'tce-active-user-agent';
 
 function retryWithTvProfile() {
     const app = window.h5vcc?.tizentube;
     if (!app?.SetUserAgent) return;
+    const attempts = JSON.parse(sessionStorage.getItem(attemptsKey) || '[]');
+    const profiles = deviceProfiles.map(generateUserAgent);
     if (!document.querySelector('.content-container')) {
         sessionStorage.removeItem(attemptsKey);
+        const current = attempts.at(-1);
+        if (window.tectonicConfig && profiles.includes(current)) {
+            if (app.SetUserAgent(current, true) === false) return;
+            localStorage.setItem('userAgent', current);
+        }
         return;
     }
 
-    // Cobalt can change the request header while navigator.userAgent keeps its startup value.
-    const profiles = deviceProfiles.map(generateUserAgent);
-    const tried = new Set(JSON.parse(sessionStorage.getItem(attemptsKey) || '[]'));
-    if (profiles.includes(navigator.userAgent)) tried.add(navigator.userAgent);
-    const candidates = profiles.filter(ua => !tried.has(ua));
-    if (!candidates.length) return;
-
+    if (!attempts.length) {
+        // Cobalt can keep reporting the startup value even after a successful switch.
+        // An empty string is an explicit return to the device default.
+        const active = sessionStorage.getItem(activeProfileKey) ?? navigator.userAgent;
+        attempts.push(profiles.includes(active) ? active : '');
+    }
+    const candidates = profiles.filter(ua => !attempts.includes(ua));
     const saved = localStorage.getItem('userAgent');
-    const userAgent = candidates.includes(saved) ? saved : candidates[Math.floor(Math.random() * candidates.length)];
-    sessionStorage.setItem(attemptsKey, JSON.stringify([...tried, userAgent]));
+    if (saved) localStorage.removeItem('userAgent');
+
+    let userAgent = '';
+    if (candidates.length) {
+        userAgent = candidates.includes(saved) ? saved : candidates[Math.floor(Math.random() * candidates.length)];
+    } else if (attempts.at(-1) === '') {
+        return;
+    }
+
     if (app.SetUserAgent(userAgent) === false) return;
-    localStorage.setItem('userAgent', userAgent);
-    location.reload();
+    sessionStorage.setItem(activeProfileKey, userAgent);
+    sessionStorage.setItem(attemptsKey, JSON.stringify([...attempts, userAgent]));
+    if (!attempts.includes(userAgent)) location.reload();
 }
 
 try {

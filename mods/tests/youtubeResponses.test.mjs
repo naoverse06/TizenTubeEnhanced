@@ -144,6 +144,39 @@ test('Home grids and appended results hide watched videos without losing selecti
     assert.equal(JSON.stringify(parse(page)), JSON.stringify(page));
 });
 
+test('Library and More filter watched playlist entries on the first and subsequent pages', () => {
+    const video = (contentId, percentDurationWatched) => ({ tileRenderer: { contentId,
+        header: { tileHeaderRenderer: { thumbnailOverlays: [
+            { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched } }
+        ] } }
+    } });
+    const partial = video('partial', 80);
+    const unseen = { tileRenderer: { contentId: 'new' } };
+    const list = {
+        contents: [video('finished', 100), partial, video('almost', 81), unseen],
+        selectedIndex: 1,
+        continuations: [{ nextContinuationData: { continuation: 'next' } }]
+    };
+    const columns = { rightColumn: { playlistVideoListRenderer: list }, leftColumn: { gridRenderer: { items: list.contents } } };
+    const surface = { content: { twoColumnRenderer: columns } };
+    const initial = { contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: surface } } } };
+    const more = { continuationContents: { playlistVideoListContinuation: list } };
+    const location = { hash: '#/browse?c=VLPLexample' };
+    for (const [enabled, pages, hide] of [
+        [true, ['library'], true], [true, ['more'], true], [true, ['home'], false],
+        [false, ['library', 'more'], false]
+    ]) {
+        const { parse } = startResponses({
+            enableHideWatchedVideos: enabled, hideWatchedVideosPages: pages, hideWatchedVideosThreshold: 80
+        }, { location });
+        const result = parse(initial).contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.twoColumnRenderer;
+        const expected = hide ? { ...list, contents: [partial, unseen], selectedIndex: 0 } : list;
+        assert.deepEqual(structuredClone(result.rightColumn.playlistVideoListRenderer), expected);
+        assert.deepEqual(structuredClone(result.leftColumn), columns.leftColumn);
+        assert.deepEqual(structuredClone(parse(more).continuationContents.playlistVideoListContinuation), expected);
+    }
+});
+
 test('browse rows preserve incomplete tiles and filter ads without removing normal videos', () => {
     for (const enableAdBlock of [false, true]) {
         const { parse } = startResponses({ enableAdBlock, enablePreviews: false });
@@ -374,6 +407,29 @@ test('a loaded video follows both preview switches without reloading the feed', 
     assert.equal(video.onFocusCommand, undefined);
     const missing = startResponses({ enablePreviews: true });
     assert.equal(firstTile(missing.parse(input)).onFocusCommand, undefined);
+});
+
+test('additional related rows never start a preview over the playing video', () => {
+    const location = { hash: '#/' };
+    const settings = { isEnabled: key => key === 'ENABLE_PREVIEWS_WITH_SOUND' };
+    const services = { mappings: {}, get: name => name === 'ClientSettingService' && settings };
+    const { parse } = startResponses({ enablePreviews: true }, { location, _yttv: { services } });
+    const video = { onSelectCommand: { watchEndpoint: { videoId: 'suggestion' } } };
+    const native = { commandExecutorCommand: { commands: [] } };
+    const items = [{ tileRenderer: video }, { tileRenderer: { ...video, onFocusCommand: native } }];
+    const shelf = { shelfRenderer: { content: { horizontalListRenderer: { items } } } };
+    const more = () => parse({ continuationContents: { sectionListContinuation: { contents: [shelf] } } })
+        .continuationContents.sectionListContinuation.contents[0].shelfRenderer.content.horizontalListRenderer.items;
+    const [home] = more();
+    assert.ok(home.tileRenderer.onFocusCommand.startInlinePlaybackCommand);
+    location.hash = '#/watch?v=original&list=example';
+    const [related, existing] = more();
+    assert.equal(related.tileRenderer.onFocusCommand, undefined);
+    assert.deepEqual(structuredClone(existing.tileRenderer.onFocusCommand), native);
+    assert.deepEqual(structuredClone(related.tileRenderer.onSelectCommand), video.onSelectCommand);
+    assert.equal(home.tileRenderer.onFocusCommand, undefined);
+    location.hash = '#/browse?c=FEwhat_to_watch';
+    assert.ok(home.tileRenderer.onFocusCommand.startInlinePlaybackCommand);
 });
 
 test('extra previews preserve existing actions and only extend ordinary video tiles', () => {

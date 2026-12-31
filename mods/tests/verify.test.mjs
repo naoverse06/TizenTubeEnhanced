@@ -35,7 +35,7 @@ test('a late network response cannot initialize a second copy over the bundled s
     assert.deepEqual(window, { __tceStarted: true });
 });
 
-test('the TV script tries each profile once on a blocked page without YouTube player services', () => {
+function tvProfileSession() {
     const script = new Script(bytes.toString(), { filename: 'userScript.js' });
     function storage() {
         const data = new Map();
@@ -45,15 +45,18 @@ test('the TV script tries each profile once on a blocked page without YouTube pl
             removeItem: key => data.delete(key)
         };
     }
-    const sessionStorage = storage();
+    let sessionStorage = storage();
     const localStorage = storage();
+    const confirmed = [];
+    let resets = 0;
 
     // Reloads create a new page, but Cobalt can keep reporting the original user agent.
-    function visit(blocked, userAgent = 'Cobalt') {
+    function visit(blocked, userAgent = 'Cobalt', tvReady = !blocked) {
         const attempts = [];
         let reloads = 0;
         const window = {
             sessionStorage, localStorage, navigator: { userAgent, language: 'en' },
+            tectonicConfig: tvReady ? {} : undefined,
             document: {
                 readyState: 'complete', currentScript: { id: 'tce-userscript' },
                 querySelector: selector => blocked && selector === '.content-container' ? {} : null,
@@ -62,28 +65,96 @@ test('the TV script tries each profile once on a blocked page without YouTube pl
             addEventListener() {}, setTimeout() {}, clearTimeout() {}, setInterval() {}, clearInterval() {},
             MutationObserver: class { observe() {} },
             TceScript: { load() {} },
-            h5vcc: { tizentube: { SetUserAgent(ua) { attempts.push(ua); return true; } } },
+            h5vcc: { tizentube: { SetUserAgent(ua, accepted) {
+                if (accepted) confirmed.push(ua);
+                else if (ua === '') resets++;
+                else attempts.push(ua);
+                return true;
+            } } },
             location: { hash: '', reload() { reloads++; } }
         };
         window.window = window;
         script.runInNewContext(window, { timeout: 2000 });
         assert.equal(window.__tceStarted, true);
-        assert.equal(reloads, attempts.length);
+        assert.ok(attempts.length <= reloads);
         assert.ok(reloads <= 1);
-        return attempts[0];
+        return reloads ? attempts[0] ?? '' : undefined;
     }
 
+    return {
+        visit, localStorage, confirmed,
+        get resets() { return resets; },
+        restart() { sessionStorage = storage(); }
+    };
+}
+
+test('the TV script tries each profile once on a blocked page without YouTube player services', () => {
+    const session = tvProfileSession();
+    const { visit, localStorage, confirmed } = session;
     const first = visit(true);
+    assert.equal(localStorage.getItem('userAgent'), null, 'a trial must not survive a restart');
+    assert.deepEqual(confirmed, []);
+    assert.equal(visit(false), undefined);
+    assert.deepEqual(confirmed, [first]);
+    assert.equal(localStorage.getItem('userAgent'), first);
+    session.restart();
+    assert.equal(visit(true), first, 'reuse the saved profile after an older APK restarts on the default');
     const second = visit(true);
     assert.ok(first && second);
     assert.notEqual(second, first);
     assert.equal(visit(true), undefined, 'both profiles failed');
+    assert.equal(localStorage.getItem('userAgent'), null);
+    assert.equal(session.resets, 1, 'discard a failed profile before the next cold start');
     assert.equal(visit(true), undefined, 'another error page must not restart retries');
+    assert.equal(session.resets, 1);
     assert.equal(visit(false), undefined);
-    assert.equal(visit(true), second, 'a successful load resets retries and keeps the saved TV profile');
-    assert.equal(visit(false), undefined);
-    assert.equal(visit(true, second), first, 'skip the profile already used by the failed page');
-    assert.equal(visit(true, first), undefined);
+    session.restart();
+    assert.equal(visit(true, first), second, 'skip the profile already used by the failed page');
+    assert.equal(visit(true, first), '', 'retry the device default when startup used a TV profile');
+    assert.equal(session.resets, 2);
+    assert.equal(visit(true, first), undefined, 'do not retry the default twice');
+    assert.equal(session.resets, 2);
+    assert.equal(visit(false, first), undefined);
+    assert.deepEqual(confirmed, [first], 'returning to the default must not save a rejected profile');
+    assert.deepEqual(new Set([visit(true, first), visit(true, first)]), new Set([first, second]),
+        'after restoring the default, both TV profiles are available again');
+
+    session.restart();
+    assert.equal(visit(true, first), second);
+    assert.equal(visit(false, first, false), undefined, 'a page without the TV app is not a success');
+    assert.deepEqual(confirmed, [first]);
+    assert.equal(localStorage.getItem('userAgent'), null);
+    session.restart();
+    assert.equal(visit(true, first), second);
+    assert.equal(visit(false, first), undefined);
+    assert.deepEqual(confirmed, [first, second], 'confirm the request profile even if navigator is stale');
+});
+
+test('a second rejection skips the active TV profile and can return to the device default', () => {
+    const { visit, confirmed, localStorage } = tvProfileSession();
+    const first = visit(true);
+    visit(false);
+    visit(false);
+    const second = visit(true);
+    assert.ok(second && second !== first, 'do not retry the profile that just failed');
+    assert.equal(visit(true), '', 'the startup value in navigator is not the current request profile');
+    visit(false);
+    assert.deepEqual(confirmed, [first]);
+    assert.equal(localStorage.getItem('userAgent'), null);
+});
+
+test('a second rejection can retry the startup profile even when navigator never changed', () => {
+    const session = tvProfileSession();
+    const { visit, confirmed } = session;
+    const first = visit(true);
+    visit(false);
+    session.restart();
+    const second = visit(true, first);
+    assert.ok(second && second !== first);
+    visit(false, first);
+    assert.equal(visit(true, first), first, 'retry the startup profile after switching to another one');
+    visit(false, first);
+    assert.deepEqual(confirmed, [first, second, first]);
 });
 
 test('a late player applies quality per video and changes frame rate using the current video element', t => {
@@ -143,6 +214,48 @@ test('a late player applies quality per video and changes frame rate using the c
     assert.deepEqual(playback, ['pause']);
     t.mock.timers.tick(500);
     assert.deepEqual(playback, ['pause', 'play']);
+});
+
+test('frame rate matching releases the display on exit, playback end and disabling the setting', async t => {
+    const rates = [];
+    let ended = false;
+    const player = Object.assign(new EventTarget(), {
+        getStatsForNerds: () => ({ resolution: '1920x1080@25' }),
+        getPlayerStateObject: () => ({ isEnded: ended })
+    });
+    globalThis.window = Object.assign(new EventTarget(), {
+        localStorage: { 'ytaf-configuration': '{}' },
+        location: new URL('https://www.youtube.com/tv#/watch?v=first'),
+        h5vcc: { tizentube: { SetFrameRate: rate => rates.push(rate) } }
+    });
+    globalThis.document = { querySelector: () => player };
+    t.after(() => { delete globalThis.document; delete globalThis.window; });
+    const { configWrite } = await import('../config.js');
+    configWrite('autoFrameRate', true);
+    configWrite('autoFrameRatePauseVideoFor', 0);
+    await import('../features/autoFrameRate.js');
+    const play = () => player.dispatchEvent(new Event('onPlaybackStartExternal'));
+    function navigate(hash) {
+        window.location.hash = hash;
+        window.dispatchEvent(new Event('hashchange'));
+    }
+    play();
+    navigate('#/watch?v=first&t=20');
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(rates, [25]);
+    navigate('#/');
+    assert.deepEqual(rates, [25, 0]);
+    navigate('#/watch?v=second');
+    play();
+    ended = true;
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(rates, [25, 0, 25, 0]);
+    ended = false;
+    play();
+    configWrite('autoFrameRate', false);
+    play();
+    navigate('#/');
+    assert.deepEqual(rates, [25, 0, 25, 0, 25, 0]);
 });
 
 test('a quality change retries on the same video when the available resolutions arrive late', async t => {
