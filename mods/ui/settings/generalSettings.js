@@ -28,7 +28,7 @@ function profileSettings() {
         })
     }, [
         { name: label('neverShow'), icon: 'VISIBILITY_OFF', value: 'never' },
-        { name: t('common.youtubeDefault'), icon: 'VIDEO_YOUTUBE', value: 'default' },
+        { name: label('autoShow'), icon: 'VIDEO_YOUTUBE', value: 'default' },
         { name: label('alwaysShow'), icon: 'ACCOUNT_CIRCLE', value: 'always' }
     ]);
     return { ...menu, menuHeader: { title, subtitle: label('resume') } };
@@ -61,7 +61,7 @@ function startupPageSettings() {
         current,
         changes: value => ({ reloadHomeOnStartup: value !== null, launchToOnStartup: value === home ? null : value })
     }, [
-        { name: t('common.youtubeDefault'), icon: 'VIDEO_YOUTUBE', subtitle: label('noReload'), value: null },
+        { name: label('noPreference'), icon: 'VIDEO_YOUTUBE', subtitle: label('noReload'), value: null },
         ...pages
     ]);
 }

@@ -1,5 +1,6 @@
 import { t } from 'i18next';
 import { configRead } from '../config.js';
+import { tvServices } from '../youtube/innerTube.js';
 import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
 import { isHome } from '../youtube/aiChannels.js';
@@ -104,7 +105,7 @@ function processShelves(sections, showPreviews = true) {
     }
 
     const row = shelf.content?.horizontalListRenderer;
-    if (row?.items) updateRow(row, showPreviews);
+    if (row?.items) updateRow(row, showPreviews && !isShort(entry));
     updateGrid(shelf.content?.gridRenderer);
   }
 }
@@ -167,28 +168,53 @@ function updateRow(row, showPreviews) {
   applyDeArrow(row.items);
 }
 
-function addPreviews(items) {
-  if (configRead('enablePreviews') !== true) return;
-  for (const item of items) {
-    if (item?.tileRenderer?.onSelectCommand) {
-      const watchEndpoint = item.tileRenderer.onSelectCommand;
-      const copiedEndpoint = JSON.parse(JSON.stringify(watchEndpoint));
-      if (item.tileRenderer?.onFocusCommand?.playbackEndpoint) continue;
-      if (item.tileRenderer?.onFocusCommand?.commandExecutorCommand) continue;
-      item.tileRenderer.onFocusCommand = {
-        startInlinePlaybackCommand: {
-          blockAdoption: true,
-          caption: false,
-          delayMs: 3000,
-          durationMs: 40000,
-          muted: false,
-          restartPlaybackBeforeSeconds: 10,
-          resumeVideo: true,
-          playbackEndpoint: copiedEndpoint
-        }
-      };
-    }
+function canExpandPreviews() {
+  if (configRead('enablePreviews') !== true) return false;
+  // The defaults map can still say true after the viewer turns previews off.
+  try {
+    return tvServices()?.get('ClientSettingService')?.isEnabled('ENABLE_PREVIEWS_WITH_SOUND') === true;
+  } catch {
+    return false;
   }
+}
+
+function addPreviews(items) {
+  for (const item of items) {
+    const tile = item?.tileRenderer;
+    if (!tile?.onSelectCommand?.watchEndpoint?.videoId || tile.onFocusCommand || isShort(item)) continue;
+    if (tile.contentType && tile.contentType !== 'TILE_CONTENT_TYPE_VIDEO') continue;
+
+    // YouTube reuses loaded rows. Read both settings on focus and keep our command out of cached JSON.
+    let preview;
+    Object.defineProperty(tile, 'onFocusCommand', {
+      configurable: true,
+      enumerable: false,
+      get() {
+        if (!canExpandPreviews()) return;
+        return preview ??= previewCommand(this.onSelectCommand);
+      },
+      set(command) {
+        Object.defineProperty(this, 'onFocusCommand', {
+          value: command, writable: true, configurable: true, enumerable: true
+        });
+      }
+    });
+  }
+}
+
+function previewCommand(endpoint) {
+  return {
+    startInlinePlaybackCommand: {
+      blockAdoption: true,
+      caption: false,
+      delayMs: 3000,
+      durationMs: 40000,
+      muted: false,
+      restartPlaybackBeforeSeconds: 10,
+      resumeVideo: true,
+      playbackEndpoint: structuredClone(endpoint)
+    }
+  };
 }
 
 function useHighQualityThumbnails(items) {

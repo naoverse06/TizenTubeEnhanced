@@ -58,7 +58,7 @@ export function createDefaultConfig() {
     showScreenOffInMenu: false,
     showShareInMenu: false,
     useCustomSpeedMenu: false,
-    enablePreviews: null,
+    enablePreviews: false,
     enableHideWatchedVideos: false,
     hideWatchedVideosThreshold: 80,
     hideWatchedVideosPages: ['home'],

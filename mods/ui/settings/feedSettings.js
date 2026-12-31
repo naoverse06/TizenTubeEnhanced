@@ -13,11 +13,7 @@ export function feedSettings() {
         hideWatchedSettings(),
         aiChannelSettings(),
         toggle(label('hideShorts'), 'YOUTUBE_SHORTS_FILL_24', 'enableShorts', undefined, { on: false, off: true }),
-        choiceMenu(label('previews'), 'animated_images', 'enablePreviews', [
-            { name: t('common.youtubeDefault'), icon: 'VIDEO_YOUTUBE', value: null },
-            { name: t('common.on'), icon: 'PLAY_CIRCLE', value: true },
-            { name: t('common.off'), icon: 'do_not_disturb_on', value: false }
-        ]),
+        toggle(label('expandPreviews'), 'animated_images', 'enablePreviews'),
         toggle(t('settings.options.misc.options.hqThumbnails'), 'high_quality', 'enableHqThumbnails'),
         toggle(uiLabel('disableEnlargingThumbnails'), 'zoom_out_map', 'disableEnlargingThumbnails'),
         toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails'),

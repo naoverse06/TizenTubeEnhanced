@@ -8,7 +8,6 @@
         "enable": "Enable",
         "on": "On",
         "off": "Off",
-        "youtubeDefault": "Let YouTube decide",
         "showChecked": "Show checked items.",
         "noneSelected": "None selected",
         "selected": "{{count}} selected",
@@ -119,7 +118,9 @@
                     "profiles": "Profiles at startup",
                     "resume": "Also applies when resuming.",
                     "neverShow": "Don't show",
+                    "autoShow": "Auto",
                     "alwaysShow": "Always show",
+                    "noPreference": "No preference",
                     "noReload": "Skip startup reload"
                 }
             },
@@ -358,7 +359,7 @@
                 "label": "Feed",
                 "title": "Feed",
                 "hideShorts": "Hide Shorts",
-                "previews": "Autoplay previews",
+                "expandPreviews": "Preview more videos",
                 "watched": "Watched percentage",
                 "over": "Over {{percent}}%",
                 "pages": "Pages"

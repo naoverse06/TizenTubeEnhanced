@@ -8,7 +8,6 @@ import "./ui/disableWhosWatching.js";
 import "./features/captionStylePersistence.js";
 import "./features/preferredVideoQuality.js";
 import { startVideoQueue } from "./features/videoQueuing.js";
-import "./features/enableFeatures.js";
 import "./ui/playerButtons.js";
 import "./ui/ratingCounts.js";
 import "./ui/search.js";

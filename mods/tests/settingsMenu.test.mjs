@@ -423,13 +423,16 @@ test('feed switches keep Shorts and previews native and preselect only Home for 
     tv.press('Pages');
     tv.press('Search results');
     assert.deepEqual(tv.saved().hideWatchedVideosPages, ['home', 'search']);
-    tv.openSettings('Feed', 'Autoplay previews');
-    assert.deepEqual(checkedRadioLabels(tv), ['Let YouTube decide']);
-    for (const [choice, value] of [['On', true], ['Off', false], ['Let YouTube decide', null]]) {
-        tv.press(choice);
-        assert.equal(tv.saved().enablePreviews, value);
-        assert.deepEqual(checkedRadioLabels(tv), [choice]);
-    }
+    tv.openSettings('Feed');
+    const previews = () => tv.expectButton('Preview more videos').compactLinkRenderer.secondaryIcon.iconType;
+    assert.equal(previews(), 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press('Preview more videos');
+    assert.equal(tv.saved().enablePreviews, true);
+    tv.openSettings('Feed');
+    assert.equal(previews(), 'CHECK_BOX');
+    tv.press('Preview more videos');
+    assert.equal(tv.saved().enablePreviews, false);
+    assert.equal(previews(), 'CHECK_BOX_OUTLINE_BLANK');
 });
 
 test('the watched percentage shows 100% for finished videos and keeps lower thresholds exclusive', t => {
@@ -462,7 +465,7 @@ test('startup choices retain saved destinations and distinguish the native page 
     assert.equal(JSON.parse(tv.saved().launchToOnStartup).browseEndpoint.browseId, 'FEsubscriptions');
     tv.openSettings('General', 'Startup page');
     assert.deepEqual(checkedRadioLabels(tv), ['Subscriptions']);
-    for (const [name, reload] of [['Let YouTube decide', false], ['Home', true]]) {
+    for (const [name, reload] of [['No preference', false], ['Home', true]]) {
         tv.press(name);
         assert.equal(tv.saved().reloadHomeOnStartup, reload);
         assert.equal(tv.saved().launchToOnStartup, null);
@@ -475,8 +478,8 @@ test('default profiles and exit stay native until explicitly changed', t => {
     const exit = { requestAccountSelectorCommand: { identityActionContext: { eventTrigger: 'ACCOUNT_EVENT_TRIGGER_ON_EXIT' } } };
     const pressExit = () => tv.window._yttv.test.instance.resolveCommand(exit);
     tv.openSettings('General');
-    assert.equal(tv.expectButton('Startup page').compactLinkRenderer.subtitle.simpleText, 'Let YouTube decide');
-    assert.equal(tv.expectButton('Profiles at startup').compactLinkRenderer.subtitle.simpleText, 'Let YouTube decide');
+    assert.equal(tv.expectButton('Startup page').compactLinkRenderer.subtitle.simpleText, 'No preference');
+    assert.equal(tv.expectButton('Profiles at startup').compactLinkRenderer.subtitle.simpleText, 'Auto');
     pressExit();
     assert.deepEqual(tv.signals, []);
     tv.press('Skip profiles on exit');
@@ -486,7 +489,7 @@ test('default profiles and exit stay native until explicitly changed', t => {
     assert.equal(tv.saved().enableSigninReminder, false);
     tv.press('Profiles at startup');
     for (const [name, enabled, always] of [["Don't show", false, false], ['Always show', true, true],
-        ['Let YouTube decide', true, false]]) {
+        ['Auto', true, false]]) {
         tv.press(name);
         assert.deepEqual(checkedRadioLabels(tv), [name]);
         assert.equal(tv.saved().enableWhoIsWatchingMenu, enabled);

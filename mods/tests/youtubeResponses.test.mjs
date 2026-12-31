@@ -339,19 +339,78 @@ test('Home resolves missing uploaders once, waits at most 1.5 seconds and skips 
     assert.equal(sent.length, 5);
 });
 
-test('default feeds leave native focus commands and thumbnail effects untouched', () => {
-    const { parse, configWrite } = startResponses();
-    const video = { onSelectCommand: { watchEndpoint: { videoId: 'example' } } };
-    const native = { ...video, onFocusCommand: { native: true } };
-    const row = { items: [{ tileRenderer: native }, { tileRenderer: video }] };
-    const shelf = { content: { horizontalListRenderer: row } };
+test('a loaded video follows both preview switches without reloading the feed', () => {
+    let enabled = true;
+    const settings = { isEnabled: key => key === 'ENABLE_PREVIEWS_WITH_SOUND' && enabled };
+    const services = { mappings: {}, get: name => name === 'ClientSettingService' && settings };
+    const { parse, configWrite } = startResponses({}, { _yttv: { services } });
+    const tile = { tileRenderer: { onSelectCommand: { watchEndpoint: { videoId: 'example' } } } };
+    const shelf = { content: { horizontalListRenderer: { items: [tile] } } };
     const input = { contents: { sectionListRenderer: { contents: [{ shelfRenderer: shelf }] } } };
-    assert.deepEqual(structuredClone(parse(input)), input);
-    configWrite('enablePreviews', true);
-    const item = parse(input).contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items[1];
-    assert.equal(item.tileRenderer.onFocusCommand.startInlinePlaybackCommand.playbackEndpoint.watchEndpoint.videoId, 'example');
+    const firstTile = response => response.contents.sectionListRenderer.contents[0]
+        .shelfRenderer.content.horizontalListRenderer.items[0].tileRenderer;
+    const loaded = parse(input);
+    const video = firstTile(loaded);
+    assert.deepEqual(structuredClone(loaded), input);
+    assert.equal(video.onFocusCommand, undefined);
     configWrite('enablePreviews', null);
-    assert.deepEqual(structuredClone(parse(input)), input);
+    assert.equal(video.onFocusCommand, undefined);
+    configWrite('enablePreviews', true);
+    assert.equal(video.onFocusCommand.startInlinePlaybackCommand.playbackEndpoint.watchEndpoint.videoId, 'example');
+    const cached = parse(loaded);
+    configWrite('enablePreviews', false);
+    assert.equal(video.onFocusCommand, undefined);
+    assert.equal(firstTile(cached).onFocusCommand, undefined);
+    enabled = false;
+    assert.equal(video.onFocusCommand, undefined);
+    configWrite('enablePreviews', true);
+    assert.equal(video.onFocusCommand, undefined);
+    enabled = true;
+    assert.ok(video.onFocusCommand.startInlinePlaybackCommand);
+    enabled = false;
+    assert.equal(video.onFocusCommand, undefined);
+    enabled = true;
+    services.get = () => { throw Error('Settings unavailable'); };
+    assert.equal(video.onFocusCommand, undefined);
+    const missing = startResponses({ enablePreviews: true });
+    assert.equal(firstTile(missing.parse(input)).onFocusCommand, undefined);
+});
+
+test('extra previews preserve existing actions and only extend ordinary video tiles', () => {
+    const settings = { isEnabled: key => key === 'ENABLE_PREVIEWS_WITH_SOUND' };
+    const services = { mappings: {}, get: name => name === 'ClientSettingService' && settings };
+    const { parse, configWrite } = startResponses({ enablePreviews: true }, { _yttv: { services } });
+    const video = { onSelectCommand: { watchEndpoint: { videoId: 'example' } } };
+    const row = { items: [
+        { tileRenderer: { ...video, onFocusCommand: { startInlinePlaybackCommand: { muted: true } } } },
+        { tileRenderer: { ...video, onFocusCommand: { commandExecutorCommand: { commands: [] } } } },
+        { tileRenderer: { ...video, contentType: 'TILE_CONTENT_TYPE_SHORTS' } },
+        { tileRenderer: { ...video, contentType: 'TILE_CONTENT_TYPE_PLAYLIST' } },
+        { tileRenderer: { onSelectCommand: { browseEndpoint: { browseId: 'channel' } } } },
+        { tileRenderer: { ...video, contentType: 'TILE_CONTENT_TYPE_VIDEO' } }
+    ] };
+    const shelf = { content: { horizontalListRenderer: row } };
+    const shorts = { ...shelf, tvhtml5ShelfRendererType: 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS' };
+    const contents = [{ shelfRenderer: shelf }, { shelfRenderer: shorts }];
+    const [regular, short] = parse({ contents: { sectionListRenderer: { contents } } }).contents.sectionListRenderer.contents;
+    assert.deepEqual(structuredClone(short.shelfRenderer), shorts);
+    const items = regular.shelfRenderer.content.horizontalListRenderer.items;
+    assert.deepEqual(structuredClone(items.slice(0, -1)), row.items.slice(0, -1));
+    for (const item of items.slice(2, -1)) {
+        assert.equal(item.tileRenderer.onFocusCommand, undefined);
+    }
+    assert.equal(short.shelfRenderer.content.horizontalListRenderer.items.at(-1).tileRenderer.onFocusCommand, undefined);
+    const tile = items.at(-1).tileRenderer;
+    const preview = tile.onFocusCommand.startInlinePlaybackCommand;
+    assert.deepEqual(structuredClone(preview.playbackEndpoint), video.onSelectCommand);
+    assert.notEqual(preview.playbackEndpoint.watchEndpoint, tile.onSelectCommand.watchEndpoint);
+    configWrite('enablePreviews', false);
+    assert.equal(tile.onFocusCommand, undefined);
+    assert.deepEqual(structuredClone(items.slice(0, 2)), row.items.slice(0, 2));
+    const native = { commandExecutorCommand: { commands: [] } };
+    tile.onFocusCommand = native;
+    configWrite('enablePreviews', true);
+    assert.equal(tile.onFocusCommand, native);
 });
 
 test('shopping, watermark, end cards, paid labels and prompts survive on a fresh install', () => {
