@@ -18,8 +18,7 @@
                 "title": "Różne ustawienia",
                 "options": {
                     "fixUI": "Napraw interfejs",
-                    "hqThumbnails": "Wysoka jakość miniaturek",
-                    "longPress": "Włącz funkcje przytrzymania"
+                    "hqThumbnails": "Wysoka jakość miniaturek"
                 }
             },
             "subtitles": {

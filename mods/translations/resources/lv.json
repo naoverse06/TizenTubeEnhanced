@@ -18,8 +18,7 @@
                 "title": "Dažādi iestatījumi",
                 "options": {
                     "fixUI": "Labot saskarni (UI)",
-                    "hqThumbnails": "Iespējot augstas kvalitātes sīktēlus",
-                    "longPress": "Iespējot garā nospiediena darbības"
+                    "hqThumbnails": "Iespējot augstas kvalitātes sīktēlus"
                 }
             },
             "subtitles": {

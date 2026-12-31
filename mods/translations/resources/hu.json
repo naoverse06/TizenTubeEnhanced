@@ -18,8 +18,7 @@
                 "title": "Egyéb beállítások",
                 "options": {
                     "fixUI": "Felhasználói felület javítása",
-                    "hqThumbnails": "Magas minőségű indexképek bekapcsolása",
-                    "longPress": "Hosszan lenyomva tartott funkciók"
+                    "hqThumbnails": "Magas minőségű indexképek bekapcsolása"
                 }
             },
             "subtitles": {

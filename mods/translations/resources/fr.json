@@ -21,8 +21,7 @@
                 "title": "Paramètres divers",
                 "options": {
                     "fixUI": "Corriger l'interface utilisateur",
-                    "hqThumbnails": "Activer les miniatures haute qualité",
-                    "longPress": "Activer les actions par appui long"
+                    "hqThumbnails": "Activer les miniatures haute qualité"
                 }
             },
             "subtitles": {
@@ -191,20 +190,11 @@
         }
     },
     "videoMenu": {
-        "notInterested": "Pas intéressé",
-        "dontRecommendChannel": "Ne pas recommander la chaîne",
-        "play": "Lire",
-        "saveToWatchLater": "Ajouter à Regarder plus tard",
-        "removeFromWatchLater": "Retirer de Regarder plus tard",
-        "saveToPlaylist": "Enregistrer dans une playlist",
-        "addToQueue": "Ajouter à la file d'attente",
-        "goToChannel": "Voir la chaîne",
-        "videoOptions": "Options de la vidéo"
+        "addToQueue": "Ajouter à la file d'attente"
     },
     "toasts": {
         "videoAddedToQueue": "Vidéo ajoutée à la file d'attente.",
         "videoQueueCleared": "File d'attente vidée.",
-        "feedbackSent": "Retour envoyé.",
         "sidebarContentsUpdated": {
             "title": "Contenu de la barre latérale mis à jour",
             "subtitle": "Le contenu de la barre latérale a été mis à jour."

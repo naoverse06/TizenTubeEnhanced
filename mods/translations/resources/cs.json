@@ -18,8 +18,7 @@
                 "title": "Ostatní Nastavení",
                 "options": {
                     "fixUI": "Opravit UI",
-                    "hqThumbnails": "Povolit Miniatury Videí Ve Vysoké Kvalitě",
-                    "longPress": "Povolit Akce Dlouhého Stisknutí"
+                    "hqThumbnails": "Povolit Miniatury Videí Ve Vysoké Kvalitě"
                 }
             },
             "subtitles": {

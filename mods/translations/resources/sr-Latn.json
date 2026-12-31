@@ -18,8 +18,7 @@
                 "title": "Razna podešavanja",
                 "options": {
                     "fixUI": "Popravi korisnički interfejs (UI)",
-                    "hqThumbnails": "Omogući sličice visokog kvaliteta",
-                    "longPress": "Omogući radnje na dugi pritisak"
+                    "hqThumbnails": "Omogući sličice visokog kvaliteta"
                 }
             },
             "subtitles": {

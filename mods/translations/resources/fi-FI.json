@@ -18,8 +18,7 @@
                 "title": "Muut asetukset",
                 "options": {
                     "fixUI": "Korjaa käyttöliittymä",
-                    "hqThumbnails": "Ota korkealaatuiset pikkukuvat käyttöön",
-                    "longPress": "Ota pitkän painalluksen toiminnot käyttöön"
+                    "hqThumbnails": "Ota korkealaatuiset pikkukuvat käyttöön"
                 }
             },
             "subtitles": {

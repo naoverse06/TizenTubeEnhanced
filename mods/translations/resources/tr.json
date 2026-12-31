@@ -18,8 +18,7 @@
                 "title": "Çeşitli Ayarlar",
                 "options": {
                     "fixUI": "Arayüzü Düzelt",
-                    "hqThumbnails": "Yüksek Kaliteli Küçük Resimleri Etkinleştir",
-                    "longPress": "Uzun Basma Eylemlerini Etkinleştir"
+                    "hqThumbnails": "Yüksek Kaliteli Küçük Resimleri Etkinleştir"
                 }
             },
             "subtitles": {
@@ -191,19 +190,10 @@
         "sidebarContentsUpdated": {
             "title": "Kenar Çubuğu İçerikleri Güncellendi",
             "subtitle": "Kenar çubuğu içerikleri güncellendi."
-        },
-        "feedbackSent": "Geri bildirim gönderildi."
+        }
     },
     "videoMenu": {
-        "notInterested": "İlgilenmiyorum",
-        "dontRecommendChannel": "Kanalı önerme",
-        "play": "Oynat",
-        "saveToWatchLater": "Sonra İzle'ye Kaydet",
-        "removeFromWatchLater": "Sonra İzle'den Kaldır",
-        "saveToPlaylist": "Oynatma Listesine Kaydet",
-        "addToQueue": "Kuyruğa Ekle",
-        "goToChannel": "Kanala Git",
-        "videoOptions": "Video Seçenekleri"
+        "addToQueue": "Kuyruğa Ekle"
     },
     "common": {
         "back": "Geri"

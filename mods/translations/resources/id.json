@@ -18,8 +18,7 @@
                 "title": "Pengaturan Lainnya",
                 "options": {
                     "fixUI": "Perbaiki UI",
-                    "hqThumbnails": "Aktifkan Thumbnail Kualitas Tinggi",
-                    "longPress": "Aktifkan Aksi Tekan Lama"
+                    "hqThumbnails": "Aktifkan Thumbnail Kualitas Tinggi"
                 }
             },
             "subtitles": {

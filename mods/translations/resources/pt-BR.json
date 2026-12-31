@@ -18,8 +18,7 @@
                 "title": "Configurações Diversas",
                 "options": {
                     "fixUI": "Corrigir Interface",
-                    "hqThumbnails": "Ativar Miniaturas de Alta Qualidade",
-                    "longPress": "Ativar Ações de Toque Longo"
+                    "hqThumbnails": "Ativar Miniaturas de Alta Qualidade"
                 }
             },
             "subtitles": {

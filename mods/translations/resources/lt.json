@@ -18,8 +18,7 @@
                 "title": "Kiti nustatymai",
                 "options": {
                     "fixUI": "Taisyti vartotojo sąsają",
-                    "hqThumbnails": "Įjungti aukštos kokybės miniatiūras",
-                    "longPress": "Įjungti ilgo paspaudimo veiksmus"
+                    "hqThumbnails": "Įjungti aukštos kokybės miniatiūras"
                 }
             },
             "subtitles": {

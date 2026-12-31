@@ -19,8 +19,7 @@
                 "title": "Cài đặt khác",
                 "options": {
                     "fixUI": "Sửa lỗi giao diện",
-                    "hqThumbnails": "Bật hình thu nhỏ chất lượng cao",
-                    "longPress": "Bật thao tác nhấn giữ"
+                    "hqThumbnails": "Bật hình thu nhỏ chất lượng cao"
                 }
             },
             "subtitles": {
@@ -186,11 +185,6 @@
         "sidebarContentsUpdated": {
             "title": "Thanh điều hướng đã được cập nhật",
             "subtitle": "Các mục ở thanh điều hướng đã được tải lại."
-        },
-        "feedbackSent": "Đã gửi phản hồi."
-    },
-    "videoMenu": {
-        "notInterested": "Không quan tâm lắm",
-        "dontRecommendChannel": "Không đề xuất kênh này nữa"
+        }
     }
 }

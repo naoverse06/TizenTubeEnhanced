@@ -18,8 +18,7 @@
                 "title": "Sonstige Einstellungen",
                 "options": {
                     "fixUI": "UI korrigieren",
-                    "hqThumbnails": "Hochqualitative Thumbnails aktivieren",
-                    "longPress": "Aktionen bei langem Drücken aktivieren"
+                    "hqThumbnails": "Hochqualitative Thumbnails aktivieren"
                 }
             },
             "subtitles": {

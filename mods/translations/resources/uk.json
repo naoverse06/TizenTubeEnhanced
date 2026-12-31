@@ -18,8 +18,7 @@
                 "title": "Різне",
                 "options": {
                     "fixUI": "Виправлення інтерфейсу",
-                    "hqThumbnails": "Мініатюри високої якості",
-                    "longPress": "Тривале натискання"
+                    "hqThumbnails": "Мініатюри високої якості"
                 }
             },
             "subtitles": {
@@ -189,11 +188,6 @@
         "sidebarContentsUpdated": {
             "title": "Бокове меню оновлено",
             "subtitle": "Вміст бокового меню оновлено."
-        },
-        "feedbackSent": "Відгук надіслано."
-    },
-    "videoMenu": {
-        "notInterested": "Не цікавить",
-        "dontRecommendChannel": "Не рекомендувати канал"
+        }
     }
 }

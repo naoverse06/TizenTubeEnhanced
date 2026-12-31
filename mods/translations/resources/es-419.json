@@ -18,8 +18,7 @@
                 "title": "Configuraciones Varias",
                 "options": {
                     "fixUI": "Arreglar UI",
-                    "hqThumbnails": "Habilitar Miniaturas de Alta Calidad",
-                    "longPress": "Habilitar Acciones de Pulsación Larga"
+                    "hqThumbnails": "Habilitar Miniaturas de Alta Calidad"
                 }
             },
             "subtitles": {

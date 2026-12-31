@@ -18,8 +18,7 @@
                 "title": "Разное",
                 "options": {
                     "fixUI": "Исправить интерфейс",
-                    "hqThumbnails": "Включить миниатюры HD",
-                    "longPress": "Долгое нажатие"
+                    "hqThumbnails": "Включить миниатюры HD"
                 }
             },
             "subtitles": {
@@ -197,19 +196,10 @@
         "sidebarContentsUpdated": {
             "title": "Боковое меню обновлено",
             "subtitle": "Содержимое бокового меню обновлено."
-        },
-        "feedbackSent": "Отзыв отправлен."
+        }
     },
     "videoMenu": {
-        "notInterested": "Неинтересно",
-        "dontRecommendChannel": "Не рекомендовать канал",
-        "play": "Воспроизвести",
-        "saveToWatchLater": "Смотреть позже",
-        "removeFromWatchLater": "Убрать из Смотреть позже",
-        "saveToPlaylist": "Добавить в плейлист",
-        "addToQueue": "Добавить в очередь",
-        "goToChannel": "Перейти на канал",
-        "videoOptions": "Настройки видео"
+        "addToQueue": "Добавить в очередь"
     },
     "common": {
         "back": "Назад"

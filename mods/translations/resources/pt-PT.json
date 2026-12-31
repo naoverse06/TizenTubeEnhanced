@@ -18,8 +18,7 @@
                 "title": "Outras Definições",
                 "options": {
                     "fixUI": "Corrigir interface",
-                    "hqThumbnails": "Ativar miniaturas de alta qualidade",
-                    "longPress": "Ativar ações com pressão longa"
+                    "hqThumbnails": "Ativar miniaturas de alta qualidade"
                 }
             },
             "subtitles": {

@@ -18,8 +18,7 @@
                 "title": "Digər parametrlər",
                 "options": {
                     "fixUI": "İnterfeysi düzəlt",
-                    "hqThumbnails": "Yüksək keyfiyyətli miniatürləri aktivləşdir",
-                    "longPress": "Uzun basma əməliyyatlarını aktivləşdir"
+                    "hqThumbnails": "Yüksək keyfiyyətli miniatürləri aktivləşdir"
                 }
             },
             "subtitles": {

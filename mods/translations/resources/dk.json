@@ -18,8 +18,7 @@
                 "title": "Diverse Indstillinger",
                 "options": {
                     "fixUI": "Reparér UI",
-                    "hqThumbnails": "Aktivér Højkvalitets-thumbnails",
-                    "longPress": "Aktivér handlinger ved langt tryk"
+                    "hqThumbnails": "Aktivér Højkvalitets-thumbnails"
                 }
             },
             "subtitles": {
