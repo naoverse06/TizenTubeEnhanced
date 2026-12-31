@@ -107,8 +107,7 @@
             "selfpromo": "ترويج شخصي",
             "preview": "ملخص أو معاينة",
             "filler": "مقاطع جانبية",
-            "music_offtopic": "جزء غير موسيقي",
-            "poi_highlight": "أبرز لقطة"
+            "music_offtopic": "جزء غير موسيقي"
         },
         "toasts": {
             "skipping": "جارٍ تخطي {{segment}}",

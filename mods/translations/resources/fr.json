@@ -123,7 +123,10 @@
                         "removeFromSidebar": "Retirer la chaîne de la barre latérale"
                     },
                     "disableEnlargingThumbnails": "Désactiver les miniatures agrandies",
-                    "enableShrinkingThumbnails": "Activer la réduction des miniatures"
+                    "enableShrinkingThumbnails": "Activer la réduction des miniatures",
+                    "theme": {
+                        "green": "Vert forêt"
+                    }
                 }
             },
             "updater": {
@@ -156,8 +159,7 @@
             "selfpromo": "l'autopromotion",
             "preview": "le récapitulatif ou l'aperçu",
             "filler": "les digressions",
-            "music_offtopic": "la partie non musicale",
-            "poi_highlight": "le moment fort"
+            "music_offtopic": "la partie non musicale"
         },
         "toasts": {
             "skipping": "Passage : {{segment}}",
@@ -201,6 +203,7 @@
         }
     },
     "common": {
-        "back": "Retour"
+        "back": "Retour",
+        "selected": "Sélection ({{count}})"
     }
 }

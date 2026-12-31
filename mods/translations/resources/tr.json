@@ -158,8 +158,7 @@
             "selfpromo": "Kendi tanıtımı",
             "preview": "Özet veya önizleme",
             "filler": "Alakasız bölüm",
-            "music_offtopic": "Müzik dışı bölüm",
-            "poi_highlight": "Öne çıkan an"
+            "music_offtopic": "Müzik dışı bölüm"
         },
         "toasts": {
             "skipping": "{{segment}} geçiliyor",

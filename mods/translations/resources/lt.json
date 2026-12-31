@@ -99,8 +99,7 @@
             "selfpromo": "savireklama",
             "preview": "santrauka arba anonsas",
             "filler": "pašaliniai komentarai",
-            "music_offtopic": "nemuzikinė dalis",
-            "poi_highlight": "svarbiausias momentas"
+            "music_offtopic": "nemuzikinė dalis"
         },
         "toasts": {
             "skipping": "Praleidžiama: {{segment}}",

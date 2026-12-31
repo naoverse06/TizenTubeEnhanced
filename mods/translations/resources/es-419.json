@@ -98,8 +98,7 @@
             "selfpromo": "promoción propia",
             "preview": "vista previa/recapitulación",
             "filler": "tangentes",
-            "music_offtopic": "sección sin música",
-            "poi_highlight": "destacado"
+            "music_offtopic": "sección sin música"
         },
         "toasts": {
             "skipping": "Omitiendo {{segment}}",
@@ -107,5 +106,8 @@
             "skip": "Omitir {{segment}}",
             "skipToHighlight": "Saltar a destacado"
         }
+    },
+    "common": {
+        "selected": "Selección ({{count}})"
     }
 }

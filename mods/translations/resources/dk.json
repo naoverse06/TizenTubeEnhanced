@@ -95,8 +95,7 @@
             "selfpromo": "selvpromovering",
             "preview": "opsummering eller preview",
             "filler": "sidespor",
-            "music_offtopic": "segment uden musik",
-            "poi_highlight": "højdepunkt"
+            "music_offtopic": "segment uden musik"
         },
         "toasts": {
             "skipping": "Springer {{segment}} over",

@@ -108,8 +108,7 @@
             "selfpromo": "sebepropagace",
             "preview": "rekapitulace nebo úkázka",
             "filler": "výplň",
-            "music_offtopic": "část bez hudby",
-            "poi_highlight": "zvýraznění"
+            "music_offtopic": "část bez hudby"
         },
         "toasts": {
             "skipping": "Přeskakuje se {{segment}}",

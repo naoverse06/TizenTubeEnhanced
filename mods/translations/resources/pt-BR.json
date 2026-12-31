@@ -98,8 +98,7 @@
             "selfpromo": "autopromoção",
             "preview": "resumo/pré-visualização",
             "filler": "assuntos paralelos",
-            "music_offtopic": "parte sem música",
-            "poi_highlight": "destaque"
+            "music_offtopic": "parte sem música"
         },
         "toasts": {
             "skipping": "Pulando {{segment}}",

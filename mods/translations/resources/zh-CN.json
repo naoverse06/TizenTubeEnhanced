@@ -145,6 +145,11 @@
                 "checkFailed": {
                     "title": "TizenTube Cobalt Enhanced 检查更新失败"
                 }
+            },
+            "ryd": {
+                "options": {
+                    "example": "1.2万 → 12,345"
+                }
             }
         }
     },
@@ -157,8 +162,7 @@
             "selfpromo": "自我推广片段",
             "preview": "回顾 / 预览片段",
             "filler": "离题片段",
-            "music_offtopic": "非音乐片段",
-            "poi_highlight": "精彩片段"
+            "music_offtopic": "非音乐片段"
         },
         "toasts": {
             "skipping": "正在跳过{{segment}}",

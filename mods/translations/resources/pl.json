@@ -137,8 +137,7 @@
             "selfpromo": "autopromocja",
             "preview": "podsumowanie lub zapowiedź",
             "filler": "wypełniacz",
-            "music_offtopic": "część niemuzyczna",
-            "poi_highlight": "wyróżniony moment"
+            "music_offtopic": "część niemuzyczna"
         },
         "toasts": {
             "skipping": "Pomijanie: {{segment}}",

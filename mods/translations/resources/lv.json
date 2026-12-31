@@ -98,8 +98,7 @@
             "selfpromo": "pašreklāma",
             "preview": "kopsavilkums vai priekšskatījums",
             "filler": "novirzīšanās no tēmas",
-            "music_offtopic": "nemuzikāla daļa",
-            "poi_highlight": "izcēlums"
+            "music_offtopic": "nemuzikāla daļa"
         },
         "toasts": {
             "skipping": "Izlaiž: {{segment}}",

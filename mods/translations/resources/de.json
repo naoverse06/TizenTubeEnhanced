@@ -138,8 +138,7 @@
             "selfpromo": "Eigenwerbung",
             "preview": "Zusammenfassung oder Vorschau",
             "filler": "Abschweifung",
-            "music_offtopic": "Nicht-Musik-Teil",
-            "poi_highlight": "Highlight"
+            "music_offtopic": "Nicht-Musik-Teil"
         },
         "toasts": {
             "skipping": "{{segment}} wird übersprungen",

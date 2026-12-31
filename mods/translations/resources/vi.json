@@ -118,6 +118,9 @@
                         },
                         "addToSidebar": "Thêm kênh vào thanh điều hướng",
                         "removeFromSidebar": "Xoá kênh khỏi thanh điều hướng"
+                    },
+                    "theme": {
+                        "hex": "Nhập mã thập lục phân gồm 6 chữ số"
                     }
                 }
             },
@@ -154,8 +157,7 @@
             "selfpromo": "đoạn tự quảng cáo",
             "preview": "đoạn tóm tắt hoặc xem trước",
             "filler": "đoạn nói lan man",
-            "music_offtopic": "phần không phải âm nhạc",
-            "poi_highlight": "đoạn nổi bật"
+            "music_offtopic": "phần không phải âm nhạc"
         },
         "toasts": {
             "skipping": "Đang bỏ qua {{segment}}...",

@@ -88,12 +88,11 @@
             "selfpromo": "itsemainonta",
             "preview": "kertaus tai ennakko",
             "filler": "tangentit",
-            "music_offtopic": "ei-musiikkiosio",
-            "poi_highlight": "kohokohta"
+            "music_offtopic": "ei-musiikkiosio"
         },
         "toasts": {
             "skipping": "Ohitetaan {{segment}}",
-            "notSkipping": "Ei ohiteta: {{segment}} (ohitettu {{count}} kertaa)",
+            "notSkipping": "Ei ohiteta: {{segment}} (aiemmat ohitukset: {{count}})",
             "skip": "Ohita {{segment}}",
             "skipToHighlight": "Ohita kohokohtaan"
         }
