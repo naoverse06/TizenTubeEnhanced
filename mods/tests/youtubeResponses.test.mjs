@@ -93,11 +93,11 @@ test('watched videos are hidden only when enabled on the current page and select
         [{ enableHideWatchedVideos: true, hideWatchedVideosThreshold: 100 }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEwhat_to_watch', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics', [a, b, c]],
-        [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics_gaming', [watched, a, b, c]],
+        [{ enableHideWatchedVideos: true }, '#/browse?c=FEtopics_gaming', [short, watched, a, b, c]],
         [{ enableHideWatchedVideos: true, enableAdBlock: false }, '#/', [a, b, c]],
         [{ enableHideWatchedVideos: true }, '#/search', [watched, a, b, c]]
     ]) {
-        const { parse } = startResponses({ enableShorts: false, hideWatchedVideosPages: ['home'], ...settings },
+        const { parse } = startResponses({ hideShortsPages: ['home', 'search'], hideWatchedVideosPages: ['home'], ...settings },
             { location: { hash } });
         const row = { items: [ad, short, watched, a, b, c], selectedIndex: 4 };
         const result = parse({ continuationContents: { horizontalListContinuation: row } });
@@ -127,7 +127,7 @@ test('Home grids and appended results hide watched videos without losing selecti
     const append = { appendContinuationItemsAction: { continuationItems: [watched, shelf, next] } };
     const location = { hash: '#/' };
     const { parse } = startResponses({
-        enableShorts: true, enableHideWatchedVideos: true, hideWatchedVideosPages: ['home'], hideWatchedVideosThreshold: 80
+        enableHideWatchedVideos: true, hideWatchedVideosPages: ['home'], hideWatchedVideosThreshold: 80
     }, { location });
     const page = { contents: { gridRenderer: grid }, continuationContents: { gridContinuation: grid },
         onResponseReceivedActions: [append] };

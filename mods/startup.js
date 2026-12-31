@@ -3,6 +3,7 @@
 import { startPictureInPicture } from './features/pictureInPicture.js';
 import { startUpdateChecks } from './features/updater.js';
 import { startAiChannelFilter } from './features/aiChannelFilter.js';
+import { filterStartupShorts } from './features/videoLists.js';
 import { startSpeedControls } from './ui/speedUI.js';
 import { watchGuideSettings } from './ui/customGuideAction.js';
 import { installResponseHooks } from './youtube/jsonHooks.js';
@@ -14,4 +15,5 @@ startUpdateChecks();
 startAiChannelFilter();
 startSpeedControls();
 installResponseHooks();
+filterStartupShorts();
 watchGuideSettings();

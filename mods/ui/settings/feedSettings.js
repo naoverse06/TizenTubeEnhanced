@@ -12,13 +12,27 @@ export function feedSettings() {
     return [
         hideWatchedSettings(),
         aiChannelSettings(),
-        toggle(label('hideShorts'), 'YOUTUBE_SHORTS_FILL_24', 'enableShorts', undefined, { on: false, off: true }),
+        hideShortsSettings(),
         toggle(label('expandPreviews'), 'animated_images', 'enablePreviews'),
         toggle(t('settings.options.misc.options.hqThumbnails'), 'high_quality', 'enableHqThumbnails'),
         toggle(uiLabel('disableEnlargingThumbnails'), 'zoom_out_map', 'disableEnlargingThumbnails'),
         toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails'),
         toggle(t('settings.options.misc.options.longPress'), 'SETTINGS_REMOTE', 'enableLongPress')
     ];
+}
+
+function hideShortsSettings() {
+    const name = label('hideShorts');
+    const pages = pageSelection('hideShortsPages', [
+        ['home', 'HOME'], ['subscriptions', 'SUBSCRIPTIONS'], ['search', 'SEARCH'],
+        ['related', 'video_library', t('settings.options.videoPlayer.options.overlays.related')]
+    ]);
+    return {
+        name,
+        icon: 'YOUTUBE_SHORTS_FILL_24',
+        menuHeader: { title: name, subtitle: t('settings.options.aiChannelFilter.reopen') },
+        ...pages
+    };
 }
 
 function hideWatchedSettings() {
@@ -39,18 +53,23 @@ function hideWatchedSettings() {
 }
 
 function watchedPages() {
-    const selected = configRead('hideWatchedVideosPages');
-    const options = [
+    const pages = pageSelection('hideWatchedVideosPages', [
         ['home', 'HOME'], ['subscriptions', 'SUBSCRIPTIONS'], ['library', 'TAB_LIBRARY'],
         ['search', 'SEARCH'], ['music', 'YOUTUBE_MUSIC'], ['gaming', 'GAMING'], ['more', 'TAB_MORE']
-    ].map(([key, icon]) => {
-        const name = uiLabel('categories.' + (key === 'search' ? 'searchResults' : key));
+    ]);
+    return { name: label('pages'), icon: 'LIST', ...pages };
+}
+
+function pageSelection(setting, choices) {
+    const selected = configRead(setting);
+    const options = choices.map(([key, icon, title]) => {
+        const name = title ?? uiLabel('categories.' + (key === 'search' ? 'searchResults' : key));
         const checked = selected.includes(key);
         const pages = checked ? selected.filter(value => value !== key) : [...selected, key];
-        return { name, icon, checked, changes: { hideWatchedVideosPages: pages } };
+        return { name, icon, checked, changes: { [setting]: pages } };
     });
     const chosen = options.filter(option => option.checked);
     const subtitle = chosen.length > 1 ? t('common.selected', { count: chosen.length })
         : chosen[0]?.name || t('common.noneSelected');
-    return { name: label('pages'), icon: 'LIST', subtitle, options };
+    return { subtitle, options };
 }

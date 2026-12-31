@@ -32,7 +32,7 @@ export function createDefaultConfig() {
     enableFixedUI: false,
     enableHqThumbnails: false,
     enableLongPress: false,
-    enableShorts: true,
+    hideShortsPages: [],
     dontCheckUpdateUntil: 0,
     enableWhoIsWatchingMenu: true,
     permanentlyEnableWhoIsWatchingMenu: false,

@@ -3,14 +3,32 @@ import { configRead } from '../config.js';
 import { tvServices } from '../youtube/innerTube.js';
 import { videoCardId, videoCommand, videoImage } from '../youtube/videoCard.js';
 import { addVideoMenu } from '../ui/videoMenu.js';
+import { refreshComponent } from '../ui/refreshComponents.js';
 import { isHome } from '../youtube/aiChannels.js';
-import { filterAppendedRows, filterItems } from '../youtube/videoRows.js';
+import { holdEarlyBrowse } from '../youtube/uploaderLookup.js';
+import { browseSurface, filterAppendedRows, filterItems, filterVideoRows } from '../youtube/videoRows.js';
 import { removeRowAds } from './adblock.js';
 import { updateBranding } from './deArrow.js';
 
+export function filterStartupShorts() {
+  if (!hideShortsOn('home')) return;
+
+  // YouTube can start loading Home before the URL identifies the page.
+  holdEarlyBrowse(response => {
+    if (!response || !isHome(window.location?.hash)) return;
+    const page = browseSurface(response)?.content ?? response.contents;
+    filterShorts(page?.sectionListRenderer, 'contents');
+    filterShorts(page?.gridRenderer, 'items');
+  });
+
+  if (!isHome(window.location?.hash)) return;
+  const list = document.querySelector?.('ytlr-tv-surface-content-renderer ytlr-section-list-renderer')?.__instance;
+  if (filterShorts(list?.props?.data, 'contents')) refreshComponent(list);
+}
+
 export function updateBrowseContent(content) {
   processShelves(content?.sectionListRenderer);
-  updateGrid(content?.gridRenderer);
+  if (content?.gridRenderer) updateGrid(content.gridRenderer, videoFilter());
   filterPlaylist(content?.twoColumnRenderer?.rightColumn?.playlistVideoListRenderer);
 }
 
@@ -20,8 +38,8 @@ export function updateVideoLists(response, showSignInReminder) {
   processShelves(continuationContents?.sectionListContinuation);
 
   const moreVideos = continuationContents?.horizontalListContinuation;
-  if (moreVideos?.items) updateRow(moreVideos, false);
-  updateGrid(continuationContents?.gridContinuation);
+  if (moreVideos?.items) updateRow(moreVideos, false, videoFilter());
+  if (continuationContents?.gridContinuation) updateGrid(continuationContents.gridContinuation, videoFilter());
   filterPlaylist(continuationContents?.playlistVideoListContinuation);
   if (response.onResponseReceivedActions) {
     const keep = videoFilter();
@@ -60,7 +78,8 @@ function updateRelatedVideos(related, showSignInReminder) {
     related.continuations = [];
   }
   if (!showSignInReminder) related.contents = related.contents.filter(item => !item.alertWithActionsRenderer);
-  processShelves(related, false);
+  // The first suggestions can arrive while the URL still points to the previous page.
+  processShelves(related, 'related');
 
   const { videos, index } = window.queuedVideos;
   if (!videos.length) return;
@@ -90,9 +109,11 @@ function queueShelf(videos, index = -1) {
   };
 }
 
-function processShelves(sections, showPreviews = true) {
+function processShelves(sections, page) {
   if (!Array.isArray(sections?.contents)) return;
-  if (!configRead('enableShorts')) filterItems(sections, 'contents', item => !isShort(item));
+  page ??= currentPage();
+  if (hideShortsOn(page)) filterShorts(sections, 'contents');
+  const keep = hideWatchedOn(page) ? item => !isWatched(item) : undefined;
   for (const entry of sections.contents) {
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
@@ -107,8 +128,8 @@ function processShelves(sections, showPreviews = true) {
     }
 
     const row = shelf.content?.horizontalListRenderer;
-    if (row?.items) updateRow(row, showPreviews && !isShort(entry));
-    updateGrid(shelf.content?.gridRenderer);
+    if (row?.items) updateRow(row, page !== 'related' && !isShort(entry), keep);
+    updateGrid(shelf.content?.gridRenderer, keep);
   }
 }
 
@@ -121,21 +142,34 @@ function isShort(item) {
     item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT';
 }
 
+function hideShortsOn(page) {
+  return configRead('hideShortsPages').includes(page);
+}
+
+function filterShorts(list, key) {
+  let changed = false;
+  filterVideoRows(list, key, item => {
+    if (!isShort(item)) return true;
+    changed = true;
+    return false;
+  });
+  return changed;
+}
+
+function hideWatchedOn(page) {
+  return configRead('enableHideWatchedVideos') && configRead('hideWatchedVideosPages').includes(page);
+}
+
 function videoFilter() {
-  const hideShorts = !configRead('enableShorts');
-  const hideWatched = configRead('enableHideWatchedVideos') &&
-    configRead('hideWatchedVideosPages').includes(currentPage());
+  const page = currentPage();
+  const hideShorts = hideShortsOn(page);
+  const hideWatched = hideWatchedOn(page);
   if (!hideShorts && !hideWatched) return;
   return item => {
     if (hideShorts && isShort(item)) return false;
     if (hideWatched && isWatched(item)) return false;
     return true;
   };
-}
-
-function filterVideos(list) {
-  const keep = videoFilter();
-  if (keep) filterItems(list, 'items', keep);
 }
 
 function filterPlaylist(list) {
@@ -162,15 +196,15 @@ function applyDeArrow(items) {
   }
 }
 
-function updateGrid(grid) {
+function updateGrid(grid, keep) {
   if (!Array.isArray(grid?.items)) return;
-  filterVideos(grid);
+  if (keep) filterItems(grid, 'items', keep);
   addVideoMenu(grid.items);
   applyDeArrow(grid.items);
 }
 
-function updateRow(row, showPreviews) {
-  filterVideos(row);
+function updateRow(row, showPreviews, keep) {
+  if (keep) filterItems(row, 'items', keep);
   // Row-level ad removal also runs when player ad blocking is disabled.
   removeRowAds(row);
   useHighQualityThumbnails(row.items);
@@ -263,8 +297,9 @@ function isWatched(item) {
 }
 
 function currentPage() {
-  if (isHome(location.hash)) return 'home';
-  const hash = location.hash.substring(1);
-  if (hash.startsWith('/search')) return 'search';
-  return hash.split('?')[1]?.split('&')[0]?.split('=')[1]?.replace('FE', '')?.replace('topics_', '') ?? '';
+  const hash = window.location?.hash ?? '';
+  if (isHome(hash)) return 'home';
+  if (/^#\/search(?:[/?]|$)/.test(hash)) return 'search';
+  if (/^#\/watch(?:\?|$)/.test(hash)) return 'related';
+  return hash.match(/^#\/browse\?c=FE(?:topics_)?([^&]+)/)?.[1] ?? '';
 }

@@ -411,12 +411,41 @@ test('a codec selection marks exactly one choice after reopening', t => {
     assert.deepEqual(checkedRadioLabels(tv), ['Any']);
 });
 
-test('feed switches keep Shorts and previews native and preselect only Home for watched videos', t => {
+test('Hide Shorts offers four independent, initially unchecked pages', t => {
+    const tv = startTV(t);
+    const open = () => tv.openSettings('Feed', 'Hide Shorts');
+    const rows = () => Array.from(tv.buttons(), button => button.compactLinkRenderer);
+    const checked = () => rows()
+        .filter(row => row.secondaryIcon.iconType === 'CHECK_BOX').map(row => row.title.simpleText);
+    open();
+    assert.deepEqual(rows().map(row => row.title.simpleText), ['Home', 'Subscriptions', 'Search results', 'Related videos']);
+    assert.deepEqual(checked(), []);
+    tv.press('Home');
+    tv.press('Search results');
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 2);
+    assert.deepEqual(tv.saved().hideShortsPages, ['home', 'search']);
+    open();
+    assert.deepEqual(checked(), ['Home', 'Search results']);
+    tv.press('Search results');
+    const back = tv.popups.at(-1).popup.overlaySectionRenderer.dismissalCommand;
+    tv.window._yttv.test.instance.resolveCommand(back);
+    assert.equal(tv.expectButton('Hide Shorts').compactLinkRenderer.subtitle.simpleText, 'Home');
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 2);
+    tv.press('Hide Shorts');
+    tv.press('Home');
+    tv.press('Subscriptions');
+    tv.press('Related videos');
+    assert.deepEqual(tv.saved().hideShortsPages, ['subscriptions', 'related']);
+    tv.press('Subscriptions');
+    tv.press('Related videos');
+    open();
+    assert.deepEqual(checked(), []);
+    assert.deepEqual(tv.saved().hideShortsPages, []);
+});
+
+test('feed switches keep previews native and preselect only Home for watched videos', t => {
     const tv = startTV(t);
     tv.openSettings('Feed');
-    assert.equal(tv.expectButton('Hide Shorts').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
-    tv.press('Hide Shorts');
-    assert.equal(tv.saved().enableShorts, false);
     tv.press('Hide watched videos');
     assert.equal(tv.expectButton('Enable').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
     assert.equal(tv.expectButton('Pages').compactLinkRenderer.subtitle.simpleText, 'Home');
