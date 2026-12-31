@@ -4,6 +4,7 @@ import { t } from 'i18next';
 import { configRead } from '../../config.js';
 import { installedApp } from '../../features/updater.js';
 import { APP_NAME } from '../appName.js';
+import { loadVideoMenuLabels } from '../videoMenu.js';
 import { choiceMenu, showOptionMenu, toggle } from './optionMenu.js';
 import { feedSettings } from './feedSettings.js';
 import { sponsorBlockSettings } from './sponsorBlockSettings.js';
@@ -13,6 +14,7 @@ import { generalSettings } from './generalSettings.js';
 import { subtitleSettings } from './subtitleSettings.js';
 
 export function showSettingsMenu(parameters) {
+    if (!parameters) loadVideoMenuLabels();
     showOptionMenu({ name: APP_NAME, menuId: 'tt-settings', options: settings }, parameters);
 }
 

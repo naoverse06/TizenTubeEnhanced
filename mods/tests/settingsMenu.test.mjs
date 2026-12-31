@@ -443,6 +443,426 @@ test('Hide Shorts offers four independent, initially unchecked pages', t => {
     assert.deepEqual(tv.saved().hideShortsPages, []);
 });
 
+const customizeMenu = 'Customize long-press menu';
+
+function receiveVideoMenu(tv, extra = []) {
+    const play = { watchEndpoint: { videoId: 'sample' } };
+    const items = [
+        { menuNavigationItemRenderer: { text: { simpleText: 'Play' }, navigationEndpoint: play } },
+        { menuNavigationItemRenderer: {
+            text: { runs: [{ text: 'View ' }, { text: 'channel' }] },
+            navigationEndpoint: { browseEndpoint: { browseId: 'UC-sample' } }
+        } },
+        ...extra
+    ];
+    const card = { tileRenderer: {
+        style: 'TILE_STYLE_YTLR_DEFAULT', onSelectCommand: play,
+        onLongPressCommand: { showMenuCommand: { menu: { menuRenderer: { items } } } }
+    } };
+    const feed = tv.window.JSON.parse(JSON.stringify({ contents: { gridRenderer: { items: [card] } } }));
+    return feed.contents.gridRenderer.items[0].tileRenderer.onLongPressCommand;
+}
+
+test('long-press checkboxes and order use the names supplied with the video, including split text', t => {
+    const tv = startTV(t);
+    const open = () => tv.openSettings('Feed', customizeMenu);
+    const checked = name => tv.expectButton(name).compactLinkRenderer.secondaryIcon.iconType;
+    const titles = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText);
+    tv.openSettings('Feed');
+    assert.equal(tv.expectButton(customizeMenu).compactLinkRenderer.icon.iconType, 'MORE_HORIZ');
+    tv.press(customizeMenu);
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.title.simpleText, customizeMenu);
+    assert.deepEqual(titles(), ['Add to Queue']);
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.subtitle.simpleText, 'Long-press a video to see its actions here.');
+    receiveVideoMenu(tv, [{ menuServiceItemRenderer: {
+        text: { simpleText: 'Watch later' },
+        serviceEndpoint: { playlistEditEndpoint: { playlistId: 'WL', actions: [{ action: 'ACTION_ADD_VIDEO' }] } }
+    } }]);
+    open();
+    assert.deepEqual(titles(), ['Menu order', 'Play', 'View channel', 'Watch later', 'Add to Queue']);
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.subtitle.simpleText, 'Show checked items.');
+    assert.equal(checked('Play'), 'CHECK_BOX');
+    assert.equal(checked('View channel'), 'CHECK_BOX');
+    assert.equal(checked('Add to Queue'), 'CHECK_BOX');
+    tv.press('View channel');
+    const index = tv.panel().content.overlayPanelItemListRenderer.selectedIndex;
+    assert.equal(tv.buttons()[index].compactLinkRenderer.title.simpleText, 'View channel');
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['goToChannel']);
+    assert.deepEqual(tv.saved().videoMenuOrder, []);
+    tv.press('Menu order');
+    assert.deepEqual(titles(), ['Play', 'View channel', 'Watch later', 'Add to Queue']);
+    open();
+    assert.equal(checked('View channel'), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(checked('Add to Queue'), 'CHECK_BOX');
+    tv.press('View channel');
+    assert.equal(checked('View channel'), 'CHECK_BOX');
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, []);
+});
+
+test('one playlist setting covers the endpoint and the overlay with the same YouTube name', t => {
+    const name = 'Save video to playlist';
+    const tv = startTV(t);
+    const save = serviceEndpoint => ({ menuServiceItemRenderer: { text: { simpleText: name }, serviceEndpoint } });
+    receiveVideoMenu(tv, [save({ addToPlaylistEndpoint: {} })]);
+    receiveVideoMenu(tv, [save({ authDeterminedCommand: { authenticatedCommand: {
+        openClientOverlayAction: { type: 'CLIENT_OVERLAY_TYPE_ADD_TO_PLAYLIST' }
+    } } })]);
+    receiveVideoMenu(tv, [save({ openPopupAction: {} })]);
+    tv.openSettings('Feed', customizeMenu);
+    const matches = () => tv.buttons().filter(row => row.compactLinkRenderer.title.simpleText === name);
+    assert.equal(matches().length, 1);
+    tv.press(name);
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['saveToPlaylist']);
+    tv.press('Menu order');
+    assert.equal(matches().length, 1);
+    assert.equal(matches()[0].compactLinkRenderer.subtitle.simpleText, 'Hidden');
+});
+
+test('saved playlist duplicates collapse while Hide and history stay independently editable', t => {
+    const name = 'Save to playlist';
+    const alias = 'native:' + name;
+    const tv = startTV(t, {
+        videoMenuLabels: { items: {
+            [alias]: { name }, 'native:Hide': { name: 'Hide' }, 'native:Back': { name: 'Back' },
+            'native:Remove from watch history': { name: 'Remove from watch history' },
+            saveToPlaylist: { name }
+        } },
+        hiddenVideoMenuItems: [alias, 'native:Hide', 'native:Remove from watch history'],
+        videoMenuOrder: ['native:Hide', alias, 'native:Back', 'addToQueue', 'saveToPlaylist']
+    });
+    const titles = () => Array.from(tv.buttons(), row => row.compactLinkRenderer.title.simpleText);
+    tv.openSettings('Feed', customizeMenu);
+    const expected = ['Hide', name, 'Add to Queue', 'Remove from watch history'];
+    assert.deepEqual(titles(), ['Menu order', ...expected]);
+    assert.equal(tv.expectButton('Hide').compactLinkRenderer.icon.iconType, 'VISIBILITY_OFF');
+    assert.equal(tv.expectButton('Remove from watch history').compactLinkRenderer.icon.iconType, 'TRASH');
+    assert.equal(tv.expectButton('Hide').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press('Hide');
+    assert.equal(tv.expectButton('Hide').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX');
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['saveToPlaylist', 'native:Remove from watch history']);
+    assert.equal(tv.expectButton(name).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    tv.press(name);
+    assert.equal(tv.expectButton(name).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX');
+    tv.press('Menu order');
+    assert.deepEqual(titles(), expected);
+    assert.equal(tv.expectButton('Remove from watch history').compactLinkRenderer.subtitle.simpleText, 'Hidden');
+    tv.press('Hide');
+    tv.press('Move down');
+    assert.deepEqual(titles(), [name, 'Hide', 'Add to Queue', 'Remove from watch history']);
+});
+
+test('previously saved TV action IDs use the same icons in visibility and order settings', t => {
+    const labels = ['非表示', '再生履歴から削除', '興味なし'];
+    const items = Object.fromEntries(labels.map(name => ['native:' + name, { name }]));
+    const tv = startTV(t, { videoMenuLabels: { language: 'ja', items } });
+    tv.window.yt = { config_: { HL: 'ja' } };
+    tv.openSettings('Feed', customizeMenu);
+    const icons = () => labels.map(name => tv.expectButton(name).compactLinkRenderer.icon.iconType);
+    const expected = ['VISIBILITY_OFF', 'TRASH', 'NOT_INTERESTED'];
+    assert.deepEqual(icons(), expected);
+    tv.press('Menu order');
+    assert.deepEqual(icons(), expected);
+});
+
+function panelCard(params, playlistId) {
+    return { tileRenderer: {
+        style: 'TILE_STYLE_YTLR_DEFAULT',
+        onSelectCommand: { watchEndpoint: { videoId: params, playlistId } },
+        onLongPressCommand: { showEngagementPanelEndpoint: {
+            identifier: { tag: 'PAcontext_menu' }, globalConfiguration: { params }
+        } }
+    } };
+}
+
+function receivePanelCards(tv, ...items) {
+    return tv.window.JSON.parse(JSON.stringify({ contents: { gridRenderer: { items } } })).contents.gridRenderer.items;
+}
+
+function panelResponse(videoId, extra) {
+    const action = (content, command) => ({ listItemViewModel: {
+        title: { content }, rendererContext: { commandContext: {
+            onTap: { innertubeCommand: { commandExecutorCommand: { commands: [command] } } }
+        } }
+    } });
+    const listItems = [action('Play', { watchEndpoint: { videoId } })];
+    if (extra) listItems.push(action(...extra));
+    return { content: { engagementPanelSectionListRenderer: {
+        header: { overlayPanelHeaderRenderer: { style: 'OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL' } },
+        content: { listViewModel: { listItems } }
+    } } };
+}
+
+test('settings can read native video and Watch Later menus before the first long press', async t => {
+    const tv = startTV(t);
+    const calls = [];
+    const client = { fetch: request => ({ subscribe(resolve) {
+        calls.push(request);
+        const { params } = request.payload;
+        const extra = params === 'later'
+            ? ['Remove from Watch Later', { playlistEditEndpoint: {
+                playlistId: 'WL', actions: [{ action: 'ACTION_REMOVE_VIDEO' }]
+            } }]
+            : ['Not interested', { feedbackEndpoint: { feedbackToken: 'private-token' } }];
+        resolve(panelResponse(params, extra));
+    } }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    receivePanelCards(tv, panelCard('home'), panelCard('home'), panelCard('later', 'WL'));
+    assert.equal(calls.length, 0);
+    tv.openSettings();
+    await setImmediate();
+    tv.press('Feed');
+    tv.press(customizeMenu);
+    tv.expectButton('Not interested');
+    tv.press('Remove from Watch Later');
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['removeFromWatchLater']);
+    assert.equal(JSON.stringify(tv.saved()).includes('private-token'), false);
+    tv.openSettings('Feed', customizeMenu);
+    assert.deepEqual(calls.map(c => [c.path, c.payload.panelId, c.payload.params]), [
+        ['/youtubei/v1/get_panel', 'PAcontext_menu', 'home'],
+        ['/youtubei/v1/get_panel', 'PAcontext_menu', 'later']
+    ]);
+});
+
+test('later cards can supply actions missing from the first menu of the same kind', async t => {
+    const tv = startTV(t);
+    const calls = [];
+    const client = { fetch: ({ payload: { params } }) => ({ subscribe(resolve) {
+        calls.push(params);
+        const extra = {
+            saved: ['Remove from Watch Later', { playlistEditEndpoint: {
+                playlistId: 'WL', actions: [{ action: 'ACTION_REMOVE_VIDEO' }]
+            } }],
+            other: ['Hide', { feedbackEndpoint: {} }],
+            history: ['Remove from watch history', { feedbackEndpoint: {} }]
+        }[params];
+        resolve(panelResponse(params, extra));
+    } }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    receivePanelCards(tv, panelCard('home'), panelCard('other'), panelCard('first', 'WL'));
+    tv.openSettings();
+    await setImmediate();
+    receivePanelCards(tv, panelCard('history'), panelCard('saved', 'WL'));
+    tv.openSettings();
+    await setImmediate();
+    tv.press('Feed');
+    tv.press(customizeMenu);
+    tv.expectButton('Remove from Watch Later');
+    tv.expectButton('Hide');
+    tv.expectButton('Remove from watch history');
+    assert.equal(new Set(calls).size, calls.length);
+});
+
+test('settings retry a failed or empty panel without fetching the same card while it is pending', async t => {
+    const tv = startTV(t);
+    let attempts = 0;
+    const client = { fetch: () => ({ subscribe(resolve, reject) {
+        attempts++;
+        if (attempts === 1) reject(new Error('offline'));
+        else if (attempts === 2) resolve({});
+        else resolve(panelResponse('home'));
+    } }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    receivePanelCards(tv, panelCard('home'));
+    for (let round = 0; round < 3; round++) {
+        tv.openSettings();
+        tv.openSettings();
+        await setImmediate();
+    }
+    tv.press('Feed');
+    tv.press(customizeMenu);
+    tv.expectButton('Play');
+    assert.equal(attempts, 3);
+});
+
+test('an all-hidden menu keeps its Back button out of settings and can be restored', async t => {
+    const card = panelCard('home');
+    const element = { tagName: 'YTLR-TILE-RENDERER', __instance: { props: { data: card.tileRenderer } } };
+    const tv = startTV(t, { hiddenVideoMenuItems: ['play', 'addToQueue'] }, { querySelectorAll: () => [element] });
+    const menu = () => tv.window.JSON.parse(JSON.stringify(panelResponse('home')));
+    const labels = () => Array.from(menu().content.engagementPanelSectionListRenderer.content.listViewModel.listItems,
+        row => row.listItemViewModel.title.content);
+    // This client runs the page's response hook before returning the result of get_panel.
+    const client = { fetch: () => ({ subscribe: resolve => resolve(menu()) }) };
+    tv.window._yttv.services = { mappings: true, get: () => client };
+    receivePanelCards(tv, card);
+    tv.openSettings();
+    await setImmediate();
+    tv.press('Feed');
+    tv.press(customizeMenu);
+    assert.deepEqual(labels(), ['Back']);
+    assert.deepEqual(Array.from(tv.buttons(), row => row.compactLinkRenderer.title.simpleText),
+        ['Menu order', 'Play', 'Add to Queue']);
+    assert.deepEqual(Object.keys(tv.saved().videoMenuLabels.items), ['play']);
+    tv.press('Play');
+    assert.deepEqual(labels(), ['Play']);
+});
+
+test('a late menu response cannot change which checkbox the viewer presses', t => {
+    const tv = startTV(t);
+    receiveVideoMenu(tv);
+    tv.openSettings('Feed', customizeMenu);
+    receiveVideoMenu(tv, [{ menuServiceItemRenderer: {
+        text: { simpleText: 'Remove from watch history' }, serviceEndpoint: { feedbackEndpoint: {} }
+    } }]);
+    tv.press('Add to Queue');
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['addToQueue']);
+    tv.openSettings('Feed', customizeMenu);
+    assert.equal(tv.expectButton('Remove from watch history').compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX');
+});
+
+test('new Watch Later actions follow the same manual order on long press and in settings', t => {
+    const card = panelCard('saved', 'WL');
+    const element = { tagName: 'YTLR-TILE-RENDERER', __instance: { props: { data: card.tileRenderer } } };
+    const tv = startTV(t, {}, { querySelectorAll: () => [element] });
+    receiveVideoMenu(tv);
+    tv.openSettings('Feed', customizeMenu, 'Menu order', 'View channel', 'Move up');
+    const response = panelResponse('saved', ['Remove from Watch Later', { playlistEditEndpoint: {
+        playlistId: 'WL', actions: [{ action: 'ACTION_REMOVE_VIDEO' }]
+    } }]);
+    const open = () => Array.from(tv.window.JSON.parse(JSON.stringify(response))
+        .content.engagementPanelSectionListRenderer.content.listViewModel.listItems, row => row.listItemViewModel.title.content);
+    const first = open();
+    tv.openSettings('Feed', customizeMenu, 'Menu order');
+    const order = Array.from(tv.buttons(), row => row.compactLinkRenderer.title.simpleText);
+    assert.deepEqual(order, ['View channel', 'Play', 'Add to Queue', 'Remove from Watch Later']);
+    assert.deepEqual(first, order.slice(1));
+    assert.deepEqual(open(), first);
+});
+
+test('moving visible actions preserves a saved position while its translated title is unavailable', t => {
+    const tv = startTV(t, {
+        videoMenuLabels: { language: 'en', items: { removeFromWatchLater: { name: 'Remove from Watch Later' } } },
+        videoMenuOrder: ['play', 'removeFromWatchLater', 'goToChannel', 'addToQueue']
+    });
+    tv.window.yt = { config_: { HL: 'ja' } };
+    receiveVideoMenu(tv);
+    tv.openSettings('Feed', customizeMenu, 'Menu order', 'Play');
+    receiveVideoMenu(tv, [{ menuServiceItemRenderer: {
+        text: { simpleText: 'Remove later' },
+        serviceEndpoint: { playlistEditEndpoint: { playlistId: 'WL', actions: [{ action: 'ACTION_REMOVE_VIDEO' }] } }
+    } }]);
+    tv.press('Move down');
+    const titles = () => Array.from(tv.buttons(), row => row.compactLinkRenderer.title.simpleText);
+    assert.deepEqual(titles(), ['View channel', 'Play', 'Add to Queue']);
+    assert.equal(tv.panel().content.overlayPanelItemListRenderer.selectedIndex, 1);
+    tv.openSettings('Feed', customizeMenu, 'Menu order');
+    assert.deepEqual(titles(), ['View channel', 'Remove later', 'Play', 'Add to Queue']);
+});
+
+test('the order menu shows only actions and moving one keeps focus and visibility', t => {
+    const tv = startTV(t);
+    receiveVideoMenu(tv);
+    const titles = () => Array.from(tv.buttons(), button => button.compactLinkRenderer.title.simpleText);
+    const focus = () => titles()[tv.panel().content.overlayPanelItemListRenderer.selectedIndex];
+    tv.openSettings('Feed', customizeMenu);
+    tv.press('Play');
+    tv.press('Menu order');
+    const initial = titles();
+    assert.equal(tv.expectButton('Play').compactLinkRenderer.subtitle.simpleText, 'Hidden');
+    tv.press('Play');
+    assert.deepEqual(titles(), ['Move down']);
+    tv.press('Move down');
+    assert.equal(focus(), 'Play');
+    assert.deepEqual(titles().slice(0, 2), [initial[1], 'Play']);
+    assert.equal(tv.saved().videoMenuOrder[1], 'play');
+
+    tv.openSettings('Feed', customizeMenu);
+    assert.equal(titles().indexOf('Play'), titles().indexOf(initial[1]) + 1);
+    tv.press('Menu order');
+    tv.press('Add to Queue');
+    assert.deepEqual(titles(), ['Move up']);
+    tv.press('Move up');
+    assert.equal(focus(), 'Add to Queue');
+    assert.deepEqual(titles(), ['View channel', 'Add to Queue', 'Play']);
+    assert.deepEqual(tv.saved().videoMenuOrder, ['goToChannel', 'addToQueue', 'play']);
+    assert.deepEqual(tv.saved().hiddenVideoMenuItems, ['play']);
+});
+
+test('additional YouTube menu actions can be hidden and moved without saving their commands', t => {
+    const tv = startTV(t);
+    const name = 'Remove this video from history';
+    const extra = { menuServiceItemRenderer: {
+        text: { runs: [{ text: name }] }, icon: { iconType: 'TRASH' },
+        serviceEndpoint: { feedbackEndpoint: { feedbackToken: 'private-token' } }
+    } };
+    tv.window._yttv.test.instance.resolveCommand(receiveVideoMenu(tv, [extra]));
+    tv.openSettings('Feed', customizeMenu);
+    assert.equal(tv.expectButton(name).compactLinkRenderer.icon.iconType, 'TRASH');
+    assert.equal(tv.expectButton(name).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX');
+    tv.press(name);
+    tv.press('Menu order');
+    tv.press(name);
+    tv.press('Move up');
+    assert.equal(tv.expectButton(name).compactLinkRenderer.subtitle.simpleText, 'Hidden');
+    const saved = tv.saved();
+    assert.equal(JSON.stringify(saved).includes('private-token'), false);
+    assert.equal(saved.videoMenuOrder[1], saved.hiddenVideoMenuItems[0]);
+});
+
+test('each feedback action appears once across menu formats and stays editable after restart', t => {
+    const play = { watchEndpoint: { videoId: 'sample' } };
+    const data = {
+        style: 'TILE_STYLE_YTLR_DEFAULT', onSelectCommand: play,
+        onLongPressCommand: { showEngagementPanelEndpoint: { identifier: { tag: 'PAcontext_menu' } } }
+    };
+    const card = { tagName: 'YTLR-TILE-RENDERER', __instance: { props: { data } } };
+    const canvas = {
+        getContext: () => ({ translate() {}, scale() {}, fill() {} }),
+        toDataURL: () => 'data:image/png;base64,'
+    };
+    const screen = { querySelectorAll: () => [card], createElement: () => canvas };
+    const start = settings => startTV(t, settings, screen, { Path2D: class {} });
+    const tv = start({ videoMenuOrder: ['notInterested', 'dontRecommendChannel'] });
+    tv.window.yt = { config_: { HL: 'en' } };
+    const action = (content, command) => {
+        const innertubeCommand = { commandExecutorCommand: { commands: [command] } };
+        return { listItemViewModel: {
+            title: { content }, rendererContext: { commandContext: { onTap: { innertubeCommand } } }
+        } };
+    };
+    const feedback = 'Stop recommending this channel';
+    receiveVideoMenu(tv, [{ menuServiceItemRenderer: {
+        text: { runs: [{ text: feedback }] },
+        serviceEndpoint: { feedbackEndpoint: { feedbackToken: 'private-token-inline' } }
+    } }]);
+    const listItems = [
+        action('Play video', play),
+        action('Not interested', { feedbackEndpoint: { feedbackToken: 'private-token-video' } }),
+        action(feedback, { openPopupAction: { popup: { feedbackEndpoint: { feedbackToken: 'private-token-channel' } } } })
+    ];
+    const menu = { content: { engagementPanelSectionListRenderer: {
+        header: { overlayPanelHeaderRenderer: { style: 'OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL' } },
+        content: { listViewModel: { listItems } }
+    } } };
+    const read = () => tv.window.JSON.parse(JSON.stringify(menu))
+        .content.engagementPanelSectionListRenderer.content.listViewModel.listItems;
+    read();
+    tv.openSettings('Feed', customizeMenu);
+    const names = ['Play video', 'View channel', feedback, 'Not interested', 'Add to Queue'];
+    const titles = screen => Array.from(screen.buttons(), row => row.compactLinkRenderer.title.simpleText);
+    assert.deepEqual(titles(tv), ['Menu order', ...names]);
+    const icon = (menu, name) => menu.expectButton(name).compactLinkRenderer.thumbnail?.thumbnails[0].url;
+    assert.match(icon(tv, feedback) ?? '', /#tce-settings-do_not_disturb_on$/);
+    assert.equal(tv.expectButton('Not interested').compactLinkRenderer.icon.iconType, 'NOT_INTERESTED');
+    tv.press(feedback);
+    assert.deepEqual(Array.from(read(), item => item.listItemViewModel.title.content),
+        ['Play video', 'Not interested', 'Add to Queue']);
+    const saved = tv.saved();
+    assert.equal(JSON.stringify(saved).includes('private-token'), false);
+    t.mock.timers.reset();
+    const reopened = start(saved);
+    reopened.window.yt = tv.window.yt;
+    reopened.openSettings('Feed', customizeMenu);
+    assert.equal(reopened.expectButton(feedback).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    reopened.press(feedback);
+    reopened.press('Menu order');
+    assert.deepEqual(titles(reopened), names);
+    assert.match(icon(reopened, feedback) ?? '', /#tce-settings-do_not_disturb_on$/);
+    reopened.window.yt.config_.HL = 'fr';
+    reopened.openSettings('Feed', customizeMenu);
+    assert.ok(!reopened.buttons().some(row => row.compactLinkRenderer.title.simpleText === feedback));
+});
+
 test('feed switches keep previews native and preselect only Home for watched videos', t => {
     const tv = startTV(t);
     tv.openSettings('Feed');

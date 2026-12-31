@@ -4,7 +4,7 @@ import { removePlayerAds, removeBrowseAds, removeShortsAds } from '../features/a
 import { updateBrowseContent, updateVideoLists } from '../features/videoLists.js';
 import { filterAiChannels } from '../features/aiChannelFilter.js';
 import { addTceSettingsEntry } from '../ui/settings/youtubeSettingsEntry.js';
-import { addQueueToPanel } from '../ui/videoMenu.js';
+import { updateVideoMenuPanel } from '../ui/videoMenu.js';
 import { addSponsorBlockButtons } from '../ui/sponsorBlockButtons.js';
 import { configureShortsButtons } from '../ui/shortsButtons.js';
 import { addSidebarButton } from '../ui/sidebarModification.js';
@@ -41,7 +41,7 @@ function updateResponse(response) {
   }
   if (blockAds) removeShortsAds(response);
   if (response.title?.runs) addTceSettingsEntry(response);
-  addQueueToPanel(response.content?.engagementPanelSectionListRenderer);
+  updateVideoMenuPanel(response.content?.engagementPanelSectionListRenderer);
   updateVideoLists(response, showSignInReminder);
 
   configureShortsButtons(response.overlay?.reelPlayerOverlayRenderer);

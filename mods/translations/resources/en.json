@@ -420,6 +420,9 @@
         "refresh": "Refresh Home"
     },
     "videoMenu": {
+        "customize": "Customize long-press menu",
+        "discover": "Long-press a video to see its actions here.",
+        "order": "Menu order",
         "addToQueue": "Add to Queue"
     },
     "toasts": {

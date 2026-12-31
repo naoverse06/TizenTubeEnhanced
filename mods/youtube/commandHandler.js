@@ -6,7 +6,7 @@ import { turnScreenOff } from '../ui/screenDimming.js';
 import { setPlayerSpeed, speedSettings } from '../ui/speedUI.js';
 import { playbackMenuCommand, showShareCode } from '../ui/playbackMenu.js';
 import { updateSubtitleMenu } from '../ui/subtitleMenu.js';
-import { trackVideoMenu } from '../ui/videoMenu.js';
+import { trackVideoMenu, videoMenuCommand } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
 import { addToQueue, clearQueue, handleQueueWatch } from '../features/videoQueuing.js';
 import showGuideSettings, { toggleSidebarChannel } from '../ui/sidebarModification.js';
@@ -69,6 +69,8 @@ function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
                 if (applySettings(command.setClientSettingEndpoint.settingDatas)) return true;
             } else if (handleCustomAction(command)) {
                 return true;
+            } else if (command.showMenuCommand) {
+                return originalResolveCommand.call(this, videoMenuCommand(command), context);
             } else if (command.openPopupAction?.uniqueId === 'playback-settings'
                 || command.openPopupAction?.uniqueId === 'playback-speed') {
                 return originalResolveCommand.call(this, playbackMenuCommand(command), context);

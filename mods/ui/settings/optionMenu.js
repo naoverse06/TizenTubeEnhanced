@@ -52,6 +52,7 @@ export function showOptionMenu(root, { path = [], index, select = false, update 
         menu = rows(menu)[position];
         if (!menu?.options) return;
     }
+    if (!select && !update) menu.onOpen?.();
     const options = rows(menu);
     if (select) {
         const option = options[index];
@@ -62,7 +63,9 @@ export function showOptionMenu(root, { path = [], index, select = false, update 
         configWriteMany(option.changes);
         if (option.close) {
             sendCommand({ signalAction: { signal: 'POPUP_BACK' } });
-            return showOptionMenu(root, { path: path.slice(0, -1), index: path.at(-1), update: true });
+            return showOptionMenu(root, {
+                path: path.slice(0, -1), index: option.returnIndex ?? path.at(-1), update: true
+            });
         }
         return showOptionMenu(root, { path, index, update: true });
     }

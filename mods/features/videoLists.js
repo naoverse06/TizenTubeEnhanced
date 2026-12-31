@@ -30,7 +30,7 @@ export function filterStartupShorts() {
 export function updateBrowseContent(content) {
   processShelves(content?.sectionListRenderer);
   if (content?.gridRenderer) updateGrid(content.gridRenderer, videoFilter());
-  filterPlaylist(content?.twoColumnRenderer?.rightColumn?.playlistVideoListRenderer);
+  updatePlaylist(content?.twoColumnRenderer?.rightColumn?.playlistVideoListRenderer);
 }
 
 export function updateVideoLists(response, showSignInReminder) {
@@ -41,7 +41,7 @@ export function updateVideoLists(response, showSignInReminder) {
   const moreVideos = continuationContents?.horizontalListContinuation;
   if (moreVideos?.items) updateRow(moreVideos, false, videoFilter());
   if (continuationContents?.gridContinuation) updateGrid(continuationContents.gridContinuation, videoFilter());
-  filterPlaylist(continuationContents?.playlistVideoListContinuation);
+  updatePlaylist(continuationContents?.playlistVideoListContinuation);
   if (response.onResponseReceivedActions) {
     const keep = videoFilter();
     if (keep) filterAppendedRows(response.onResponseReceivedActions, keep);
@@ -233,13 +233,14 @@ function videoFilter() {
   };
 }
 
-function filterPlaylist(list) {
-  if (!Array.isArray(list?.contents) || !configRead('enableHideWatchedVideos')) return;
+function updatePlaylist(list) {
+  if (!Array.isArray(list?.contents)) return;
   // A playlist URL contains the list ID, not the Library or More page that opened it.
   const pages = configRead('hideWatchedVideosPages');
-  if (pages.includes('library') || pages.includes('more')) {
+  if (configRead('enableHideWatchedVideos') && (pages.includes('library') || pages.includes('more'))) {
     filterItems(list, 'contents', item => !isWatched(item));
   }
+  addQueueToVideoMenus(list.contents);
 }
 
 function applyDeArrow(items) {

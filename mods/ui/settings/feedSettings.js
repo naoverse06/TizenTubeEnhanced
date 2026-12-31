@@ -4,6 +4,7 @@ import { t } from 'i18next';
 import { configRead } from '../../config.js';
 import { aiChannelSettings } from './aiChannelSettings.js';
 import { choiceMenu, toggle } from './optionMenu.js';
+import { videoMenuSettings } from './videoMenuSettings.js';
 
 const label = (key, values) => t('settings.options.feed.' + key, values);
 const uiLabel = key => t('settings.options.uiSettings.options.' + key);
@@ -16,7 +17,8 @@ export function feedSettings() {
         toggle(label('expandPreviews'), 'animated_images', 'enablePreviews'),
         toggle(t('settings.options.misc.options.hqThumbnails'), 'high_quality', 'enableHqThumbnails'),
         toggle(uiLabel('disableEnlargingThumbnails'), 'zoom_out_map', 'disableEnlargingThumbnails'),
-        toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails')
+        toggle(uiLabel('enableShrinkingThumbnails'), 'zoom_in_map', 'enableShrinkingThumbnails'),
+        videoMenuSettings()
     ];
 }
 
