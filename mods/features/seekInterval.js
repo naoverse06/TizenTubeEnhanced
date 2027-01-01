@@ -16,15 +16,17 @@ function findPreview() {
     });
 }
 
+export function resetSeekKey() {
+    restoreSeek?.();
+    heldKey = null;
+}
+
 export function handleSeekKey(event) {
     const { keyCode, type } = event;
-    if (type === 'keyup' && heldKey === keyCode) {
-        restoreSeek?.();
-        heldKey = null;
-    }
+    if (type === 'keyup' && heldKey === keyCode) resetSeekKey();
     if (type !== 'keydown' || heldKey === keyCode || event.repeat) return;
     if (![37, 39, 227, 228, 74, 76].includes(keyCode)) return;
-    restoreSeek?.();
+    resetSeekKey();
 
     const seconds = configRead('seekInterval');
     if (seconds !== 5 && seconds !== 15) return;

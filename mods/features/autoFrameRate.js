@@ -8,6 +8,18 @@ function watchVideo() {
     if (/#\/watch(?:\?|$)/.test(url)) return url.match(/[?&]v=([^&]+)/)?.[1] ?? '';
 }
 
+function pauseForSwitch(video, id, delay) {
+    if (!video || video.paused) return;
+    video.pause();
+    // Once playback resumes independently, any subsequent pause belongs to the viewer.
+    const cancelResume = () => clearTimeout(timer);
+    const timer = setTimeout(() => {
+        video.removeEventListener('play', cancelResume);
+        if (watchVideo() === id && document.querySelector('video') === video) video.play();
+    }, delay);
+    video.addEventListener('play', cancelResume, { once: true });
+}
+
 onPlayer(player => {
     const app = window.h5vcc?.tizentube;
     if (typeof app?.SetFrameRate !== 'function') return;
@@ -30,15 +42,7 @@ onPlayer(player => {
             if (!Number.isFinite(rate) || rate <= 0) return release();
 
             const pauseFor = configRead('autoFrameRatePauseVideoFor');
-            if (pauseFor > 0) {
-                const video = document.querySelector('video');
-                if (video) {
-                    video.pause();
-                    setTimeout(() => {
-                        if (watchVideo() === id && document.querySelector('video') === video) video.play();
-                    }, pauseFor);
-                }
-            }
+            if (pauseFor > 0) pauseForSwitch(document.querySelector('video'), id, pauseFor);
             app.SetFrameRate(rate);
             activeVideo = id;
         } catch (error) {

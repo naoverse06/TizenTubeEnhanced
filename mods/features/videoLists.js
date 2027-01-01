@@ -186,8 +186,8 @@ function updateNestedMenus(items) {
 function processShelves(sections, page) {
   if (!Array.isArray(sections?.contents)) return;
   page ??= currentPage();
-  if (hideShortsOn(page)) filterShorts(sections, 'contents');
-  const keep = hideWatchedOn(page) ? item => !isWatched(item) : undefined;
+  const keep = videoFilter(page);
+  if (keep) filterVideoRows(sections, 'contents', keep);
   for (const entry of sections.contents) {
     if (entry?.itemSectionRenderer) updateNestedMenus(entry.itemSectionRenderer.contents);
     const shelf = entry?.shelfRenderer;
@@ -203,8 +203,8 @@ function processShelves(sections, page) {
     }
 
     const row = shelf.content?.horizontalListRenderer;
-    if (row?.items) updateRow(row, page !== 'related' && !isShort(entry), keep);
-    updateGrid(shelf.content?.gridRenderer, keep);
+    if (row?.items) updateRow(row, page !== 'related' && !isShort(entry));
+    updateGrid(shelf.content?.gridRenderer);
   }
 }
 
@@ -235,8 +235,7 @@ function hideWatchedOn(page) {
   return configRead('enableHideWatchedVideos') && configRead('hideWatchedVideosPages').includes(page);
 }
 
-function videoFilter() {
-  const page = currentPage();
+function videoFilter(page = currentPage()) {
   const hideShorts = hideShortsOn(page);
   const hideWatched = hideWatchedOn(page);
   if (!hideShorts && !hideWatched) return;

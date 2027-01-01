@@ -1,4 +1,5 @@
 import { t } from 'i18next';
+import { configRead } from '../config.js';
 import { APP_NAME } from '../ui/appName.js';
 import { showToast } from '../ui/components/toast.js';
 import { restoreBrightness } from '../ui/screenDimming.js';
@@ -66,10 +67,12 @@ function queuedVideoId(item) {
 
 function listenForPlayback(player) {
     player.addEventListener('onStateChange', () => {
+        const state = player.getPlayerStateObject?.();
+        if (!state?.isPlaying && !state?.isEnded) return;
+        if (state.isPlaying && configRead('enableScreenDimming')) restoreBrightness();
+
         const queue = window.queuedVideos;
         if (!queue.videos.length) return;
-        const state = player.getPlayerStateObject();
-        if (!state.isPlaying && !state.isEnded) return;
         const currentId = player.getVideoData().video_id;
         // Keep the requested occurrence of a repeated video, even after an unrelated video.
         if (currentId && queuedVideoId(queue.videos[queue.index]) !== currentId) {
@@ -80,7 +83,6 @@ function listenForPlayback(player) {
             playNext(queue);
         } else {
             cancelPendingQueuePlayback(queue);
-            restoreBrightness();
         }
     });
 }

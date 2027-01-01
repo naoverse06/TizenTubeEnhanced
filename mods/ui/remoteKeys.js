@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { pipToFullscreen } from '../features/pictureInPicture.js';
-import { handleSeekKey } from '../features/seekInterval.js';
+import { handleSeekKey, resetSeekKey } from '../features/seekInterval.js';
 import { isHome } from '../youtube/aiChannels.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { restoreScreenOnInput } from './screenDimming.js';
@@ -40,23 +40,41 @@ function refreshHome({ browseId }) {
   sendCommand({ signalAction: { signal: 'SOFT_RELOAD_PAGE' } });
 }
 
+function seekByDigit(digit) {
+  if (window.isPipPlaying || !/^#\/watch(?:\?|$)/.test(window.location?.hash)) return;
+  const active = document.activeElement;
+  if (active?.isContentEditable || active?.tagName === 'INPUT' || active?.tagName === 'TEXTAREA' ||
+      document.querySelector('ytlr-search-text-box > .zylon-focus')) return;
+
+  const video = document.querySelector('video');
+  if (Number.isFinite(video?.duration) && video.duration > 0) video.currentTime = digit / 10 * video.duration;
+}
+
 export function listenForRemoteKeys(themePanel) {
   // Android can send another keydown without the repeat flag while a key is held.
   let redHeld = false;
   let refreshHeld = false;
+  let heldDigit;
   window.addEventListener('blur', () => {
     redHeld = false;
     refreshHeld = false;
+    heldDigit = undefined;
+    resetSeekKey();
   });
 
-  function handleKey(event) {
+  function handleSeekInput(event) {
     handleSeekKey(event);
     const { keyCode, type } = event;
-    if (keyCode >= 48 && keyCode <= 57) {
-      const video = document.querySelector('video');
-      if (video) video.currentTime = (keyCode - 48) / 10 * video.duration;
+    if (type === 'keyup' && heldDigit === keyCode) heldDigit = undefined;
+    if (type === 'keydown' && keyCode >= 48 && keyCode <= 57 && !event.repeat && heldDigit !== keyCode) {
+      heldDigit = keyCode;
+      seekByDigit(keyCode - 48);
     }
+  }
 
+  function handleKey(event) {
+    handleSeekInput(event);
+    const { keyCode, type } = event;
     restoreScreenOnInput(event);
     if (keyCode === ENTER) {
       const entry = document.querySelector('ytlr-guide-entry-renderer.zylon-focus');
@@ -101,7 +119,7 @@ export function listenForRemoteKeys(themePanel) {
       return;
     }
     // A seek key pressed before the panel opened may be released inside it.
-    if (event.type === 'keyup') handleSeekKey(event);
+    if (event.type === 'keyup') handleSeekInput(event);
     restoreScreenOnInput(event);
     handleThemeKey(themePanel, event);
   }

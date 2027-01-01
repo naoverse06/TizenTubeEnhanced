@@ -1,5 +1,5 @@
 import { configRead } from '../config.js';
-import { enablePip } from '../features/pictureInPicture.js';
+import { enablePip, leaveMiniPlayer } from '../features/pictureInPicture.js';
 import { showSettingsMenu } from '../ui/settings/settingsMenu.js';
 import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { turnScreenOff } from '../ui/screenDimming.js';
@@ -78,8 +78,7 @@ function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
                 updateSubtitleMenu(command.openPopupAction.popup);
             } else if (command.watchEndpoint?.videoId) {
                 if (handleQueueWatch(command.watchEndpoint)) return true;
-                window.isPipPlaying = false;
-                document.querySelector('ytlr-player-container').style.removeProperty('z-index');
+                leaveMiniPlayer(command.watchEndpoint.videoId);
             }
 
             const commands = command.commandExecutorCommand?.commands;

@@ -157,7 +157,7 @@ test('a second rejection can retry the startup profile even when navigator never
     assert.deepEqual(confirmed, [first, second, first]);
 });
 
-test('a late player applies quality per video and changes frame rate using the current video element', t => {
+test('a late player applies quality per video and respects manual pauses during frame rate changes', t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const qualities = [], rates = [], playback = [];
     const settings = { preferredVideoQuality: '720p', autoFrameRate: true, autoFrameRatePauseVideoFor: 500 };
@@ -208,12 +208,32 @@ test('a late player applies quality per video and changes frame rate using the c
         assert.deepEqual(qualities.at(-1), [id, expected, expected]);
     }
 
-    video = { pause: () => playback.push('pause'), play: () => playback.push('play') };
+    video = Object.assign(new EventTarget(), {
+        pause() {
+            playback.push('pause');
+            this.paused = true;
+            this.dispatchEvent(new Event('pause'));
+        },
+        play() {
+            playback.push('play');
+            this.paused = false;
+            this.dispatchEvent(new Event('play'));
+        }
+    });
     player.dispatchEvent(new Event('onPlaybackStartExternal'));
     assert.deepEqual(rates, [23.976]);
     assert.deepEqual(playback, ['pause']);
     t.mock.timers.tick(500);
     assert.deepEqual(playback, ['pause', 'play']);
+
+    playback.length = 0;
+    player.dispatchEvent(new Event('onPlaybackStartExternal'));
+    t.mock.timers.tick(100);
+    video.play();
+    t.mock.timers.tick(100);
+    video.pause();
+    t.mock.timers.tick(300);
+    assert.deepEqual(playback, ['pause', 'play', 'pause']);
 });
 
 test('frame rate matching releases the display on exit, playback end and disabling the setting', async t => {

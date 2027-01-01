@@ -113,6 +113,31 @@ test('watched videos are hidden only when enabled on the current page and select
     }
 });
 
+test('search filters watched videos in initial sections and both continuation formats', () => {
+    const { parse, configWrite } = startResponses({
+        enableHideWatchedVideos: true, hideWatchedVideosPages: ['search'], hideShortsPages: []
+    }, { location: { hash: '#/search?q=videos' } });
+    const watched = { tileRenderer: { header: { tileHeaderRenderer: { thumbnailOverlays: [
+        { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: 100 } }
+    ] } } } };
+    const video = { tileRenderer: { contentId: 'selected' } };
+    const next = { continuationItemRenderer: { token: 'more' } };
+    const section = { itemSectionRenderer: { contents: [watched, video, next], selectedIndex: 1 } };
+    const list = { contents: [section] };
+    const initial = { contents: { sectionListRenderer: list } };
+    const more = { continuationContents: { sectionListContinuation: list } };
+    const append = { onResponseReceivedActions: [{ appendContinuationItemsAction: { continuationItems: [section] } }] };
+    for (const [row] of [
+        parse(initial).contents.sectionListRenderer.contents,
+        parse(more).continuationContents.sectionListContinuation.contents,
+        parse(append).onResponseReceivedActions[0].appendContinuationItemsAction.continuationItems
+    ]) {
+        assert.deepEqual(structuredClone(row.itemSectionRenderer), { contents: [video, next], selectedIndex: 0 });
+    }
+    configWrite('hideWatchedVideosPages', ['home']);
+    assert.deepEqual(structuredClone(parse(initial)), initial);
+});
+
 test('Home grids and appended results hide watched videos without losing selection or the next page', () => {
     const tile = (contentId, percentDurationWatched) => ({ tileRenderer: {
         contentId, header: { tileHeaderRenderer: { thumbnailOverlays: [

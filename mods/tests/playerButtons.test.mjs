@@ -339,10 +339,10 @@ test('adding and removing optional controls keeps Settings focused and skips exi
     assert.deepEqual(player.focused, button('PLAY'));
 });
 
-test('the YouTube mini player resumes the same video when playback services appear after page load', t => {
+function startMiniPlayer(t) {
     const video = Object.assign(new EventTarget(), { style: { removeProperty() {} } });
     const player = { style: {}, classList: { contains: () => false } };
-    const container = { style: { removeProperty() {} } };
+    const container = { style: { removeProperty(name) { if (name === 'z-index') delete this.zIndex; } } };
     const nodes = { video, 'ytlr-player': player, 'ytlr-player-container': container };
     const document = { readyState: 'complete', body: {}, querySelector: key => nodes[key] ?? null };
     let onPlayerChange;
@@ -363,14 +363,44 @@ test('the YouTube mini player resumes the same video when playback services appe
             return services.get(name);
         }
     };
-    tv.run('ENTER_MP');
-    services.set('PlayerService', {
+    const service = {
         loadedPlaybackConfig: { watchEndpoint: { videoId: 'sample' } },
         loadVideo({ watchEndpoint }) {
             loads.push({ ...watchEndpoint });
             video.dispatchEvent(new Event('play'));
         }
-    });
+    };
+    const closePlayer = () => onPlayerChange?.([{ attributeName: 'class' }]);
+    return { tv, video, container, services, service, loads, closePlayer };
+}
+
+test('opening another video during mini player entry keeps its time and full-size player', t => {
+    const { tv, video, container, services, service, loads, closePlayer } = startMiniPlayer(t);
+    services.set('PlayerService', service);
+    services.set('PlaybackPreviewService', {});
+    for (const change of ['command', 'config', 'both']) {
+        service.loadedPlaybackConfig = { watchEndpoint: { videoId: 'first' } };
+        video.currentTime = 323.8;
+        tv.run('ENTER_MP');
+        closePlayer();
+        t.mock.timers.tick(350);
+        const next = { watchEndpoint: { videoId: 'second', startTimeSeconds: 17 } };
+        if (change !== 'config') tv.window._yttv.test.instance.resolveCommand(next);
+        if (change !== 'command') service.loadedPlaybackConfig = next;
+        video.dispatchEvent(new Event('play'));
+        t.mock.timers.tick(1000);
+        assert.deepEqual(loads, []);
+        assert.equal(next.watchEndpoint.startTimeSeconds, 17);
+        assert.equal(tv.window.isPipPlaying, false);
+        assert.equal(video.style.width, undefined);
+        assert.equal(container.style.zIndex, undefined);
+    }
+});
+
+test('the YouTube mini player resumes the same video when playback services appear after page load', t => {
+    const { tv, video, services, service, loads, closePlayer } = startMiniPlayer(t);
+    tv.run('ENTER_MP');
+    services.set('PlayerService', service);
     services.set('PlaybackPreviewService', undefined);
     tv.run('ENTER_MP');
     assert.deepEqual(tv.signals, [], 'stay in the player while services are unavailable');
@@ -380,7 +410,7 @@ test('the YouTube mini player resumes the same video when playback services appe
         video.currentTime = seconds;
         tv.run('ENTER_MP');
         assert.deepEqual(tv.signals.splice(0), ['HISTORY_BACK']);
-        onPlayerChange([{ attributeName: 'class' }]);
+        closePlayer();
         t.mock.timers.tick(1000);
         assert.deepEqual(loads.splice(0), [{ videoId: 'sample', startTimeSeconds: seconds }]);
         assert.equal(tv.window.isPipPlaying, true);

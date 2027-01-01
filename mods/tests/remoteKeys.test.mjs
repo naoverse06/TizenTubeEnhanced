@@ -20,7 +20,7 @@ function startRemote() {
     listenForRemoteKeys(panel);
 
     // Window capture runs before document capture unless the panel consumes the key.
-    for (const type of ['keydown', 'keyup']) {
+    for (const type of ['keydown', 'keypress', 'keyup']) {
         window.addEventListener(type, event => {
             const { keyCode, repeat } = event;
             document.dispatchEvent(Object.assign(new Event(type), { keyCode, repeat }));
@@ -94,6 +94,39 @@ test('Refresh opens Home for the current profile and refreshes its cached feed',
     ]);
 });
 
+test('number keys seek once in the player and leave search and text input alone', () => {
+    const { key, tap } = startRemote();
+    const seeks = [];
+    const video = { duration: 300, set currentTime(time) { seeks.push(time); } };
+    const search = 'ytlr-search-text-box > .zylon-focus';
+    let searching = true;
+    document.querySelector = selector => selector === 'video' ? video : selector === search && searching ? {} : null;
+    window.location = { hash: '#/search?q=5' };
+    window.isPipPlaying = true;
+    tap(53);
+    assert.deepEqual(seeks, []);
+
+    window.isPipPlaying = false;
+    window.location.hash = '#/watch?v=playing';
+    tap(53);
+    searching = false;
+    document.activeElement = { tagName: 'INPUT' };
+    tap(53);
+    assert.deepEqual(seeks, []);
+
+    document.activeElement = null;
+    key('keydown', 53);
+    key('keypress', 53);
+    key('keydown', 53, true);
+    key('keydown', 53);
+    key('keyup', 53);
+    assert.deepEqual(seeks, [150]);
+    tap(48);
+    video.duration = Infinity;
+    tap(53);
+    assert.deepEqual(seeks, [150, 0]);
+});
+
 test('volume and mute keep the screen off until another remote key wakes it', () => {
     const { panel, tap } = startRemote();
     const style = {
@@ -135,7 +168,7 @@ test('holding Red toggles the theme panel only once even without a repeat flag',
     assert.equal(panel.style.display, 'none', 'a lost key release does not block Red after returning');
 });
 
-test('releasing Right in the theme panel preserves the next single seek step', () => {
+function startSeekRemote() {
     const { key, tap } = startRemote();
     const player = {
         progress: { current: 0 },
@@ -152,6 +185,29 @@ test('releasing Right in the theme panel preserves the next single seek step', (
         if (event.keyCode === RIGHT) player.seek('forward');
     });
 
+    return { key, tap, player };
+}
+
+test('losing focus without a key release preserves the next seek and cancels an unused step', () => {
+    const { key, tap, player } = startSeekRemote();
+    for (const seconds of [5, 15]) {
+        configWrite('seekInterval', seconds);
+        player.progress.current = 0;
+        key('keydown', RIGHT);
+        window.dispatchEvent(new Event('blur'));
+        tap(RIGHT);
+        assert.equal(player.progress.current, seconds * 2);
+
+        // Left opens the bar without seeking. A later player action must use its normal interval.
+        key('keydown', 37);
+        window.dispatchEvent(new Event('blur'));
+        player.seek('forward');
+        assert.equal(player.progress.current, seconds * 2 + 10);
+    }
+});
+
+test('releasing Right in the theme panel preserves the next single seek step', () => {
+    const { key, tap, player } = startSeekRemote();
     for (const seconds of [5, 15]) {
         configWrite('seekInterval', seconds);
         player.progress.current = 0;

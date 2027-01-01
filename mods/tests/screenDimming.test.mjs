@@ -3,6 +3,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { startTV } from './helpers/tvCommands.mjs';
+import { startResponses } from './helpers/youtubeResponses.mjs';
+
+test('resuming without a key press restores brightness even with an empty queue', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const state = { isPlaying: false };
+    const player = Object.assign(new EventTarget(), { getPlayerStateObject: () => state });
+    const container = { style: { setProperty(name, value) { this[name] = value; } } };
+    const document = {
+        getElementById: () => container,
+        querySelector: selector => selector === '.html5-video-player' ? player : null
+    };
+    const tv = startResponses({ enableScreenDimming: true, dimmingTimeout: 10, dimmingOpacity: 1 },
+        { document, setTimeout, clearTimeout });
+    tv.startVideoQueue();
+    tv.restoreScreenOnInput();
+    t.mock.timers.tick(10000);
+    assert.equal(container.style.opacity, '0');
+    state.isPlaying = true;
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.equal(container.style.opacity, '1');
+});
 
 test('disabling auto dimming cancels pending dimming and restores an already dimmed screen', t => {
     const container = { style: { setProperty(name, value) { this[name] = value; } } };

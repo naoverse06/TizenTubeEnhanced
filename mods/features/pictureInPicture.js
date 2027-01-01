@@ -4,6 +4,7 @@ import { sendCommand } from '../youtube/sendCommand.js';
 import { tvServices } from '../youtube/innerTube.js';
 
 let PlayerService = null;
+let pendingEntry;
 const patchedPreviews = new WeakSet();
 
 export function supportsAndroidPip() {
@@ -34,6 +35,12 @@ export function startPictureInPicture() {
     else window.addEventListener('DOMContentLoaded', observePipButton, { once: true });
 }
 
+export function leaveMiniPlayer(videoId) {
+    if (pendingEntry && pendingEntry.videoId !== videoId) pendingEntry.cancel();
+    window.isPipPlaying = false;
+    document.querySelector('ytlr-player-container')?.style.removeProperty('z-index');
+}
+
 function enablePip() {
     const services = tvServices();
     if (typeof services?.get !== 'function') return;
@@ -50,50 +57,56 @@ function enablePip() {
     const videoElement = document.querySelector('video');
     const ytlrPlayer = document.querySelector('ytlr-player');
     const ytlrPlayerContainer = document.querySelector('ytlr-player-container');
-    if (!videoElement || !ytlrPlayer || !ytlrPlayerContainer) return;
+    const videoId = player.loadedPlaybackConfig?.watchEndpoint?.videoId;
+    if (!videoId || !videoElement || !ytlrPlayer || !ytlrPlayerContainer) return;
+    pendingEntry?.cancel();
     suppressPreviewsDuringPip(previews);
     PlayerService = player;
     const timestamp = Math.floor(videoElement.currentTime);
+    let styleTimer, resumeTimer;
 
-    const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-            if (mutation.attributeName === 'class') {
-                if (!ytlrPlayer.classList.contains('ytLrPlayerEnabled')) {
-                    function setStyles() {
-                        ytlrPlayerContainer.style.zIndex = '10';
-                        ytlrPlayer.style.display = 'block';
-                        ytlrPlayer.style.backgroundColor = 'rgba(0,0,0,0)';
-                    }
+    function cancel() {
+        observer.disconnect();
+        clearTimeout(styleTimer);
+        clearTimeout(resumeTimer);
+        videoElement.removeEventListener('play', onPipEnter);
+        pendingEntry = undefined;
+    }
 
-                    setStyles();
-                    setTimeout(setStyles, 500);
+    function setStyles() {
+        ytlrPlayerContainer.style.zIndex = '10';
+        ytlrPlayer.style.display = 'block';
+        ytlrPlayer.style.backgroundColor = 'rgba(0,0,0,0)';
+    }
 
-                    function onPipEnter() {
-                        videoElement.style.removeProperty('inset');
-                        const pipWidth = window.innerWidth / 3.5;
-                        const pipHeight = window.innerHeight / 3.5;
-                        videoElement.style.width = `${pipWidth}px`;
-                        videoElement.style.height = `${pipHeight}px`;
-                        videoElement.style.top = '68vh';
-                        videoElement.style.left = '68vw';
+    function onPipEnter() {
+        if (player.loadedPlaybackConfig?.watchEndpoint?.videoId !== videoId) return leaveMiniPlayer();
+        cancel();
+        videoElement.style.removeProperty('inset');
+        videoElement.style.width = `${window.innerWidth / 3.5}px`;
+        videoElement.style.height = `${window.innerHeight / 3.5}px`;
+        videoElement.style.top = '68vh';
+        videoElement.style.left = '68vw';
+        window.isPipPlaying = true;
+    }
 
-                        window.isPipPlaying = true;
-                        videoElement.removeEventListener('play', onPipEnter);
-                    }
-
-                    videoElement.addEventListener('play', onPipEnter);
-                    observer.disconnect();
-
-                    setTimeout(() => {
-                        PlayerService.loadedPlaybackConfig.watchEndpoint.startTimeSeconds = timestamp;
-                        PlayerService.loadVideo(PlayerService.loadedPlaybackConfig);
-                    }, 1000);
-                }
-            }
-        });
+    const observer = new MutationObserver(() => {
+        if (ytlrPlayer.classList.contains('ytLrPlayerEnabled')) return;
+        observer.disconnect();
+        setStyles();
+        styleTimer = setTimeout(setStyles, 500);
+        resumeTimer = setTimeout(() => {
+            // YouTube can reuse the player and its configuration for another video during the delay.
+            const config = player.loadedPlaybackConfig;
+            if (config?.watchEndpoint?.videoId !== videoId) return leaveMiniPlayer();
+            videoElement.addEventListener('play', onPipEnter);
+            config.watchEndpoint.startTimeSeconds = timestamp;
+            player.loadVideo(config);
+        }, 1000);
     });
 
-    observer.observe(ytlrPlayer, { attributes: true });
+    pendingEntry = { videoId, cancel };
+    observer.observe(ytlrPlayer, { attributeFilter: ['class'] });
 
     // Exit from the current video player
     sendCommand({
