@@ -1,0 +1,43 @@
+name: "🐞 Bug report"
+description: Report a bug in the YouTube interface.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [open and closed issues](https://github.com/naoverse06/TizenTubeEnhanced/issues?q=is%3Aissue) before posting.
+        Report one bug per issue and keep the title prefix.
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "e.g. Google TV Streamer (4K), Android TV OS 14"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked open and closed issues for duplicates.
+          required: true
+        - label: I included the steps to reproduce the problem.
+          required: true

@@ -1,0 +1,27 @@
+name: "⭐ Feature request"
+description: Suggest a change to the YouTube interface.
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [open and closed issues](https://github.com/naoverse06/TizenTubeEnhanced/issues?q=is%3Aissue) before posting.
+        Request one feature per issue and keep the title prefix.
+
+  - type: textarea
+    id: feature
+    attributes:
+      label: What would you like to add or change?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked open and closed issues for similar requests.
+          required: true
+        - label: This request is for the app on Android TV or Google TV.
+          required: true
