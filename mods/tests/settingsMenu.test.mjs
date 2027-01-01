@@ -185,6 +185,27 @@ test('clock examples use the same localized time as the on-screen clock', t => {
     assert.equal(hint('Show seconds'), '14:05 → 14:05:30');
 });
 
+test('turning off Hide in player brings back the clock while the player is still open', async t => {
+    t.mock.timers.enable({ apis: ['setInterval'] });
+    const element = () => ({ style: {}, appendChild(child) { this.child = child; } });
+    const player = { getAttribute: name => name === 'hybridnavfocusable' ? 'true' : null };
+    const settings = { enableClock: true, clockHideWhenVideoPlaying: true, isClock12HourFormat: false, clockShowSeconds: false };
+    globalThis.window = { localStorage: { 'ytaf-configuration': JSON.stringify(settings) } };
+    globalThis.document = {
+        body: element(), createElement: element, getElementById() {},
+        querySelector: selector => selector === 'ytlr-watch-default' ? player : null
+    };
+    t.after(() => { delete globalThis.window; delete globalThis.document; });
+
+    const { configWrite } = await import('../config.js');
+    await import('../ui/clock.js');
+    const clock = document.body.child.child;
+    assert.equal(clock.style.display, 'none');
+    configWrite('clockHideWhenVideoPlaying', false);
+    t.mock.timers.tick(1000);
+    assert.notEqual(clock.style.display, 'none');
+});
+
 function startSpeedMenu(t, video, settings) {
     const document = new EventTarget();
     document.querySelector = selector => selector === 'video' ? video : null;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { configRead } from '../config.js';
+import { configChangeEmitter, configRead } from '../config.js';
 import { getPlayer } from '../utils/Player.js';
 
 const WAKE_DELAY_MS = 1000;
@@ -8,6 +8,12 @@ const VOLUME_KEYS = new Set(['AudioVolumeUp', 'AudioVolumeDown', 'AudioVolumeMut
 const VOLUME_KEY_CODES = new Set([173, 174, 175]);
 const hiddenChildren = new WeakMap();
 let dimTimer;
+
+configChangeEmitter.addEventListener('configChange', ({ detail }) => {
+  if (detail.key !== 'enableScreenDimming' || detail.value) return;
+  clearTimeout(dimTimer);
+  restoreBrightness();
+});
 
 export function turnScreenOff() {
   for (const child of document.body.children) {
@@ -51,6 +57,7 @@ export function restoreScreenOnInput({ key, keyCode } = {}) {
   if (!container) return;
   restoreBrightness(container);
   dimTimer = setTimeout(() => {
+    if (!configRead('enableScreenDimming')) return;
     const player = getPlayer();
     if (player?.getPlayerStateObject?.()?.isPlaying) return;
     container.style.setProperty('opacity', String(1 - configRead('dimmingOpacity')), 'important');

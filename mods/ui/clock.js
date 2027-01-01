@@ -44,15 +44,10 @@ function toggleClock(value) {
         function updateClock() {
             const is12HourFormat = configRead('isClock12HourFormat');
             const secondsEnabled = configRead('clockShowSeconds');
-            const shouldHideWhenVideoPlaying = configRead('clockHideWhenVideoPlaying');
-            const ytlrWatchDefault = document.querySelector('ytlr-watch-default');
-            
-            if (shouldHideWhenVideoPlaying) {
-                if (ytlrWatchDefault && ytlrWatchDefault.getAttribute('hybridnavfocusable') === 'true')
-                    actualClock.style.display = 'none';
-                else actualClock.style.display = 'block';
-            }
+            const hideClock = configRead('clockHideWhenVideoPlaying')
+                && document.querySelector('ytlr-watch-default')?.getAttribute('hybridnavfocusable') === 'true';
 
+            actualClock.style.display = hideClock ? 'none' : 'block';
             actualClock.textContent = formatClock(new Date(), is12HourFormat, secondsEnabled);
         }
 

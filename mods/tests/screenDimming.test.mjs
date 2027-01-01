@@ -4,6 +4,25 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { startTV } from './helpers/tvCommands.mjs';
 
+test('disabling auto dimming cancels pending dimming and restores an already dimmed screen', t => {
+    const container = { style: { setProperty(name, value) { this[name] = value; } } };
+    const document = { getElementById: () => container, querySelector: () => null };
+    const tv = startTV(t, { enableScreenDimming: true, dimmingTimeout: 10, dimmingOpacity: 1 }, document);
+    tv.openSettings('Appearance', 'Auto dimming');
+
+    tv.restoreScreenOnInput();
+    tv.press('Enable');
+    t.mock.timers.tick(10000);
+    assert.equal(container.style.opacity, '1');
+
+    tv.press('Enable');
+    tv.restoreScreenOnInput();
+    t.mock.timers.tick(10000);
+    assert.equal(container.style.opacity, '0');
+    tv.press('Enable');
+    assert.equal(container.style.opacity, '1');
+});
+
 test('Screen Off ignores the key release, restores the picture and dims only while paused', t => {
     function child(tagName, display = '', priority = '') {
         return { tagName, style: {
