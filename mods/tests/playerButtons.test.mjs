@@ -339,8 +339,22 @@ test('adding and removing optional controls keeps Settings focused and skips exi
     assert.deepEqual(player.focused, button('PLAY'));
 });
 
-test('the YouTube mini player works when playback services appear after page load', t => {
-    const tv = startTV(t, {}, { readyState: 'complete', body: {}, querySelector: () => ({ currentTime: 42 }) });
+test('the YouTube mini player resumes the same video when playback services appear after page load', t => {
+    const video = Object.assign(new EventTarget(), { style: { removeProperty() {} } });
+    const player = { style: {}, classList: { contains: () => false } };
+    const container = { style: { removeProperty() {} } };
+    const nodes = { video, 'ytlr-player': player, 'ytlr-player-container': container };
+    const document = { readyState: 'complete', body: {}, querySelector: key => nodes[key] ?? null };
+    let onPlayerChange;
+    const tv = startTV(t, {}, document, {
+        MutationObserver: class {
+            constructor(callback) { this.callback = callback; }
+            observe(target) { if (target === player) onPlayerChange = this.callback; }
+            disconnect() { onPlayerChange = undefined; }
+        }
+    });
+    Object.assign(tv.window, { innerWidth: 1920, innerHeight: 1080 });
+    const loads = [];
     const services = new Map();
     tv.window._yttv.services = {
         mappings: services,
@@ -350,28 +364,40 @@ test('the YouTube mini player works when playback services appear after page loa
         }
     };
     tv.run('ENTER_MP');
-    services.set('PlayerService', {});
+    services.set('PlayerService', {
+        loadedPlaybackConfig: { watchEndpoint: { videoId: 'sample' } },
+        loadVideo({ watchEndpoint }) {
+            loads.push({ ...watchEndpoint });
+            video.dispatchEvent(new Event('play'));
+        }
+    });
     services.set('PlaybackPreviewService', undefined);
     tv.run('ENTER_MP');
     assert.deepEqual(tv.signals, [], 'stay in the player while services are unavailable');
 
+    function enterMiniPlayer(previews, seconds) {
+        services.set('PlaybackPreviewService', previews);
+        video.currentTime = seconds;
+        tv.run('ENTER_MP');
+        assert.deepEqual(tv.signals.splice(0), ['HISTORY_BACK']);
+        onPlayerChange([{ attributeName: 'class' }]);
+        t.mock.timers.tick(1000);
+        assert.deepEqual(loads.splice(0), [{ videoId: 'sample', startTimeSeconds: seconds }]);
+        assert.equal(tv.window.isPipPlaying, true);
+    }
+
     const previews = { start: () => 'start', stop: () => 'stop' };
-    services.set('PlaybackPreviewService', previews);
-    tv.run('ENTER_MP');
-    assert.deepEqual(tv.signals, ['HISTORY_BACK']);
-    tv.window.isPipPlaying = true;
+    enterMiniPlayer(previews, 42);
     assert.equal(previews.start(), undefined);
     assert.equal(previews.stop(), undefined);
-    tv.window.isPipPlaying = false;
+    tv.window._yttv.test.instance.resolveCommand({ watchEndpoint: { videoId: 'sample' } });
+    assert.equal(tv.window.isPipPlaying, false);
     assert.equal(previews.start(), 'start');
     assert.equal(previews.stop(), 'stop');
 
     // Some YouTube TV builds only expose start.
     const startOnly = { start: () => 'start' };
-    services.set('PlaybackPreviewService', startOnly);
-    tv.run('ENTER_MP');
-    assert.deepEqual(tv.signals, ['HISTORY_BACK', 'HISTORY_BACK']);
-    tv.window.isPipPlaying = true;
+    enterMiniPlayer(startOnly, 59);
     assert.equal(startOnly.start(), undefined);
     assert.equal(startOnly.stop, undefined);
 });
