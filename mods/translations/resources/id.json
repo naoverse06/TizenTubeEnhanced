@@ -96,8 +96,7 @@
             "selfpromo": "promosi diri",
             "preview": "rekap atau pratinjau",
             "filler": "lelucon",
-            "music_offtopic": "bagian non-musik",
-            "poi_highlight": "sorotan"
+            "music_offtopic": "bagian non-musik"
         },
         "toasts": {
             "skipping": "Melewati {{segment}}",

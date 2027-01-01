@@ -97,8 +97,7 @@
             "selfpromo": "autopromozione",
             "preview": "riassunto o anteprima",
             "filler": "fuori tema",
-            "music_offtopic": "parte non musicale",
-            "poi_highlight": "punti salienti"
+            "music_offtopic": "parte non musicale"
         },
         "toasts": {
             "skipping": "Sto saltando {{segment}}",

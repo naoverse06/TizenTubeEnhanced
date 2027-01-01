@@ -108,8 +108,7 @@
             "selfpromo": "samopromocija",
             "preview": "sažetak ili najava",
             "filler": "skretanje s teme",
-            "music_offtopic": "nemuzički dio",
-            "poi_highlight": "istaknuto"
+            "music_offtopic": "nemuzički dio"
         },
         "toasts": {
             "skipping": "Preskačem {{segment}}",

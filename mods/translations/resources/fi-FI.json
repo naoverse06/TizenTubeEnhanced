@@ -88,8 +88,7 @@
             "selfpromo": "itsemainonta",
             "preview": "kertaus tai ennakko",
             "filler": "tangentit",
-            "music_offtopic": "ei-musiikkiosio",
-            "poi_highlight": "kohokohta"
+            "music_offtopic": "ei-musiikkiosio"
         },
         "toasts": {
             "skipping": "Ohitetaan {{segment}}",

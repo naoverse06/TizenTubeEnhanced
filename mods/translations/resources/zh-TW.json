@@ -87,6 +87,11 @@
                     "checkForUpdates": "檢查更新",
                     "checkForUpdatesOnStartup": "啟動時檢查更新"
                 }
+            },
+            "ryd": {
+                "options": {
+                    "example": "1.2萬 → 12,345"
+                }
             }
         }
     },
@@ -99,8 +104,7 @@
             "selfpromo": "自我宣傳",
             "preview": "預告/回顧",
             "filler": "無關內容",
-            "music_offtopic": "無關音樂片段",
-            "poi_highlight": "精華片段"
+            "music_offtopic": "無關音樂片段"
         },
         "toasts": {
             "skipping": "正在略過 {{segment}}",

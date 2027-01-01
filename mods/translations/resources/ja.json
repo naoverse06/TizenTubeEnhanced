@@ -212,9 +212,7 @@
                             "isClock12HourFormat": "12時間表示",
                             "clockShowSeconds": "秒を表示",
                             "clockHideWhenVideoPlaying": "再生画面で非表示",
-                            "enableClockHint": "画面の右上に表示",
-                            "isClock12HourFormatHint": "14:05 → 02:05 PM",
-                            "clockShowSecondsHint": "14:05 → 14:05:30"
+                            "enableClockHint": "画面の右上に表示"
                         }
                     },
                     "disableEnlargingThumbnails": "サムネイルを拡大しない",
@@ -323,7 +321,6 @@
                 "moderate": "確度「中」のチャンネル・{{status}}"
             },
             "ryd": {
-                "label": "Return YouTube Dislike",
                 "title": "Return YouTube Dislike",
                 "options": {
                     "enable": "評価数を表示",
@@ -338,7 +335,6 @@
                 "confirm": "アプリを再起動しますか？"
             },
             "feed": {
-                "label": "フィード",
                 "title": "フィード",
                 "hideShorts": "ショートを非表示",
                 "watched": "再生済みの割合",
@@ -347,7 +343,6 @@
                 "expandPreviews": "プレビュー対象を拡大"
             },
             "navigation": {
-                "label": "ナビゲーション",
                 "title": "ナビゲーション",
                 "itemsHint": "表示する項目を選択",
                 "orderHint": "項目を上下に移動",
@@ -371,8 +366,7 @@
             "selfpromo": "自己宣伝",
             "preview": "予告・振り返り",
             "filler": "余談",
-            "music_offtopic": "曲以外の部分",
-            "poi_highlight": "ハイライト"
+            "music_offtopic": "曲以外の部分"
         },
         "toasts": {
             "skipping": "{{segment}}をスキップしました",

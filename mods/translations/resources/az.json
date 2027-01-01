@@ -157,8 +157,7 @@
             "selfpromo": "özünüreklam",
             "preview": "xülasə və ya önbaxış",
             "filler": "mövzudan yayınmalar",
-            "music_offtopic": "musiqisiz hissə",
-            "poi_highlight": "əsas məqam"
+            "music_offtopic": "musiqisiz hissə"
         },
         "toasts": {
             "skipping": "{{segment}} keçilir",

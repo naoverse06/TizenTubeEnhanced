@@ -109,8 +109,7 @@
             "selfpromo": "Auto-promovare",
             "preview": "Rezumat sau previzualizare",
             "filler": "Tangențe",
-            "music_offtopic": "Secțiune non-muzicală",
-            "poi_highlight": "Moment de interes"
+            "music_offtopic": "Secțiune non-muzicală"
         },
         "toasts": {
             "skipping": "Se omite {{segment}}",

@@ -1,3 +1,19 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "settings": {
+        "options": {
+            "ryd": {
+                "options": {
+                    "example": "1.2만 → 12,345"
+                }
+            },
+            "uiSettings": {
+                "options": {
+                    "theme": {
+                        "hex": "6자리 16진수 코드 입력"
+                    }
+                }
+            }
+        }
+    }
 }

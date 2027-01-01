@@ -90,8 +90,7 @@
             "selfpromo": "önpromó",
             "preview": "visszatekintő/ízelítő",
             "filler": "kitekintő/filler",
-            "music_offtopic": "nem-zenei rész",
-            "poi_highlight": "kiemelt rész"
+            "music_offtopic": "nem-zenei rész"
         },
         "toasts": {
             "skipping": "{{segment}} átugorva",
