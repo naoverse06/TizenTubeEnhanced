@@ -252,6 +252,61 @@ test('an asynchronous skip is reported only after the player lands on its target
         'Not skipping sponsored segment (previous skips: 1)');
 });
 
+test('overlapping automatic segments skip in one seek without extending through manual segments', async t => {
+    const { video, toasts } = await startVideo(t, 'overlap1234', [
+        { UUID: 'second', category: 'intro', segment: [18, 30] },
+        { UUID: 'manual', category: 'music_offtopic', segment: [27, 38] },
+        { UUID: 'first', category: 'sponsor', segment: [10, 20] }
+    ]);
+    const { configWrite } = await import('../config.js');
+    configWrite('sponsorBlockManualSkips', ['music_offtopic']);
+    t.after(() => configWrite('sponsorBlockManualSkips', ['intro']));
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(video.currentTime, 30);
+    assert.equal(toasts.length, 0);
+    finishAt(30);
+    assert.equal(video.currentTime, 30);
+    assert.equal(toasts.length, 1);
+});
+
+test('a chain of overlaps reaches the last end even when the TV reports the landing late', async t => {
+    const { video } = await startVideo(t, 'overlaplate', [
+        { UUID: 'last', category: 'sponsor', segment: [25, 35] },
+        { UUID: 'first', category: 'sponsor', segment: [10, 20] },
+        { UUID: 'second', category: 'music_offtopic', segment: [18, 30] },
+        { UUID: 'inside', category: 'sponsor', segment: [12, 15] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    finishAt(video.currentTime + 0.466);
+    assert.equal(video.currentTime, 35.466);
+});
+
+test('automatic segments starting together skip to the furthest end', async t => {
+    const { video } = await startVideo(t, 'samestart12', [
+        { UUID: 'short', category: 'sponsor', segment: [10, 20] },
+        { UUID: 'long', category: 'music_offtopic', segment: [10, 30] }
+    ]);
+    simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(video.currentTime, 30);
+});
+
+test('a viewer seek replacing an automatic skip does not skip the overlapping segment', async t => {
+    const { video, toasts } = await startVideo(t, 'redirect123', [
+        { UUID: 'first', category: 'sponsor', segment: [10, 20] },
+        { UUID: 'second', category: 'music_offtopic', segment: [18, 30] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(video.currentTime, 30);
+    video.currentTime = 20.2;
+    finishAt(20.2);
+    assert.equal(video.currentTime, 20.2);
+    assert.equal(toasts.length, 0);
+});
+
 test('adjacent skips report the completed segment even if the next skip is interrupted', async t => {
     const { video, toasts } = await startVideo(t, 'adjacent123', [
         { UUID: 'first', category: 'music_offtopic', segment: [10, 16] },

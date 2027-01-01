@@ -45,14 +45,19 @@ function languageSections(items, otherTitle) {
 
 export function updateSubtitleMenu(popup) {
     const panel = popup?.overlaySectionRenderer?.overlay?.overlayTwoPanelRenderer?.actionPanel?.overlayPanelRenderer;
-    const items = panel?.content?.overlayPanelItemListRenderer?.items;
+    const list = panel?.content?.overlayPanelItemListRenderer;
+    const items = list?.items;
     if (!Array.isArray(items)) return;
 
     const { recommended, others } = additionalSubtitleLanguages(existingLanguages(items));
     if (!recommended && !others.length) return;
     const otherTitle = t('player.subtitles.otherLanguages');
     const { insertAt, hasOthers } = languageSections(items, otherTitle);
-    if (recommended) items.splice(insertAt, 0, languageOption(recommended));
+    if (recommended) {
+        const index = list.selectedIndex;
+        if (Number.isInteger(index) && index >= insertAt && index < items.length) list.selectedIndex++;
+        items.splice(insertAt, 0, languageOption(recommended));
+    }
     if (!others.length) return;
 
     if (!hasOthers) items.push({

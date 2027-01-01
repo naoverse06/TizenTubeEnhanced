@@ -51,38 +51,44 @@ onPlayer(player => {
     function clear() {
         restoreTooltip?.();
         restoreTooltip = null;
-        for (const button of buttons) {
-            button.removeAttribute('data-tce-count');
-            button.removeAttribute('data-tce-full-count');
+        for (const { button } of buttons) {
+            button?.removeAttribute('data-tce-count');
+            button?.removeAttribute('data-tce-full-count');
         }
         buttons.length = 0;
+    }
+
+    function findButton(selector) {
+        return document.querySelector('ytlr-player-actions-container')?.querySelector(selector);
     }
 
     function render() {
         clear();
         if (!counts) return;
-        const actions = document.querySelector('ytlr-player-actions-container');
-        if (!actions) return;
         const full = configRead('fullDislikeCount');
         const format = full ? undefined : { notation: 'compact', maximumFractionDigits: 1 };
         function show(name, value) {
             if (value === null) return;
-            const button = actions.querySelector(`yt-button-container[idomkey="${name}-button"], ` +
-                `[idomkey="TRANSPORT_CONTROLS_BUTTON_TYPE_${name.toUpperCase()}"] yt-button-container`);
+            const selector = `yt-button-container[idomkey="${name}-button"], ` +
+                `[idomkey="TRANSPORT_CONTROLS_BUTTON_TYPE_${name.toUpperCase()}"] yt-button-container`;
+            const button = findButton(selector);
+            buttons.push({ button, selector });
             if (!button) return;
             button.setAttribute('data-tce-count', value.toLocaleString(window.yt?.config_?.HL, format));
             if (full) button.setAttribute('data-tce-full-count', '');
             if (name === 'like') restoreTooltip = labelLikeAction(button);
-            buttons.push(button);
         }
         if (!hidden('hideLikeButton')) show('like', counts.likes);
         if (!hidden('hideDislikeButton')) show('dislike', counts.dislikes);
     }
 
-    // The controls can be recreated without a playback event.
+    // YouTube can mount the two buttons separately or replace them without a playback event.
     const observer = new MutationObserver(() => {
-        if (buttons.length && buttons.every(b => b.isConnected && b.hasAttribute('data-tce-count'))) return;
-        render();
+        const changed = buttons.some(({ button, selector }) => {
+            if (!button) return findButton(selector);
+            return !button.isConnected || !button.hasAttribute('data-tce-count');
+        });
+        if (changed) render();
     });
 
     async function update() {

@@ -113,6 +113,42 @@ test('watched videos are hidden only when enabled on the current page and select
     }
 });
 
+test('HQ thumbnails upgrade small cards in rows and grids without discarding larger sources', () => {
+    const small = { url: 'default.jpg?test', width: 320, height: 180 };
+    const large = { url: 'original.jpg', width: 1280, height: 720 };
+    const tile = thumbnails => ({ tileRenderer: {
+        style: 'TILE_STYLE_YTLR_DEFAULT',
+        onSelectCommand: { watchEndpoint: { videoId: 'a-b_1234567' } },
+        header: { tileHeaderRenderer: { thumbnail: { thumbnails } } }
+    } });
+    const lockup = sources => ({ lockupViewModel: {
+        contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', contentId: 'other_vid02',
+        contentImage: { thumbnailViewModel: { image: { sources } } }
+    } });
+    const items = [tile([small, large]), lockup([large]), tile([small]), lockup([small]), tile([{ url: 'maxresdefault.jpg' }])];
+    items[2].tileRenderer.onLongPressCommand = { showMenuCommand: { menu: { menuRenderer: { items: [] } } } };
+    const { parse, configWrite } = startResponses();
+    const grid = { contents: { gridRenderer: { items } } };
+    const original = parse(grid).contents.gridRenderer.items[2].tileRenderer;
+    assert.deepEqual(structuredClone(original.header.tileHeaderRenderer.thumbnail.thumbnails), [small]);
+    configWrite('enableHqThumbnails', true);
+    for (const cards of [
+        parse({ continuationContents: { horizontalListContinuation: { items } } }).continuationContents.horizontalListContinuation.items,
+        parse(grid).contents.gridRenderer.items,
+        parse({ continuationContents: { gridContinuation: { items } } }).continuationContents.gridContinuation.items
+    ]) {
+        assert.deepEqual(structuredClone(cards.slice(0, 2)), items.slice(0, 2));
+        assert.deepEqual(structuredClone(cards[4]), items[4]);
+        const tileImage = cards[2].tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails[0];
+        const lockupImage = cards[3].lockupViewModel.contentImage.thumbnailViewModel.image.sources[0];
+        assert.equal(tileImage.url, 'https://i.ytimg.com/vi/a-b_1234567/sddefault.jpg?test');
+        assert.equal(lockupImage.url, 'https://i.ytimg.com/vi/other_vid02/sddefault.jpg?test');
+        const [queue] = cards[2].tileRenderer.onLongPressCommand.showMenuCommand.menu.menuRenderer.items;
+        const queued = queue.menuServiceItemRenderer.serviceEndpoint.playlistEditEndpoint.customAction.parameters;
+        assert.equal(queued.tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails[0].url, tileImage.url);
+    }
+});
+
 test('search filters watched videos in initial sections and both continuation formats', () => {
     const { parse, configWrite } = startResponses({
         enableHideWatchedVideos: true, hideWatchedVideosPages: ['search'], hideShortsPages: []

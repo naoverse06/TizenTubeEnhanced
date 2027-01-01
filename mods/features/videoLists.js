@@ -47,7 +47,7 @@ export function updateVideoLists(response, showSignInReminder) {
     const keep = videoFilter();
     if (keep) filterAppendedRows(actions, keep);
     for (const action of actions) {
-      updateNestedMenus(action?.appendContinuationItemsAction?.continuationItems);
+      updateNestedCards(action?.appendContinuationItemsAction?.continuationItems);
     }
   }
 
@@ -174,12 +174,12 @@ export function refreshQueueShelf() {
   refreshComponent(list);
 }
 
-function updateNestedMenus(items) {
+function updateNestedCards(items) {
   if (!Array.isArray(items)) return;
-  addQueueToVideoMenus(items);
+  updateVideoCards(items);
   for (const item of items) {
     const nested = nestedVideoList(item);
-    if (nested) updateNestedMenus(nested.list[nested.key]);
+    if (nested) updateNestedCards(nested.list[nested.key]);
   }
 }
 
@@ -189,7 +189,7 @@ function processShelves(sections, page) {
   const keep = videoFilter(page);
   if (keep) filterVideoRows(sections, 'contents', keep);
   for (const entry of sections.contents) {
-    if (entry?.itemSectionRenderer) updateNestedMenus(entry.itemSectionRenderer.contents);
+    if (entry?.itemSectionRenderer) updateNestedCards(entry.itemSectionRenderer.contents);
     const shelf = entry?.shelfRenderer;
     if (!shelf) continue;
 
@@ -256,8 +256,14 @@ function updatePlaylist(list) {
   addQueueToVideoMenus(list.contents);
 }
 
-function applyDeArrow(items) {
-  if (configRead('enableDeArrow') !== true) return;
+function updateVideoCards(items) {
+  // Inline menus keep the original for the queue. DeArrow must update the displayed copy.
+  if (configRead('enableHqThumbnails')) forEachVideo(items, useHighQualityThumbnail);
+  addQueueToVideoMenus(items);
+  if (configRead('enableDeArrow') === true) forEachVideo(items, updateBranding);
+}
+
+function forEachVideo(items, update) {
   for (const item of items) {
     if (isShort(item)) continue;
     const tile = item?.tileRenderer;
@@ -267,25 +273,22 @@ function applyDeArrow(items) {
       if (!video) continue;
     } else if (lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     const id = (tile && videoCommand(item)?.watchEndpoint?.videoId) || videoCardId(item);
-    if (typeof id === 'string' && /^[\w-]{11}$/.test(id)) updateBranding(item, id);
+    if (typeof id === 'string' && /^[\w-]{11}$/.test(id)) update(item, id);
   }
 }
 
 function updateGrid(grid, keep) {
   if (!Array.isArray(grid?.items)) return;
   if (keep) filterItems(grid, 'items', keep);
-  addQueueToVideoMenus(grid.items);
-  applyDeArrow(grid.items);
+  updateVideoCards(grid.items);
 }
 
 function updateRow(row, showPreviews, keep) {
   if (keep) filterItems(row, 'items', keep);
   // Row-level ad removal also runs when player ad blocking is disabled.
   removeRowAds(row);
-  useHighQualityThumbnails(row.items);
-  addQueueToVideoMenus(row.items);
+  updateVideoCards(row.items);
   if (showPreviews) addPreviews(row.items);
-  applyDeArrow(row.items);
 }
 
 function canExpandPreviews() {
@@ -339,26 +342,21 @@ function previewCommand(endpoint) {
   };
 }
 
-function useHighQualityThumbnails(items) {
-  if (!configRead('enableHqThumbnails')) return;
-  for (const item of items) {
-    const tile = item?.tileRenderer;
-    const lockup = item?.lockupViewModel;
-    if (tile?.style !== 'TILE_STYLE_YTLR_DEFAULT' && lockup?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-    const videoId = tile ? videoCommand(item)?.watchEndpoint?.videoId : videoCardId(item);
-    const image = videoImage(item);
-    const source = tile ? image?.thumbnails?.[0]?.url : image?.sources?.[0]?.url;
-    if (!videoId || !source) continue;
+function useHighQualityThumbnail(item, videoId) {
+  const image = videoImage(item);
+  const key = item.tileRenderer ? 'thumbnails' : 'sources';
+  const sources = image?.[key];
+  const url = sources?.[0]?.url;
+  if (!Array.isArray(sources) || typeof url !== 'string' || !url) return;
 
-    const query = source.split('?')[1];
-    const thumbnail = {
-      url: `https://i.ytimg.com/vi/${videoId}/sddefault.jpg${query ? `?${query}` : ''}`,
-      width: 640,
-      height: 480
-    };
-    if (tile) image.thumbnails = [thumbnail];
-    else image.sources = [thumbnail];
-  }
+  const width = 640, height = 480;
+  if (sources.some(source => source?.width >= width || source?.height >= height ||
+      /(?:^|\/)(?:maxresdefault|hq720)(?:_live)?\./.test(source?.url))) return;
+  const query = url.split('?')[1];
+  image[key] = [{
+    url: `https://i.ytimg.com/vi/${videoId}/sddefault.jpg${query ? `?${query}` : ''}`,
+    width, height
+  }];
 }
 
 function isWatched(item) {

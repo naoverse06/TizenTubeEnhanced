@@ -102,7 +102,7 @@ test('only the current watch video gets inline counts, including after replacing
         removeAttribute(key) { delete this[key]; },
         hasAttribute(key) { return key in this; }
     });
-    let up = button(), down = button();
+    let up = button(), down;
     const actions = {
         querySelector: selector => selector.includes('dislike-button') ? down : up
     };
@@ -129,7 +129,7 @@ test('only the current watch video gets inline counts, including after replacing
         location.hash = hash;
         window.dispatchEvent(new Event('hashchange'));
     };
-    const labels = () => [up['data-tce-count'], down['data-tce-count']];
+    const labels = () => [up?.['data-tce-count'], down?.['data-tce-count']];
     navigate('#/watch?v=' + a);
     configWrite('fullDislikeCount', false);
     assert.equal(request.mock.callCount(), 0);
@@ -145,7 +145,18 @@ test('only the current watch video gets inline counts, including after replacing
     await setImmediate();
     late.resolve(Response.json({ id: a, likes: 1, dislikes: 2 }));
     await setImmediate();
+    assert.deepEqual(labels(), ['1.2M', undefined]);
+    down = button();
+    repaint();
     assert.deepEqual(labels(), ['1.2M', '3.5K']);
+    up.isConnected = false;
+    up = undefined;
+    repaint();
+    assert.deepEqual(labels(), [undefined, '3.5K']);
+    up = button();
+    repaint();
+    assert.deepEqual(labels(), ['1.2M', '3.5K']);
+    assert.equal(request.mock.callCount(), 2, 'late controls reuse the counts for the current video');
     configWrite('fullDislikeCount', true);
     assert.deepEqual(labels(), ['1,234,567', '3,456']);
     up.isConnected = down.isConnected = false;

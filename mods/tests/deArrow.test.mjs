@@ -55,6 +55,35 @@ test('DeArrow sends video IDs only when enabled and keeps community thumbnails o
     assert.equal(fetch.mock.callCount(), 4);
 });
 
+test('DeArrow updates search sections and appended cards after filtering, reusing requests', async t => {
+    const fetch = t.mock.fn(async () => Response.json({ titles: [{ title: 'Community', votes: 1 }] }));
+    const { parse } = startResponses({
+        enableDeArrow: true, enableHideWatchedVideos: true, hideWatchedVideosPages: ['search']
+    }, { location: { hash: '#/search?q=test' }, fetch });
+    const tile = { tileRenderer: {
+        contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'a-b_1234567',
+        metadata: { tileMetadataRenderer: { title: { simpleText: 'Original' } } }
+    } };
+    const watched = { tileRenderer: { ...tile.tileRenderer, contentId: 'watched_123',
+        header: { tileHeaderRenderer: { thumbnailOverlays: [
+            { thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: 100 } }
+        ] } }
+    } };
+    const section = { itemSectionRenderer: { contents: [watched, tile] } };
+    const list = { contents: [section] };
+    const first = parse({ contents: { sectionListRenderer: list } }).contents.sectionListRenderer;
+    const more = parse({ continuationContents: { sectionListContinuation: list } }).continuationContents.sectionListContinuation;
+    const append = { appendContinuationItemsAction: { continuationItems: [section, tile] } };
+    const [action] = parse({ onResponseReceivedActions: [append] }).onResponseReceivedActions;
+    const [nested, direct] = action.appendContinuationItemsAction.continuationItems;
+    await setImmediate();
+    assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]), ['https://sponsor.ajay.app/api/branding?videoID=a-b_1234567']);
+    for (const item of [first.contents[0], more.contents[0], nested]) {
+        assert.equal(item.itemSectionRenderer.contents[0].tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Community');
+    }
+    assert.equal(direct.tileRenderer.metadata.tileMetadataRenderer.title.simpleText, 'Community');
+});
+
 test('a late DeArrow title updates the matching TV card without changing a recycled card', async () => {
     const tileRenderer = {
         contentType: 'TILE_CONTENT_TYPE_VIDEO', contentId: 'a-b_1234567',

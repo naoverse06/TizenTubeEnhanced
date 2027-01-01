@@ -1114,6 +1114,33 @@ test('added subtitle names follow the TV language and keep the original track co
     assert.equal(otherOnly.filter(row => row.overlayMessageRenderer).length, 1);
 });
 
+test('adding the local subtitle language keeps the original choice focused', () => {
+    const router = { resolveCommand() {} };
+    const { installCommandHandler } = startResponses({ enableShowUserLanguage: true }, {
+        _yttv: { router: { instance: router } }, yt: { config_: { GL: 'JP' } }
+    });
+    installCommandHandler();
+    const heading = simpleText => ({ overlayMessageRenderer: { subtitle: { simpleText } } });
+    const language = languageCode => ({ compactLinkRenderer: { serviceEndpoint: { commandExecutorCommand: {
+        commands: [{ selectSubtitlesTrackCommand: { translationLanguage: { languageCode } } }]
+    } } } });
+    const korean = language('ko');
+    for (const index of [2, 0, undefined]) {
+        const items = [heading('Recommended'), language('en'), korean, heading('Other languages')];
+        const menu = subtitleMenu(items);
+        const panel = menu.openPopupAction.popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel;
+        const list = panel.overlayPanelRenderer.content.overlayPanelItemListRenderer;
+        if (index !== undefined) list.selectedIndex = index;
+        router.resolveCommand(menu);
+        assert.equal(items[1].compactLinkRenderer.title.simpleText, 'Japanese');
+        assert.equal(list.selectedIndex, index === 2 ? 3 : index);
+        if (index === 2) assert.equal(items[list.selectedIndex], korean);
+        router.resolveCommand(menu);
+        assert.equal(items.length, 5);
+        assert.equal(list.selectedIndex, index === 2 ? 3 : index);
+    }
+});
+
 test('settings and subtitle choices work when YouTube prepares commands after the player', t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const { tv, installCommandHandler, configWrite } = startResponses({}, {

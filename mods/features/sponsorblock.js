@@ -21,6 +21,7 @@ class SponsorBlockHandler {
   overlay = null;
   scheduleSkipHandler = null;
   segments = null;
+  skipOrder = [];
   skipAttempts = new Map();
   pendingSeek = null;
 
@@ -33,6 +34,7 @@ class SponsorBlockHandler {
     if (!this.active || !segments.length) return;
 
     this.segments = segments;
+    this.skipOrder = [...segments].sort((a, b) => a.segment[0] - b.segment[0]);
 
     this.scheduleSkipHandler = event => {
       this.overlay.updatePosition();
@@ -98,9 +100,17 @@ class SponsorBlockHandler {
     // Playback can advance between timeupdate and seeked. Use the landing time
     // for the start boundary, but never jump back to a segment that has ended.
     const earliest = Math.min(this.lastPlaybackTime ?? currentTime, landedAt - SEGMENT_TOLERANCE_SECONDS);
-    const upcoming = this.segments.filter(({ segment: [start, end] }) => start > earliest && end > currentTime);
-    upcoming.sort((a, b) => a.segment[0] - b.segment[0]);
-    return upcoming.find(segment => this.isAutomatic(segment.category));
+    return this.skipOrder.find(({ segment: [start, end], category }) =>
+      start > earliest && end > currentTime && this.isAutomatic(category));
+  }
+
+  // Seek once across overlaps. Waiting for an intermediate seeked event can miss the next start.
+  skipEnd([start, end]) {
+    for (const { segment: [from, to], category } of this.skipOrder) {
+      if (from >= end) break;
+      if (from >= start && to > end && this.isAutomatic(category)) end = to;
+    }
+    return end;
   }
 
   isAutomatic(category) {
@@ -111,9 +121,10 @@ class SponsorBlockHandler {
 
   skipSegment(segment) {
     if (!this.active || this.video.paused || this.video.seeking) return;
-    const { category, UUID, segment: [start, end] } = segment;
+    const { category, UUID, segment: [start] } = segment;
     if (!this.isAutomatic(category)) return;
 
+    const end = this.skipEnd(segment.segment);
     const nearEnd = this.video.duration - end < END_BUFFER_SECONDS;
     const target = nearEnd ? end - END_BUFFER_SECONDS : end;
     if (this.video.currentTime < start || this.video.currentTime >= target) return;
