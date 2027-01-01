@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
+import { createInstance } from 'i18next';
 import { en, startTV } from './helpers/tvCommands.mjs';
 import { startResponses } from './helpers/youtubeResponses.mjs';
 
@@ -120,9 +122,12 @@ test('AiSList starts off and lets viewers choose scope, refresh lists and remove
     const tv = startTV(t, { aiAllowedUploaders: [{ key: '@example', label: 'Example' }] });
     tv.request.mock.mockImplementation(async url =>
         new Response(url.includes('channelids') ? 'UC' + 'a'.repeat(22) : '@example'));
-    tv.openSettings('Feed', 'AI channel filter');
     const labels = en.settings.options.aiChannelFilter;
+    tv.openSettings('Feed');
+    assert.equal(tv.expectButton(labels.title).compactLinkRenderer.subtitle?.simpleText, labels.description);
+    tv.press(labels.title);
     assert.equal(tv.expectButton(labels.enable).compactLinkRenderer.secondaryIcon.iconType, 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(tv.expectButton(labels.home).compactLinkRenderer.subtitle, undefined);
     tv.press(labels.home);
     tv.press(labels.locations);
     tv.press(labels.warnlist);
@@ -131,6 +136,8 @@ test('AiSList starts off and lets viewers choose scope, refresh lists and remove
     assert.equal(tv.saved().aiChannelHome, false);
     assert.equal(tv.request.mock.callCount(), 0);
     tv.openSettings('Feed', 'AI channel filter');
+    assert.equal(tv.expectButton(labels.enable).compactLinkRenderer.subtitle?.simpleText, labels.privacy);
+    assert.equal(tv.panel().header.overlayPanelHeaderRenderer.subtitle.simpleText, labels.reopen);
     tv.press(labels.enable);
     await setImmediate();
     assert.equal(tv.request.mock.callCount(), 4);
@@ -383,6 +390,31 @@ test('opening preferred quality focuses the checked resolution and returning kee
     assert.equal(focused(), 'Preferred quality');
     tv.press('Preferred quality');
     assert.equal(focused(), '1080p');
+});
+
+test('player settings localize whole and fractional seconds even with fallback text and save numeric values', async t => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'fr-FR', fallbackLng: 'en', resources: { en: { translation: en } } });
+    const require = createRequire(import.meta.url);
+    const tv = startTV(t, {}, {}, { require: id => id === 'i18next' ? i18n : require(id) });
+    tv.window.h5vcc.tizentube.SetFrameRate = () => {};
+
+    tv.openSettings('Player', 'Pause on switch');
+    tv.expectButton('1 second');
+    tv.press('1,5 seconds');
+    assert.equal(tv.saved().autoFrameRatePauseVideoFor, 1500);
+    assert.deepEqual(checkedRadioLabels(tv), ['1,5 seconds']);
+
+    await i18n.changeLanguage('ar-EG');
+    tv.openSettings('Player', 'Pause on switch');
+    assert.deepEqual(checkedRadioLabels(tv), ['١٫٥ seconds']);
+    tv.expectButton('٠ seconds');
+    tv.press('١ second');
+    assert.equal(tv.saved().autoFrameRatePauseVideoFor, 1000);
+    tv.openSettings('Player');
+    assert.equal(tv.expectButton('Seek interval').compactLinkRenderer.subtitle.simpleText, '١٠ seconds per press');
+    tv.press('Seek interval');
+    assert.deepEqual(checkedRadioLabels(tv), ['١٠ seconds']);
 });
 
 test('the seek menu saves seconds as numbers and focuses the checked interval when reopened', t => {

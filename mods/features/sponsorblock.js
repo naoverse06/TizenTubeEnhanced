@@ -5,9 +5,9 @@ import { skipCategories } from './sponsorBlockCategories.js';
 import { showToast } from '../ui/components/toast.js';
 import { t } from 'i18next';
 
-const skipEvents = ['play', 'pause', 'timeupdate', 'seeking', 'seeked'];
+const skipEvents = ['play', 'pause', 'timeupdate', 'seeking', 'seeked', 'emptied'];
 const categorySettings = new Map(skipCategories.map(({ id, setting }) => [id, setting]));
-const SEGMENT_START_TOLERANCE_SECONDS = 0.3;
+const SEGMENT_TOLERANCE_SECONDS = 0.3;
 const REPEAT_SKIP_WINDOW_MS = 1000;
 const END_BUFFER_SECONDS = 1;
 
@@ -21,7 +21,8 @@ class SponsorBlockHandler {
   overlay = null;
   scheduleSkipHandler = null;
   segments = null;
-  skippedSegments = new Map();
+  skipAttempts = new Map();
+  pendingSeek = null;
 
   constructor(videoID) {
     this.videoID = videoID;
@@ -58,14 +59,33 @@ class SponsorBlockHandler {
   scheduleSkip(eventType) {
     clearTimeout(this.nextSkipTimeout);
     this.nextSkipTimeout = null;
-    // A seek starts a new playback interval, even if it crosses a segment.
-    if (!this.active || this.video.paused || this.video.seeking || eventType === 'seeking') {
+
+    // Reloading the same video can cancel a seek without firing seeked.
+    if (eventType === 'emptied') {
+      this.pendingSeek = null;
+      this.lastPlaybackTime = null;
+      return;
+    }
+
+    // Cobalt clears seeking before timeupdate. Remember where the seek landed,
+    // but wait for seeked before confirming a skip or starting the next one.
+    let landedAt;
+    if (eventType === 'seeking' || this.video.seeking) {
+      this.pendingSeek ??= {};
+      this.pendingSeek.landedAt = undefined;
+    } else if (eventType === 'timeupdate' && this.pendingSeek) {
+      this.pendingSeek.landedAt ??= this.video.currentTime;
+    } else if (eventType === 'seeked') {
+      landedAt = this.finishSeek();
+    }
+
+    if (!this.active || this.video.paused || this.pendingSeek) {
       this.lastPlaybackTime = null;
       return;
     }
 
     const currentTime = this.video.currentTime;
-    const next = this.nextSegment(currentTime, this.lastPlaybackTime);
+    const next = this.nextSegment(currentTime, landedAt);
     this.lastPlaybackTime = currentTime;
     if (!next) return;
 
@@ -74,9 +94,10 @@ class SponsorBlockHandler {
     this.nextSkipTimeout = setTimeout(() => this.skipSegment(next), delayMs);
   }
 
-  nextSegment(currentTime, previousTime) {
-    // A delayed timeupdate can overtake the timer even well after the segment starts.
-    const earliest = Math.min(previousTime ?? currentTime, currentTime - SEGMENT_START_TOLERANCE_SECONDS);
+  nextSegment(currentTime, landedAt = currentTime) {
+    // Playback can advance between timeupdate and seeked. Use the landing time
+    // for the start boundary, but never jump back to a segment that has ended.
+    const earliest = Math.min(this.lastPlaybackTime ?? currentTime, landedAt - SEGMENT_TOLERANCE_SECONDS);
     const upcoming = this.segments.filter(({ segment: [start, end] }) => start > earliest && end > currentTime);
     upcoming.sort((a, b) => a.segment[0] - b.segment[0]);
     return upcoming.find(segment => this.isAutomatic(segment.category));
@@ -98,36 +119,41 @@ class SponsorBlockHandler {
     if (this.video.currentTime < start || this.video.currentTime >= target) return;
 
     const name = t(`sponsorblock.segments.${category}`);
-    if (this.suppressRepeatedSkip(UUID, name)) return;
+    const previous = this.skipAttempts.get(UUID);
+    const now = Date.now();
+    if (previous && now - previous.startedAt < REPEAT_SKIP_WINDOW_MS) {
+      if (previous.completed && !previous.warned && configRead('enableSponsorBlockToasts')) {
+        showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: name, count: previous.count }));
+        previous.warned = true;
+      }
+      return;
+    }
 
     console.info(this.videoID, 'Skipping', segment);
+    const attempt = { startedAt: now, count: previous?.count ?? 0, completed: false, warned: false };
+    this.skipAttempts.set(UUID, attempt);
+    this.pendingSeek = { skip: { attempt, name, target } };
+    this.video.currentTime = target;
+    if (!this.video.seeking) this.finishSeek();
+  }
+
+  finishSeek() {
+    if (!this.pendingSeek) return;
+    const { skip, landedAt = this.video.currentTime } = this.pendingSeek;
+    this.pendingSeek = null;
+    if (skip) this.confirmSkip(skip, landedAt);
+    return landedAt;
+  }
+
+  confirmSkip({ attempt, name, target }, landedAt) {
+    // The player can ignore the seek, or the viewer can replace it with another one.
+    const offset = landedAt - target;
+    if (!Number.isFinite(offset) || offset < 0 || offset > SEGMENT_TOLERANCE_SECONDS) return;
+    attempt.completed = true;
+    attempt.count++;
     if (configRead('enableSponsorBlockToasts')) {
       showToast('SponsorBlock', t('sponsorblock.toasts.skipping', { segment: name }));
     }
-
-    // The player can ignore a seek. Let its next event confirm the new position.
-    this.video.currentTime = target;
-  }
-
-  suppressRepeatedSkip(id, name) {
-    const previous = this.skippedSegments.get(id);
-    const now = Date.now();
-    if (!previous) {
-      this.skippedSegments.set(id, { count: 1, firstSkipMs: now, hasShownToast: false });
-      return false;
-    }
-
-    // Repeated time updates must not extend the window after the first skip.
-    previous.count++;
-    if (now - previous.firstSkipMs >= REPEAT_SKIP_WINDOW_MS) return false;
-
-    if (!previous.hasShownToast) {
-      if (configRead('enableSponsorBlockToasts')) {
-        showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: name, count: previous.count }));
-      }
-      previous.hasShownToast = true;
-    }
-    return true;
   }
 
   destroy() {
@@ -141,7 +167,8 @@ class SponsorBlockHandler {
     if (this.video) {
       for (const event of skipEvents) this.video.removeEventListener(event, this.scheduleSkipHandler);
     }
-    this.skippedSegments.clear();
+    this.pendingSeek = null;
+    this.skipAttempts.clear();
   }
 }
 

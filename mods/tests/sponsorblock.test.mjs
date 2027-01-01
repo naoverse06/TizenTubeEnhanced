@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 import { getEventListeners } from 'node:events';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
+import i18next from 'i18next';
+import en from '../translations/resources/en.json' with { type: 'json' };
 import { startResponses } from './helpers/youtubeResponses.mjs';
+
+await i18next.init({ lng: 'en', resources: { en: { translation: en } } });
 
 async function startVideo(t, videoID, segments, { direct = false } = {}) {
     t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
@@ -126,6 +130,29 @@ test('a seek into a segment cancels the old timer without skipping the rest', as
     assert.equal(toasts.length, 0);
 });
 
+test('reloading the same video during a seek resumes automatic skips without another seek', async t => {
+    const { video, playAt, toasts } = await startVideo(t, 'reloadseek1', [
+        { UUID: 'automatic', category: 'sponsor', segment: [10, 16] }
+    ]);
+    playAt(3);
+    video.seeking = true;
+    video.currentTime = 5;
+    video.dispatchEvent(new Event('seeking'));
+
+    // Reloading cancels the pending seeked event on the same video element.
+    video.paused = true;
+    video.seeking = false;
+    video.currentTime = 0;
+    video.dispatchEvent(new Event('emptied'));
+    video.dispatchEvent(new Event('timeupdate'));
+    video.paused = false;
+    video.dispatchEvent(new Event('play'));
+
+    assert.equal(toasts.length, 0);
+    assert.equal(playAt(10), 16);
+    assert.equal(toasts.length, 1);
+});
+
 test('late skips never rewind past an expired segment or into the final second', async t => {
     const { video, playAt, toasts } = await startVideo(t, 'hhhhhhhhhhh', [
         { UUID: 'expired', category: 'sponsor', segment: [21, 36] },
@@ -151,12 +178,17 @@ test('repeat protection applies per segment, with one warning during the first s
     assert.equal(playAt(10), 10);
     assert.equal(playAt(10), 10);
     assert.equal(toasts.length, 2);
+    assert.equal(toasts[1].popup.overlayToastRenderer.subtitle.simpleText,
+        'Not skipping sponsored segment (previous skips: 1)');
     assert.equal(playAt(20), 25);
     t.mock.timers.tick(1000);
     assert.equal(playAt(10), 15);
+    assert.equal(playAt(10), 10);
+    assert.equal(toasts.at(-1).popup.overlayToastRenderer.subtitle.simpleText,
+        'Not skipping sponsored segment (previous skips: 2)');
 });
 
-test('an ignored seek waits for a new playback event before retrying', async t => {
+test('an ignored seek never reports a skip and waits for a new playback event before retrying', async t => {
     const { video, toasts } = await startVideo(t, 'wwwwwwwwwww', [
         { UUID: 'automatic', category: 'sponsor', segment: [21, 36] }
     ]);
@@ -167,11 +199,103 @@ test('an ignored seek waits for a new playback event before retrying', async t =
     });
 
     video.dispatchEvent(new Event('timeupdate'));
-    assert.equal(toasts.length, 1);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(toasts.length, 0);
     t.mock.timers.tick(1000);
     assert.equal(attempts, 1);
     video.dispatchEvent(new Event('timeupdate'));
     assert.equal(attempts, 2);
+    assert.equal(toasts.length, 0);
+});
+
+function simulateSeeks(video, position) {
+    Object.defineProperty(video, 'currentTime', {
+        get: () => position,
+        set: value => {
+            position = value;
+            video.seeking = true;
+            video.dispatchEvent(new Event('seeking'));
+        }
+    });
+    return function finishAt(seconds, atSeeked = seconds) {
+        position = seconds;
+        video.seeking = false;
+        // Cobalt queues timeupdate before seeked, after clearing the seeking flag.
+        video.dispatchEvent(new Event('timeupdate'));
+        if (!video.seeking) position = atSeeked;
+        video.dispatchEvent(new Event('seeked'));
+    };
+}
+
+test('an asynchronous skip is reported only after the player lands on its target', async t => {
+    const { video, toasts } = await startVideo(t, 'asyncvideo1', [
+        { UUID: 'automatic', category: 'sponsor', segment: [10, 16] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(toasts.length, 0);
+    finishAt(26); // The viewer chose a different position while the skip was pending.
+    assert.equal(toasts.length, 0);
+    t.mock.timers.tick(1000);
+    video.currentTime = 10;
+    finishAt(10);
+    assert.equal(video.seeking, true);
+    assert.equal(toasts.length, 0);
+    video.dispatchEvent(new Event('seeked')); // An older seek finished while this one was in progress.
+    assert.equal(toasts.length, 0);
+    finishAt(16);
+    assert.equal(toasts.length, 1);
+    video.currentTime = 10;
+    finishAt(10);
+    assert.equal(toasts[1].popup.overlayToastRenderer.subtitle.simpleText,
+        'Not skipping sponsored segment (previous skips: 1)');
+});
+
+test('adjacent skips report the completed segment even if the next skip is interrupted', async t => {
+    const { video, toasts } = await startVideo(t, 'adjacent123', [
+        { UUID: 'first', category: 'music_offtopic', segment: [10, 16] },
+        { UUID: 'second', category: 'sponsor', segment: [16, 22] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(video.currentTime, 16);
+    finishAt(16.04);
+    assert.equal(video.currentTime, 22);
+    assert.equal(toasts.length, 1);
+    assert.equal(toasts[0].popup.overlayToastRenderer.subtitle.simpleText, 'Skipping non-music part');
+    finishAt(29);
+    assert.equal(toasts.length, 1);
+});
+
+test('adjacent skips use the landing position even when playback advances before seeked', async t => {
+    const { video, toasts } = await startVideo(t, 'slowseek123', [
+        { UUID: 'first', category: 'music_offtopic', segment: [10, 16] },
+        { UUID: 'second', category: 'sponsor', segment: [16, 22] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    assert.equal(video.currentTime, 16);
+    finishAt(16.29, 16.31);
+    assert.equal(video.currentTime, 22);
+    assert.equal(toasts.length, 1);
+    finishAt(22.04);
+    assert.deepEqual(toasts.map(toast => toast.popup.overlayToastRenderer.subtitle.simpleText),
+        ['Skipping non-music part', 'Skipping sponsored segment']);
+});
+
+test('a new seek discards the previous landing position before confirming or scheduling a skip', async t => {
+    const { video, toasts } = await startVideo(t, 'newseek1234', [
+        { UUID: 'first', category: 'music_offtopic', segment: [10, 16] },
+        { UUID: 'second', category: 'sponsor', segment: [16, 22] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    video.addEventListener('timeupdate', () => { video.currentTime = 19; }, { once: true });
+    finishAt(16.29);
+    finishAt(19);
+    assert.equal(video.currentTime, 19);
+    assert.equal(toasts.length, 0);
 });
 
 test('pausing or moving to a video without segments cancels a pending skip', async t => {

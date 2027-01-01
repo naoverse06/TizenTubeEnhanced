@@ -381,7 +381,7 @@
         },
         "toasts": {
             "skipping": "Skipping {{segment}}",
-            "notSkipping": "Not skipping {{segment}} (was skipped {{count}} times)",
+            "notSkipping": "Not skipping {{segment}} (previous skips: {{count}})",
             "skip": "Skip {{segment}}",
             "skipToHighlight": "Skip to highlight"
         }

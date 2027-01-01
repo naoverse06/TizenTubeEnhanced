@@ -17,8 +17,7 @@ function panelButton(title, subtitle, icon, parameters) {
 
 export function aiChannelSettings() {
     const locations = prefix => [['Home', 'HOME'], ['Search', 'SEARCH'], ['Suggestions', 'PLAY_CIRCLE']]
-        .map(([page, icon]) => toggle(label(page.toLowerCase()), icon, prefix + page,
-            page === 'Home' && prefix === 'aiChannel' ? label('privacy') : undefined));
+        .map(([page, icon]) => toggle(label(page.toLowerCase()), icon, prefix + page));
     function panel(key, icon) {
         return {
             name: label(key), icon, link: true,
@@ -29,11 +28,12 @@ export function aiChannelSettings() {
     const status = t(configRead('aiChannelIncludeWarnlist') ? 'common.on' : 'common.off');
     return {
         name: label('title'),
+        subtitle: label('description'),
         icon: 'filter_alt',
         menuId: 'tt-ai-channel-filter',
         menuHeader: { title: label('title'), subtitle: label('reopen') },
         options: [
-            toggle(label('enable'), 'filter_alt', 'enableAiChannelFilter', label('description')),
+            toggle(label('enable'), 'filter_alt', 'enableAiChannelFilter', label('privacy')),
             ...locations('aiChannel'),
             {
                 name: label('locations'),

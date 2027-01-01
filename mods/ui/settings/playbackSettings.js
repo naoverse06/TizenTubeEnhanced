@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { t } from 'i18next';
+import i18next, { t } from 'i18next';
 import { configRead } from '../../config.js';
 import { supportsAndroidPip } from '../../features/pictureInPicture.js';
 import { choiceMenu, toggle } from './optionMenu.js';
@@ -13,12 +13,18 @@ export function playbackSettings() {
     const qualities = ['auto', '2160p', '1440p', '1080p', '720p', '480p', '360p', '240p', '144p'];
     const steps = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5];
     const codecs = ['any', 'vp9', 'av01', 'avc1'];
+    const formatSeconds = secondsFormatter();
+    function secondsLabel(count) {
+        const key = count === 1 ? 'settings.options.time.second' : 'settings.options.time.seconds';
+        return t(key, { count: formatSeconds(count) });
+    }
+
     return [
         playerChoice('preferredVideoQuality', 'VIDEO_QUALITY', 'preferredVideoQuality', qualities,
             value => value === 'auto' ? label('qualityAuto') : value),
         {
             ...playerChoice('seekInterval', 'fast_forward', 'seekInterval', [5, 10, 15], secondsLabel),
-            subtitle: label('seekInterval.perPress', { count: configRead('seekInterval') })
+            subtitle: label('seekInterval.perPress', { count: formatSeconds(configRead('seekInterval')) })
         },
         playerChoice('speedSettings', 'speed', 'speedSettingsIncrement', steps, value => value + '×'),
         {
@@ -36,8 +42,12 @@ export function playbackSettings() {
     ];
 }
 
-function secondsLabel(count) {
-    return t(count === 1 ? 'settings.options.time.second' : 'settings.options.time.seconds', { count });
+function secondsFormatter() {
+    try {
+        return new Intl.NumberFormat(i18next.language || 'en').format;
+    } catch {
+        return String;
+    }
 }
 
 function playerChoice(text, icon, key, values, format) {
