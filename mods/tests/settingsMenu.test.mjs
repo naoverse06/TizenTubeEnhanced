@@ -155,8 +155,11 @@ test('AiSList starts off and lets viewers choose scope, refresh lists and remove
     tv.expectButton(labels.empty);
 });
 
-test('restart defaults to Cancel and only reloads the app after confirmation, keeping saved settings', t => {
+test('restart defaults to Cancel and waits for cache removal before reloading, keeping saved settings', async t => {
     const tv = startTV(t, { enablePreviews: true });
+    const removal = Promise.withResolvers();
+    const clearCache = t.mock.fn(() => removal.promise);
+    tv.window.h5vcc.tizentube.ClearCache = clearCache;
     const saved = tv.saved();
     tv.openSettings();
     const restart = tv.buttons().at(-1);
@@ -170,10 +173,46 @@ test('restart defaults to Cancel and only reloads the app after confirmation, ke
     assert.equal(confirm.compactLinkRenderer.title.simpleText, 'Restart');
     tv.press(back);
     assert.deepEqual(tv.signals, ['POPUP_BACK']);
+    assert.equal(clearCache.mock.callCount(), 0);
     tv.press(restart);
     tv.press(tv.buttons()[1]);
+    tv.press(tv.buttons()[1]);
+    assert.equal(clearCache.mock.callCount(), 1);
+    assert.deepEqual(tv.signals, ['POPUP_BACK']);
+    removal.resolve();
+    await setImmediate();
     assert.deepEqual(tv.signals, ['POPUP_BACK', 'RELOAD_PAGE']);
     assert.deepEqual(tv.saved(), saved);
+});
+
+test('restart still reloads on an older APK without cache removal', t => {
+    const tv = startTV(t);
+    tv.openSettings('Restart');
+    tv.press('Restart');
+    assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
+});
+
+test('restart still reloads if the cache bridge fails', async t => {
+    const tv = startTV(t);
+    tv.window.h5vcc.tizentube.ClearCache = async () => { throw new Error('Disconnected'); };
+    tv.openSettings('Restart');
+    tv.press('Restart');
+    await setImmediate();
+    assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
+});
+
+test('a stalled cache removal cannot block restart or cause a second reload when it finishes', async t => {
+    const tv = startTV(t);
+    const removal = Promise.withResolvers();
+    tv.window.h5vcc.tizentube.ClearCache = () => removal.promise;
+    tv.openSettings('Restart');
+    tv.press('Restart');
+    t.mock.timers.tick(10000);
+    await setImmediate();
+    assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
+    removal.resolve();
+    await setImmediate();
+    assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
 });
 
 test('clock examples use the same localized time as the on-screen clock', t => {
@@ -1326,6 +1365,8 @@ test('the subtitle menu and nested TV commands reach the intended client once', 
 test('a batch saves each TCE setting once and leaves native TV settings to YouTube', t => {
     const document = {};
     const tv = startTV(t, { sponsorBlockManualSkips: [] }, document);
+    const clearCache = t.mock.fn();
+    tv.window.h5vcc.tizentube.ClearCache = clearCache;
     const command = (...settingDatas) => tv.window._yttv.test.instance.resolveCommand({
         setClientSettingEndpoint: { settingDatas }
     });
@@ -1343,5 +1384,6 @@ test('a batch saves each TCE setting once and leaves native TV settings to YouTu
     command(setting('I18N_LANGUAGE', { stringValue: 'ja' }));
     assert.match(document.cookie, /^PREF=hl=ja; expires=/);
     assert.deepEqual(tv.signals, ['RELOAD_PAGE']);
+    assert.equal(clearCache.mock.callCount(), 0);
     assert.equal('I18N_LANGUAGE' in tv.saved(), false);
 });

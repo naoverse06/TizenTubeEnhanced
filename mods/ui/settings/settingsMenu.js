@@ -3,6 +3,7 @@
 import { t } from 'i18next';
 import { configRead } from '../../config.js';
 import { installedApp } from '../../features/updater.js';
+import { sendCommand } from '../../youtube/sendCommand.js';
 import { APP_NAME } from '../appName.js';
 import { loadVideoMenuLabels } from '../videoMenu.js';
 import { choiceMenu, showOptionMenu, toggle } from './optionMenu.js';
@@ -12,6 +13,9 @@ import { playbackSettings } from './playbackSettings.js';
 import { interfaceSettings, navigationSettings } from './interfaceSettings.js';
 import { generalSettings } from './generalSettings.js';
 import { subtitleSettings } from './subtitleSettings.js';
+
+const CLEAR_CACHE_TIMEOUT_MS = 5000;
+let restarting = false;
 
 export function showSettingsMenu(parameters) {
     if (!parameters) loadVideoMenuLabels();
@@ -89,7 +93,25 @@ function restartSettings() {
         menuHeader: t('settings.options.restart.confirm'),
         options: [
             { name: t('common.cancel'), icon: 'ARROW_BACK', commands: [{ signalAction: { signal: 'POPUP_BACK' } }] },
-            { name, icon: 'REPLAY', commands: [{ signalAction: { signal: 'RELOAD_PAGE' } }] }
+            { name, icon: 'REPLAY', onSelect: restartApp }
         ]
     };
+}
+
+async function restartApp() {
+    if (restarting) return;
+    restarting = true;
+    let timer;
+    try {
+        const app = window.h5vcc?.tizentube;
+        if (app?.ClearCache) {
+            const timeout = new Promise(resolve => { timer = setTimeout(resolve, CLEAR_CACHE_TIMEOUT_MS); });
+            await Promise.race([app.ClearCache(), timeout]);
+        }
+    } catch {
+        // A disconnected bridge must not prevent the usual reload.
+    }
+    clearTimeout(timer);
+    restarting = false;
+    sendCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
 }
