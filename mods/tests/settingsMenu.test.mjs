@@ -208,21 +208,35 @@ test('turning off Hide in player brings back the clock while the player is still
 
 function startSpeedMenu(t, video, settings) {
     const document = new EventTarget();
-    document.querySelector = selector => selector === 'video' ? video : null;
-    const intervals = new Set();
-    const tv = startTV(t, settings, document, {
-        setInterval(fn) { intervals.add(fn); return fn; },
-        clearInterval(fn) { intervals.delete(fn); }
-    });
-    for (const tick of intervals) tick();
-    const canPlay = () => video.dispatchEvent(new Event('canplay'));
+    let current = video;
+    document.querySelector = selector => selector === 'video' ? current : null;
+    const tv = startTV(t, settings, document);
+    function canPlay(target = current) {
+        target.dispatchEvent(new Event('canplay'));
+        // Node's EventTarget has no DOM tree to forward the capture phase.
+        document.dispatchEvent(Object.defineProperty(new Event('canplay'), 'target', { value: target }));
+    }
     const open = () => {
-        document.dispatchEvent(Object.assign(new Event('keydown'), { keyCode: 406 }));
+        tv.run('TT_SPEED_SETTINGS_SHOW');
         const list = tv.panel().content.overlayPanelItemListRenderer;
         return list.items[list.selectedIndex].compactLinkRenderer.title.simpleText;
     };
-    return { ...tv, canPlay, open };
+    return { ...tv, canPlay, open, replaceVideo(next) { current = next; } };
 }
+
+test('saved speed applies to an already playable video and follows its replacement', t => {
+    const first = Object.assign(new EventTarget(), { readyState: 4, playbackRate: 1 });
+    const tv = startSpeedMenu(t, first, { videoSpeed: 1.5 });
+    assert.equal(first.playbackRate, 1.5);
+    const next = Object.assign(new EventTarget(), { playbackRate: 1 });
+    tv.replaceVideo(next);
+    first.playbackRate = 1;
+    tv.canPlay(first);
+    assert.equal(first.playbackRate, 1);
+    assert.equal(next.playbackRate, 1);
+    tv.canPlay();
+    assert.equal(next.playbackRate, 1.5);
+});
 
 test('the blue key remembers speed independently of button visibility and respects later YouTube choices', t => {
     const video = Object.assign(new EventTarget(), { playbackRate: 1.25 });

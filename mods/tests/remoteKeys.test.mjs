@@ -2,7 +2,10 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import i18next from 'i18next';
+import en from '../translations/resources/en.json' with { type: 'json' };
 
+await i18next.init({ lng: 'en', resources: { en: { translation: en } } });
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 globalThis.document = { createElement: () => ({}), head: { appendChild() {} }, querySelector: () => null };
 const { listenForRemoteKeys } = await import('../ui/remoteKeys.js');
@@ -150,6 +153,24 @@ test('volume and mute keep the screen off until another remote key wakes it', ()
     panel.style.display = 'none';
     tap(38);
     assert.equal(style.display, 'flex');
+});
+
+test('holding Green or Blue opens one menu until release or focus loss', () => {
+    const { key, tap } = startRemote();
+    const opened = [];
+    document.querySelector = () => null;
+    window._yttv = { test: { instance: { resolveCommand: cmd => opened.push(cmd.openPopupAction.uniqueId) } } };
+    for (const [code, menu] of [[404, 'tt-settings'], [406, 'tt-speed'], [191, 'tt-speed']]) {
+        key('keydown', code);
+        key('keydown', code, true);
+        key('keydown', code);
+        key('keyup', code);
+        assert.deepEqual(opened.splice(0), [menu]);
+        key('keydown', code);
+        window.dispatchEvent(new Event('blur'));
+        tap(code);
+        assert.deepEqual(opened.splice(0), [menu, menu]);
+    }
 });
 
 test('holding Red toggles the theme panel only once even without a repeat flag', () => {

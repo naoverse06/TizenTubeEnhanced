@@ -7,6 +7,7 @@ const STUTTER_FIX_SPEED = 1.0001;
 // Cobalt's HTMLMediaElement rejects positive rates below 1/16.
 const MIN_SPEED = 1 / 16;
 const MAX_SPEED = 5;
+const HAVE_FUTURE_DATA = 3;
 let selectedSpeed;
 
 function supportedSpeed(speed) {
@@ -45,40 +46,19 @@ export function customPlaybackRate() {
     return currentSpeed();
 }
 
-export function startSpeedControls() {
-    const interval = setInterval(() => {
-        const video = document.querySelector('video');
-        if (!video) return;
-        installSpeedControls(video);
-        clearInterval(interval);
-    }, 1000);
+function restoreSpeed(video) {
+    const speed = savedSpeed();
+    // YouTube can reset the rate between videos, including after a blue-key selection.
+    if (selectedSpeed !== undefined || (speed !== 1 && video.playbackRate === 1)) applySpeed(video, speed);
 }
 
-function installSpeedControls(video) {
-    video.addEventListener('canplay', () => {
-        const speed = savedSpeed();
-        // YouTube can reset the rate between videos, including after a blue-key selection.
-        if (selectedSpeed !== undefined || (speed !== 1 && video.playbackRate === 1)) applySpeed(video, speed);
-    });
-
-    const eventHandler = (evt) => {
-        if (evt.keyCode == 406 || evt.keyCode == 191) {
-            evt.preventDefault();
-            evt.stopPropagation();
-            if (evt.type === 'keydown') {
-                speedSettings();
-                return false;
-            }
-            return true;
-        };
-    }
-
-    // Red, Green, Yellow, Blue
-    // 403, 404, 405, 406
-    // ---, 172, 170, 191
-    document.addEventListener('keydown', eventHandler, true);
-    document.addEventListener('keypress', eventHandler, true);
-    document.addEventListener('keyup', eventHandler, true);
+export function startSpeedControls() {
+    // canplay does not bubble and YouTube can replace the video between plays.
+    document.addEventListener?.('canplay', ({ target }) => {
+        if (target === document.querySelector('video')) restoreSpeed(target);
+    }, true);
+    const video = document.querySelector?.('video');
+    if (video?.readyState >= HAVE_FUTURE_DATA) restoreSpeed(video);
 }
 
 export function speedSettings() {

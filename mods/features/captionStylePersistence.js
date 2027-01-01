@@ -25,10 +25,13 @@ function restoreAndRefreshRawKeys() {
 
 class CaptionStyleHandler {
     #player = null;
+    #videoId;
     #saveTimeout = null;
+    #pendingStyle = null;
     #applyTimeout = null;
     #applyAttempts = 0;
     #hasAppliedStyle = false;
+    #waitingForTracks = false;
 
     constructor() {
         this.init();
@@ -45,25 +48,56 @@ class CaptionStyleHandler {
         this.#player.addEventListener(EVENTS.YT_CAPTIONS_SETTINGS_CHANGED, this.#handleSettingsChanged);
         this.#player.addEventListener(EVENTS.YT_CAPTIONS_TRACKLIST_CHANGED, this.#handleTrackListChanged);
         this.#player.addEventListener(EVENTS.YT_STATE_CHANGE, this.#handleStateChange);
+        this.#handleStateChange();
     }
 
     #setupConfigListener() {
         configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, (ev) => {
-            if (ev.detail?.key === CONFIG_KEYS.ENABLED && ev.detail?.value) {
-                restoreAndRefreshRawKeys();
-                this.#hasAppliedStyle = false;
-                this.#applyAttempts = 0;
-                this.#tryApplyStyle();
-            }
+            if (ev.detail?.key !== CONFIG_KEYS.ENABLED) return;
+            this.#cancelSave();
+            clearTimeout(this.#applyTimeout);
+            if (!ev.detail.value) return;
+            restoreAndRefreshRawKeys();
+            this.#hasAppliedStyle = false;
+            this.#applyAttempts = 0;
+            this.#tryApplyStyle();
         });
     }
 
+    #checkVideo() {
+        const id = this.#player?.getVideoData?.()?.video_id;
+        if (!id || id === this.#videoId) return;
+        clearTimeout(this.#applyTimeout);
+        if (this.#pendingStyle) this.#saveStyle();
+        this.#videoId = id;
+        this.#hasAppliedStyle = false;
+        this.#waitingForTracks = !!configRead(CONFIG_KEYS.STYLE);
+        this.#applyAttempts = 0;
+    }
+
     #handleSettingsChanged = () => {
+        if (!configRead(CONFIG_KEYS.ENABLED)) return;
+        this.#checkVideo();
+        // YouTube can announce default settings before the new caption tracks are ready.
+        if (this.#player.getPlayerStateObject?.()?.isPaused) this.#waitingForTracks = false;
+        else if (!this.#hasAppliedStyle && configRead(CONFIG_KEYS.STYLE)) return;
+        const settings = this.#player.getSubtitlesUserSettings?.();
+        if (!settings) return;
+        // Capture the user's choice now. The player may have switched videos by save time.
+        this.#pendingStyle = JSON.parse(JSON.stringify(settings));
         clearTimeout(this.#saveTimeout);
         this.#saveTimeout = setTimeout(() => this.#saveStyle(), SAVE_DEBOUNCE_MS);
     };
 
     #handleTrackListChanged = () => {
+        if (!configRead(CONFIG_KEYS.ENABLED)) return;
+        this.#checkVideo();
+        // Playback can start before YouTube resets the style for the new tracks.
+        if (this.#waitingForTracks) {
+            this.#waitingForTracks = false;
+            this.#cancelSave();
+            this.#hasAppliedStyle = false;
+        }
         this.#applyAttempts = 0;
         this.#tryApplyStyle();
     };
@@ -72,27 +106,29 @@ class CaptionStyleHandler {
         if (this.#player?.getPlayerStateObject?.()?.isPlaying) this.#tryApplyStyle();
     };
 
-    #saveStyle() {
-        if (!configRead(CONFIG_KEYS.ENABLED)) return;
+    #cancelSave() {
+        clearTimeout(this.#saveTimeout);
+        this.#pendingStyle = null;
+    }
 
-        const settings = this.#player?.getSubtitlesUserSettings?.();
-        if (!settings) return;
+    #saveStyle() {
+        const settings = this.#pendingStyle;
+        this.#cancelSave();
 
         if (JSON.stringify(settings) !== JSON.stringify(configRead(CONFIG_KEYS.STYLE))) {
+            this.#waitingForTracks = false;
             console.log(`${LOG_PREFIX} saving new caption style`, settings);
-            configWrite(CONFIG_KEYS.STYLE, JSON.parse(JSON.stringify(settings)));
+            configWrite(CONFIG_KEYS.STYLE, settings);
         }
+        this.#hasAppliedStyle = true;
         restoreAndRefreshRawKeys();
     }
 
     #tryApplyStyle = () => {
         clearTimeout(this.#applyTimeout);
-
-        if (this.#hasAppliedStyle) {
-            console.info(`${LOG_PREFIX} #tryApplyStyle: style already applied, doing nothing`);
-            return;
-        }
         if (!configRead(CONFIG_KEYS.ENABLED)) return;
+        this.#checkVideo();
+        if (this.#hasAppliedStyle || this.#pendingStyle) return;
 
         const savedStyle = configRead(CONFIG_KEYS.STYLE);
         if (!savedStyle) return;
@@ -112,6 +148,10 @@ class CaptionStyleHandler {
             return;
         }
 
+        if (JSON.stringify(settings) === JSON.stringify(savedStyle)) {
+            this.#hasAppliedStyle = true;
+            return;
+        }
         try {
             this.#player.updateSubtitlesUserSettings(JSON.parse(JSON.stringify(savedStyle)), true);
             this.#hasAppliedStyle = true;

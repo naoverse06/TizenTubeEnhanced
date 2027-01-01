@@ -12,6 +12,9 @@ const NEXT_VIDEO_DELAY_MS = 500;
 
 export function startVideoQueue() {
     window.queuedVideos = { videos: [], index: -1, nextTimer: null };
+    window.addEventListener('hashchange', () => {
+        if (!canAdvanceQueue()) cancelPendingQueuePlayback(window.queuedVideos);
+    });
     onPlayer(listenForPlayback);
 }
 
@@ -65,6 +68,11 @@ function queuedVideoId(item) {
     return videoCommand(item)?.watchEndpoint?.videoId || videoCardId(item);
 }
 
+function canAdvanceQueue() {
+    // Home previews use the same player as the watch page and the mini player.
+    return window.isPipPlaying || /^#\/watch(?:\?|$)/.test(window.location.hash);
+}
+
 function listenForPlayback(player) {
     player.addEventListener('onStateChange', () => {
         const state = player.getPlayerStateObject?.();
@@ -72,7 +80,7 @@ function listenForPlayback(player) {
         if (state.isPlaying && configRead('enableScreenDimming')) restoreBrightness();
 
         const queue = window.queuedVideos;
-        if (!queue.videos.length) return;
+        if (!queue.videos.length || !canAdvanceQueue()) return;
         const currentId = player.getVideoData().video_id;
         // Keep the requested occurrence of a repeated video, even after an unrelated video.
         if (currentId && queuedVideoId(queue.videos[queue.index]) !== currentId) {
@@ -96,6 +104,7 @@ function playNext(queue) {
     if (!command) return;
     queue.nextTimer = setTimeout(() => {
         queue.nextTimer = null;
+        if (!canAdvanceQueue()) return;
         queue.index = index;
         // A highlighted duplicate can share this endpoint. Only a click uses the card's own endpoint.
         sendCommand({ ...command, watchEndpoint: { ...command.watchEndpoint } });

@@ -28,8 +28,10 @@ function startQueue(t) {
         },
         getElementById: () => ({ style: { setProperty() {} } })
     };
-    const { parse, startVideoQueue, installCommandHandler } = startResponses({}, {
-        _yttv: { player: { instance: client } }, document, location: { hash: '#/watch' }, setTimeout, clearTimeout
+    const events = new EventTarget();
+    const { tv, parse, startVideoQueue, installCommandHandler } = startResponses({}, {
+        _yttv: { player: { instance: client } }, document, location: { hash: '#/watch' }, setTimeout, clearTimeout,
+        addEventListener: events.addEventListener.bind(events)
     });
     installCommandHandler();
     startVideoQueue();
@@ -55,7 +57,11 @@ function startQueue(t) {
         return sections.contents[0]?.shelfRenderer.content.horizontalListRenderer;
     }
     const clear = () => client.resolveCommand(row().items[0].tileRenderer.onSelectCommand);
-    return { add, clear, client, player, document, row, played, end, playing: id => state(id, true) };
+    function navigate(hash) {
+        tv.location.hash = hash;
+        events.dispatchEvent(new Event('hashchange'));
+    }
+    return { tv, add, clear, client, player, document, row, played, end, playing: id => state(id, true), navigate };
 }
 
 test('adding and clearing update the visible queue without moving focus away from the selected video', t => {
@@ -109,6 +115,23 @@ test('a queue starts outside the list, plays both card formats and clears after 
     for (const id of ['outside', 'first', 'second', 'third']) end(id);
     assert.deepEqual(played, ['first', 'second', 'third']);
     assert.equal(row(), undefined);
+});
+
+test('Home previews leave the queue intact while the mini player can still advance it', t => {
+    const { tv, add, navigate, playing, end, row, played } = startQueue(t);
+    for (const id of ['A', 'B', 'C']) add(tile(id));
+    playing('A');
+    navigate('#/');
+    playing('B');
+    assert.equal(row().selectedIndex, 1);
+    end('B');
+    end('C');
+    assert.deepEqual(played, []);
+    assert.equal(row().items.length, 4);
+    tv.isPipPlaying = true;
+    playing('A');
+    end('A');
+    assert.deepEqual(played, ['B']);
 });
 
 test('repeated videos advance in queue order and select the playing occurrence', t => {
@@ -178,6 +201,27 @@ test('a highlighted duplicate does not redirect automatic queue playback', t => 
     playing('A');
     end('A');
     assert.deepEqual(played, ['A', 'C']);
+});
+
+test('leaving the watch page cancels the next video without clearing the queue', t => {
+    const { tv, add, navigate, end, row, played } = startQueue(t);
+    add(tile('A'));
+    add(tile('B'));
+    end('A', 499);
+    navigate('#/');
+    navigate('#/watch?v=A');
+    t.mock.timers.tick(1);
+    assert.deepEqual(played, []);
+    assert.equal(row().selectedIndex, 1);
+
+    // The URL may change before the browser delivers hashchange.
+    end('A', 499);
+    tv.location.hash = '#/';
+    t.mock.timers.tick(1);
+    assert.deepEqual(played, []);
+    navigate('#/watch?v=A');
+    end('A');
+    assert.deepEqual(played, ['B']);
 });
 
 test('clearing during the delay cancels playback even if a new queue is added', t => {

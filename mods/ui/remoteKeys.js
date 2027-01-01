@@ -6,10 +6,13 @@ import { isHome } from '../youtube/aiChannels.js';
 import { sendCommand } from '../youtube/sendCommand.js';
 import { restoreScreenOnInput } from './screenDimming.js';
 import { showSettingsMenu } from './settings/settingsMenu.js';
+import { speedSettings } from './speedUI.js';
 import { handleThemeKey, toggleThemePanel } from './themePanel.js';
 
 const RED = 403;
 const GREEN = 404;
+const BLUE = 406;
+const SLASH = 191;
 const RIGHT = 39;
 const ENTER = 13;
 
@@ -52,11 +55,11 @@ function seekByDigit(digit) {
 
 export function listenForRemoteKeys(themePanel) {
   // Android can send another keydown without the repeat flag while a key is held.
-  let redHeld = false;
+  const heldMenuKeys = new Set();
   let refreshHeld = false;
   let heldDigit;
   window.addEventListener('blur', () => {
-    redHeld = false;
+    heldMenuKeys.clear();
     refreshHeld = false;
     heldDigit = undefined;
     resetSeekKey();
@@ -91,19 +94,21 @@ export function listenForRemoteKeys(themePanel) {
       }
     }
 
-    if (keyCode === RED) {
-      event.preventDefault();
-      event.stopPropagation();
-      if (type === 'keyup') redHeld = false;
-      if (type === 'keydown' && !redHeld && !event.repeat) {
-        redHeld = true;
-        toggleThemePanel(themePanel);
+    if (keyCode === RED || keyCode === GREEN || keyCode === BLUE || keyCode === SLASH) {
+      if (keyCode !== GREEN) {
+        event.preventDefault();
+        event.stopPropagation();
       }
+      if (type === 'keyup') heldMenuKeys.delete(keyCode);
+      if (type !== 'keydown' || event.repeat || heldMenuKeys.has(keyCode)) return;
+      heldMenuKeys.add(keyCode);
+      if (keyCode === RED) toggleThemePanel(themePanel);
+      else if (keyCode === GREEN) showSettingsMenu();
+      else speedSettings();
       return;
     }
 
     if (type !== 'keydown') return;
-    if (keyCode === GREEN) showSettingsMenu();
     if (keyCode === RIGHT && window.isPipPlaying && document.querySelector('ytlr-search-text-box > .zylon-focus')) {
       const player = document.querySelector('ytlr-player');
       player.style.setProperty('background-color', 'rgb(0, 0, 0)');
@@ -119,7 +124,10 @@ export function listenForRemoteKeys(themePanel) {
       return;
     }
     // A seek key pressed before the panel opened may be released inside it.
-    if (event.type === 'keyup') handleSeekInput(event);
+    if (event.type === 'keyup') {
+      heldMenuKeys.delete(event.keyCode);
+      handleSeekInput(event);
+    }
     restoreScreenOnInput(event);
     handleThemeKey(themePanel, event);
   }

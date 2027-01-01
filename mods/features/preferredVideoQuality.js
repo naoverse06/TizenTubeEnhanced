@@ -13,7 +13,7 @@ const CONFIG_KEYS = {
 class PreferredQualityHandler {
     #player = null;
     #lastVideoId = null;
-    #hasAppliedQuality = false;
+    #appliedPreference = null;
 
     constructor() {
         onPlayer(player => {
@@ -26,42 +26,39 @@ class PreferredQualityHandler {
 
     #setupConfigListener() {
         configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, (ev) => {
-            if (ev.detail?.key === CONFIG_KEYS.QUALITY) {
-                this.#hasAppliedQuality = this.#applyQuality();
-            }
+            if (ev.detail?.key === CONFIG_KEYS.QUALITY) this.#applyQuality(true);
         });
     }
 
     #handleStateChange = () => {
-        const state = this.#player?.getPlayerStateObject?.();
-        const videoData = this.#player?.getVideoData?.();
-        const videoId = videoData?.video_id;
-
-        if (videoId !== this.#lastVideoId) {
-            this.#lastVideoId = videoId;
-            this.#hasAppliedQuality = false;
-        }
-
-        if (!state?.isPlaying || this.#hasAppliedQuality) return;
-        const stats = this.#player.getVideoStats?.();
-        if (!stats || Object.values(stats).includes('shortspage')) return;
-        this.#hasAppliedQuality = this.#applyQuality();
+        if (this.#player.getPlayerStateObject?.()?.isPlaying) this.#applyQuality();
     };
 
-    #applyQuality() {
-        const preferredQuality = configRead(CONFIG_KEYS.QUALITY);
-        if (!preferredQuality || preferredQuality === 'auto') return true;
-        if (!this.#player) return false;
+    #applyQuality(explicitSelection = false) {
+        if (!this.#player) return;
+        const videoId = this.#player.getVideoData?.()?.video_id;
+        if (videoId !== this.#lastVideoId) {
+            this.#lastVideoId = videoId;
+            this.#appliedPreference = null;
+        }
+
+        const preference = configRead(CONFIG_KEYS.QUALITY) || 'auto';
+        if (preference === this.#appliedPreference && (!explicitSelection || preference === 'auto')) return;
+        const stats = this.#player.getVideoStats?.();
+        if (!stats || Object.values(stats).includes('shortspage')) return;
 
         try {
-            const quality = this.#determineQuality(preferredQuality);
-
-            if (!quality) return false;
-            this.#player.setPlaybackQualityRange(quality, quality);
-            return true;
+            if (preference === 'auto') {
+                // Only release a range that TCE previously set on this video.
+                if (this.#appliedPreference) this.#player.setPlaybackQualityRange('auto', 'auto');
+            } else {
+                const quality = this.#determineQuality(preference);
+                if (!quality) return;
+                this.#player.setPlaybackQualityRange(quality, quality);
+            }
+            this.#appliedPreference = preference;
         } catch (e) {
             console.warn('[PreferredQuality] Failed to apply quality:', e);
-            return false;
         }
     }
 

@@ -278,7 +278,7 @@ test('frame rate matching releases the display on exit, playback end and disabli
     assert.deepEqual(rates, [25, 0, 25, 0, 25, 0]);
 });
 
-test('a quality change retries on the same video when the available resolutions arrive late', async t => {
+test('quality changes retry on the same video, release a fixed range and skip Shorts', async t => {
     const requests = [];
     const player = Object.assign(new EventTarget(), {
         getPlayerStateObject: () => ({ isPlaying: true }),
@@ -293,12 +293,112 @@ test('a quality change retries on the same video when the available resolutions 
     const { configWrite } = await import('../config.js');
     await import('../features/preferredVideoQuality.js');
 
+    assert.deepEqual(requests, [], 'leave the native quality alone on startup');
     configWrite('preferredVideoQuality', '480p');
     assert.deepEqual(requests, []);
     player.getAvailableQualityData = () => [{ qualityLabel: '360p', quality: 'medium' }];
     player.dispatchEvent(new Event('onStateChange'));
     player.dispatchEvent(new Event('onStateChange'));
     assert.deepEqual(requests, [['medium', 'medium']]);
+
+    player.getAvailableQualityData = () => [{ qualityLabel: '480p', quality: 'large' }];
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.equal(requests.length, 1);
+    configWrite('preferredVideoQuality', '480p');
+    assert.deepEqual(requests[1], ['large', 'large'], 'an explicit selection checks available qualities again');
+    configWrite('preferredVideoQuality', 'auto');
+    configWrite('preferredVideoQuality', 'auto');
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(requests.slice(2), [['auto', 'auto']]);
+
+    player.getVideoStats = () => ({ page: 'shortspage' });
+    player.getVideoData = () => ({ video_id: 'short' });
+    player.dispatchEvent(new Event('onStateChange'));
+    configWrite('preferredVideoQuality', '720p');
+    assert.equal(requests.length, 3);
+    player.getVideoStats = () => ({ page: 'watch' });
+    player.getVideoData = () => ({ video_id: 'next' });
+    player.getAvailableQualityData = () => [{ qualityLabel: '720p', quality: 'hd720' }];
+    player.dispatchEvent(new Event('onStateChange'));
+    assert.deepEqual(requests[3], ['hd720', 'hd720']);
+});
+
+test('saved caption style survives video changes, track resets and edits made while paused', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const saved = { fontSizeIncrement: 2, color: '#0ff' };
+    let id = 'first';
+    let style = {};
+    const applied = [];
+    const player = Object.assign(new EventTarget(), {
+        getVideoData: () => ({ video_id: id }),
+        getPlayerStateObject: () => ({ isPlaying: true }),
+        getSubtitlesUserSettings: () => style,
+        updateSubtitlesUserSettings(settings) {
+            style = settings;
+            applied.push(id);
+        }
+    });
+    globalThis.localStorage = { 'ytaf-configuration': '{}' };
+    globalThis.window = { localStorage };
+    globalThis.document = { querySelector: () => player };
+    t.after(() => { delete globalThis.localStorage; delete globalThis.document; delete globalThis.window; });
+    const { configRead, configWrite } = await import('../config.js');
+    configWrite('captionStyleSettings', saved);
+    configWrite('enableCaptionStylePersistence', true);
+    await import('../features/captionStylePersistence.js');
+    const emit = type => player.dispatchEvent(new Event(type));
+    emit('onStateChange');
+    assert.deepEqual(style, saved);
+
+    id = 'second';
+    style = { fontSizeIncrement: 0, color: '#fff' };
+    emit('captionssettingschanged');
+    emit('onCaptionsTrackListChanged');
+    emit('onStateChange');
+    t.mock.timers.tick(500);
+    assert.deepEqual(applied, ['first', 'second']);
+    assert.deepEqual(style, saved);
+    assert.deepEqual(configRead('captionStyleSettings'), saved);
+
+    // Leave before the debounce expires. The next player settings belong to a different video.
+    const changed = { fontSizeIncrement: 3, color: '#ff0' };
+    style = { ...changed };
+    emit('captionssettingschanged');
+    emit('onStateChange');
+    assert.deepEqual(style, changed);
+    t.mock.timers.tick(100);
+    id = 'third';
+    style = {};
+    emit('captionssettingschanged');
+    t.mock.timers.tick(500);
+    emit('onStateChange');
+    assert.deepEqual(style, changed);
+    assert.deepEqual(configRead('captionStyleSettings'), changed);
+    id = 'paused';
+    player.getPlayerStateObject = () => ({ isPaused: true });
+    style = { ...saved };
+    emit('captionssettingschanged');
+    player.getPlayerStateObject = () => ({ isPlaying: true });
+    emit('onStateChange');
+    t.mock.timers.tick(500);
+    assert.deepEqual(style, saved, 'resuming must preserve edits made while paused');
+    assert.deepEqual(configRead('captionStyleSettings'), saved);
+
+    // Playback can begin with the previous style before the new track list resets it.
+    id = 'late-tracks';
+    emit('onStateChange');
+    style = { fontSizeIncrement: 0, color: '#fff' };
+    emit('captionssettingschanged');
+    emit('onCaptionsTrackListChanged');
+    t.mock.timers.tick(500);
+    assert.deepEqual(style, saved);
+    assert.deepEqual(configRead('captionStyleSettings'), saved);
+
+    configWrite('enableCaptionStylePersistence', false);
+    id = 'fourth';
+    style = {};
+    emit('onCaptionsTrackListChanged');
+    assert.deepEqual(style, {});
 });
 
 test('verify the TV requests and reject incorrect deployments', async t => {
