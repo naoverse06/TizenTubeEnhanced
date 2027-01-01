@@ -78,9 +78,10 @@ class CaptionStyleHandler {
     #handleSettingsChanged = () => {
         if (!configRead(CONFIG_KEYS.ENABLED)) return;
         this.#checkVideo();
-        // YouTube can announce default settings before the new caption tracks are ready.
-        if (this.#player.getPlayerStateObject?.()?.isPaused) this.#waitingForTracks = false;
-        else if (!this.#hasAppliedStyle && configRead(CONFIG_KEYS.STYLE)) return;
+        // YouTube can announce defaults after playback starts, long before the track list.
+        // Keep edits made while paused, but never queue a reset for the delayed save.
+        const restoring = this.#waitingForTracks || !this.#hasAppliedStyle;
+        if (restoring && configRead(CONFIG_KEYS.STYLE) && !this.#player.getPlayerStateObject?.()?.isPaused) return;
         const settings = this.#player.getSubtitlesUserSettings?.();
         if (!settings) return;
         // Capture the user's choice now. The player may have switched videos by save time.
@@ -95,7 +96,6 @@ class CaptionStyleHandler {
         // Playback can start before YouTube resets the style for the new tracks.
         if (this.#waitingForTracks) {
             this.#waitingForTracks = false;
-            this.#cancelSave();
             this.#hasAppliedStyle = false;
         }
         this.#applyAttempts = 0;
@@ -116,7 +116,6 @@ class CaptionStyleHandler {
         this.#cancelSave();
 
         if (JSON.stringify(settings) !== JSON.stringify(configRead(CONFIG_KEYS.STYLE))) {
-            this.#waitingForTracks = false;
             console.log(`${LOG_PREFIX} saving new caption style`, settings);
             configWrite(CONFIG_KEYS.STYLE, settings);
         }

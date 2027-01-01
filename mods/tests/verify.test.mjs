@@ -380,15 +380,33 @@ test('saved caption style survives video changes, track resets and edits made wh
     emit('captionssettingschanged');
     player.getPlayerStateObject = () => ({ isPlaying: true });
     emit('onStateChange');
+    emit('onCaptionsTrackListChanged');
     t.mock.timers.tick(500);
     assert.deepEqual(style, saved, 'resuming must preserve edits made while paused');
     assert.deepEqual(configRead('captionStyleSettings'), saved);
 
-    // Playback can begin with the previous style before the new track list resets it.
-    id = 'late-tracks';
+    // A reset can precede the track list by more than the 500 ms save delay.
+    for (const delay of [0, 499, 500, 600, 1200]) {
+        id = `late-tracks-${delay}`;
+        emit('onStateChange');
+        style = { fontSizeIncrement: 0, color: '#fff' };
+        emit('captionssettingschanged');
+        t.mock.timers.tick(delay);
+        assert.deepEqual(configRead('captionStyleSettings'), saved, `waiting ${delay} ms for tracks`);
+        emit('onCaptionsTrackListChanged');
+        t.mock.timers.tick(500);
+        assert.deepEqual(style, saved);
+        assert.deepEqual(configRead('captionStyleSettings'), saved);
+    }
+
+    // Leaving before the track list arrives must not flush the reset as a user edit.
+    id = 'abandoned';
     emit('onStateChange');
     style = { fontSizeIncrement: 0, color: '#fff' };
     emit('captionssettingschanged');
+    t.mock.timers.tick(100);
+    id = 'next';
+    emit('onStateChange');
     emit('onCaptionsTrackListChanged');
     t.mock.timers.tick(500);
     assert.deepEqual(style, saved);
