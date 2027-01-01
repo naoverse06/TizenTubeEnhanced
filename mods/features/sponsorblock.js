@@ -74,9 +74,14 @@ class SponsorBlockHandler {
     let landedAt;
     if (eventType === 'seeking' || this.video.seeking) {
       this.pendingSeek ??= {};
-      this.pendingSeek.landedAt = undefined;
+      // A second seek replaces the automatic one, even if it ends near the target.
+      if (eventType === 'seeking') {
+        if (this.pendingSeek.started) this.pendingSeek.skip = null;
+        this.pendingSeek.started = true;
+      }
+      this.pendingSeek.landing = undefined;
     } else if (eventType === 'timeupdate' && this.pendingSeek) {
-      this.pendingSeek.landedAt ??= this.video.currentTime;
+      this.pendingSeek.landing ??= this.readLanding();
     } else if (eventType === 'seeked') {
       landedAt = this.finishSeek();
     }
@@ -148,18 +153,31 @@ class SponsorBlockHandler {
     if (!this.video.seeking) this.finishSeek();
   }
 
-  finishSeek() {
-    if (!this.pendingSeek) return;
-    const { skip, landedAt = this.video.currentTime } = this.pendingSeek;
-    this.pendingSeek = null;
-    if (skip) this.confirmSkip(skip, landedAt);
-    return landedAt;
+  readLanding() {
+    const position = this.video.currentTime;
+    const { skip } = this.pendingSeek;
+    if (!skip) return { position };
+
+    // Playback can advance before Cobalt delivers even the first timeupdate.
+    // Only allow progress possible by that first observation, not the later seeked.
+    const elapsed = Math.max(0, Date.now() - skip.attempt.startedAt) / 1000;
+    const progress = elapsed * (this.video.playbackRate ?? 1);
+    const offset = position - skip.target;
+    if (offset >= 0 && offset <= SEGMENT_TOLERANCE_SECONDS + progress) {
+      return { position: skip.target, skip };
+    }
+    return { position };
   }
 
-  confirmSkip({ attempt, name, target }, landedAt) {
-    // The player can ignore the seek, or the viewer can replace it with another one.
-    const offset = landedAt - target;
-    if (!Number.isFinite(offset) || offset < 0 || offset > SEGMENT_TOLERANCE_SECONDS) return;
+  finishSeek() {
+    if (!this.pendingSeek) return;
+    const { position, skip } = this.pendingSeek.landing ?? this.readLanding();
+    this.pendingSeek = null;
+    if (skip) this.confirmSkip(skip);
+    return position;
+  }
+
+  confirmSkip({ attempt, name }) {
     attempt.completed = true;
     attempt.count++;
     if (configRead('enableSponsorBlockToasts')) {

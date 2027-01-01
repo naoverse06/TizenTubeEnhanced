@@ -5,7 +5,7 @@ import { showAiChannelPanel } from '../ui/settings/aiChannelSettings.js';
 import { turnScreenOff } from '../ui/screenDimming.js';
 import { setPlayerSpeed, speedSettings } from '../ui/speedUI.js';
 import { playbackMenuCommand, showShareCode } from '../ui/playbackMenu.js';
-import { updateSubtitleMenu } from '../ui/subtitleMenu.js';
+import { subtitleMenuCommand } from '../ui/subtitleMenu.js';
 import { trackVideoMenu, videoMenuCommand } from '../ui/videoMenu.js';
 import checkForUpdates, { respondToUpdate } from '../features/updater.js';
 import { addToQueue, clearQueue, handleQueueWatch } from '../features/videoQueuing.js';
@@ -75,7 +75,7 @@ function registerCommandHandlers(keys = Object.keys(window._yttv ?? {})) {
                 || command.openPopupAction?.uniqueId === 'playback-speed') {
                 return originalResolveCommand.call(this, playbackMenuCommand(command), context);
             } else if (command.openPopupAction?.uniqueId === 'CLIENT_OVERLAY_TYPE_CAPTIONS_AUTO_TRANSLATE') {
-                updateSubtitleMenu(command.openPopupAction.popup);
+                return originalResolveCommand.call(this, subtitleMenuCommand(command), context);
             } else if (command.watchEndpoint?.videoId) {
                 if (handleQueueWatch(command.watchEndpoint)) return true;
                 leaveMiniPlayer(command.watchEndpoint.videoId);

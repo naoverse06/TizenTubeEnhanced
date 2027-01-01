@@ -43,14 +43,32 @@ function languageSections(items, otherTitle) {
     return { insertAt: headings.length ? headings[0] + 1 : 0, hasOthers: false };
 }
 
-export function updateSubtitleMenu(popup) {
+function subtitleList(popup) {
     const panel = popup?.overlaySectionRenderer?.overlay?.overlayTwoPanelRenderer?.actionPanel?.overlayPanelRenderer;
-    const list = panel?.content?.overlayPanelItemListRenderer;
-    const items = list?.items;
-    if (!Array.isArray(items)) return;
+    return panel?.content?.overlayPanelItemListRenderer;
+}
+
+export function subtitleMenuCommand(command) {
+    const action = command.openPopupAction;
+    const items = subtitleList(action.popup)?.items;
+    if (!Array.isArray(items)) return command;
 
     const { recommended, others } = additionalSubtitleLanguages(existingLanguages(items));
-    if (!recommended && !others.length) return;
+    if (!recommended && !others.length) return command;
+
+    // YouTube can reopen the same menu after the language settings change.
+    let popup;
+    try {
+        popup = structuredClone(action.popup);
+    } catch {
+        return command;
+    }
+    addLanguages(subtitleList(popup), recommended, others);
+    return { ...command, openPopupAction: { ...action, popup } };
+}
+
+function addLanguages(list, recommended, others) {
+    const { items } = list;
     const otherTitle = t('player.subtitles.otherLanguages');
     const { insertAt, hasOthers } = languageSections(items, otherTitle);
     if (recommended) {

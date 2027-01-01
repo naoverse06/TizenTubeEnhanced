@@ -1062,6 +1062,11 @@ test('the theme default differs from fixed dark gray, and reset needs confirmati
     assert.equal(tv.expectButton('Sidebar').compactLinkRenderer.subtitle.simpleText, 'Default');
 });
 
+function subtitleList(command) {
+    const overlay = command.openPopupAction.popup.overlaySectionRenderer.overlay;
+    return overlay.overlayTwoPanelRenderer.actionPanel.overlayPanelRenderer.content.overlayPanelItemListRenderer;
+}
+
 function subtitleMenu(items) {
     const overlayPanelRenderer = { content: { overlayPanelItemListRenderer: { items } } };
     return { openPopupAction: {
@@ -1073,8 +1078,8 @@ function subtitleMenu(items) {
 }
 
 test('added subtitle names follow the TV language and keep the original track codes', () => {
-    const router = { resolveCommand() {} };
-    const { installCommandHandler } = startResponses({
+    const router = { resolveCommand: subtitleList };
+    const { installCommandHandler, configWrite } = startResponses({
         enableShowUserLanguage: true, enableShowOtherLanguages: true
     }, {
         _yttv: { router: { instance: router } }, yt: { config_: { HL: 'ja', GL: 'JP' } },
@@ -1086,8 +1091,8 @@ test('added subtitle names follow the TV language and keep the original track co
         }
     });
     installCommandHandler();
-    const items = [];
-    router.resolveCommand(subtitleMenu(items));
+    const menu = subtitleMenu([]);
+    const { items } = router.resolveCommand(menu);
     const rows = items.flatMap(item => item.compactLinkRenderer || []);
     assert.equal(rows[0].title.simpleText, '日本語');
     const labels = new Map(rows.map(row => {
@@ -1097,26 +1102,30 @@ test('added subtitle names follow the TV language and keep the original track co
     assert.equal(labels.get('en'), '英語');
     assert.match(labels.get('zh-TW'), /台湾/);
     assert.notEqual(labels.get('zh-HK'), labels.get('zh-TW'));
-    router.resolveCommand(subtitleMenu(items));
-    assert.equal(items.filter(item => item.compactLinkRenderer).length, labels.size);
+    assert.equal(router.resolveCommand(menu).items.filter(item => item.compactLinkRenderer).length, labels.size);
 
     const heading = simpleText => ({
         overlayMessageRenderer: { subtitle: { simpleText }, style: 'OVERLAY_MESSAGE_STYLE_SUBSECTION_TITLE' }
     });
-    const native = [heading('推奨言語'), heading('その他の言語')];
-    router.resolveCommand(subtitleMenu(native));
+    const native = router.resolveCommand(subtitleMenu([heading('推奨言語'), heading('その他の言語')])).items;
     assert.equal(native[1].compactLinkRenderer?.title.simpleText, '日本語');
     assert.equal(native.filter(row => row.overlayMessageRenderer).length, 2);
 
-    const otherOnly = [heading('Other languages')];
-    router.resolveCommand(subtitleMenu(otherOnly));
+    const otherOnly = router.resolveCommand(subtitleMenu([heading('Other languages')])).items;
     assert.equal(otherOnly[0].compactLinkRenderer?.title.simpleText, '日本語');
     assert.equal(otherOnly.filter(row => row.overlayMessageRenderer).length, 1);
+
+    configWrite('enableShowUserLanguage', false);
+    const expanded = router.resolveCommand(menu).items;
+    assert.ok(expanded[0].overlayMessageRenderer);
+    assert.equal(expanded.filter(row => row.compactLinkRenderer?.title.simpleText === '日本語').length, 1);
+    configWrite('enableShowOtherLanguages', false);
+    assert.deepEqual(router.resolveCommand(menu).items, []);
 });
 
 test('adding the local subtitle language keeps the original choice focused', () => {
-    const router = { resolveCommand() {} };
-    const { installCommandHandler } = startResponses({ enableShowUserLanguage: true }, {
+    const router = { resolveCommand: subtitleList };
+    const { installCommandHandler, configWrite } = startResponses({ enableShowUserLanguage: true }, {
         _yttv: { router: { instance: router } }, yt: { config_: { GL: 'JP' } }
     });
     installCommandHandler();
@@ -1128,17 +1137,25 @@ test('adding the local subtitle language keeps the original choice focused', () 
     for (const index of [2, 0, undefined]) {
         const items = [heading('Recommended'), language('en'), korean, heading('Other languages')];
         const menu = subtitleMenu(items);
-        const panel = menu.openPopupAction.popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel;
-        const list = panel.overlayPanelRenderer.content.overlayPanelItemListRenderer;
-        if (index !== undefined) list.selectedIndex = index;
-        router.resolveCommand(menu);
-        assert.equal(items[1].compactLinkRenderer.title.simpleText, 'Japanese');
-        assert.equal(list.selectedIndex, index === 2 ? 3 : index);
-        if (index === 2) assert.equal(items[list.selectedIndex], korean);
-        router.resolveCommand(menu);
-        assert.equal(items.length, 5);
-        assert.equal(list.selectedIndex, index === 2 ? 3 : index);
+        if (index !== undefined) subtitleList(menu).selectedIndex = index;
+        configWrite('enableShowUserLanguage', true);
+        const shown = router.resolveCommand(menu);
+        assert.equal(shown.items[1].compactLinkRenderer.title.simpleText, 'Japanese');
+        assert.equal(shown.selectedIndex, index === 2 ? 3 : index);
+        if (index === 2) assert.deepEqual(shown.items[shown.selectedIndex], korean);
+        assert.equal(router.resolveCommand(menu).items.length, 5);
+        assert.equal(items.length, 4);
+        assert.equal(subtitleList(menu).selectedIndex, index);
+        configWrite('enableShowUserLanguage', false);
+        const restored = router.resolveCommand(menu);
+        assert.deepEqual(restored.items, items);
+        assert.equal(restored.selectedIndex, index);
     }
+    const native = subtitleMenu([language('ja'), korean]);
+    configWrite('enableShowUserLanguage', true);
+    assert.equal(router.resolveCommand(native).items.length, 2);
+    configWrite('enableShowUserLanguage', false);
+    assert.equal(router.resolveCommand(native).items.length, 2);
 });
 
 test('settings and subtitle choices work when YouTube prepares commands after the player', t => {
@@ -1151,23 +1168,21 @@ test('settings and subtitle choices work when YouTube prepares commands after th
     tv._yttv.router = { instance: client };
     installCommandHandler();
     t.mock.timers.tick(1200);
-    client.resolveCommand = command => received.push(command.openPopupAction?.uniqueId);
+    client.resolveCommand = command => {
+        received.push(command.openPopupAction?.uniqueId);
+        return command;
+    };
     t.mock.timers.tick(250);
 
     client.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
     assert.deepEqual(received, ['tt-settings']);
-    const items = [];
-    client.resolveCommand(subtitleMenu(items));
-    assert.deepEqual(items, []);
+    const menu = subtitleMenu([]);
+    const open = () => subtitleList(client.resolveCommand(menu)).items;
+    assert.deepEqual(open(), []);
     configWrite('enableShowUserLanguage', true);
-    client.resolveCommand(subtitleMenu(items));
-    assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
-    client.resolveCommand(subtitleMenu(items));
-    assert.equal(items.length, 1);
+    assert.deepEqual(open().map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
     configWrite('enableShowUserLanguage', false);
-    const disabled = [];
-    client.resolveCommand(subtitleMenu(disabled));
-    assert.deepEqual(disabled, []);
+    assert.deepEqual(open(), []);
 });
 
 test('settings and subtitle choices survive a replacement command router without repeating startup', t => {
@@ -1192,11 +1207,10 @@ test('settings and subtitle choices survive a replacement command router without
     const forward = t.mock.fn();
     router.instance.resolveCommand = forward;
     t.mock.timers.tick(2000);
-    const items = [];
-    const menu = subtitleMenu(items);
-    router.instance.resolveCommand(menu);
-    assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
-    assert.deepEqual(forward.mock.calls.map(call => call.arguments), [[menu]]);
+    router.instance.resolveCommand(subtitleMenu([]));
+    assert.equal(forward.mock.callCount(), 1);
+    const shown = subtitleList(forward.mock.calls[0].arguments[0]);
+    assert.deepEqual(shown.items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
     assert.equal(startup.mock.callCount(), 1);
 });
 
@@ -1211,15 +1225,14 @@ test('new routers get settings and subtitle commands while the first router stay
     installCommandHandler();
 
     const settings = { resolveCommand() {} };
-    const subtitles = { resolveCommand() {} };
+    const subtitles = { resolveCommand: subtitleList };
     tv._yttv.second = { instance: settings };
     tv._yttv.pending.instance = subtitles;
     t.mock.timers.tick(2000);
 
     settings.resolveCommand({ customAction: { action: 'TT_SETTINGS_SHOW' } });
     assert.deepEqual(popups, ['tt-settings']);
-    const items = [];
-    subtitles.resolveCommand(subtitleMenu(items));
+    const { items } = subtitles.resolveCommand(subtitleMenu([]));
     assert.deepEqual(items.map(item => item.compactLinkRenderer.title.simpleText), ['Japanese']);
 });
 
@@ -1287,8 +1300,11 @@ test('the subtitle menu and nested TV commands reach the intended client once', 
     const context = {};
     const ordinary = { signalAction: { signal: 'POPUP_BACK' } };
     assert.equal(first.resolveCommand({ commandExecutorCommand: { commands: [subtitle, ordinary] } }, context), true);
-    assert.equal(items.filter(item => item.overlayMessageRenderer).length, 1);
-    assert.deepEqual(original.mock.calls.map(call => call.arguments), [[subtitle, context], [ordinary, context]]);
+    const [[shown, receivedContext], rest] = original.mock.calls.map(call => call.arguments);
+    assert.equal(subtitleList(shown).items.filter(item => item.overlayMessageRenderer).length, 1);
+    assert.equal(receivedContext, context);
+    assert.deepEqual(rest, [ordinary, context]);
+    assert.deepEqual(items, []);
     assert.equal(second.resolveCommand(ordinary, context), 'second');
     assert.equal(original.mock.callCount(), 2);
 });

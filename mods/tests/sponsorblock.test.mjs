@@ -271,7 +271,7 @@ test('overlapping automatic segments skip in one seek without extending through 
 });
 
 test('a chain of overlaps reaches the last end even when the TV reports the landing late', async t => {
-    const { video } = await startVideo(t, 'overlaplate', [
+    const { video, toasts } = await startVideo(t, 'overlaplate', [
         { UUID: 'last', category: 'sponsor', segment: [25, 35] },
         { UUID: 'first', category: 'sponsor', segment: [10, 20] },
         { UUID: 'second', category: 'music_offtopic', segment: [18, 30] },
@@ -279,8 +279,58 @@ test('a chain of overlaps reaches the last end even when the TV reports the land
     ]);
     const finishAt = simulateSeeks(video, 10);
     video.dispatchEvent(new Event('timeupdate'));
+    t.mock.timers.tick(500);
     finishAt(video.currentTime + 0.466);
     assert.equal(video.currentTime, 35.466);
+    video.dispatchEvent(new Event('seeked'));
+    assert.equal(toasts.length, 1);
+    video.currentTime = 10;
+    finishAt(10);
+    assert.equal(toasts[1].popup.overlayToastRenderer.subtitle.simpleText,
+        'Not skipping sponsored segment (previous skips: 1)');
+});
+
+test('a delayed first update at double speed still triggers the adjacent skip with toasts disabled', async t => {
+    const { video, toasts } = await startVideo(t, 'latefast123', [
+        { UUID: 'first', category: 'sponsor', segment: [10, 16] },
+        { UUID: 'second', category: 'sponsor', segment: [16, 22] }
+    ]);
+    const { configWrite } = await import('../config.js');
+    configWrite('enableSponsorBlockToasts', false);
+    t.after(() => configWrite('enableSponsorBlockToasts', true));
+    const finishAt = simulateSeeks(video, 10);
+    video.playbackRate = 2;
+    video.dispatchEvent(new Event('timeupdate'));
+    t.mock.timers.tick(500);
+    finishAt(16.94, 17);
+    assert.equal(video.currentTime, 22);
+    assert.equal(toasts.length, 0);
+    assert.equal(window.sponsorblock.skipAttempts.get('first').count, 1);
+});
+
+test('a replacement seek near the automatic target does not count as a completed skip', async t => {
+    const { video, toasts } = await startVideo(t, 'replace1234', [
+        { UUID: 'first', category: 'sponsor', segment: [10, 16] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    t.mock.timers.tick(500);
+    video.currentTime = 16.2;
+    finishAt(16.2);
+    assert.equal(toasts.length, 0);
+    assert.equal(window.sponsorblock.skipAttempts.get('first').count, 0);
+});
+
+test('a late seeked event cannot turn an earlier wrong position into a successful skip', async t => {
+    const { video, toasts } = await startVideo(t, 'wrongtime12', [
+        { UUID: 'first', category: 'sponsor', segment: [10, 16] }
+    ]);
+    const finishAt = simulateSeeks(video, 10);
+    video.dispatchEvent(new Event('timeupdate'));
+    video.addEventListener('timeupdate', () => t.mock.timers.tick(2000), { once: true });
+    finishAt(17);
+    assert.equal(toasts.length, 0);
+    assert.equal(window.sponsorblock.skipAttempts.get('first').count, 0);
 });
 
 test('automatic segments starting together skip to the furthest end', async t => {
