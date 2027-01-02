@@ -378,8 +378,11 @@ test('the native speed label and check mark follow blue-key choices without chan
     assert.equal(title(), 'Normal');
 });
 
-test('gear actions are independent, opt-in and offer Android PiP only on supported devices', t => {
-    const tv = startTV(t);
+test('gear actions stay opt-in, keep the speed label current and respect Android PiP support', t => {
+    const video = { playbackRate: 1.5 };
+    const document = new EventTarget();
+    document.querySelector = selector => selector === 'video' ? video : null;
+    const tv = startTV(t, {}, document);
     const gear = () => tv.openSettings('Player', 'Player buttons', 'Gear menu');
     const original = { compactLinkRenderer: {
         icon: { iconType: 'SPEEDOMETER' }, subtitle: { simpleText: 'Normal' }, serviceEndpoint: { native: true }
@@ -406,9 +409,20 @@ test('gear actions are independent, opt-in and offer Android PiP only on support
     gear();
     for (const name of ['YouTube mini player', 'Android PiP', 'Screen off', 'Custom speed menu']) tv.press(name);
     assert.deepEqual(openPlayback(), ['ENTER_MP', 'ENTER_PIP', 'SCREEN_OFF', 'SHARE']);
-    assert.equal(tv.buttons()[0].compactLinkRenderer.serviceEndpoint.signalAction.customAction.action, 'TT_SPEED_SETTINGS_SHOW');
+    const speed = tv.buttons()[0].compactLinkRenderer;
+    assert.equal(speed.subtitle.simpleText, '1.5×');
+    assert.equal(speed.serviceEndpoint.signalAction.customAction.action, 'TT_SPEED_SETTINGS_SHOW');
+
+    // YouTube keeps the gear menu mounted while the speed picker is open.
+    const row = { props: { data: speed } };
+    document.querySelectorAll = () => [{ __instance: row }];
+    video.playbackRate = 1;
+    document.dispatchEvent(Object.defineProperty(new Event('ratechange'), 'target', { value: video }));
+    assert.equal(speed.subtitle.simpleText, '1×');
+
     tv.window.h5vcc.tizentube.HasSystemFeature = () => false;
     assert.deepEqual(openPlayback(), ['ENTER_MP', 'SCREEN_OFF', 'SHARE']);
+    assert.equal(tv.buttons()[0].compactLinkRenderer.subtitle.simpleText, '1×');
     gear();
     for (const name of ['YouTube mini player', 'Screen off', 'Share', 'Custom speed menu']) tv.press(name);
     assert.deepEqual(openPlayback(), []);

@@ -3,7 +3,7 @@ import qrcode from 'qrcode-npm';
 import { configRead } from '../config.js';
 import { supportsAndroidPip } from '../features/pictureInPicture.js';
 import { getPlayer } from '../utils/Player.js';
-import { customPlaybackRate } from './speedUI.js';
+import { customPlaybackRate, speedSubtitle } from './speedUI.js';
 import { buttonItem } from './components/buttons.js';
 import { showModal, overlayPanelItemListRenderer, overlayMessageRenderer } from './components/dialog.js';
 
@@ -41,12 +41,8 @@ export function playbackMenuCommand(command) {
             const link = item?.compactLinkRenderer;
             const icon = link?.icon?.iconType;
             if (icon !== 'SLOW_MOTION_VIDEO' && icon !== 'SPEEDOMETER') continue;
-            if (!customSpeed) {
-                link.subtitle = { simpleText: rate + '×' };
-                continue;
-            }
-
-            if (link.subtitle) link.subtitle.simpleText = t('player.withTizenTube');
+            link.subtitle = speedSubtitle(rate);
+            if (!customSpeed) continue;
             link.serviceEndpoint = {
                 clickTrackingParams: 'null',
                 signalAction: { customAction: { action: 'TT_SPEED_SETTINGS_SHOW', parameters: [] } }
