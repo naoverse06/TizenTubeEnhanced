@@ -6,7 +6,8 @@ InitI18next(window?.yt?.config_?.HL || navigator.language);
 function InitI18next(lng) {
   i18n
     .init({
-      lng,
+      // YouTube can report Norwegian as "no" while Android uses "nb" for Bokmål.
+      lng: /^no(?:-|$)/i.test(lng) ? 'nb' : lng,
       fallbackLng: 'en',
       resources,
       debug: false,

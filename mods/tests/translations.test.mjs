@@ -334,12 +334,21 @@ test('the TV uses the YouTube or device language and falls back to English for m
         i18next.addResource('ja', 'translation', 'newMessage', 'ja');
         assert.equal(i18next.t('newMessage'), 'ja');
 
-        for (const [language, locale] of [['hi-IN', 'hi'], ['zh-HK', 'zh-HK']]) {
+        assert.equal(i18next.hasResourceBundle('tlh', 'translation'), false);
+        assert.equal(i18next.t('newMessage', { lng: 'tlh' }), 'New message');
+
+        for (const [language, locale] of [
+            ['hi-IN', 'hi'], ['zh-HK', 'zh-HK'], ['th-TH', 'th'], ['fil-PH', 'fil'],
+            ['bn-BD', 'bn'], ['ur-PK', 'ur'], ['nl-NL', 'nl'], ['ms-MY', 'ms'],
+            ['fa-IR', 'fa'], ['ta-IN', 'ta'], ['te-IN', 'te'], ['mr-IN', 'mr'],
+            ['sw-KE', 'sw'], ['gu-IN', 'gu'], ['kn-IN', 'kn'], ['ml-IN', 'ml'],
+            ['sv-SE', 'sv'], ['nb-NO', 'nb'], ['no', 'nb'], ['no-NO', 'nb']
+        ]) {
             const tv = createInstance();
             runInNewContext(script.code, { i18next: tv, window: {}, navigator: { language } });
-            assert.ok(tv.hasResourceBundle(locale, 'translation'));
+            assert.ok(tv.hasResourceBundle(locale, 'translation'), language);
             tv.addResource(locale, 'translation', 'newMessage', locale);
-            assert.equal(tv.t('newMessage'), locale);
+            assert.equal(tv.t('newMessage'), locale, language);
         }
     } finally {
         await bundle.close();

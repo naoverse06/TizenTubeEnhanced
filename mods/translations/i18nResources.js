@@ -16,7 +16,6 @@ import BosnianResource from './resources/bs.json';
 import CroatianResource from './resources/hr.json';
 import SerbianLatinResource from './resources/sr-Latn.json';
 import SerbianCyrillicResource from './resources/sr-Cyrl.json';
-import KlingonResource from './resources/tlh.json';
 import BrazilianPortugueseResource from './resources/pt-BR.json';
 import RussianResource from './resources/ru.json';
 import LithuanianResource from './resources/lt.json';
@@ -33,6 +32,22 @@ import SimplifiedChineseResource from './resources/zh-CN.json';
 import CzechResource from './resources/cs.json';
 import PolishResource from './resources/pl.json';
 import ArabicResource from './resources/ar.json';
+import ThaiResource from './resources/th.json';
+import FilipinoResource from './resources/fil.json';
+import BengaliResource from './resources/bn.json';
+import UrduResource from './resources/ur.json';
+import DutchResource from './resources/nl.json';
+import MalayResource from './resources/ms.json';
+import PersianResource from './resources/fa.json';
+import TamilResource from './resources/ta.json';
+import TeluguResource from './resources/te.json';
+import MarathiResource from './resources/mr.json';
+import SwahiliResource from './resources/sw.json';
+import GujaratiResource from './resources/gu.json';
+import KannadaResource from './resources/kn.json';
+import MalayalamResource from './resources/ml.json';
+import SwedishResource from './resources/sv.json';
+import NorwegianBokmalResource from './resources/nb.json';
 
 export default {
     da: {
@@ -89,9 +104,6 @@ export default {
     sr: {
         translation: SerbianCyrillicResource
     },
-    tlh: {
-        translation: KlingonResource
-    },
     "pt-BR": {
         translation: BrazilianPortugueseResource
     },
@@ -139,5 +151,53 @@ export default {
     },
     ar: {
         translation: ArabicResource
+    },
+    th: {
+        translation: ThaiResource
+    },
+    fil: {
+        translation: FilipinoResource
+    },
+    bn: {
+        translation: BengaliResource
+    },
+    ur: {
+        translation: UrduResource
+    },
+    nl: {
+        translation: DutchResource
+    },
+    ms: {
+        translation: MalayResource
+    },
+    fa: {
+        translation: PersianResource
+    },
+    ta: {
+        translation: TamilResource
+    },
+    te: {
+        translation: TeluguResource
+    },
+    mr: {
+        translation: MarathiResource
+    },
+    sw: {
+        translation: SwahiliResource
+    },
+    gu: {
+        translation: GujaratiResource
+    },
+    kn: {
+        translation: KannadaResource
+    },
+    ml: {
+        translation: MalayalamResource
+    },
+    sv: {
+        translation: SwedishResource
+    },
+    nb: {
+        translation: NorwegianBokmalResource
     }
 };
