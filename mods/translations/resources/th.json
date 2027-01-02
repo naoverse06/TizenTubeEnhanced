@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "กลับ",
+        "cancel": "ยกเลิก",
+        "enable": "เปิดใช้งาน",
+        "on": "เปิด",
+        "off": "ปิด",
+        "showChecked": "แสดงรายการที่ทำเครื่องหมายไว้",
+        "noneSelected": "ยังไม่ได้เลือก",
+        "selected": "เลือกแล้ว {{count}} รายการ",
+        "default": "ค่าเริ่มต้น"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "ซ่อนโฆษณา",
+            "aiChannelFilter": {
+                "title": "ตัวกรองช่อง AI",
+                "enable": "เปิดใช้งาน",
+                "description": "ตรวจสอบกับรายชื่อ AiSList บนทีวีเครื่องนี้",
+                "warnlist": "รวมช่องที่เข้าข่ายในระดับปานกลาง",
+                "warnlistDescription": "อาจซ่อนบางช่องโดยไม่ตั้งใจ",
+                "home": "หน้าแรก",
+                "search": "ผลการค้นหา",
+                "suggestions": "วิดีโอแนะนำในโปรแกรมเล่น",
+                "locations": "ตัวกรองเพิ่มเติม",
+                "locationsHelp": "ใช้เฉพาะหน้าที่เลือกไว้ในทั้งสองเมนู",
+                "privacy": "อาจส่งรหัสวิดีโอไปยัง YouTube",
+                "lists": "รายชื่อและสถิติ",
+                "credit": "AiSList โดย Override92 และผู้ร่วมพัฒนา · CC BY-NC 4.0",
+                "exceptions": "ช่องที่อนุญาต",
+                "guide": "อนุญาตช่องที่เพิ่งถูกซ่อน แล้วเปิดหน้าเดิมอีกครั้ง",
+                "empty": "ยังไม่มีช่องที่ถูกซ่อน",
+                "allow": "อนุญาต {{name}}",
+                "remove": "นำ {{name}} ออกจากรายชื่อ",
+                "refresh": "รีเฟรชเลย",
+                "check": "เลือกเพื่อตรวจสอบสถานะ",
+                "help": "รีเฟรชหน้าเมื่อโหลดรายชื่อแล้ว หากไม่ทราบผู้อัปโหลดจะไม่ซ่อนวิดีโอ",
+                "last": "อัปเดตรายชื่อทั้งหมดล่าสุด · {{time}}",
+                "never": "ยังดาวน์โหลดรายชื่อไม่ครบ",
+                "counts": "ซ่อน {{daily}} ครั้งใน 24 ชั่วโมง · รวม {{total}} ครั้ง",
+                "scope": "นับรวมวิดีโอเดิมที่ปรากฏซ้ำ",
+                "ready": "รายชื่อเป็นปัจจุบันแล้ว",
+                "off": "ไม่ได้เปิดใช้ตัวกรอง",
+                "loading": "กำลังอัปเดตรายชื่อ…",
+                "unavailable": "รายชื่อไม่พร้อมใช้งาน",
+                "stale": "อัปเดตไม่สำเร็จ · ใช้รายชื่อที่บันทึกไว้",
+                "reopen": "เปิดหน้าเดิมอีกครั้งหลังเปลี่ยนการตั้งค่า",
+                "moderate": "ความมั่นใจปานกลาง · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "เปิดใช้งาน",
+                    "segmentLabels": {
+                        "sponsor": "ช่วงผู้สนับสนุน",
+                        "intro": "ช่วงเปิดคลิป",
+                        "outro": "ช่วงท้ายคลิป",
+                        "interaction": "ชวนกดชอบและติดตาม",
+                        "selfpromo": "โปรโมตตัวเอง",
+                        "preview": "ตัวอย่างหรือสรุปเนื้อหา",
+                        "filler": "เรื่องนอกประเด็นและมุกตลก",
+                        "music_offtopic": "ช่วงที่ไม่ใช่เพลง"
+                    },
+                    "showSBToasts": "การแจ้งเตือนเมื่อข้าม",
+                    "enableSBHint": "ใช้ช่วงเวลาที่ผู้ชมส่งมา",
+                    "behavior": "วิธีข้าม",
+                    "behaviorHint": "อัตโนมัติ กดข้ามเอง หรือแค่ทำเครื่องหมาย",
+                    "highlight": "ปุ่มไฮไลต์",
+                    "highlightHint": "ข้ามไปยังไฮไลต์",
+                    "showSBToastsHint": "แสดงช่วงที่ข้ามโดยอัตโนมัติ",
+                    "auto": "ข้ามอัตโนมัติ",
+                    "autoHint": "ข้ามช่วงนี้โดยอัตโนมัติ",
+                    "manual": "กดข้ามเอง",
+                    "manualHint": "แสดงปุ่มข้าม",
+                    "marker": "ทำเครื่องหมายเท่านั้น",
+                    "markerHint": "ทำเครื่องหมายบนแถบความคืบหน้า"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "ส่งรหัสวิดีโอไปยัง SponsorBlock",
+                    "thumbnailPrivacy": "ส่งทั้งรหัสวิดีโอและเวลาของเฟรม",
+                    "description": "ชื่อและภาพปกวิดีโอจากชุมชน",
+                    "originals": "ใช้ชื่อและภาพปกเดิม",
+                    "titles": "เฉพาะชื่อวิดีโอ",
+                    "both": "ชื่อและภาพปกวิดีโอ"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "แสดงจำนวนการกดชอบและไม่ชอบ",
+                    "privacy": "ส่งรหัสวิดีโอเมื่อเปิดใช้งาน",
+                    "full": "แสดงตัวเลขแบบเต็ม",
+                    "estimate": "จำนวนการกดไม่ชอบเป็นค่าประมาณ",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "ทั่วไป",
+                "options": {
+                    "fixUI": "แสดงภาพเคลื่อนไหวแบบเต็ม",
+                    "fixUISubtitle": "รีสตาร์ทเพื่อให้มีผล",
+                    "hqThumbnails": "ภาพปกคุณภาพสูง",
+                    "skipProfilesOnExit": "ข้ามหน้าโปรไฟล์เมื่อออก",
+                    "skipProfilesOnExitHint": "ปิดแอปทันที",
+                    "hideSignIn": "ซ่อนการแจ้งเตือนให้ลงชื่อเข้าใช้",
+                    "hideSignInHint": "เมื่อใช้โหมดผู้มาเยือน",
+                    "profiles": "โปรไฟล์เมื่อเปิดแอป",
+                    "resume": "มีผลเมื่อกลับมาใช้แอปด้วย",
+                    "neverShow": "ไม่แสดง",
+                    "autoShow": "อัตโนมัติ",
+                    "alwaysShow": "แสดงเสมอ",
+                    "noPreference": "ไม่ระบุ",
+                    "noReload": "ไม่โหลดหน้าซ้ำเมื่อเปิดแอป"
+                }
+            },
+            "subtitles": {
+                "title": "คำบรรยาย",
+                "options": {
+                    "showLocalSubtitle": "ภาษาท้องถิ่น",
+                    "showHiddenSubtitles": "ภาษาเพิ่มเติม",
+                    "persistCaptionStyle": "จำรูปแบบคำบรรยาย",
+                    "showLocalSubtitleHint": "เพิ่มในภาษาแนะนำสำหรับการแปลอัตโนมัติ",
+                    "showHiddenSubtitlesHint": "เพิ่มตัวเลือกภาษาสำหรับการแปลอัตโนมัติ",
+                    "persistCaptionStyleHint": "จำขนาดและสีข้อความ"
+                }
+            },
+            "videoPlayer": {
+                "title": "โปรแกรมเล่น",
+                "options": {
+                    "patching": {
+                        "title": "ปุ่มในโปรแกรมเล่น",
+                        "options": {
+                            "enableVPUIPatching": "ปรับแต่งปุ่ม",
+                            "hidePreviousNextButtons": "ก่อนหน้าและถัดไป",
+                            "hideSubscribeButton": "ติดตาม",
+                            "hideLikeButton": "ชอบ",
+                            "hideDislikeButton": "ไม่ชอบ",
+                            "hideSaveButton": "บันทึก",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "ถาม AI",
+                            "showSpeedCtrlBtn": "ความเร็วในการเล่น",
+                            "enableVPUIPatchingHint": "รีสตาร์ทเพื่อให้การตั้งค่านี้มีผล",
+                            "showSpeedCtrlBtnHint": "เพิ่มในแถบควบคุมการเล่น",
+                            "mini": "ปุ่มมินิเพลเยอร์",
+                            "hideSubscribeButtonHint": "เฉพาะช่องที่ยังไม่ได้ติดตาม",
+                            "hideSuperThanksButtonHint": "ซ่อน Shopping ด้วย",
+                            "noButton": "ไม่เพิ่มปุ่ม",
+                            "miniPlayer": "มินิเพลเยอร์ของ YouTube",
+                            "miniPlayerHint": "ดูวิดีโอไปพร้อมกับสำรวจ YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "เล่นวิดีโอทับแอปอื่น"
+                        },
+                        "description": "เพิ่มหรือซ่อนปุ่ม",
+                        "hide": "ปุ่มที่จะซ่อน",
+                        "hideHint": "เลือกปุ่มที่ต้องการซ่อน",
+                        "gear": "เมนูรูปเฟือง",
+                        "screenOff": "ปิดหน้าจอ",
+                        "share": "แชร์",
+                        "customSpeed": "เมนูความเร็วแบบกำหนดเอง",
+                        "customSpeedHint": "ใช้แทนเมนูความเร็วในการตั้งค่า"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "คุณภาพที่ต้องการ",
+                        "subtitle": "ใช้ระดับคุณภาพที่ใกล้เคียงที่สุด"
+                    },
+                    "speedSettings": {
+                        "title": "ช่วงปรับความเร็ว",
+                        "subtitle": "เลือกว่าจะเพิ่มหรือลดความเร็วครั้งละเท่าไร"
+                    },
+                    "seekInterval": {
+                        "title": "ระยะเวลากรอแต่ละครั้ง",
+                        "subtitle": "เลือกว่าจะกรอครั้งละกี่วินาทีเมื่อกดซ้ายหรือขวา",
+                        "perPress": "ครั้งละ {{count}} วินาที"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "โคเดกที่ต้องการ",
+                        "subtitle": "ใช้เมื่อมีให้เลือก"
+                    },
+                    "afr": "ปรับให้ตรงกับอัตราเฟรม",
+                    "afrPauseDuration": {
+                        "title": "พักการเล่นเมื่อเปลี่ยนโหมด",
+                        "subtitle": "หยุดเล่นชั่วคราวขณะหน้าจอเปลี่ยนโหมด"
+                    },
+                    "codecAny": "แบบใดก็ได้",
+                    "qualityAuto": "อัตโนมัติ",
+                    "overlays": {
+                        "title": "สิ่งที่แสดงทับวิดีโอ",
+                        "description": "วิดีโอที่เกี่ยวข้องและหน้าจอตอนจบ",
+                        "related": "วิดีโอที่เกี่ยวข้อง",
+                        "relatedHint": "วิดีโอแนะนำระหว่างเล่น",
+                        "endCards": "การ์ดบนหน้าจอตอนจบ",
+                        "endCardsHint": "ลิงก์เมื่อสิ้นสุดวิดีโอ",
+                        "paidPromo": "ป้ายโปรโมตแบบเสียค่าใช้จ่าย",
+                        "paidPromoHint": "“มีการโปรโมตแบบเสียค่าใช้จ่าย”",
+                        "inactivity": "ข้อความถามเมื่อไม่มีการใช้งาน",
+                        "inactivityHint": "“คุณยังดูอยู่ไหม?”"
+                    },
+                    "afrHint": "ปรับอัตรารีเฟรชจอตามวิดีโอ"
+                }
+            },
+            "time": {
+                "second": "{{count}} วินาที",
+                "seconds": "{{count}} วินาที",
+                "minute": "{{count}} นาที",
+                "minutes": "{{count}} นาที"
+            },
+            "uiSettings": {
+                "title": "รูปลักษณ์",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "ซ่อนวิดีโอที่ดูแล้ว"
+                    },
+                    "screenDimming": {
+                        "title": "หรี่หน้าจออัตโนมัติ",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "หรี่หน้าจอหลังจาก"
+                            },
+                            "dimmingOpacity": {
+                                "title": "ระดับการหรี่หน้าจอ"
+                            },
+                            "description": "หรี่หน้าจอเมื่อไม่มีการใช้งาน"
+                        },
+                        "subtitle": "ไม่หรี่หน้าจอระหว่างเล่นวิดีโอ"
+                    },
+                    "customizeSidebar": {
+                        "title": "รายการในแถบด้านข้าง",
+                        "subtitle": "แสดงรายการที่ทำเครื่องหมายไว้"
+                    },
+                    "sortSidebarContents": {
+                        "title": "ลำดับรายการในแถบด้านข้าง",
+                        "subtitle": "เลือกรายการที่ต้องการย้าย",
+                        "moveUp": {
+                            "title": "เลื่อนขึ้น"
+                        },
+                        "moveDown": {
+                            "title": "เลื่อนลง"
+                        },
+                        "addToSidebar": "เพิ่มช่องในแถบด้านข้าง",
+                        "removeFromSidebar": "นำช่องออกจากแถบด้านข้าง"
+                    },
+                    "launchToOnStartup": {
+                        "title": "หน้าเริ่มต้น"
+                    },
+                    "categories": {
+                        "search": "ค้นหา",
+                        "home": "หน้าแรก",
+                        "sports": "กีฬา",
+                        "news": "ข่าว",
+                        "music": "เพลง",
+                        "podcasts": "พอดแคสต์",
+                        "moviesAndTv": "ภาพยนตร์และทีวี",
+                        "live": "ถ่ายทอดสด",
+                        "gaming": "เกม",
+                        "subscriptions": "การติดตาม",
+                        "library": "คลัง",
+                        "more": "เพิ่มเติม",
+                        "searchResults": "ผลการค้นหา"
+                    },
+                    "sortSubscriptionsByAlphabet": "เรียงตามชื่อ",
+                    "disableChannelsOnSidebar": "ซ่อนช่อง",
+                    "clock": {
+                        "title": "นาฬิกา",
+                        "options": {
+                            "enableClock": "เปิดใช้งาน",
+                            "isClock12HourFormat": "นาฬิกาแบบ 12 ชั่วโมง",
+                            "clockShowSeconds": "แสดงวินาที",
+                            "clockHideWhenVideoPlaying": "ซ่อนในโปรแกรมเล่น",
+                            "enableClockHint": "มุมขวาบนของหน้าจอ"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "ไม่ขยายภาพปก",
+                    "enableShrinkingThumbnails": "ย่อภาพปก",
+                    "hideVoiceSearchButton": "ซ่อนปุ่มไมโครโฟน",
+                    "microphoneHint": "ในหน้าค้นหา",
+                    "theme": {
+                        "title": "สีธีม",
+                        "description": "พื้นหลังแถบด้านข้างและหน้าเนื้อหา",
+                        "sidebar": "แถบด้านข้าง",
+                        "main": "หน้าจอหลัก",
+                        "reset": "รีเซ็ตสี",
+                        "resetHint": "แถบด้านข้างและหน้าจอหลัก",
+                        "resetTitle": "รีเซ็ตทั้งสองสีไหม?",
+                        "resetDescription": "ใช้สีของ YouTube ทั้งสองตำแหน่ง",
+                        "nearBlack": "เกือบดำ",
+                        "black": "ดำ",
+                        "charcoal": "เทาถ่าน",
+                        "navy": "กรมท่า",
+                        "green": "เขียวป่าสน",
+                        "purple": "ม่วง",
+                        "red": "แดงไวน์",
+                        "custom": "กำหนดสีเอง",
+                        "customHint": "ป้อนรหัสสี",
+                        "hex": "ป้อนรหัสสีฐานสิบหก 6 หลัก",
+                        "editHint": "← → เลือกหลัก  ·  ↑ ↓ เปลี่ยนค่า",
+                        "saveHint": "กด OK เพื่อใช้สี · กดกลับเพื่อยกเลิก"
+                    }
+                }
+            },
+            "updater": {
+                "label": "การอัปเดต",
+                "title": "การอัปเดต TizenTube Cobalt Enhanced",
+                "versionSubtitle": "เวอร์ชันที่ติดตั้ง {{version}}",
+                "options": {
+                    "checkForUpdates": "ตรวจหาการอัปเดต",
+                    "checkForUpdatesOnStartup": "ตรวจสอบเมื่อเปิดแอป",
+                    "dev": "รวมเวอร์ชันก่อนเผยแพร่"
+                },
+                "updateAvailable": {
+                    "title": "มีอัปเดตใหม่",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "วันที่เผยแพร่: {{date}}",
+                "updateNow": {
+                    "title": "ดาวน์โหลดอัปเดต",
+                    "subtitle": "เมื่อดาวน์โหลดเสร็จ Android จะขอให้คุณยืนยันการติดตั้ง"
+                },
+                "remindLater": {
+                    "title": "เตือนฉันภายหลัง",
+                    "subtitle": "งดตรวจหาการอัปเดตเมื่อเปิดแอปเป็นเวลา 24 ชั่วโมง"
+                },
+                "upToDate": {
+                    "title": "คุณใช้เวอร์ชันล่าสุดแล้ว"
+                },
+                "checkFailed": {
+                    "title": "ตรวจหาการอัปเดตไม่ได้",
+                    "subtitle": "ตรวจสอบการเชื่อมต่อและดูว่ามีเวอร์ชันให้ดาวน์โหลดหรือไม่ แล้วลองอีกครั้ง"
+                },
+                "downloadFailed": {
+                    "title": "เริ่มดาวน์โหลดไม่ได้",
+                    "subtitle": "รอให้ดาวน์โหลดไฟล์ปัจจุบันเสร็จ แล้วลองอีกครั้ง"
+                },
+                "downloading": {
+                    "title": "กำลังดาวน์โหลดอัปเดต",
+                    "subtitle": "โปรดรอขณะตรวจสอบไฟล์"
+                }
+            },
+            "restart": {
+                "title": "รีสตาร์ท",
+                "confirm": "รีสตาร์ทแอปไหม?"
+            },
+            "feed": {
+                "title": "ฟีด",
+                "hideShorts": "ซ่อน Shorts",
+                "expandPreviews": "แสดงตัวอย่างวิดีโอเพิ่มเติม",
+                "watched": "เปอร์เซ็นต์ที่ดูแล้ว",
+                "over": "มากกว่า {{percent}}%",
+                "pages": "หน้า"
+            },
+            "navigation": {
+                "title": "การนำทาง",
+                "itemsHint": "เลือกสิ่งที่จะแสดง",
+                "orderHint": "ย้ายรายการขึ้นหรือลง",
+                "channelsHint": "ยกเว้นช่องที่ปักหมุดไว้",
+                "pinButton": "ปุ่มเพิ่มช่องในแถบด้านข้าง",
+                "pinHint": "ในหน้าช่อง",
+                "sortHint": "ใช้กับช่องที่ติดตาม",
+                "hidden": "ซ่อนอยู่"
+            }
+        },
+        "ttSettings": {
+            "open": "เปิดการตั้งค่า"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "ช่วงผู้สนับสนุน",
+            "intro": "ช่วงเปิดคลิป",
+            "outro": "ช่วงท้ายคลิป",
+            "interaction": "ช่วงชวนกดชอบและติดตาม",
+            "selfpromo": "ช่วงโปรโมตตัวเอง",
+            "preview": "ช่วงสรุปหรือตัวอย่าง",
+            "filler": "ช่วงนอกประเด็น",
+            "music_offtopic": "ช่วงที่ไม่ใช่เพลง"
+        },
+        "toasts": {
+            "skipping": "กำลังข้าม{{segment}}",
+            "notSkipping": "ไม่ข้าม{{segment}} (ข้ามไปแล้ว {{count}} ครั้ง)",
+            "skip": "ข้าม{{segment}}",
+            "skipToHighlight": "ข้ามไปยังไฮไลต์"
+        }
+    },
+    "player": {
+        "like": "ชอบ",
+        "playbackSpeed": {
+            "title": "ความเร็วในการเล่น",
+            "button": "ปรับความเร็ว",
+            "fixStuttering": "แก้อาการกระตุก (1.0001×)"
+        },
+        "miniPlayer": "มินิเพลเยอร์",
+        "pictureInPicture": "ภาพซ้อนภาพ",
+        "share": {
+            "title": "แชร์",
+            "button": "แชร์",
+            "qrCodeScanMessage": "สแกนรหัส QR ด้านล่างเพื่อแชร์วิดีโอนี้"
+        },
+        "screenOff": "ปิดหน้าจอ",
+        "queue": {
+            "title": "วิดีโอในคิว",
+            "clear": "ล้างคิว"
+        },
+        "subtitles": {
+            "otherLanguages": "ภาษาอื่นๆ"
+        }
+    },
+    "sidebar": {
+        "refresh": "รีเฟรชหน้าแรก"
+    },
+    "videoMenu": {
+        "customize": "ปรับแต่งเมนูกดค้าง",
+        "discover": "เลื่อนไปที่วิดีโอแล้วกด OK ค้างไว้เพื่อดูตัวเลือกที่นี่",
+        "order": "ลำดับเมนู",
+        "addToQueue": "เพิ่มลงในคิว"
+    },
+    "toasts": {
+        "videoAddedToQueue": "เพิ่มวิดีโอลงในคิวแล้ว",
+        "videoQueueCleared": "ล้างคิววิดีโอแล้ว",
+        "sidebarContentsUpdated": {
+            "title": "อัปเดตแถบด้านข้างแล้ว",
+            "subtitle": "อัปเดตรายการในแถบด้านข้างแล้ว"
+        }
+    }
 }

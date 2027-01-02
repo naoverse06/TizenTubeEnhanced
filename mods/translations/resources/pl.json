@@ -5,58 +5,147 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Ustawienia SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Włącz SponsorBlock",
-                    "showSBToasts": "Pokaż powiadomienia SponsorBlock"
+                    "enableSB": "Włącz",
+                    "showSBToasts": "Powiadomienia o pomijaniu",
+                    "segmentLabels": {
+                        "sponsor": "Treści sponsorowane",
+                        "intro": "Wstęp",
+                        "outro": "Zakończenie",
+                        "interaction": "Prośby o polubienie i subskrypcję",
+                        "selfpromo": "Autopromocja",
+                        "preview": "Zapowiedź lub podsumowanie",
+                        "filler": "Dygresje i żarty",
+                        "music_offtopic": "Fragmenty bez muzyki"
+                    },
+                    "enableSBHint": "Używaj segmentów zgłoszonych przez widzów",
+                    "behavior": "Sposób pomijania",
+                    "behaviorHint": "Automatycznie, ręcznie lub tylko znacznik",
+                    "highlight": "Przycisk wyróżnionego momentu",
+                    "highlightHint": "Przejdź do wyróżnionego momentu",
+                    "showSBToastsHint": "Pokaż wynik automatycznego pomijania",
+                    "auto": "Automatyczne pomijanie",
+                    "autoHint": "Automatycznie pomijaj segment",
+                    "manual": "Ręczne pomijanie",
+                    "manualHint": "Pokaż przycisk pomijania",
+                    "marker": "Tylko znacznik",
+                    "markerHint": "Zaznacz na pasku postępu"
                 }
             },
             "dearrow": {
-                "title": "Ustawienia DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Wysyłaj ID filmów do SponsorBlock",
+                    "thumbnailPrivacy": "Wysyłaj też ID filmów i znaczniki czasu klatek",
+                    "description": "Tytuły i miniatury od społeczności",
+                    "originals": "Zachowaj oryginały",
+                    "titles": "Tylko tytuły",
+                    "both": "Tytuły i miniatury"
+                }
             },
             "misc": {
-                "title": "Różne ustawienia",
+                "title": "Ogólne",
                 "options": {
-                    "fixUI": "Napraw interfejs",
-                    "hqThumbnails": "Wysoka jakość miniaturek"
+                    "fixUI": "Pełne animacje",
+                    "hqThumbnails": "Miniatury wysokiej jakości",
+                    "fixUISubtitle": "Uruchom ponownie, aby zastosować",
+                    "skipProfilesOnExit": "Pomiń wybór profilu przy wyjściu",
+                    "skipProfilesOnExitHint": "Od razu zamknij aplikację",
+                    "hideSignIn": "Ukryj przypomnienie o logowaniu",
+                    "hideSignInHint": "W trybie gościa",
+                    "profiles": "Wybór profilu przy uruchamianiu",
+                    "resume": "Dotyczy też wznowienia pracy.",
+                    "neverShow": "Nie pokazuj",
+                    "autoShow": "Automatycznie",
+                    "alwaysShow": "Zawsze pokazuj",
+                    "noPreference": "Bez preferencji",
+                    "noReload": "Pomiń odświeżanie przy uruchamianiu"
                 }
             },
             "subtitles": {
-                "title": "Ustawienia napisów",
+                "title": "Napisy",
                 "options": {
-                    "showLocalSubtitle": "Pokaż lokalne napisy",
-                    "showHiddenSubtitles": "Pokaż ukryte napisy"
+                    "showLocalSubtitle": "Język lokalny",
+                    "showHiddenSubtitles": "Więcej języków",
+                    "persistCaptionStyle": "Zapamiętaj styl",
+                    "showLocalSubtitleHint": "Dodaj do sugestii automatycznego tłumaczenia",
+                    "showHiddenSubtitlesHint": "Więcej języków automatycznego tłumaczenia",
+                    "persistCaptionStyleHint": "Zachowaj rozmiar i kolor tekstu"
                 }
             },
             "videoPlayer": {
-                "title": "Ustawienia odtwarzacza",
+                "title": "Odtwarzacz",
                 "options": {
                     "patching": {
-                        "title": "Modyfikacje interfejsu odtwarzacza",
+                        "title": "Przyciski odtwarzacza",
                         "options": {
-                            "enableVPUIPatching": "Włącz modyfikację interfejsu odtwarzacza",
-                            "showSpeedCtrlBtn": "Pokaż przycisk kontroli prędkości"
-                        }
+                            "enableVPUIPatching": "Dostosuj przyciski",
+                            "showSpeedCtrlBtn": "Szybkość odtwarzania",
+                            "hidePreviousNextButtons": "Poprzedni i następny",
+                            "hideSubscribeButton": "Subskrybuj",
+                            "hideLikeButton": "To mi się podoba",
+                            "hideDislikeButton": "To mi się nie podoba",
+                            "hideSaveButton": "Zapisz",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Zapytaj AI",
+                            "enableVPUIPatchingHint": "Uruchom ponownie, aby zastosować ustawienie",
+                            "showSpeedCtrlBtnHint": "Dodaj do paska sterowania odtwarzaczem",
+                            "mini": "Przycisk miniodtwarzacza",
+                            "hideSubscribeButtonHint": "Tylko na kanałach, których nie subskrybujesz",
+                            "hideSuperThanksButtonHint": "Ukrywa też przycisk Shopping",
+                            "noButton": "Nie dodawaj przycisku",
+                            "miniPlayer": "Miniodtwarzacz YouTube",
+                            "miniPlayerHint": "Oglądaj podczas przeglądania YouTube",
+                            "androidPip": "Tryb PiP w Androidzie",
+                            "androidPipHint": "Odtwarzaj nad innymi aplikacjami"
+                        },
+                        "description": "Dodaj lub ukryj przyciski",
+                        "hide": "Przyciski do ukrycia",
+                        "hideHint": "Wybierz przyciski do ukrycia.",
+                        "gear": "Menu z ikoną koła zębatego",
+                        "screenOff": "Wyłączenie ekranu",
+                        "share": "Udostępnij",
+                        "customSpeed": "Własne menu szybkości",
+                        "customSpeedHint": "Zastąp menu szybkości w ustawieniach"
                     },
                     "preferredVideoQuality": {
-                        "title": "Preferowana jakość obrazu",
-                        "subtitle": "Wybierz preferowaną lub kolejną najlepszą jakość wideo stosowaną po rozpoczęciu odtwarzania"
+                        "title": "Preferowana jakość",
+                        "subtitle": "Użyj najbliższej dostępnej jakości."
                     },
                     "speedSettings": {
-                        "title": "Krok zmiany prędkości",
-                        "subtitle": "Ustaw krok zmiany prędkości odtwarzania"
+                        "title": "Krok zmiany szybkości",
+                        "subtitle": "Różnica między kolejnymi szybkościami odtwarzania."
                     },
                     "preferredVideoCodec": {
-                        "title": "Preferowany kodek wideo",
-                        "subtitle": "Wybierz preferowany kodek wideo do odtwarzania"
+                        "title": "Preferowany kodek",
+                        "subtitle": "Użyj, gdy jest dostępny."
                     },
-                    "afr": "Automatyczna liczba klatek na sekundę (AFR)",
+                    "afr": "Dopasowanie klatkażu",
                     "afrPauseDuration": {
-                        "title": "Czas pauzy przy automatycznej zmianie klatek",
-                        "subtitle": "Ustaw czas trwania (w sekundach) pauzy odtwarzania wideo podczas dostosowywania liczby klatek na sekundę"
+                        "title": "Wstrzymaj przy przełączaniu",
+                        "subtitle": "Wstrzymaj odtwarzanie na czas zmiany trybu ekranu."
                     },
                     "codecAny": "Dowolny",
-                    "qualityAuto": "Automatyczna"
+                    "qualityAuto": "Automatyczna",
+                    "seekInterval": {
+                        "title": "Skok przewijania",
+                        "subtitle": "Wybierz, o ile sekund przewijać film po naciśnięciu strzałki w lewo lub w prawo",
+                        "perPress": "{{count}} s na naciśnięcie"
+                    },
+                    "overlays": {
+                        "title": "Nakładki odtwarzacza",
+                        "description": "Podobne filmy i ekrany końcowe",
+                        "related": "Podobne filmy",
+                        "relatedHint": "Propozycje podczas odtwarzania",
+                        "endCards": "Karty na ekranie końcowym",
+                        "endCardsHint": "Linki na końcu filmu",
+                        "paidPromo": "Oznaczenie płatnej promocji",
+                        "paidPromoHint": "„Zawiera płatną promocję”",
+                        "inactivity": "Pytanie po okresie bezczynności",
+                        "inactivityHint": "„Nadal oglądasz?”"
+                    },
+                    "afrHint": "Dopasuj odświeżanie ekranu do filmu"
                 }
             },
             "time": {
@@ -66,21 +155,23 @@
                 "minutes": "{{count}} min"
             },
             "uiSettings": {
-                "title": "Ustawienia interfejsu użytkownika",
+                "title": "Wygląd",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Ukryj obejrzane filmy"
                     },
                     "screenDimming": {
-                        "title": "Przyciemnianie ekranu",
+                        "title": "Automatyczne przyciemnianie",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Czas do przyciemnienia"
+                                "title": "Przyciemnij po"
                             },
                             "dimmingOpacity": {
-                                "title": "Krycie przyciemnienia"
-                            }
-                        }
+                                "title": "Poziom przyciemnienia"
+                            },
+                            "description": "Przyciemnij ekran podczas bezczynności"
+                        },
+                        "subtitle": "Ekran nie jest przyciemniany podczas odtwarzania."
                     },
                     "launchToOnStartup": {
                         "title": "Strona startowa"
@@ -92,7 +183,7 @@
                         "news": "Wiadomości",
                         "music": "Muzyka",
                         "podcasts": "Podcasty",
-                        "moviesAndTv": "Filmy",
+                        "moviesAndTv": "Filmy i programy telewizyjne",
                         "live": "Na żywo",
                         "gaming": "Gry",
                         "subscriptions": "Subskrypcje",
@@ -100,65 +191,239 @@
                         "more": "Więcej",
                         "searchResults": "Wyniki wyszukiwania"
                     },
-                    "sortSubscriptionsByAlphabet": "Sortuj subskrypcje alfabetycznie",
-                    "disableChannelsOnSidebar": "Wyłącz kanały na pasku bocznym",
+                    "sortSubscriptionsByAlphabet": "Sortuj według nazwy",
+                    "disableChannelsOnSidebar": "Ukryj kanały",
                     "clock": {
                         "title": "Zegar",
                         "options": {
-                            "enableClock": "Włącz zegar",
+                            "enableClock": "Włącz",
                             "isClock12HourFormat": "Format 12-godzinny",
-                            "clockShowSeconds": "Pokaż sekundy"
+                            "clockShowSeconds": "Pokaż sekundy",
+                            "clockHideWhenVideoPlaying": "Ukryj w odtwarzaczu",
+                            "enableClockHint": "W prawym górnym rogu ekranu"
                         }
+                    },
+                    "customizeSidebar": {
+                        "title": "Pozycje paska bocznego",
+                        "subtitle": "Pokaż zaznaczone pozycje."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Kolejność na pasku bocznym",
+                        "subtitle": "Wybierz pozycję do przeniesienia.",
+                        "moveUp": {
+                            "title": "Przenieś w górę"
+                        },
+                        "moveDown": {
+                            "title": "Przenieś w dół"
+                        },
+                        "addToSidebar": "Dodaj kanał do paska bocznego",
+                        "removeFromSidebar": "Usuń kanał z paska bocznego"
+                    },
+                    "disableEnlargingThumbnails": "Nie powiększaj miniatur",
+                    "enableShrinkingThumbnails": "Zmniejsz miniatury",
+                    "hideVoiceSearchButton": "Ukryj przycisk mikrofonu",
+                    "microphoneHint": "Na stronie wyszukiwania",
+                    "theme": {
+                        "title": "Kolory motywu",
+                        "description": "Tło paska bocznego i stron",
+                        "sidebar": "Pasek boczny",
+                        "main": "Ekran główny",
+                        "reset": "Przywróć kolory",
+                        "resetHint": "Pasek boczny i ekran główny",
+                        "resetTitle": "Przywrócić oba kolory?",
+                        "resetDescription": "Oba kolory zostaną zastąpione domyślnymi kolorami YouTube.",
+                        "nearBlack": "Prawie czarny",
+                        "black": "Czarny",
+                        "charcoal": "Grafitowy",
+                        "navy": "Granatowy",
+                        "green": "Leśna zieleń",
+                        "purple": "Fioletowy",
+                        "red": "Bordowy",
+                        "custom": "Własny kolor",
+                        "customHint": "Wpisz kod koloru",
+                        "hex": "Wpisz 6-znakowy kod HEX",
+                        "editHint": "← → Wybierz znak  ·  ↑ ↓ Zmień znak",
+                        "saveHint": "OK – zastosuj · Wstecz – anuluj"
                     }
                 }
             },
             "updater": {
                 "title": "Aktualizacje TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Zainstalowana wersja: {{version}}",
+                "versionSubtitle": "Zainstalowana wersja {{version}}",
                 "options": {
                     "checkForUpdates": "Sprawdź dostępność aktualizacji",
-                    "checkForUpdatesOnStartup": "Sprawdź aktualizacje przy uruchomieniu"
+                    "checkForUpdatesOnStartup": "Sprawdzaj przy uruchamianiu",
+                    "dev": "Uwzględnij wersje testowe"
                 },
                 "updateAvailable": {
                     "title": "Dostępna aktualizacja",
-                    "subtitle": "Nowa wersja TizenTube Cobalt Enhanced jest dostępna: {{latestVersion}}, zainstalowana: {{currentVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
-                "releaseDate": "Wydana: {{date}}",
+                "releaseDate": "Data wydania: {{date}}",
                 "remindLater": {
-                    "title": "Przypomnij mi później"
+                    "title": "Przypomnij mi później",
+                    "subtitle": "Wstrzymaj sprawdzanie przy uruchamianiu na 24 godziny."
+                },
+                "label": "Aktualizacje",
+                "updateNow": {
+                    "title": "Pobierz aktualizację",
+                    "subtitle": "Po pobraniu pliku Android poprosi o potwierdzenie instalacji."
+                },
+                "upToDate": {
+                    "title": "Masz najnowszą wersję"
+                },
+                "checkFailed": {
+                    "title": "Nie udało się sprawdzić dostępności aktualizacji",
+                    "subtitle": "Sprawdź połączenie i dostępność wersji, a potem spróbuj ponownie."
+                },
+                "downloadFailed": {
+                    "title": "Nie udało się rozpocząć pobierania",
+                    "subtitle": "Poczekaj na zakończenie trwającego pobierania i spróbuj ponownie."
+                },
+                "downloading": {
+                    "title": "Pobieranie aktualizacji",
+                    "subtitle": "Poczekaj na zakończenie weryfikacji pliku."
                 }
+            },
+            "adBlock": "Ukryj reklamy",
+            "aiChannelFilter": {
+                "title": "Filtr kanałów z treściami AI",
+                "enable": "Włącz",
+                "description": "Porównuje kanały z AiSList na tym telewizorze.",
+                "warnlist": "Uwzględnij średni poziom pewności",
+                "warnlistDescription": "Filtr może omyłkowo ukryć niektóre kanały.",
+                "home": "Główna",
+                "search": "Wyniki wyszukiwania",
+                "suggestions": "Propozycje w odtwarzaczu",
+                "locations": "Dodatkowy filtr",
+                "locationsHelp": "Tylko na stronach wybranych w obu menu.",
+                "privacy": "Może wysyłać ID filmów do YouTube",
+                "lists": "Listy i statystyki",
+                "credit": "AiSList autorstwa Override92 i współtwórców · CC BY-NC 4.0",
+                "exceptions": "Dozwolone kanały",
+                "guide": "Zezwól na wyświetlanie ostatnio ukrytego kanału i ponownie otwórz stronę.",
+                "empty": "Nie ukryto jeszcze żadnego kanału",
+                "allow": "Zezwól na wyświetlanie kanału {{name}}",
+                "remove": "Usuń {{name}}",
+                "refresh": "Odśwież teraz",
+                "check": "Wybierz, aby sprawdzić stan",
+                "help": "Po pobraniu list odśwież stronę. Filmy nieznanych autorów pozostaną widoczne.",
+                "last": "Ostatnie pełne odświeżenie · {{time}}",
+                "never": "Nie pobrano jeszcze pełnych list",
+                "counts": "Ukryto w ciągu 24 h: {{daily}} · Łącznie: {{total}}",
+                "scope": "Wliczono też kolejne wystąpienia tego samego filmu.",
+                "ready": "Listy są aktualne",
+                "off": "Filtr nieaktywny",
+                "loading": "Aktualizowanie list…",
+                "unavailable": "Lista niedostępna",
+                "stale": "Błąd aktualizacji · Używane są zapisane listy",
+                "reopen": "Po zmianach otwórz stronę ponownie.",
+                "moderate": "Średni poziom pewności · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Pokaż liczbę ocen",
+                    "privacy": "Po włączeniu wysyła ID filmów",
+                    "full": "Pokaż pełne liczby",
+                    "estimate": "Liczba negatywnych ocen jest szacunkowa.",
+                    "example": "12,3 tys. → 12 345"
+                }
+            },
+            "restart": {
+                "title": "Uruchom ponownie",
+                "confirm": "Uruchomić aplikację ponownie?"
+            },
+            "feed": {
+                "title": "Lista filmów",
+                "hideShorts": "Ukryj Shorts",
+                "expandPreviews": "Podgląd większej liczby filmów",
+                "watched": "Procent obejrzanego filmu",
+                "over": "Ponad {{percent}}%",
+                "pages": "Strony"
+            },
+            "navigation": {
+                "title": "Nawigacja",
+                "itemsHint": "Wybierz, co wyświetlać",
+                "orderHint": "Przenoś pozycje w górę lub w dół",
+                "channelsHint": "Z wyjątkiem przypiętych kanałów",
+                "pinButton": "Przycisk „Dodaj do paska bocznego”",
+                "pinHint": "Na stronach kanałów",
+                "sortHint": "Dotyczy subskrypcji",
+                "hidden": "Ukryte"
             }
+        },
+        "ttSettings": {
+            "open": "Otwórz ustawienia"
         }
     },
     "sponsorblock": {
         "segments": {
             "sponsor": "segment sponsorowany",
-            "interaction": "przypomnienie o interakcji",
+            "interaction": "prośba o polubienie i subskrypcję",
             "selfpromo": "autopromocja",
             "preview": "podsumowanie lub zapowiedź",
-            "filler": "wypełniacz",
+            "filler": "dygresje",
             "music_offtopic": "część niemuzyczna",
-            "poi_highlight": "wyróżniony moment"
+            "intro": "wstęp",
+            "outro": "zakończenie"
         },
         "toasts": {
-            "skipping": "Pomijanie: {{segment}}",
-            "notSkipping": "Nie pominięto: {{segment}} (pominięto {{count}} razy)",
+            "skipping": "Pomijam: {{segment}}",
+            "notSkipping": "Nie pomijam: {{segment}} (wcześniej pominięto: {{count}})",
             "skip": "Pomiń: {{segment}}",
-            "skipToHighlight": "Wyróżniony moment"
+            "skipToHighlight": "Przejdź do wyróżnionego momentu"
         }
     },
     "player": {
         "playbackSpeed": {
             "title": "Szybkość odtwarzania",
             "button": "Szybkość",
-            "fixStuttering": "Napraw zacinanie się (1.0001x)"
+            "fixStuttering": "Napraw zacinanie się (1,0001×)"
         },
         "miniPlayer": "Miniodtwarzacz",
-        "pictureInPicture": "Obraz w obrazie – PiP",
-        "withTizenTube": "Za pomocą TizenTube Cobalt Enhanced"
+        "pictureInPicture": "Obraz w obrazie",
+        "like": "To mi się podoba",
+        "share": {
+            "title": "Udostępnij",
+            "button": "Udostępnij",
+            "qrCodeScanMessage": "Zeskanuj poniższy kod QR, aby udostępnić film."
+        },
+        "screenOff": "Wyłącz ekran",
+        "queue": {
+            "title": "Filmy w kolejce",
+            "clear": "Wyczyść kolejkę"
+        },
+        "subtitles": {
+            "otherLanguages": "Inne języki"
+        }
     },
     "toasts": {
         "videoAddedToQueue": "Dodano film do kolejki",
-        "videoQueueCleared": "Kolejka została wyczyszczona."
+        "videoQueueCleared": "Kolejka została wyczyszczona.",
+        "sidebarContentsUpdated": {
+            "title": "Zaktualizowano pasek boczny",
+            "subtitle": "Zaktualizowano zawartość paska bocznego."
+        }
+    },
+    "common": {
+        "back": "Wstecz",
+        "cancel": "Anuluj",
+        "enable": "Włącz",
+        "on": "Włączone",
+        "off": "Wyłączone",
+        "showChecked": "Pokaż zaznaczone pozycje.",
+        "noneSelected": "Nic nie wybrano",
+        "selected": "Wybrano {{count}}",
+        "default": "Domyślne"
+    },
+    "sidebar": {
+        "refresh": "Odśwież stronę główną"
+    },
+    "videoMenu": {
+        "customize": "Dostosuj menu po przytrzymaniu",
+        "discover": "Zaznacz film i przytrzymaj OK, aby zobaczyć tu dostępne działania.",
+        "order": "Kolejność pozycji menu",
+        "addToQueue": "Dodaj do kolejki"
     }
 }

@@ -5,105 +5,425 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Pengaturan SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Aktifkan SponsorBlock",
-                    "showSBToasts": "Tampilkan Notifikasi SponsorBlock"
+                    "enableSB": "Aktifkan",
+                    "showSBToasts": "Notifikasi segmen yang dilewati",
+                    "segmentLabels": {
+                        "sponsor": "Sponsor",
+                        "intro": "Pembuka",
+                        "outro": "Penutup",
+                        "interaction": "Ajakan menyukai dan berlangganan",
+                        "selfpromo": "Promosi diri",
+                        "preview": "Cuplikan atau ringkasan",
+                        "filler": "Obrolan di luar topik dan lelucon",
+                        "music_offtopic": "Bagian tanpa musik"
+                    },
+                    "enableSBHint": "Gunakan segmen kiriman penonton",
+                    "behavior": "Cara melewati segmen",
+                    "behaviorHint": "Otomatis, manual, atau hanya penanda",
+                    "highlight": "Tombol sorotan",
+                    "highlightHint": "Langsung ke sorotan",
+                    "showSBToastsHint": "Tampilkan segmen yang dilewati otomatis",
+                    "auto": "Lewati otomatis",
+                    "autoHint": "Lewati segmen secara otomatis",
+                    "manual": "Lewati manual",
+                    "manualHint": "Tampilkan tombol untuk melewati segmen",
+                    "marker": "Hanya penanda",
+                    "markerHint": "Tandai di bilah progres"
                 }
             },
             "dearrow": {
-                "title": "Pengaturan DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Kirim ID video ke SponsorBlock",
+                    "thumbnailPrivacy": "Kirim juga ID video dan stempel waktu frame",
+                    "description": "Judul dan thumbnail dari komunitas",
+                    "originals": "Pertahankan versi asli",
+                    "titles": "Judul saja",
+                    "both": "Judul dan thumbnail"
+                }
             },
             "misc": {
-                "title": "Pengaturan Lainnya",
+                "title": "Umum",
                 "options": {
-                    "fixUI": "Perbaiki UI",
-                    "hqThumbnails": "Aktifkan Thumbnail Kualitas Tinggi"
+                    "fixUI": "Animasi lengkap",
+                    "hqThumbnails": "Thumbnail berkualitas tinggi",
+                    "fixUISubtitle": "Mulai ulang aplikasi agar perubahan berlaku",
+                    "skipProfilesOnExit": "Lewati pilihan profil saat keluar",
+                    "skipProfilesOnExitHint": "Langsung tutup aplikasi",
+                    "hideSignIn": "Sembunyikan pengingat login",
+                    "hideSignInHint": "Saat menggunakan mode tamu",
+                    "profiles": "Profil saat aplikasi dibuka",
+                    "resume": "Juga berlaku saat Anda kembali ke aplikasi.",
+                    "neverShow": "Jangan tampilkan",
+                    "autoShow": "Otomatis",
+                    "alwaysShow": "Selalu tampilkan",
+                    "noPreference": "Tanpa preferensi",
+                    "noReload": "Jangan muat ulang saat aplikasi dibuka"
                 }
             },
             "subtitles": {
-                "title": "Pengaturan Subtitle",
+                "title": "Subtitel",
                 "options": {
-                    "showLocalSubtitle": "Tampilkan Subtitle Lokal",
-                    "showHiddenSubtitles": "Tampilkan Subtitle Tersembunyi"
+                    "showLocalSubtitle": "Bahasa setempat",
+                    "showHiddenSubtitles": "Bahasa lainnya",
+                    "persistCaptionStyle": "Ingat gaya subtitel",
+                    "showLocalSubtitleHint": "Tambahkan ke saran terjemahan otomatis",
+                    "showHiddenSubtitlesHint": "Tampilkan lebih banyak opsi terjemahan otomatis",
+                    "persistCaptionStyleHint": "Pertahankan ukuran dan warna teks"
                 }
             },
             "videoPlayer": {
-                "title": "Pengaturan Pemutar Video",
+                "title": "Pemutar",
                 "options": {
                     "patching": {
-                        "title": "Patch UI Pemutar Video",
+                        "title": "Tombol pemutar",
                         "options": {
-                            "enableVPUIPatching": "Aktifkan Patch UI Pemutar Video",
-                            "showSpeedCtrlBtn": "Tampilkan Tombol Kontrol Kecepatan"
-                        }
+                            "enableVPUIPatching": "Sesuaikan tombol",
+                            "showSpeedCtrlBtn": "Kecepatan pemutaran",
+                            "hidePreviousNextButtons": "Sebelumnya dan berikutnya",
+                            "hideSubscribeButton": "Berlangganan",
+                            "hideLikeButton": "Suka",
+                            "hideDislikeButton": "Tidak suka",
+                            "hideSaveButton": "Simpan",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Tanya AI",
+                            "enableVPUIPatchingHint": "Mulai ulang untuk menerapkan setelan ini",
+                            "showSpeedCtrlBtnHint": "Tambahkan ke kontrol pemutar",
+                            "mini": "Tombol pemutar mini",
+                            "hideSubscribeButtonHint": "Hanya channel yang belum Anda langgani",
+                            "hideSuperThanksButtonHint": "Juga menyembunyikan Shopping",
+                            "noButton": "Jangan tambahkan tombol",
+                            "miniPlayer": "Pemutar mini YouTube",
+                            "miniPlayerHint": "Tonton sambil menjelajahi YouTube",
+                            "androidPip": "PiP Android",
+                            "androidPipHint": "Putar di atas aplikasi lain"
+                        },
+                        "description": "Tambah atau sembunyikan tombol",
+                        "hide": "Tombol yang disembunyikan",
+                        "hideHint": "Pilih tombol yang ingin disembunyikan.",
+                        "gear": "Menu roda gigi",
+                        "screenOff": "Matikan layar",
+                        "share": "Bagikan",
+                        "customSpeed": "Menu kecepatan kustom",
+                        "customSpeedHint": "Ganti menu kecepatan di Setelan"
                     },
                     "preferredVideoQuality": {
-                        "title": "Kualitas Video Pilihan",
-                        "subtitle": "Pilih kualitas video pilihan atau kualitas terbaik berikutnya yang diterapkan saat pemutaran dimulai"
+                        "title": "Kualitas pilihan",
+                        "subtitle": "Gunakan kualitas terdekat yang tersedia."
                     },
                     "speedSettings": {
-                        "title": "Kenaikan Pengaturan Kecepatan",
-                        "subtitle": "Atur nilai kenaikan untuk penyesuaian kecepatan pemutaran video"
+                        "title": "Selisih kecepatan pemutaran",
+                        "subtitle": "Selisih antaropsi kecepatan."
                     },
                     "preferredVideoCodec": {
-                        "title": "Codec Video Pilihan",
-                        "subtitle": "Pilih codec video pilihan untuk pemutaran"
+                        "title": "Codec pilihan",
+                        "subtitle": "Gunakan jika tersedia."
                     },
-                    "afr": "Frame Rate Otomatis",
+                    "afr": "Sesuaikan kecepatan frame",
                     "afrPauseDuration": {
-                        "title": "Durasi Jeda Frame Rate Otomatis",
-                        "subtitle": "Atur durasi (dalam detik) untuk menjeda pemutaran video saat menyesuaikan frame rate"
-                    }
+                        "title": "Jeda saat berganti mode",
+                        "subtitle": "Jeda pemutaran saat layar berganti mode."
+                    },
+                    "seekInterval": {
+                        "title": "Jarak maju atau mundur",
+                        "subtitle": "Pilih durasi mundur atau maju saat tombol kiri atau kanan ditekan",
+                        "perPress": "{{count}} detik sekali tekan"
+                    },
+                    "codecAny": "Apa saja",
+                    "qualityAuto": "Otomatis",
+                    "overlays": {
+                        "title": "Tampilan di atas video",
+                        "description": "Video terkait, layar akhir",
+                        "related": "Video terkait",
+                        "relatedHint": "Saran saat video diputar",
+                        "endCards": "Kartu layar akhir",
+                        "endCardsHint": "Link di akhir video",
+                        "paidPromo": "Label promosi berbayar",
+                        "paidPromoHint": "“Termasuk promosi berbayar”",
+                        "inactivity": "Pesan saat tidak ada aktivitas",
+                        "inactivityHint": "“Masih menonton?”"
+                    },
+                    "afrHint": "Sinkronkan layar dengan video"
                 }
             },
             "uiSettings": {
-                "title": "Pengaturan Antarmuka",
+                "title": "Tampilan",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Sembunyikan Video yang Sudah Ditonton"
+                        "title": "Sembunyikan video yang sudah ditonton"
                     },
                     "screenDimming": {
-                        "title": "Peredupan Layar",
+                        "title": "Peredupan otomatis",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Batas Waktu Peredupan"
+                                "title": "Redupkan setelah"
                             },
                             "dimmingOpacity": {
-                                "title": "Opasitas Peredupan"
-                            }
-                        }
+                                "title": "Tingkat peredupan"
+                            },
+                            "description": "Redupkan layar saat tidak ada aktivitas"
+                        },
+                        "subtitle": "Layar tidak diredupkan saat video diputar."
                     },
                     "launchToOnStartup": {
-                        "title": "Halaman yang Dibuka saat Startup"
+                        "title": "Halaman awal"
+                    },
+                    "customizeSidebar": {
+                        "title": "Item panel samping",
+                        "subtitle": "Tampilkan item yang dicentang."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Urutan item di panel samping",
+                        "subtitle": "Pilih item yang ingin dipindahkan.",
+                        "moveUp": {
+                            "title": "Pindahkan ke atas"
+                        },
+                        "moveDown": {
+                            "title": "Pindahkan ke bawah"
+                        },
+                        "addToSidebar": "Tambahkan channel ke panel samping",
+                        "removeFromSidebar": "Hapus channel dari panel samping"
+                    },
+                    "categories": {
+                        "search": "Telusuri",
+                        "home": "Beranda",
+                        "sports": "Olahraga",
+                        "news": "Berita",
+                        "music": "Musik",
+                        "podcasts": "Podcast",
+                        "moviesAndTv": "Film dan TV",
+                        "live": "Siaran langsung",
+                        "gaming": "Game",
+                        "subscriptions": "Langganan",
+                        "library": "Koleksi",
+                        "more": "Lainnya",
+                        "searchResults": "Hasil penelusuran"
+                    },
+                    "sortSubscriptionsByAlphabet": "Urutkan menurut nama",
+                    "disableChannelsOnSidebar": "Sembunyikan channel",
+                    "clock": {
+                        "title": "Jam",
+                        "options": {
+                            "enableClock": "Aktifkan",
+                            "isClock12HourFormat": "Format 12 jam",
+                            "clockShowSeconds": "Tampilkan detik",
+                            "clockHideWhenVideoPlaying": "Sembunyikan di pemutar",
+                            "enableClockHint": "Di kanan atas layar"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Jangan perbesar thumbnail",
+                    "enableShrinkingThumbnails": "Perkecil thumbnail",
+                    "hideVoiceSearchButton": "Sembunyikan tombol mikrofon",
+                    "microphoneHint": "Di halaman penelusuran",
+                    "theme": {
+                        "title": "Warna tema",
+                        "description": "Latar panel samping dan halaman",
+                        "sidebar": "Panel samping",
+                        "main": "Layar utama",
+                        "reset": "Setel ulang warna",
+                        "resetHint": "Panel samping dan layar utama",
+                        "resetTitle": "Setel ulang kedua warna?",
+                        "resetDescription": "Gunakan warna YouTube untuk keduanya.",
+                        "nearBlack": "Hampir hitam",
+                        "black": "Hitam",
+                        "charcoal": "Abu-abu arang",
+                        "navy": "Biru dongker",
+                        "green": "Hijau hutan",
+                        "purple": "Ungu",
+                        "red": "Merah anggur",
+                        "custom": "Warna kustom",
+                        "customHint": "Masukkan kode warna",
+                        "hex": "Masukkan kode heksadesimal enam digit",
+                        "editHint": "← → Pilih digit  ·  ↑ ↓ Ubah digit",
+                        "saveHint": "OK untuk menerapkan · Kembali untuk membatalkan"
                     }
                 }
             },
             "updater": {
                 "title": "Pembaruan TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Versi saat ini: {{version}}",
+                "versionSubtitle": "Versi terinstal {{version}}",
                 "options": {
                     "checkForUpdates": "Periksa pembaruan",
-                    "checkForUpdatesOnStartup": "Periksa pembaruan saat startup"
+                    "checkForUpdatesOnStartup": "Periksa saat aplikasi dibuka",
+                    "dev": "Sertakan versi prarilis"
+                },
+                "label": "Pembaruan",
+                "updateAvailable": {
+                    "title": "Pembaruan tersedia",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Tanggal rilis: {{date}}",
+                "updateNow": {
+                    "title": "Unduh pembaruan",
+                    "subtitle": "Setelah unduhan selesai, Android akan meminta Anda mengonfirmasi penginstalan."
+                },
+                "remindLater": {
+                    "title": "Ingatkan nanti",
+                    "subtitle": "Selama 24 jam, lewati pemeriksaan saat aplikasi dibuka."
+                },
+                "upToDate": {
+                    "title": "Anda menggunakan versi terbaru"
+                },
+                "checkFailed": {
+                    "title": "Tidak dapat memeriksa pembaruan",
+                    "subtitle": "Periksa koneksi dan ketersediaan rilis, lalu coba lagi."
+                },
+                "downloadFailed": {
+                    "title": "Tidak dapat memulai unduhan",
+                    "subtitle": "Tunggu hingga unduhan yang sedang berlangsung selesai, lalu coba lagi."
+                },
+                "downloading": {
+                    "title": "Mengunduh pembaruan",
+                    "subtitle": "Harap tunggu selagi file diverifikasi."
                 }
+            },
+            "adBlock": "Sembunyikan iklan",
+            "aiChannelFilter": {
+                "title": "Filter channel AI",
+                "enable": "Aktifkan",
+                "description": "Mencocokkan channel dengan AiSList di TV ini.",
+                "warnlist": "Sertakan juga hasil yang kurang pasti",
+                "warnlistDescription": "Filter bisa keliru menyembunyikan channel.",
+                "home": "Beranda",
+                "search": "Hasil penelusuran",
+                "suggestions": "Saran di pemutar",
+                "locations": "Filter tambahan",
+                "locationsHelp": "Hanya di halaman yang dipilih di kedua menu.",
+                "privacy": "Dapat mengirim ID video ke YouTube",
+                "lists": "Daftar dan statistik",
+                "credit": "AiSList oleh Override92 dan kontributor · CC BY-NC 4.0",
+                "exceptions": "Channel yang diizinkan",
+                "guide": "Izinkan channel yang baru disembunyikan, lalu buka kembali halaman.",
+                "empty": "Belum ada channel yang disembunyikan",
+                "allow": "Izinkan {{name}}",
+                "remove": "Hapus {{name}}",
+                "refresh": "Perbarui sekarang",
+                "check": "Pilih untuk memeriksa status",
+                "help": "Muat ulang halaman setelah daftar dimuat. Video dari channel yang belum dikenali tetap terlihat.",
+                "last": "Pembaruan lengkap terakhir · {{time}}",
+                "never": "Belum ada unduhan yang selesai",
+                "counts": "Video yang disembunyikan: {{daily}} dalam 24 jam · Total: {{total}}",
+                "scope": "Video yang sama dihitung setiap kali muncul.",
+                "ready": "Daftar sudah mutakhir",
+                "off": "Filter nonaktif",
+                "loading": "Memperbarui daftar…",
+                "unavailable": "Daftar tidak tersedia",
+                "stale": "Pembaruan gagal · Menggunakan daftar tersimpan",
+                "reopen": "Buka kembali halaman setelah melakukan perubahan.",
+                "moderate": "Tingkat keyakinan sedang · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Tampilkan jumlah “Suka” dan “Tidak suka”",
+                    "privacy": "Mengirim ID video saat diaktifkan",
+                    "full": "Tampilkan angka lengkap",
+                    "estimate": "Jumlah “Tidak suka” hanya perkiraan.",
+                    "example": "12,3 rb → 12.345"
+                }
+            },
+            "time": {
+                "second": "{{count}} detik",
+                "seconds": "{{count}} detik",
+                "minute": "{{count}} menit",
+                "minutes": "{{count}} menit"
+            },
+            "restart": {
+                "title": "Mulai ulang",
+                "confirm": "Mulai ulang aplikasi?"
+            },
+            "feed": {
+                "title": "Feed video",
+                "hideShorts": "Sembunyikan Shorts",
+                "expandPreviews": "Lihat pratinjau lebih banyak video",
+                "watched": "Persentase yang ditonton",
+                "over": "Lebih dari {{percent}}%",
+                "pages": "Halaman"
+            },
+            "navigation": {
+                "title": "Navigasi",
+                "itemsHint": "Pilih yang ingin ditampilkan",
+                "orderHint": "Pindahkan item ke atas atau ke bawah",
+                "channelsHint": "Kecuali channel yang disematkan",
+                "pinButton": "Tombol “Tambahkan ke panel samping”",
+                "pinHint": "Di halaman channel",
+                "sortHint": "Berlaku untuk channel langganan",
+                "hidden": "Tersembunyi"
             }
+        },
+        "ttSettings": {
+            "open": "Buka setelan"
         }
     },
     "sponsorblock": {
         "segments": {
             "sponsor": "segmen sponsor",
-            "interaction": "pengingat interaksi",
+            "interaction": "ajakan untuk menyukai video dan berlangganan",
             "selfpromo": "promosi diri",
             "preview": "rekap atau pratinjau",
-            "filler": "lelucon",
-            "music_offtopic": "bagian non-musik",
-            "poi_highlight": "sorotan"
+            "filler": "obrolan di luar topik",
+            "music_offtopic": "bagian tanpa musik",
+            "intro": "pembuka",
+            "outro": "penutup"
         },
         "toasts": {
             "skipping": "Melewati {{segment}}",
-            "notSkipping": "Tidak melewati {{segment}} (sudah dilewati {{count}} kali)",
+            "notSkipping": "Tidak melewati {{segment}} (sebelumnya dilewati {{count}} kali)",
             "skip": "Lewati {{segment}}",
-            "skipToHighlight": "Lewati ke sorotan"
+            "skipToHighlight": "Langsung ke sorotan"
+        }
+    },
+    "common": {
+        "back": "Kembali",
+        "cancel": "Batal",
+        "enable": "Aktifkan",
+        "on": "Aktif",
+        "off": "Nonaktif",
+        "showChecked": "Tampilkan item yang dicentang.",
+        "noneSelected": "Belum ada yang dipilih",
+        "selected": "{{count}} dipilih",
+        "default": "Bawaan"
+    },
+    "player": {
+        "like": "Suka",
+        "playbackSpeed": {
+            "title": "Kecepatan pemutaran",
+            "button": "Kontrol kecepatan",
+            "fixStuttering": "Atasi video tersendat (1,0001x)"
+        },
+        "miniPlayer": "Pemutar mini",
+        "pictureInPicture": "Gambar dalam gambar",
+        "share": {
+            "title": "Bagikan",
+            "button": "Bagikan",
+            "qrCodeScanMessage": "Pindai kode QR di bawah untuk membagikan video ini."
+        },
+        "screenOff": "Matikan layar",
+        "queue": {
+            "title": "Video dalam antrean",
+            "clear": "Kosongkan antrean"
+        },
+        "subtitles": {
+            "otherLanguages": "Bahasa lainnya"
+        }
+    },
+    "sidebar": {
+        "refresh": "Muat ulang Beranda"
+    },
+    "videoMenu": {
+        "customize": "Sesuaikan menu tekan lama",
+        "discover": "Tekan lama tombol OK pada video untuk melihat opsinya di sini.",
+        "order": "Urutan menu",
+        "addToQueue": "Tambahkan ke antrean"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video ditambahkan ke antrean.",
+        "videoQueueCleared": "Antrean video dikosongkan.",
+        "sidebarContentsUpdated": {
+            "title": "Panel samping diperbarui",
+            "subtitle": "Isi panel samping telah diperbarui."
         }
     }
 }

@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "Rudi",
+        "cancel": "Ghairi",
+        "enable": "Washa",
+        "on": "Imewashwa",
+        "off": "Imezimwa",
+        "showChecked": "Onyesha vipengee vilivyotiwa alama.",
+        "noneSelected": "Hakuna kilichochaguliwa",
+        "selected": "Vilivyochaguliwa: {{count}}",
+        "default": "Chaguomsingi"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "Ficha matangazo",
+            "aiChannelFilter": {
+                "title": "Kichujio cha vituo vya AI",
+                "enable": "Washa",
+                "description": "Hukagua vituo kwa kutumia AiSList kwenye TV hii.",
+                "warnlist": "Jumuisha vituo vinavyolingana kwa kiasi",
+                "warnlistDescription": "Huenda baadhi ya vituo vikafichwa kimakosa.",
+                "home": "Mwanzo",
+                "search": "Matokeo ya utafutaji",
+                "suggestions": "Mapendekezo kwenye kichezaji",
+                "locations": "Kichujio cha ziada",
+                "locationsHelp": "Kwenye kurasa zilizochaguliwa katika menyu zote mbili pekee.",
+                "privacy": "Huenda kichujio kikatuma vitambulisho vya video kwa YouTube",
+                "lists": "Orodha na takwimu",
+                "credit": "AiSList ya Override92 na wachangiaji · CC BY-NC 4.0",
+                "exceptions": "Vituo vinavyoruhusiwa",
+                "guide": "Ruhusu kituo kilichofichwa hivi karibuni, kisha ufungue ukurasa tena.",
+                "empty": "Bado hakuna kituo kilichofichwa",
+                "allow": "Ruhusu {{name}}",
+                "remove": "Ondoa {{name}}",
+                "refresh": "Sasisha sasa",
+                "check": "Chagua ili uone hali",
+                "help": "Pakia ukurasa upya baada ya orodha kupakiwa. Video za wapakiaji wasiojulikana bado zitaonekana.",
+                "last": "Sasisho kamili la mwisho · {{time}}",
+                "never": "Bado hakuna upakuaji uliokamilika",
+                "counts": "Video zilizofichwa ndani ya saa 24: {{daily}} · Jumla: {{total}}",
+                "scope": "Kila mara video ileile inapoonekana, huhesabiwa tena.",
+                "ready": "Orodha zimesasishwa",
+                "off": "Kichujio hakitumiki",
+                "loading": "Inasasisha orodha…",
+                "unavailable": "Orodha haipatikani",
+                "stale": "Imeshindwa kusasisha · Inatumia orodha zilizohifadhiwa",
+                "reopen": "Fungua ukurasa tena baada ya kufanya mabadiliko.",
+                "moderate": "Uhakika wa wastani · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "Washa",
+                    "segmentLabels": {
+                        "sponsor": "Wadhamini",
+                        "intro": "Utangulizi",
+                        "outro": "Hitimisho",
+                        "interaction": "Penda na ujisajili",
+                        "selfpromo": "Kujitangaza",
+                        "preview": "Kionjo au muhtasari",
+                        "filler": "Mambo ya pembeni na vichekesho",
+                        "music_offtopic": "Sehemu zisizo na muziki"
+                    },
+                    "showSBToasts": "Arifa za kuruka sehemu",
+                    "enableSBHint": "Tumia sehemu zilizowasilishwa na watazamaji",
+                    "behavior": "Jinsi ya kuruka sehemu",
+                    "behaviorHint": "Kiotomatiki, kwa mkono au alama tu",
+                    "highlight": "Kitufe cha sehemu kuu",
+                    "highlightHint": "Nenda kwenye sehemu kuu",
+                    "showSBToastsHint": "Onyesha kilichorukwa kiotomatiki",
+                    "auto": "Ruka kiotomatiki",
+                    "autoHint": "Ruka sehemu hiyo kiotomatiki",
+                    "manual": "Ruka mwenyewe",
+                    "manualHint": "Onyesha kitufe cha kuruka sehemu",
+                    "marker": "Tia alama tu",
+                    "markerHint": "Tia alama kwenye upau wa maendeleo"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Tuma vitambulisho vya video kwa SponsorBlock",
+                    "thumbnailPrivacy": "Tuma pia vitambulisho na nyakati za fremu",
+                    "description": "Vichwa na picha ndogo kutoka kwa jumuiya",
+                    "originals": "Acha za awali",
+                    "titles": "Vichwa vya video pekee",
+                    "both": "Vichwa na picha ndogo"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Onyesha idadi ya waliopenda na wasiopenda",
+                    "privacy": "Hutuma vitambulisho vya video ikiwashwa",
+                    "full": "Onyesha tarakimu zote",
+                    "estimate": "Idadi ya wasiopenda ni makadirio.",
+                    "example": "elfu 12.3 → 12,345"
+                }
+            },
+            "misc": {
+                "title": "Jumla",
+                "options": {
+                    "fixUI": "Uhuishaji kamili",
+                    "fixUISubtitle": "Anzisha upya ili mabadiliko yatumike",
+                    "hqThumbnails": "Picha ndogo za ubora wa juu",
+                    "skipProfilesOnExit": "Ruka uteuzi wa wasifu unapotoka",
+                    "skipProfilesOnExitHint": "Funga programu moja kwa moja",
+                    "hideSignIn": "Ficha kikumbusho cha kuingia katika akaunti",
+                    "hideSignInHint": "Unapotumia hali ya mgeni",
+                    "profiles": "Wasifu unapofungua programu",
+                    "resume": "Pia hutumika unaporudi kwenye programu.",
+                    "neverShow": "Usionyeshe",
+                    "autoShow": "Kiotomatiki",
+                    "alwaysShow": "Onyesha kila wakati",
+                    "noPreference": "Hakuna upendeleo",
+                    "noReload": "Usipakie ukurasa upya unapofungua programu"
+                }
+            },
+            "subtitles": {
+                "title": "Manukuu",
+                "options": {
+                    "showLocalSubtitle": "Lugha ya eneo lako",
+                    "showHiddenSubtitles": "Lugha zaidi",
+                    "persistCaptionStyle": "Kumbuka mtindo",
+                    "showLocalSubtitleHint": "Ongeza katika mapendekezo ya tafsiri ya kiotomatiki",
+                    "showHiddenSubtitlesHint": "Onyesha lugha zaidi za tafsiri ya kiotomatiki",
+                    "persistCaptionStyleHint": "Hifadhi ukubwa na rangi ya maandishi"
+                }
+            },
+            "videoPlayer": {
+                "title": "Kichezaji",
+                "options": {
+                    "patching": {
+                        "title": "Vitufe vya kichezaji",
+                        "options": {
+                            "enableVPUIPatching": "Badilisha vitufe",
+                            "hidePreviousNextButtons": "Iliyotangulia na inayofuata",
+                            "hideSubscribeButton": "Jisajili",
+                            "hideLikeButton": "Penda",
+                            "hideDislikeButton": "Sipendi",
+                            "hideSaveButton": "Hifadhi",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Uliza AI",
+                            "showSpeedCtrlBtn": "Kasi ya kucheza",
+                            "enableVPUIPatchingHint": "Anzisha programu upya ili mpangilio huu utumike",
+                            "showSpeedCtrlBtnHint": "Ongeza kwenye vidhibiti vya kucheza",
+                            "mini": "Kitufe cha kichezaji kidogo",
+                            "hideSubscribeButtonHint": "Kwa vituo ambavyo hujajisajili tu",
+                            "hideSuperThanksButtonHint": "Huficha pia Shopping",
+                            "noButton": "Usiongeze kitufe",
+                            "miniPlayer": "Kichezaji kidogo cha YouTube",
+                            "miniPlayerHint": "Tazama huku ukivinjari YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "Cheza juu ya programu nyingine"
+                        },
+                        "description": "Ongeza au ficha vitufe",
+                        "hide": "Vitufe vya kuficha",
+                        "hideHint": "Chagua vitufe vya kuficha.",
+                        "gear": "Menyu ya mipangilio",
+                        "screenOff": "Zima skrini",
+                        "share": "Shiriki",
+                        "customSpeed": "Menyu maalumu ya kasi",
+                        "customSpeedHint": "Badilisha menyu ya kasi katika Mipangilio"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Ubora unaopendelea",
+                        "subtitle": "Tumia ubora unaokaribia zaidi chaguo lako."
+                    },
+                    "speedSettings": {
+                        "title": "Hatua ya kubadili kasi",
+                        "subtitle": "Tofauti kati ya machaguo ya kasi ya kucheza."
+                    },
+                    "seekInterval": {
+                        "title": "Muda wa kuruka",
+                        "subtitle": "Chagua sekunde za kuruka nyuma au mbele kwa kila bonyezo la kishale cha kushoto au kulia",
+                        "perPress": "Sekunde {{count}} kwa kila bonyezo"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Kodeki unayopendelea",
+                        "subtitle": "Tumia inapopatikana."
+                    },
+                    "afr": "Linganisha kasi ya fremu",
+                    "afrPauseDuration": {
+                        "title": "Sitisha wakati wa kubadili",
+                        "subtitle": "Sitisha video skrini inapobadili hali."
+                    },
+                    "codecAny": "Yoyote",
+                    "qualityAuto": "Kiotomatiki",
+                    "overlays": {
+                        "title": "Vipengee juu ya video",
+                        "description": "Video zinazohusiana, skrini za mwisho",
+                        "related": "Video zinazohusiana",
+                        "relatedHint": "Mapendekezo wakati video inacheza",
+                        "endCards": "Kadi za skrini ya mwisho",
+                        "endCardsHint": "Viungo mwishoni mwa video",
+                        "paidPromo": "Lebo ya matangazo ya kulipia",
+                        "paidPromoHint": "“Inajumuisha matangazo ya kulipia”",
+                        "inactivity": "Swali baada ya muda bila kutumia rimoti",
+                        "inactivityHint": "“Bado unatazama?”"
+                    },
+                    "afrHint": "Linganisha kasi ya skrini na video"
+                }
+            },
+            "time": {
+                "second": "Sekunde {{count}}",
+                "seconds": "Sekunde {{count}}",
+                "minute": "Dakika {{count}}",
+                "minutes": "Dakika {{count}}"
+            },
+            "uiSettings": {
+                "title": "Mwonekano",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Ficha video ulizotazama"
+                    },
+                    "screenDimming": {
+                        "title": "Punguza mwangaza kiotomatiki",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "Punguza mwangaza baada ya"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Kiwango cha kupunguza mwangaza"
+                            },
+                            "description": "Punguza mwangaza wa skrini isipotumika"
+                        },
+                        "subtitle": "Mwangaza haupungui video inapocheza."
+                    },
+                    "customizeSidebar": {
+                        "title": "Vipengee vya upau wa pembeni",
+                        "subtitle": "Onyesha vipengee vilivyotiwa alama."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Mpangilio wa upau wa pembeni",
+                        "subtitle": "Chagua kipengee cha kuhamisha.",
+                        "moveUp": {
+                            "title": "Sogeza juu"
+                        },
+                        "moveDown": {
+                            "title": "Sogeza chini"
+                        },
+                        "addToSidebar": "Ongeza kituo kwenye upau wa pembeni",
+                        "removeFromSidebar": "Ondoa kituo kwenye upau wa pembeni"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Ukurasa wa kuanzia"
+                    },
+                    "categories": {
+                        "search": "Tafuta",
+                        "home": "Mwanzo",
+                        "sports": "Michezo",
+                        "news": "Habari",
+                        "music": "Muziki",
+                        "podcasts": "Podikasti",
+                        "moviesAndTv": "Filamu na TV",
+                        "live": "Moja kwa moja",
+                        "gaming": "Michezo ya video",
+                        "subscriptions": "Usajili",
+                        "library": "Maktaba",
+                        "more": "Zaidi",
+                        "searchResults": "Matokeo ya utafutaji"
+                    },
+                    "sortSubscriptionsByAlphabet": "Panga kwa jina",
+                    "disableChannelsOnSidebar": "Ficha vituo",
+                    "clock": {
+                        "title": "Saa",
+                        "options": {
+                            "enableClock": "Washa",
+                            "isClock12HourFormat": "Mfumo wa saa 12",
+                            "clockShowSeconds": "Onyesha sekunde",
+                            "clockHideWhenVideoPlaying": "Ficha kwenye kichezaji",
+                            "enableClockHint": "Juu kulia mwa skrini"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Usikuze picha ndogo",
+                    "enableShrinkingThumbnails": "Punguza ukubwa wa picha ndogo",
+                    "hideVoiceSearchButton": "Ficha kitufe cha maikrofoni",
+                    "microphoneHint": "Kwenye ukurasa wa kutafuta",
+                    "theme": {
+                        "title": "Rangi za mandhari",
+                        "description": "Mandharinyuma ya upau wa pembeni na kurasa",
+                        "sidebar": "Upau wa pembeni",
+                        "main": "Skrini kuu",
+                        "reset": "Rejesha rangi za awali",
+                        "resetHint": "Upau wa pembeni na skrini kuu",
+                        "resetTitle": "Ungependa kurejesha rangi zote mbili?",
+                        "resetDescription": "Tumia rangi za YouTube kwa zote mbili.",
+                        "nearBlack": "Karibu nyeusi",
+                        "black": "Nyeusi",
+                        "charcoal": "Kijivu cha mkaa",
+                        "navy": "Samawati iliyokolea",
+                        "green": "Kijani cha msitu",
+                        "purple": "Zambarau",
+                        "red": "Nyekundu ya divai",
+                        "custom": "Rangi maalumu",
+                        "customHint": "Andika msimbo wa rangi",
+                        "hex": "Andika msimbo wa heksi wa tarakimu sita",
+                        "editHint": "← → Chagua tarakimu  ·  ↑ ↓ Badilisha tarakimu",
+                        "saveHint": "OK ili kutumia rangi · Rudi ili kughairi"
+                    }
+                }
+            },
+            "updater": {
+                "label": "Masasisho",
+                "title": "Masasisho ya TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Toleo lililosakinishwa {{version}}",
+                "options": {
+                    "checkForUpdates": "Tafuta masasisho",
+                    "checkForUpdatesOnStartup": "Tafuta unapofungua programu",
+                    "dev": "Jumuisha matoleo ya majaribio"
+                },
+                "updateAvailable": {
+                    "title": "Sasisho linapatikana",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Tarehe ya kutolewa: {{date}}",
+                "updateNow": {
+                    "title": "Pakua sasisho",
+                    "subtitle": "Baada ya kupakua, Android itakuomba uthibitishe usakinishaji."
+                },
+                "remindLater": {
+                    "title": "Nikumbushe baadaye",
+                    "subtitle": "Kwa saa 24, usitafute masasisho unapofungua programu."
+                },
+                "upToDate": {
+                    "title": "Una toleo jipya zaidi"
+                },
+                "checkFailed": {
+                    "title": "Imeshindwa kutafuta masasisho",
+                    "subtitle": "Kagua muunganisho wako na uhakikishe kuwa toleo linapatikana, kisha ujaribu tena."
+                },
+                "downloadFailed": {
+                    "title": "Imeshindwa kuanza kupakua",
+                    "subtitle": "Subiri upakuaji wa sasa ukamilike, kisha ujaribu tena."
+                },
+                "downloading": {
+                    "title": "Inapakua sasisho",
+                    "subtitle": "Subiri faili lithibitishwe."
+                }
+            },
+            "restart": {
+                "title": "Anzisha upya",
+                "confirm": "Ungependa kuanzisha programu upya?"
+            },
+            "feed": {
+                "title": "Mlisho",
+                "hideShorts": "Ficha Shorts",
+                "expandPreviews": "Onyesha vionjo vya video zaidi",
+                "watched": "Asilimia uliyotazama",
+                "over": "Zaidi ya {{percent}}%",
+                "pages": "Kurasa"
+            },
+            "navigation": {
+                "title": "Urambazaji",
+                "itemsHint": "Chagua vipengee vya kuonyesha",
+                "orderHint": "Sogeza vipengee juu au chini",
+                "channelsHint": "Isipokuwa vituo vilivyobandikwa",
+                "pinButton": "Kitufe cha kuongeza kwenye upau wa pembeni",
+                "pinHint": "Kwenye kurasa za vituo",
+                "sortHint": "Hutumika kwa usajili",
+                "hidden": "Kimefichwa"
+            }
+        },
+        "ttSettings": {
+            "open": "Fungua mipangilio"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "sehemu iliyofadhiliwa",
+            "intro": "utangulizi",
+            "outro": "hitimisho",
+            "interaction": "kikumbusho cha kupenda na kujisajili",
+            "selfpromo": "sehemu ya kujitangaza",
+            "preview": "muhtasari au kionjo",
+            "filler": "mambo ya pembeni",
+            "music_offtopic": "sehemu isiyo na muziki"
+        },
+        "toasts": {
+            "skipping": "Inaruka {{segment}}",
+            "notSkipping": "Haitaruka {{segment}} (idadi ya mara iliporuka: {{count}})",
+            "skip": "Ruka {{segment}}",
+            "skipToHighlight": "Nenda kwenye sehemu kuu"
+        }
+    },
+    "player": {
+        "like": "Penda",
+        "playbackSpeed": {
+            "title": "Kasi ya kucheza",
+            "button": "Vidhibiti vya kasi",
+            "fixStuttering": "Rekebisha video inayokatika-katika (1.0001×)"
+        },
+        "miniPlayer": "Kichezaji kidogo",
+        "pictureInPicture": "Picha ndani ya picha",
+        "share": {
+            "title": "Shiriki",
+            "button": "Shiriki",
+            "qrCodeScanMessage": "Changanua msimbo wa QR hapa chini ili ushiriki video hii."
+        },
+        "screenOff": "Zima skrini",
+        "queue": {
+            "title": "Video kwenye foleni",
+            "clear": "Futa foleni"
+        },
+        "subtitles": {
+            "otherLanguages": "Lugha nyingine"
+        }
+    },
+    "sidebar": {
+        "refresh": "Pakia upya ukurasa wa mwanzo"
+    },
+    "videoMenu": {
+        "customize": "Badilisha menyu ya kubonyeza na kushikilia",
+        "discover": "Shikilia OK kwenye video ili uone chaguo zake hapa.",
+        "order": "Mpangilio wa menyu",
+        "addToQueue": "Ongeza kwenye foleni"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video imeongezwa kwenye foleni.",
+        "videoQueueCleared": "Foleni ya video imefutwa.",
+        "sidebarContentsUpdated": {
+            "title": "Upau wa pembeni umesasishwa",
+            "subtitle": "Vipengee vya upau wa pembeni vimesasishwa."
+        }
+    }
 }

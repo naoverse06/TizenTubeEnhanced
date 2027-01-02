@@ -5,99 +5,425 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock beállítások",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "SponsorBlock bekapcsolása",
-                    "showSBToasts": "SponsorBlock Toast-ok megjelenítése"
+                    "enableSB": "Engedélyezés",
+                    "showSBToasts": "Értesítések az átugrásról",
+                    "segmentLabels": {
+                        "sponsor": "Szponzorok",
+                        "intro": "Intró",
+                        "outro": "Lezárás",
+                        "interaction": "Kérés lájkolásra és feliratkozásra",
+                        "selfpromo": "Önreklám",
+                        "preview": "Előzetes vagy összefoglaló",
+                        "filler": "Kitérők és poénok",
+                        "music_offtopic": "Zene nélküli részek"
+                    },
+                    "enableSBHint": "A nézők által megjelölt részek használata",
+                    "behavior": "Átugrás módja",
+                    "behaviorHint": "Automatikus, kézi vagy csak jelölés",
+                    "highlight": "Kiemelt rész gombja",
+                    "highlightHint": "Ugrás a kiemelt részhez",
+                    "showSBToastsHint": "Az automatikusan átugrott részek jelzése",
+                    "auto": "Automatikus átugrás",
+                    "autoHint": "A rész automatikus átugrása",
+                    "manual": "Kézi átugrás",
+                    "manualHint": "Az átugrás gomb megjelenítése",
+                    "marker": "Csak jelölés",
+                    "markerHint": "A rész megjelölése az idősávon"
                 }
             },
             "dearrow": {
-                "title": "DeArrow beállítások"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Videóazonosítók küldése a SponsorBlocknak",
+                    "thumbnailPrivacy": "Azonosítók és képkockák időpontjainak küldése is",
+                    "description": "Közösségi címek és indexképek",
+                    "originals": "Eredetiek megtartása",
+                    "titles": "Csak címek",
+                    "both": "Címek és indexképek"
+                }
             },
             "misc": {
-                "title": "Egyéb beállítások",
+                "title": "Általános",
                 "options": {
-                    "fixUI": "Felhasználói felület javítása",
-                    "hqThumbnails": "Magas minőségű indexképek bekapcsolása"
+                    "fixUI": "Minden animáció",
+                    "hqThumbnails": "Jó minőségű indexképek",
+                    "fixUISubtitle": "Újraindítás után lép életbe",
+                    "skipProfilesOnExit": "Profilválasztás kihagyása kilépéskor",
+                    "skipProfilesOnExitHint": "Az alkalmazás azonnali bezárása",
+                    "hideSignIn": "Bejelentkezési emlékeztető elrejtése",
+                    "hideSignInHint": "Vendég módban",
+                    "profiles": "Profilok indításkor",
+                    "resume": "Az alkalmazásba visszatérve is érvényes.",
+                    "neverShow": "Soha ne jelenjen meg",
+                    "autoShow": "Automatikus",
+                    "alwaysShow": "Mindig jelenjen meg",
+                    "noPreference": "Nincs megadva",
+                    "noReload": "Újratöltés kihagyása indításkor"
                 }
             },
             "subtitles": {
-                "title": "Felirat beállítások",
+                "title": "Feliratok",
                 "options": {
-                    "showLocalSubtitle": "Helyi feliratok megjelenítése",
-                    "showHiddenSubtitles": "Rejtett feliratok megjelenítése"
+                    "showLocalSubtitle": "Helyi nyelv",
+                    "showHiddenSubtitles": "További nyelvek",
+                    "persistCaptionStyle": "Stílus megjegyzése",
+                    "showLocalSubtitleHint": "A nyelv felajánlása automatikus fordításhoz",
+                    "showHiddenSubtitlesHint": "Több nyelv az automatikus fordításhoz",
+                    "persistCaptionStyleHint": "A betűméret és a szín megőrzése"
                 }
             },
             "videoPlayer": {
-                "title": "Videólejátszó beállítások",
+                "title": "Lejátszó",
                 "options": {
                     "patching": {
-                        "title": "Kezelőfelület javítása",
+                        "title": "Lejátszó gombjai",
                         "options": {
-                            "enableVPUIPatching": "Videólejátszó kezelőfelület javításának bekapcsolása",
-                            "showSpeedCtrlBtn": "Lejátszási sebesség megjelenítése"
-                        }
+                            "enableVPUIPatching": "Gombok testreszabása",
+                            "showSpeedCtrlBtn": "Lejátszási sebesség",
+                            "hidePreviousNextButtons": "Előző és következő",
+                            "hideSubscribeButton": "Feliratkozás",
+                            "hideLikeButton": "Tetszik",
+                            "hideDislikeButton": "Nem tetszik",
+                            "hideSaveButton": "Mentés",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Kérdezd az MI-t",
+                            "enableVPUIPatchingHint": "A beállítás újraindítás után lép életbe",
+                            "showSpeedCtrlBtnHint": "Hozzáadás a lejátszó vezérlőihez",
+                            "mini": "Minilejátszó gombja",
+                            "hideSubscribeButtonHint": "Csak ahol még nem iratkoztál fel",
+                            "hideSuperThanksButtonHint": "A Vásárlás gombot is elrejti",
+                            "noButton": "Ne legyen külön gomb",
+                            "miniPlayer": "YouTube-minilejátszó",
+                            "miniPlayerHint": "Nézd tovább a videót a YouTube böngészése közben",
+                            "androidPip": "Android kép a képben mód",
+                            "androidPipHint": "Lejátszás más alkalmazások fölött"
+                        },
+                        "description": "Gombok hozzáadása vagy elrejtése",
+                        "hide": "Elrejtendő gombok",
+                        "hideHint": "Jelöld be az elrejtendő gombokat.",
+                        "gear": "Beállítások menü",
+                        "screenOff": "Képernyő kikapcsolása",
+                        "share": "Megosztás",
+                        "customSpeed": "Egyéni sebességmenü",
+                        "customSpeedHint": "A sebességmenü cseréje a beállításokban"
                     },
                     "preferredVideoQuality": {
-                        "title": "Preferált minőség",
-                        "subtitle": "Válaszd ki a kívánt videóminőséget, ami a lejátszás indításánál lesz alkalmazva (ha elérhető)"
+                        "title": "Kívánt videóminőség",
+                        "subtitle": "A legközelebbi elérhető minőség használata."
                     },
                     "speedSettings": {
-                        "title": "Sebesség lépésközei",
-                        "subtitle": "Adja meg az videólejátszási sebesség választható értékeit"
+                        "title": "Sebesség lépésköze",
+                        "subtitle": "A választható sebességek közti különbség."
                     },
                     "preferredVideoCodec": {
-                        "title": "Preferált videó kódek",
-                        "subtitle": "Válaszd ki a preferált kódeket a lejásztáshoz"
+                        "title": "Kívánt kodek",
+                        "subtitle": "Használat, ha elérhető."
                     },
-                    "afr": "Autómatikus képkockasebesség",
+                    "afr": "Képfrissítés igazítása",
                     "afrPauseDuration": {
-                        "title": "Képkockasebesség váltási szünet időtartalma",
-                        "subtitle": "Állítsa be a videó lejátszásának szüneteltetési idejét (másodpercben) a képkockasebesség módosításakor"
-                    }
+                        "title": "Szünet váltáskor",
+                        "subtitle": "Szünet a kijelző üzemmódváltásakor."
+                    },
+                    "seekInterval": {
+                        "title": "Ugrás hossza",
+                        "subtitle": "Állítsd be, mennyit ugorjon egy lépésben a bal vagy jobb nyíllal.",
+                        "perPress": "Gombnyomásonként {{count}} mp"
+                    },
+                    "codecAny": "Bármelyik",
+                    "qualityAuto": "Automatikus",
+                    "overlays": {
+                        "title": "A videón megjelenő elemek",
+                        "description": "Kapcsolódó videók és záróképernyők",
+                        "related": "Kapcsolódó videók",
+                        "relatedHint": "Ajánlások lejátszás közben",
+                        "endCards": "Záróképernyő kártyái",
+                        "endCardsHint": "Linkek a videó végén",
+                        "paidPromo": "Fizetett promóció jelzése",
+                        "paidPromoHint": "„Fizetett promóciót tartalmaz”",
+                        "inactivity": "Kérdés inaktivitás esetén",
+                        "inactivityHint": "„Még mindig nézed?”"
+                    },
+                    "afrHint": "A videó képkockasebességéhez"
                 }
             },
             "uiSettings": {
-                "title": "Felhasználói felület beállításai",
+                "title": "Megjelenés",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Megtekintett videók elrejtése"
+                        "title": "Megnézett videók elrejtése"
                     },
                     "screenDimming": {
-                        "title": "Képernyő sötétítése",
+                        "title": "Automatikus sötétítés",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Sötétítés időtúllépése"
+                                "title": "Sötétítés ennyi idő után"
                             },
                             "dimmingOpacity": {
                                 "title": "Sötétítés mértéke"
-                            }
-                        }
+                            },
+                            "description": "Képernyő sötétítése inaktivitáskor"
+                        },
+                        "subtitle": "Lejátszás közben nincs sötétítés."
                     },
                     "launchToOnStartup": {
-                        "title": "Kiválasztott kezdőoldal indításkor"
+                        "title": "Induló oldal"
+                    },
+                    "customizeSidebar": {
+                        "title": "Oldalsáv elemei",
+                        "subtitle": "A bejelölt elemek megjelenítése."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Oldalsáv sorrendje",
+                        "subtitle": "Válaszd ki az áthelyezendő elemet.",
+                        "moveUp": {
+                            "title": "Mozgatás fel"
+                        },
+                        "moveDown": {
+                            "title": "Mozgatás le"
+                        },
+                        "addToSidebar": "Csatorna hozzáadása az oldalsávhoz",
+                        "removeFromSidebar": "Csatorna eltávolítása az oldalsávról"
+                    },
+                    "categories": {
+                        "search": "Keresés",
+                        "home": "Kezdőlap",
+                        "sports": "Sport",
+                        "news": "Hírek",
+                        "music": "Zene",
+                        "podcasts": "Podcastok",
+                        "moviesAndTv": "Filmek és tévéműsorok",
+                        "live": "Élő",
+                        "gaming": "Játékok",
+                        "subscriptions": "Feliratkozások",
+                        "library": "Könyvtár",
+                        "more": "Továbbiak",
+                        "searchResults": "Keresési eredmények"
+                    },
+                    "sortSubscriptionsByAlphabet": "Rendezés név szerint",
+                    "disableChannelsOnSidebar": "Csatornák elrejtése",
+                    "clock": {
+                        "title": "Óra",
+                        "options": {
+                            "enableClock": "Engedélyezés",
+                            "isClock12HourFormat": "12 órás formátum",
+                            "clockShowSeconds": "Másodpercek kijelzése",
+                            "clockHideWhenVideoPlaying": "Elrejtés a lejátszóban",
+                            "enableClockHint": "A képernyő jobb felső sarkában"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Indexképek nagyításának tiltása",
+                    "enableShrinkingThumbnails": "Indexképek kicsinyítése",
+                    "hideVoiceSearchButton": "Mikrofongomb elrejtése",
+                    "microphoneHint": "A keresőoldalon",
+                    "theme": {
+                        "title": "Téma színei",
+                        "description": "Az oldalsáv és az oldalak háttere",
+                        "sidebar": "Oldalsáv",
+                        "main": "Főképernyő",
+                        "reset": "Színek visszaállítása",
+                        "resetHint": "Oldalsáv és főképernyő",
+                        "resetTitle": "Visszaállítod mindkét színt?",
+                        "resetDescription": "Mindkettőnél a YouTube színeinek használata.",
+                        "nearBlack": "Majdnem fekete",
+                        "black": "Fekete",
+                        "charcoal": "Antracitszürke",
+                        "navy": "Tengerészkék",
+                        "green": "Erdőzöld",
+                        "purple": "Lila",
+                        "red": "Bordó",
+                        "custom": "Egyéni szín",
+                        "customHint": "Színkód megadása",
+                        "hex": "Adj meg egy hatjegyű hexadecimális kódot",
+                        "editHint": "← → Karakter választása  ·  ↑ ↓ Módosítás",
+                        "saveHint": "OK – Mentés · Vissza – Mégse"
                     }
                 }
+            },
+            "adBlock": "Hirdetések elrejtése",
+            "aiChannelFilter": {
+                "title": "MI-csatornák szűrése",
+                "enable": "Engedélyezés",
+                "description": "A tévén ellenőrzi a csatornákat az AiSList alapján.",
+                "warnlist": "Közepesen biztos találatok szűrése is",
+                "warnlistDescription": "Tévedésből is elrejthet csatornákat.",
+                "home": "Kezdőlap",
+                "search": "Keresési eredmények",
+                "suggestions": "A lejátszó ajánlásai",
+                "locations": "További szűrő",
+                "locationsHelp": "Csak a mindkét menüben kijelölt oldalakon.",
+                "privacy": "Videóazonosítókat küldhet a YouTube-nak",
+                "lists": "Listák és statisztikák",
+                "credit": "AiSList – Override92 és közreműködői · CC BY-NC 4.0",
+                "exceptions": "Engedélyezett csatornák",
+                "guide": "Engedélyezz egy nemrég elrejtett csatornát, majd nyisd meg újra az oldalt.",
+                "empty": "Még nincs elrejtett csatorna",
+                "allow": "{{name}} engedélyezése",
+                "remove": "{{name}} eltávolítása",
+                "refresh": "Frissítés most",
+                "check": "Válaszd ki az állapot ellenőrzéséhez",
+                "help": "A listák betöltése után frissítsd az oldalt. Az ismeretlen feltöltők videói láthatók maradnak.",
+                "last": "Legutóbbi teljes frissítés · {{time}}",
+                "never": "Még nem fejeződött be a letöltés",
+                "counts": "Elrejtve 24 óra alatt: {{daily}} · Összesen: {{total}}",
+                "scope": "Ugyanaz a videó minden megjelenéskor számít.",
+                "ready": "A listák naprakészek",
+                "off": "A szűrő inaktív",
+                "loading": "Listák frissítése…",
+                "unavailable": "A lista nem érhető el",
+                "stale": "Sikertelen frissítés · Mentett listák használata",
+                "reopen": "Módosítás után nyisd meg újra az oldalt.",
+                "moderate": "Közepesen biztos találatok · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Értékelések számának kijelzése",
+                    "privacy": "Bekapcsolva videóazonosítókat küld",
+                    "full": "Számok rövidítés nélkül",
+                    "estimate": "A nemtetszések száma becsült érték.",
+                    "example": "12,3 E → 12 345"
+                }
+            },
+            "time": {
+                "second": "{{count}} másodperc",
+                "seconds": "{{count}} másodperc",
+                "minute": "{{count}} perc",
+                "minutes": "{{count}} perc"
+            },
+            "updater": {
+                "label": "Frissítések",
+                "title": "A TizenTube Cobalt Enhanced frissítései",
+                "versionSubtitle": "Telepített verzió: {{version}}",
+                "options": {
+                    "checkForUpdates": "Frissítések keresése",
+                    "checkForUpdatesOnStartup": "Ellenőrzés indításkor",
+                    "dev": "Előzetes verziók keresése is"
+                },
+                "updateAvailable": {
+                    "title": "Frissítés érhető el",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Kiadás dátuma: {{date}}",
+                "updateNow": {
+                    "title": "Frissítés letöltése",
+                    "subtitle": "A letöltés után az Android a telepítés megerősítését kéri."
+                },
+                "remindLater": {
+                    "title": "Emlékeztess később",
+                    "subtitle": "Indításkori ellenőrzések szüneteltetése 24 órára."
+                },
+                "upToDate": {
+                    "title": "A legújabb verziót használod"
+                },
+                "checkFailed": {
+                    "title": "Nem sikerült frissítéseket keresni",
+                    "subtitle": "Ellenőrizd a kapcsolatot és a kiadás elérhetőségét, majd próbáld újra."
+                },
+                "downloadFailed": {
+                    "title": "Nem sikerült elindítani a letöltést",
+                    "subtitle": "Várd meg a folyamatban lévő letöltések végét, majd próbáld újra."
+                },
+                "downloading": {
+                    "title": "Frissítés letöltése folyamatban",
+                    "subtitle": "Várj, amíg a fájl ellenőrzése befejeződik."
+                }
+            },
+            "restart": {
+                "title": "Újraindítás",
+                "confirm": "Újraindítod az alkalmazást?"
+            },
+            "feed": {
+                "title": "Hírfolyam",
+                "hideShorts": "Shorts-videók elrejtése",
+                "expandPreviews": "Több videó előnézete",
+                "watched": "Megnézett rész aránya",
+                "over": "{{percent}}% felett",
+                "pages": "Oldalak"
+            },
+            "navigation": {
+                "title": "Navigáció",
+                "itemsHint": "Válaszd ki a megjelenő elemeket",
+                "orderHint": "Elemek mozgatása fel vagy le",
+                "channelsHint": "A rögzített csatornák kivételével",
+                "pinButton": "„Hozzáadás az oldalsávhoz” gomb",
+                "pinHint": "A csatornák oldalain",
+                "sortHint": "A feliratkozásokra vonatkozik",
+                "hidden": "Rejtett"
             }
+        },
+        "ttSettings": {
+            "open": "Beállítások megnyitása"
         }
     },
     "sponsorblock": {
         "segments": {
-            "sponsor": "szponzorált szegmens",
+            "sponsor": "szponzorált rész",
             "intro": "intró",
-            "outro": "outró",
-            "interaction": "interakció emlékeztető",
-            "selfpromo": "önpromó",
-            "preview": "visszatekintő/ízelítő",
-            "filler": "kitekintő/filler",
-            "music_offtopic": "nem-zenei rész",
-            "poi_highlight": "kiemelt rész"
+            "outro": "lezárás",
+            "interaction": "kérés lájkolásra és feliratkozásra",
+            "selfpromo": "önreklám",
+            "preview": "összefoglaló vagy előzetes",
+            "filler": "kitérő",
+            "music_offtopic": "zene nélküli rész"
         },
         "toasts": {
             "skipping": "{{segment}} átugorva",
-            "notSkipping": "{{segment}} nincs átugorva ({{count}} alkalommal átugrova)",
+            "notSkipping": "Nincs átugrás: {{segment}} (korábbi átugrások: {{count}})",
             "skip": "{{segment}} átugrása",
             "skipToHighlight": "Ugrás a kiemelt részhez"
+        }
+    },
+    "common": {
+        "back": "Vissza",
+        "cancel": "Mégse",
+        "enable": "Engedélyezés",
+        "on": "Be",
+        "off": "Ki",
+        "showChecked": "A bejelölt elemek megjelenítése.",
+        "noneSelected": "Nincs kijelölés",
+        "selected": "{{count}} kijelölve",
+        "default": "Alapértelmezett"
+    },
+    "player": {
+        "like": "Tetszik",
+        "playbackSpeed": {
+            "title": "Lejátszási sebesség",
+            "button": "Sebesség beállítása",
+            "fixStuttering": "Akadozás javítása (1,0001×)"
+        },
+        "miniPlayer": "Minilejátszó",
+        "pictureInPicture": "Kép a képben",
+        "share": {
+            "title": "Megosztás",
+            "button": "Megosztás",
+            "qrCodeScanMessage": "A videó megosztásához olvasd be az alábbi QR-kódot."
+        },
+        "screenOff": "Képernyő kikapcsolása",
+        "queue": {
+            "title": "Lejátszási sorban lévő videók",
+            "clear": "Lejátszási sor törlése"
+        },
+        "subtitles": {
+            "otherLanguages": "Egyéb nyelvek"
+        }
+    },
+    "sidebar": {
+        "refresh": "Kezdőlap frissítése"
+    },
+    "videoMenu": {
+        "customize": "Hosszú megnyomás menüjének testreszabása",
+        "discover": "Tartsd lenyomva a gombot egy videón, hogy itt megjelenjenek a műveletei.",
+        "order": "Menüelemek sorrendje",
+        "addToQueue": "Hozzáadás a lejátszási sorhoz"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videó hozzáadva a lejátszási sorhoz.",
+        "videoQueueCleared": "A lejátszási sor kiürült.",
+        "sidebarContentsUpdated": {
+            "title": "Oldalsáv frissítve",
+            "subtitle": "Az oldalsáv tartalma frissült."
         }
     }
 }

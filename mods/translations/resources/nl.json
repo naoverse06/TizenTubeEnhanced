@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "Terug",
+        "cancel": "Annuleren",
+        "enable": "Inschakelen",
+        "on": "Aan",
+        "off": "Uit",
+        "showChecked": "Aangevinkte items tonen.",
+        "noneSelected": "Niets geselecteerd",
+        "selected": "{{count}} geselecteerd",
+        "default": "Standaard"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "Advertenties verbergen",
+            "aiChannelFilter": {
+                "title": "Filter voor AI-kanalen",
+                "enable": "Inschakelen",
+                "description": "Controleert kanalen op deze tv aan de hand van AiSList.",
+                "warnlist": "Ook bij matige zekerheid filteren",
+                "warnlistDescription": "Kan per ongeluk kanalen verbergen.",
+                "home": "Home",
+                "search": "Zoekresultaten",
+                "suggestions": "Suggesties in de speler",
+                "locations": "Extra filter",
+                "locationsHelp": "Alleen op pagina’s die in beide menu’s zijn geselecteerd.",
+                "privacy": "Kan video-ID’s naar YouTube sturen",
+                "lists": "Lijsten en statistieken",
+                "credit": "AiSList van Override92 en bijdragers · CC BY-NC 4.0",
+                "exceptions": "Toegestane kanalen",
+                "guide": "Sta een onlangs verborgen kanaal toe en open de pagina opnieuw.",
+                "empty": "Nog geen kanalen verborgen",
+                "allow": "{{name}} toestaan",
+                "remove": "{{name}} verwijderen",
+                "refresh": "Nu vernieuwen",
+                "check": "Selecteer om de status te bekijken",
+                "help": "Vernieuw de pagina zodra de lijsten zijn geladen. Video’s van onbekende uploaders blijven zichtbaar.",
+                "last": "Laatst volledig vernieuwd · {{time}}",
+                "never": "Nog geen volledige download",
+                "counts": "{{daily}} verborgen in 24 uur · {{total}} in totaal",
+                "scope": "Elke keer dat dezelfde video verschijnt, telt mee.",
+                "ready": "Lijsten zijn up-to-date",
+                "off": "Filter inactief",
+                "loading": "Lijsten bijwerken…",
+                "unavailable": "Lijst niet beschikbaar",
+                "stale": "Bijwerken mislukt · Opgeslagen lijsten worden gebruikt",
+                "reopen": "Open de pagina opnieuw na wijzigingen.",
+                "moderate": "Matige zekerheid · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "Inschakelen",
+                    "segmentLabels": {
+                        "sponsor": "Sponsors",
+                        "intro": "Intro",
+                        "outro": "Outro",
+                        "interaction": "Liken en abonneren",
+                        "selfpromo": "Zelfpromotie",
+                        "preview": "Vooruitblik of samenvatting",
+                        "filler": "Uitweidingen en grappen",
+                        "music_offtopic": "Delen zonder muziek"
+                    },
+                    "showSBToasts": "Meldingen bij overslaan",
+                    "enableSBHint": "Door kijkers gemarkeerde segmenten gebruiken",
+                    "behavior": "Manier van overslaan",
+                    "behaviorHint": "Automatisch, handmatig of alleen markeren",
+                    "highlight": "Knop voor hoogtepunt",
+                    "highlightHint": "Naar het hoogtepunt springen",
+                    "showSBToastsHint": "Tonen wat automatisch is overgeslagen",
+                    "auto": "Automatisch overslaan",
+                    "autoHint": "Het segment automatisch overslaan",
+                    "manual": "Handmatig overslaan",
+                    "manualHint": "Knop voor overslaan tonen",
+                    "marker": "Alleen markeren",
+                    "markerHint": "Markeren op de voortgangsbalk"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Video-ID’s naar SponsorBlock sturen",
+                    "thumbnailPrivacy": "Ook ID’s en tijdstippen van frames sturen",
+                    "description": "Titels en thumbnails van de community",
+                    "originals": "Originelen behouden",
+                    "titles": "Alleen titels",
+                    "both": "Titels en thumbnails"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Aantal likes en dislikes tonen",
+                    "privacy": "Stuurt video-ID’s als dit is ingeschakeld",
+                    "full": "Volledige getallen tonen",
+                    "estimate": "Het aantal dislikes is een schatting.",
+                    "example": "12,3K → 12.345"
+                }
+            },
+            "misc": {
+                "title": "Algemeen",
+                "options": {
+                    "fixUI": "Volledige animaties",
+                    "fixUISubtitle": "Opnieuw opstarten vereist",
+                    "hqThumbnails": "Thumbnails van hoge kwaliteit",
+                    "skipProfilesOnExit": "Profielkeuze bij afsluiten overslaan",
+                    "skipProfilesOnExitHint": "De app direct sluiten",
+                    "hideSignIn": "Inlogherinnering verbergen",
+                    "hideSignInHint": "In de gastmodus",
+                    "profiles": "Profielen bij opstarten",
+                    "resume": "Geldt ook als je teruggaat naar de app.",
+                    "neverShow": "Niet tonen",
+                    "autoShow": "Automatisch",
+                    "alwaysShow": "Altijd tonen",
+                    "noPreference": "Geen voorkeur",
+                    "noReload": "Niet opnieuw laden bij opstarten"
+                }
+            },
+            "subtitles": {
+                "title": "Ondertiteling",
+                "options": {
+                    "showLocalSubtitle": "Lokale taal",
+                    "showHiddenSubtitles": "Meer talen",
+                    "persistCaptionStyle": "Stijl onthouden",
+                    "showLocalSubtitleHint": "Toevoegen aan suggesties voor automatisch vertalen",
+                    "showHiddenSubtitlesHint": "Meer talen voor automatisch vertalen tonen",
+                    "persistCaptionStyleHint": "Tekstgrootte en kleur behouden"
+                }
+            },
+            "videoPlayer": {
+                "title": "Speler",
+                "options": {
+                    "patching": {
+                        "title": "Spelerknoppen",
+                        "options": {
+                            "enableVPUIPatching": "Knoppen aanpassen",
+                            "hidePreviousNextButtons": "Vorige en volgende",
+                            "hideSubscribeButton": "Abonneren",
+                            "hideLikeButton": "Vind ik leuk",
+                            "hideDislikeButton": "Vind ik niet leuk",
+                            "hideSaveButton": "Opslaan",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Vraag het aan AI",
+                            "showSpeedCtrlBtn": "Afspeelsnelheid",
+                            "enableVPUIPatchingHint": "Start de app opnieuw op om dit toe te passen",
+                            "showSpeedCtrlBtnHint": "Toevoegen aan de afspeelknoppen",
+                            "mini": "Knop voor minispeler",
+                            "hideSubscribeButtonHint": "Alleen kanalen waarop je niet bent geabonneerd",
+                            "hideSuperThanksButtonHint": "Verbergt ook Shopping",
+                            "noButton": "Geen knop toevoegen",
+                            "miniPlayer": "Minispeler van YouTube",
+                            "miniPlayerHint": "Blijven kijken terwijl je door YouTube bladert",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "Afspelen boven andere apps"
+                        },
+                        "description": "Knoppen toevoegen of verbergen",
+                        "hide": "Knoppen verbergen",
+                        "hideHint": "Kies welke knoppen je wilt verbergen.",
+                        "gear": "Instellingenmenu",
+                        "screenOff": "Scherm uit",
+                        "share": "Delen",
+                        "customSpeed": "Aangepast snelheidsmenu",
+                        "customSpeedHint": "Het snelheidsmenu in Instellingen vervangen"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Voorkeurskwaliteit",
+                        "subtitle": "Gebruik de kwaliteit die er het dichtst bij komt."
+                    },
+                    "speedSettings": {
+                        "title": "Stapgrootte afspeelsnelheid",
+                        "subtitle": "Verschil tussen opeenvolgende snelheden."
+                    },
+                    "seekInterval": {
+                        "title": "Spoelinterval",
+                        "subtitle": "Kies hoeveel seconden je per druk op Links of Rechts terug- of vooruitspoelt",
+                        "perPress": "{{count}} seconden per druk op de knop"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Voorkeurscodec",
+                        "subtitle": "Gebruiken indien beschikbaar."
+                    },
+                    "afr": "Beeldsnelheid afstemmen",
+                    "afrPauseDuration": {
+                        "title": "Pauze bij omschakelen",
+                        "subtitle": "Pauzeren terwijl het scherm omschakelt."
+                    },
+                    "codecAny": "Geen voorkeur",
+                    "qualityAuto": "Automatisch",
+                    "overlays": {
+                        "title": "Overlays in de speler",
+                        "description": "Gerelateerde video’s en eindschermen",
+                        "related": "Gerelateerde video’s",
+                        "relatedHint": "Suggesties tijdens het afspelen",
+                        "endCards": "Kaarten op het eindscherm",
+                        "endCardsHint": "Links aan het einde van een video",
+                        "paidPromo": "Label voor betaalde promotie",
+                        "paidPromoHint": "“Bevat betaalde promotie”",
+                        "inactivity": "Melding bij inactiviteit",
+                        "inactivityHint": "“Kijk je nog?”"
+                    },
+                    "afrHint": "Het scherm afstemmen op de video"
+                }
+            },
+            "time": {
+                "second": "{{count}} seconde",
+                "seconds": "{{count}} seconden",
+                "minute": "{{count}} minuut",
+                "minutes": "{{count}} minuten"
+            },
+            "uiSettings": {
+                "title": "Weergave",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Bekeken video’s verbergen"
+                    },
+                    "screenDimming": {
+                        "title": "Automatisch dimmen",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "Dimmen na"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Dimniveau"
+                            },
+                            "description": "Scherm dimmen bij inactiviteit"
+                        },
+                        "subtitle": "Het scherm dimt niet tijdens het afspelen."
+                    },
+                    "customizeSidebar": {
+                        "title": "Items in de zijbalk",
+                        "subtitle": "Aangevinkte items tonen."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Volgorde in de zijbalk",
+                        "subtitle": "Selecteer een item om het te verplaatsen.",
+                        "moveUp": {
+                            "title": "Omhoog verplaatsen"
+                        },
+                        "moveDown": {
+                            "title": "Omlaag verplaatsen"
+                        },
+                        "addToSidebar": "Kanaal aan zijbalk toevoegen",
+                        "removeFromSidebar": "Kanaal uit zijbalk verwijderen"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Startpagina"
+                    },
+                    "categories": {
+                        "search": "Zoeken",
+                        "home": "Home",
+                        "sports": "Sport",
+                        "news": "Nieuws",
+                        "music": "Muziek",
+                        "podcasts": "Podcasts",
+                        "moviesAndTv": "Films & tv",
+                        "live": "Live",
+                        "gaming": "Gaming",
+                        "subscriptions": "Abonnementen",
+                        "library": "Bibliotheek",
+                        "more": "Meer",
+                        "searchResults": "Zoekresultaten"
+                    },
+                    "sortSubscriptionsByAlphabet": "Sorteren op naam",
+                    "disableChannelsOnSidebar": "Kanalen verbergen",
+                    "clock": {
+                        "title": "Klok",
+                        "options": {
+                            "enableClock": "Inschakelen",
+                            "isClock12HourFormat": "12-uursklok",
+                            "clockShowSeconds": "Seconden tonen",
+                            "clockHideWhenVideoPlaying": "Verbergen in de speler",
+                            "enableClockHint": "Rechtsboven in het scherm"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Niet inzoomen op thumbnails",
+                    "enableShrinkingThumbnails": "Thumbnails verkleinen",
+                    "hideVoiceSearchButton": "Microfoonknop verbergen",
+                    "microphoneHint": "Op de zoekpagina",
+                    "theme": {
+                        "title": "Themakleuren",
+                        "description": "Achtergronden van de zijbalk en pagina’s",
+                        "sidebar": "Zijbalk",
+                        "main": "Hoofdscherm",
+                        "reset": "Kleuren herstellen",
+                        "resetHint": "Zijbalk en hoofdscherm",
+                        "resetTitle": "Beide kleuren herstellen?",
+                        "resetDescription": "Gebruik voor beide de kleuren van YouTube.",
+                        "nearBlack": "Bijna zwart",
+                        "black": "Zwart",
+                        "charcoal": "Antraciet",
+                        "navy": "Marineblauw",
+                        "green": "Bosgroen",
+                        "purple": "Paars",
+                        "red": "Wijnrood",
+                        "custom": "Aangepaste kleur",
+                        "customHint": "Voer een kleurcode in",
+                        "hex": "Voer een hexcode van zes tekens in",
+                        "editHint": "← → Teken kiezen  ·  ↑ ↓ Teken wijzigen",
+                        "saveHint": "OK om toe te passen · Terug om te annuleren"
+                    }
+                }
+            },
+            "updater": {
+                "label": "Updates",
+                "title": "Updates voor TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Geïnstalleerde versie {{version}}",
+                "options": {
+                    "checkForUpdates": "Controleren op updates",
+                    "checkForUpdatesOnStartup": "Controleren bij opstarten",
+                    "dev": "Ook testversies"
+                },
+                "updateAvailable": {
+                    "title": "Update beschikbaar",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Releasedatum: {{date}}",
+                "updateNow": {
+                    "title": "Update downloaden",
+                    "subtitle": "Na het downloaden vraagt Android je de installatie te bevestigen."
+                },
+                "remindLater": {
+                    "title": "Later herinneren",
+                    "subtitle": "24 uur lang niet op updates controleren bij het opstarten."
+                },
+                "upToDate": {
+                    "title": "Je hebt de nieuwste versie"
+                },
+                "checkFailed": {
+                    "title": "Controleren op updates mislukt",
+                    "subtitle": "Controleer je verbinding en kijk of de versie beschikbaar is. Probeer het dan opnieuw."
+                },
+                "downloadFailed": {
+                    "title": "Download kon niet worden gestart",
+                    "subtitle": "Wacht tot de huidige download klaar is en probeer het opnieuw."
+                },
+                "downloading": {
+                    "title": "Update wordt gedownload",
+                    "subtitle": "Wacht tot het bestand is gecontroleerd."
+                }
+            },
+            "restart": {
+                "title": "Opnieuw opstarten",
+                "confirm": "De app opnieuw opstarten?"
+            },
+            "feed": {
+                "title": "Feed",
+                "hideShorts": "Shorts verbergen",
+                "expandPreviews": "Meer videovoorbeelden tonen",
+                "watched": "Bekeken percentage",
+                "over": "Meer dan {{percent}}%",
+                "pages": "Pagina’s"
+            },
+            "navigation": {
+                "title": "Navigatie",
+                "itemsHint": "Kies wat je wilt zien",
+                "orderHint": "Items omhoog of omlaag verplaatsen",
+                "channelsHint": "Behalve vastgezette kanalen",
+                "pinButton": "Knop ‘Toevoegen aan zijbalk’",
+                "pinHint": "Op kanaalpagina’s",
+                "sortHint": "Geldt voor abonnementen",
+                "hidden": "Verborgen"
+            }
+        },
+        "ttSettings": {
+            "open": "Instellingen openen"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "het gesponsorde segment",
+            "intro": "de intro",
+            "outro": "de outro",
+            "interaction": "de oproep om te liken en je te abonneren",
+            "selfpromo": "de zelfpromotie",
+            "preview": "de samenvatting of vooruitblik",
+            "filler": "de uitweiding",
+            "music_offtopic": "het deel zonder muziek"
+        },
+        "toasts": {
+            "skipping": "Overgeslagen: {{segment}}",
+            "notSkipping": "Niet overgeslagen: {{segment}} (al {{count}} keer overgeslagen)",
+            "skip": "Sla {{segment}} over",
+            "skipToHighlight": "Naar het hoogtepunt"
+        }
+    },
+    "player": {
+        "like": "Vind ik leuk",
+        "playbackSpeed": {
+            "title": "Afspeelsnelheid",
+            "button": "Snelheid aanpassen",
+            "fixStuttering": "Haperingen verhelpen (1,0001×)"
+        },
+        "miniPlayer": "Minispeler",
+        "pictureInPicture": "Beeld-in-beeld",
+        "share": {
+            "title": "Delen",
+            "button": "Delen",
+            "qrCodeScanMessage": "Scan de QR-code hieronder om deze video te delen."
+        },
+        "screenOff": "Scherm uitschakelen",
+        "queue": {
+            "title": "Video’s in de wachtrij",
+            "clear": "Wachtrij wissen"
+        },
+        "subtitles": {
+            "otherLanguages": "Andere talen"
+        }
+    },
+    "sidebar": {
+        "refresh": "Home vernieuwen"
+    },
+    "videoMenu": {
+        "customize": "Menu bij lang indrukken aanpassen",
+        "discover": "Houd OK ingedrukt op een video om hier de opties te zien.",
+        "order": "Menuvolgorde",
+        "addToQueue": "Toevoegen aan wachtrij"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video toegevoegd aan de wachtrij.",
+        "videoQueueCleared": "Wachtrij gewist.",
+        "sidebarContentsUpdated": {
+            "title": "Zijbalk bijgewerkt",
+            "subtitle": "De inhoud van de zijbalk is bijgewerkt."
+        }
+    }
 }

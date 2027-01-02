@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "واپس",
+        "cancel": "منسوخ کریں",
+        "enable": "فعال کریں",
+        "on": "آن",
+        "off": "آف",
+        "showChecked": "نشان زدہ آئٹمز دکھائیں۔",
+        "noneSelected": "کچھ بھی منتخب نہیں ہے",
+        "selected": "{{count}} منتخب ہیں",
+        "default": "ڈیفالٹ"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "اشتہارات چھپائیں",
+            "aiChannelFilter": {
+                "title": "AI چینل فلٹر",
+                "enable": "فعال کریں",
+                "description": "اسی ٹی وی پر AiSList سے موازنہ کرتا ہے۔",
+                "warnlist": "درمیانے امکان والے چینلز بھی شامل کریں",
+                "warnlistDescription": "کچھ چینلز غلطی سے چھپ سکتے ہیں۔",
+                "home": "ہوم",
+                "search": "تلاش کے نتائج",
+                "suggestions": "پلیئر میں تجویز کردہ ویڈیوز",
+                "locations": "اضافی فلٹر",
+                "locationsHelp": "صرف ان صفحات پر لاگو ہوگا جو دونوں مینیوز میں منتخب ہیں۔",
+                "privacy": "ویڈیو آئی ڈیز YouTube کو بھیجی جا سکتی ہیں",
+                "lists": "فہرستیں اور اعداد و شمار",
+                "credit": "Override92 اور معاونین کی AiSList · CC BY-NC 4.0",
+                "exceptions": "اجازت یافتہ چینلز",
+                "guide": "حال ہی میں چھپائے گئے کسی چینل کو اجازت دیں، پھر صفحہ دوبارہ کھولیں۔",
+                "empty": "ابھی تک کوئی چینل نہیں چھپایا گیا",
+                "allow": "{{name}} کو اجازت دیں",
+                "remove": "{{name}} کو فہرست سے ہٹائیں",
+                "refresh": "ابھی ریفریش کریں",
+                "check": "حالت دیکھنے کے لیے منتخب کریں",
+                "help": "فہرستیں لوڈ ہونے پر صفحہ ریفریش کریں۔ نامعلوم اپ لوڈرز کی ویڈیوز نظر آتی رہیں گی۔",
+                "last": "آخری مکمل ریفریش · {{time}}",
+                "never": "ابھی تک مکمل ڈاؤن لوڈ نہیں ہوا",
+                "counts": "24 گھنٹوں میں چھپائی گئی ویڈیوز: {{daily}} · کُل {{total}}",
+                "scope": "ایک ہی ویڈیو بار بار نظر آئے تو ہر بار گنی جاتی ہے۔",
+                "ready": "فہرستیں تازہ ترین ہیں",
+                "off": "فلٹر غیر فعال ہے",
+                "loading": "فہرستیں اپ ڈیٹ ہو رہی ہیں…",
+                "unavailable": "فہرست دستیاب نہیں ہے",
+                "stale": "اپ ڈیٹ ناکام · محفوظ فہرستیں استعمال ہو رہی ہیں",
+                "reopen": "تبدیلی کے بعد صفحہ دوبارہ کھولیں۔",
+                "moderate": "درمیانہ امکان · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "فعال کریں",
+                    "segmentLabels": {
+                        "sponsor": "اسپانسرز",
+                        "intro": "تعارف",
+                        "outro": "اختتامی حصہ",
+                        "interaction": "لائک اور سبسکرائب کرنے کی درخواست",
+                        "selfpromo": "اپنی تشہیر",
+                        "preview": "پیش منظر یا خلاصہ",
+                        "filler": "غیر متعلقہ باتیں اور لطیفے",
+                        "music_offtopic": "موسیقی کے بغیر حصے"
+                    },
+                    "showSBToasts": "حصے چھوڑنے کی اطلاعات",
+                    "enableSBHint": "ناظرین کے نشان زد کردہ حصے استعمال کریں",
+                    "behavior": "حصے چھوڑنے کا طریقہ",
+                    "behaviorHint": "خودکار، بٹن سے یا صرف نشان",
+                    "highlight": "ہائی لائٹ کا بٹن",
+                    "highlightHint": "سیدھا ہائی لائٹ پر جائیں",
+                    "showSBToastsHint": "دکھائیں کہ کون سے حصے خود بخود چھوڑے گئے",
+                    "auto": "خود بخود چھوڑیں",
+                    "autoHint": "یہ حصہ خود بخود چھوڑ دیں",
+                    "manual": "بٹن سے چھوڑیں",
+                    "manualHint": "حصہ چھوڑنے کا بٹن دکھائیں",
+                    "marker": "صرف نشان",
+                    "markerHint": "پروگریس بار پر حصہ نشان زد کریں"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "ویڈیو آئی ڈیز SponsorBlock کو بھیجیں",
+                    "thumbnailPrivacy": "آئی ڈیز اور فریم کے اوقات بھی بھیجیں",
+                    "description": "کمیونٹی کے دیے ہوئے عنوانات اور تھمب نیلز",
+                    "originals": "اصل عنوانات اور تھمب نیلز رکھیں",
+                    "titles": "صرف عنوانات",
+                    "both": "عنوانات اور تھمب نیلز"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "لائکس اور ڈس لائکس کی تعداد دکھائیں",
+                    "privacy": "فعال ہونے پر ویڈیو آئی ڈیز بھیجی جاتی ہیں",
+                    "full": "پوری تعداد دکھائیں",
+                    "estimate": "ڈس لائکس کی تعداد تخمینی ہے۔",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "عمومی",
+                "options": {
+                    "fixUI": "مکمل اینیمیشنز",
+                    "fixUISubtitle": "لاگو کرنے کے لیے ایپ دوبارہ شروع کریں",
+                    "hqThumbnails": "اعلیٰ معیار کے تھمب نیلز",
+                    "skipProfilesOnExit": "نکلتے وقت پروفائلز نہ دکھائیں",
+                    "skipProfilesOnExitHint": "ایپ براہ راست بند کریں",
+                    "hideSignIn": "سائن ان کی یاد دہانی چھپائیں",
+                    "hideSignInHint": "مہمان موڈ میں",
+                    "profiles": "آغاز پر پروفائلز",
+                    "resume": "ایپ پر واپس آنے پر بھی لاگو ہوگا۔",
+                    "neverShow": "نہ دکھائیں",
+                    "autoShow": "خودکار",
+                    "alwaysShow": "ہمیشہ دکھائیں",
+                    "noPreference": "کوئی ترجیح نہیں",
+                    "noReload": "آغاز پر دوبارہ لوڈ نہ کریں"
+                }
+            },
+            "subtitles": {
+                "title": "سب ٹائٹلز",
+                "options": {
+                    "showLocalSubtitle": "مقامی زبان",
+                    "showHiddenSubtitles": "مزید زبانیں",
+                    "persistCaptionStyle": "انداز یاد رکھیں",
+                    "showLocalSubtitleHint": "خودکار ترجمے کی تجویز کردہ زبانوں میں شامل کریں",
+                    "showHiddenSubtitlesHint": "خودکار ترجمے کے لیے مزید زبانیں دکھائیں",
+                    "persistCaptionStyleHint": "متن کا سائز اور رنگ برقرار رکھیں"
+                }
+            },
+            "videoPlayer": {
+                "title": "پلیئر",
+                "options": {
+                    "patching": {
+                        "title": "پلیئر کے بٹن",
+                        "options": {
+                            "enableVPUIPatching": "بٹن اپنی مرضی سے ترتیب دیں",
+                            "hidePreviousNextButtons": "پچھلا اور اگلا",
+                            "hideSubscribeButton": "سبسکرائب کریں",
+                            "hideLikeButton": "لائک کریں",
+                            "hideDislikeButton": "ڈس لائک کریں",
+                            "hideSaveButton": "محفوظ کریں",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "AI سے پوچھیں",
+                            "showSpeedCtrlBtn": "پلے بیک کی رفتار",
+                            "enableVPUIPatchingHint": "یہ ترتیب لاگو کرنے کے لیے ایپ دوبارہ شروع کریں",
+                            "showSpeedCtrlBtnHint": "پلیئر کے کنٹرولز میں شامل کریں",
+                            "mini": "منی پلیئر کا بٹن",
+                            "hideSubscribeButtonHint": "صرف وہ چینلز جنہیں آپ نے سبسکرائب نہیں کیا",
+                            "hideSuperThanksButtonHint": "Shopping کا بٹن بھی چھپ جاتا ہے",
+                            "noButton": "کوئی بٹن شامل نہ کریں",
+                            "miniPlayer": "YouTube منی پلیئر",
+                            "miniPlayerHint": "YouTube براؤز کرتے ہوئے بھی ویڈیو دیکھیں",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "دوسری ایپس کے اوپر ویڈیو چلائیں"
+                        },
+                        "description": "بٹن شامل کریں یا چھپائیں",
+                        "hide": "جن بٹنوں کو چھپانا ہے",
+                        "hideHint": "وہ بٹن منتخب کریں جنہیں چھپانا ہے۔",
+                        "gear": "ترتیبات کا مینو",
+                        "screenOff": "اسکرین بند",
+                        "share": "شیئر کریں",
+                        "customSpeed": "رفتار کا حسبِ پسند مینو",
+                        "customSpeedHint": "ترتیبات میں رفتار کا مینو بدلیں"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "ترجیحی ویڈیو کوالٹی",
+                        "subtitle": "قریب ترین دستیاب کوالٹی استعمال کریں۔"
+                    },
+                    "speedSettings": {
+                        "title": "رفتار میں تبدیلی کی مقدار",
+                        "subtitle": "ہر بار رفتار کتنی بدلے گی؟"
+                    },
+                    "seekInterval": {
+                        "title": "آگے پیچھے جانے کا وقفہ",
+                        "subtitle": "ہر بار بایاں یا دایاں بٹن دبانے سے ویڈیو کتنی پیچھے یا آگے جائے؟",
+                        "perPress": "ہر بار دبانے پر {{count}} سیکنڈ"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "ترجیحی کوڈیک",
+                        "subtitle": "دستیاب ہونے پر استعمال کریں۔"
+                    },
+                    "afr": "فریم ریٹ ملائیں",
+                    "afrPauseDuration": {
+                        "title": "تبدیلی کے وقت وقفہ",
+                        "subtitle": "اسکرین کا ریفریش ریٹ بدلتے وقت ویڈیو روکیں۔"
+                    },
+                    "codecAny": "کوئی بھی",
+                    "qualityAuto": "خودکار",
+                    "overlays": {
+                        "title": "پلیئر کے اوورلے",
+                        "description": "متعلقہ ویڈیوز، اختتامی اسکرینیں",
+                        "related": "متعلقہ ویڈیوز",
+                        "relatedHint": "ویڈیو چلنے کے دوران تجاویز",
+                        "endCards": "اختتامی اسکرین کے کارڈز",
+                        "endCardsHint": "ویڈیو کے آخر میں لنکس",
+                        "paidPromo": "بامعاوضہ تشہیر کا لیبل",
+                        "paidPromoHint": "“بامعاوضہ تشہیر شامل ہے”",
+                        "inactivity": "استعمال نہ ہونے پر پیغام",
+                        "inactivityHint": "“کیا آپ اب بھی دیکھ رہے ہیں؟”"
+                    },
+                    "afrHint": "ویڈیو کے مطابق ریفریش ریٹ بدلیں"
+                }
+            },
+            "time": {
+                "second": "{{count}} سیکنڈ",
+                "seconds": "{{count}} سیکنڈ",
+                "minute": "{{count}} منٹ",
+                "minutes": "{{count}} منٹ"
+            },
+            "uiSettings": {
+                "title": "ظاہری شکل",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "دیکھی ہوئی ویڈیوز چھپائیں"
+                    },
+                    "screenDimming": {
+                        "title": "خودکار طور پر روشنی کم کریں",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "کتنی دیر بعد روشنی کم ہو"
+                            },
+                            "dimmingOpacity": {
+                                "title": "روشنی کتنی کم ہو"
+                            },
+                            "description": "استعمال نہ ہونے پر اسکرین کی روشنی کم کریں"
+                        },
+                        "subtitle": "ویڈیو چلتے وقت روشنی کم نہیں ہوگی۔"
+                    },
+                    "customizeSidebar": {
+                        "title": "سائیڈ بار کے آئٹمز",
+                        "subtitle": "نشان زدہ آئٹمز دکھائیں۔"
+                    },
+                    "sortSidebarContents": {
+                        "title": "سائیڈ بار کی ترتیب",
+                        "subtitle": "منتقل کرنے کے لیے آئٹم منتخب کریں۔",
+                        "moveUp": {
+                            "title": "اوپر لے جائیں"
+                        },
+                        "moveDown": {
+                            "title": "نیچے لے جائیں"
+                        },
+                        "addToSidebar": "چینل سائیڈ بار میں شامل کریں",
+                        "removeFromSidebar": "چینل سائیڈ بار سے ہٹائیں"
+                    },
+                    "launchToOnStartup": {
+                        "title": "آغاز پر کھلنے والا صفحہ"
+                    },
+                    "categories": {
+                        "search": "تلاش",
+                        "home": "ہوم",
+                        "sports": "کھیل",
+                        "news": "خبریں",
+                        "music": "موسیقی",
+                        "podcasts": "پوڈکاسٹس",
+                        "moviesAndTv": "فلمیں اور ٹی وی",
+                        "live": "لائیو",
+                        "gaming": "گیمنگ",
+                        "subscriptions": "سبسکرپشنز",
+                        "library": "لائبریری",
+                        "more": "مزید",
+                        "searchResults": "تلاش کے نتائج"
+                    },
+                    "sortSubscriptionsByAlphabet": "نام کے لحاظ سے ترتیب دیں",
+                    "disableChannelsOnSidebar": "چینلز چھپائیں",
+                    "clock": {
+                        "title": "گھڑی",
+                        "options": {
+                            "enableClock": "فعال کریں",
+                            "isClock12HourFormat": "12 گھنٹے والی گھڑی",
+                            "clockShowSeconds": "سیکنڈ دکھائیں",
+                            "clockHideWhenVideoPlaying": "پلیئر میں چھپائیں",
+                            "enableClockHint": "اسکرین کے اوپر دائیں کونے میں"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "تھمب نیلز زوم نہ کریں",
+                    "enableShrinkingThumbnails": "تھمب نیلز چھوٹے کریں",
+                    "hideVoiceSearchButton": "مائیکروفون کا بٹن چھپائیں",
+                    "microphoneHint": "تلاش کے صفحے پر",
+                    "theme": {
+                        "title": "تھیم کے رنگ",
+                        "description": "سائیڈ بار اور صفحات کے پس منظر",
+                        "sidebar": "سائیڈ بار",
+                        "main": "مرکزی اسکرین",
+                        "reset": "رنگ ری سیٹ کریں",
+                        "resetHint": "سائیڈ بار اور مرکزی اسکرین",
+                        "resetTitle": "دونوں رنگ ری سیٹ کریں؟",
+                        "resetDescription": "دونوں کے لیے YouTube کے رنگ استعمال کریں۔",
+                        "nearBlack": "تقریباً سیاہ",
+                        "black": "سیاہ",
+                        "charcoal": "کوئلے جیسا سرمئی",
+                        "navy": "گہرا نیلا",
+                        "green": "گہرا سبز",
+                        "purple": "جامنی",
+                        "red": "عنابی",
+                        "custom": "اپنی پسند کا رنگ",
+                        "customHint": "رنگ کا کوڈ درج کریں",
+                        "hex": "چھ ہندسوں کا ہیکس کوڈ درج کریں",
+                        "editHint": "← → ہندسہ منتخب کریں  ·  ↑ ↓ ہندسہ بدلیں",
+                        "saveHint": "لاگو کرنے کے لیے OK · منسوخ کرنے کے لیے Back"
+                    }
+                }
+            },
+            "updater": {
+                "label": "اپ ڈیٹس",
+                "title": "TizenTube Cobalt Enhanced کی اپ ڈیٹس",
+                "versionSubtitle": "انسٹال شدہ ورژن {{version}}",
+                "options": {
+                    "checkForUpdates": "اپ ڈیٹس چیک کریں",
+                    "checkForUpdatesOnStartup": "آغاز پر اپ ڈیٹس چیک کریں",
+                    "dev": "پری ریلیز ورژن بھی شامل کریں"
+                },
+                "updateAvailable": {
+                    "title": "اپ ڈیٹ دستیاب ہے",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "ریلیز کی تاریخ: {{date}}",
+                "updateNow": {
+                    "title": "اپ ڈیٹ ڈاؤن لوڈ کریں",
+                    "subtitle": "ڈاؤن لوڈ کے بعد Android اپ ڈیٹ انسٹال کرنے کی اجازت مانگے گا۔"
+                },
+                "remindLater": {
+                    "title": "بعد میں یاد دلائیں",
+                    "subtitle": "24 گھنٹے تک ایپ کے آغاز پر اپ ڈیٹس چیک نہ کریں۔"
+                },
+                "upToDate": {
+                    "title": "آپ کے پاس تازہ ترین ورژن ہے"
+                },
+                "checkFailed": {
+                    "title": "اپ ڈیٹس چیک نہیں ہو سکیں",
+                    "subtitle": "اپنا انٹرنیٹ کنکشن اور ریلیز کی دستیابی چیک کریں، پھر دوبارہ کوشش کریں۔"
+                },
+                "downloadFailed": {
+                    "title": "ڈاؤن لوڈ شروع نہیں ہو سکا",
+                    "subtitle": "اگر کوئی ڈاؤن لوڈ جاری ہے تو اس کے مکمل ہونے پر دوبارہ کوشش کریں۔"
+                },
+                "downloading": {
+                    "title": "اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے",
+                    "subtitle": "فائل کی تصدیق ہو رہی ہے۔ براہ کرم انتظار کریں۔"
+                }
+            },
+            "restart": {
+                "title": "دوبارہ شروع کریں",
+                "confirm": "ایپ دوبارہ شروع کریں؟"
+            },
+            "feed": {
+                "title": "فیڈ",
+                "hideShorts": "Shorts چھپائیں",
+                "expandPreviews": "مزید ویڈیوز کی جھلکیاں دیکھیں",
+                "watched": "ویڈیو کا کتنا فیصد دیکھا گیا",
+                "over": "{{percent}}% سے زیادہ",
+                "pages": "صفحات"
+            },
+            "navigation": {
+                "title": "نیویگیشن",
+                "itemsHint": "منتخب کریں کہ کیا دکھانا ہے",
+                "orderHint": "آئٹمز اوپر یا نیچے لے جائیں",
+                "channelsHint": "پن کیے گئے چینلز کے علاوہ",
+                "pinButton": "سائیڈ بار میں شامل کرنے کا بٹن",
+                "pinHint": "چینل کے صفحات پر",
+                "sortHint": "سبسکرپشنز پر لاگو ہوگا",
+                "hidden": "پوشیدہ"
+            }
+        },
+        "ttSettings": {
+            "open": "ترتیبات کھولیں"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "اسپانسر کا پیغام",
+            "intro": "تعارف",
+            "outro": "اختتامی حصہ",
+            "interaction": "لائک اور سبسکرائب کرنے کا پیغام",
+            "selfpromo": "اپنی تشہیر کا حصہ",
+            "preview": "خلاصہ یا پیش منظر",
+            "filler": "غیر متعلقہ باتوں کا حصہ",
+            "music_offtopic": "موسیقی کے بغیر حصہ"
+        },
+        "toasts": {
+            "skipping": "{{segment}} چھوڑا جا رہا ہے",
+            "notSkipping": "{{segment}} نہیں چھوڑا جا رہا (پہلے {{count}} بار چھوڑا گیا)",
+            "skip": "{{segment}} چھوڑیں",
+            "skipToHighlight": "سیدھا ہائی لائٹ پر جائیں"
+        }
+    },
+    "player": {
+        "like": "لائک کریں",
+        "playbackSpeed": {
+            "title": "پلے بیک کی رفتار",
+            "button": "رفتار کے کنٹرولز",
+            "fixStuttering": "ویڈیو کو اٹکنے سے روکیں (1.0001x)"
+        },
+        "miniPlayer": "منی پلیئر",
+        "pictureInPicture": "تصویر میں تصویر",
+        "share": {
+            "title": "شیئر کریں",
+            "button": "شیئر کریں",
+            "qrCodeScanMessage": "یہ ویڈیو شیئر کرنے کے لیے نیچے دیا گیا QR کوڈ اسکین کریں۔"
+        },
+        "screenOff": "اسکرین بند کریں",
+        "queue": {
+            "title": "قطار میں شامل ویڈیوز",
+            "clear": "قطار خالی کریں"
+        },
+        "subtitles": {
+            "otherLanguages": "دیگر زبانیں"
+        }
+    },
+    "sidebar": {
+        "refresh": "ہوم ریفریش کریں"
+    },
+    "videoMenu": {
+        "customize": "دیر تک دبانے کا مینو ترتیب دیں",
+        "discover": "ویڈیو کے اختیارات یہاں دیکھنے کے لیے اس پر بٹن دبا کر رکھیں۔",
+        "order": "مینو کی ترتیب",
+        "addToQueue": "قطار میں شامل کریں"
+    },
+    "toasts": {
+        "videoAddedToQueue": "ویڈیو قطار میں شامل ہو گئی۔",
+        "videoQueueCleared": "ویڈیوز کی قطار خالی ہو گئی۔",
+        "sidebarContentsUpdated": {
+            "title": "سائیڈ بار کے آئٹمز اپ ڈیٹ ہو گئے",
+            "subtitle": "سائیڈ بار کے آئٹمز اپ ڈیٹ کر دیے گئے ہیں۔"
+        }
+    }
 }

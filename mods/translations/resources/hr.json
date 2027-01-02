@@ -5,98 +5,356 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock postavke",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Omogući SponsorBlock",
-                    "showSBToasts": "Prikaži SponsorBlock skočne obavijesti"
+                    "enableSB": "Uključi",
+                    "showSBToasts": "Obavijesti o preskakanju",
+                    "segmentLabels": {
+                        "sponsor": "Sponzorirani dijelovi",
+                        "intro": "Uvod",
+                        "outro": "Odjava",
+                        "interaction": "Pozivi na „Sviđa mi se” i pretplatu",
+                        "selfpromo": "Samopromocija",
+                        "preview": "Najava ili sažetak",
+                        "filler": "Skretanja s teme i šale",
+                        "music_offtopic": "Dijelovi bez glazbe"
+                    },
+                    "enableSBHint": "Koristi segmente koje su označili gledatelji",
+                    "behavior": "Način preskakanja",
+                    "behaviorHint": "Automatski, ručno ili samo oznaka",
+                    "highlight": "Gumb za istaknuti dio",
+                    "highlightHint": "Prijeđi na istaknuti dio",
+                    "showSBToastsHint": "Prikaži rezultat automatskog preskakanja",
+                    "auto": "Automatsko preskakanje",
+                    "autoHint": "Automatski preskoči segment",
+                    "manual": "Ručno preskakanje",
+                    "manualHint": "Prikaži gumb za preskakanje",
+                    "marker": "Samo oznaka",
+                    "markerHint": "Označi na traci napretka"
                 }
             },
             "dearrow": {
-                "title": "DeArrow postavke"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Šalji ID videozapisa servisu SponsorBlock",
+                    "thumbnailPrivacy": "Šalji i ID videozapisa i vremenske oznake kadrova",
+                    "description": "Naslovi i minijature zajednice",
+                    "originals": "Zadrži izvornike",
+                    "titles": "Samo naslovi",
+                    "both": "Naslovi i minijature"
+                }
             },
             "misc": {
-                "title": "Razne postavke",
+                "title": "Općenito",
                 "options": {
-                    "fixUI": "Popravi korisničko sučelje (UI)",
-                    "hqThumbnails": "Omogući sličice visoke kvalitete"
+                    "fixUI": "Sve animacije",
+                    "hqThumbnails": "Minijature visoke kvalitete",
+                    "fixUISubtitle": "Za primjenu ponovno pokrenite aplikaciju",
+                    "skipProfilesOnExit": "Preskoči odabir profila pri izlasku",
+                    "skipProfilesOnExitHint": "Odmah zatvori aplikaciju",
+                    "hideSignIn": "Sakrij podsjetnik za prijavu",
+                    "hideSignInHint": "U načinu rada za goste",
+                    "profiles": "Profili pri pokretanju",
+                    "resume": "Vrijedi i pri nastavku rada.",
+                    "neverShow": "Ne prikazuj",
+                    "autoShow": "Automatski",
+                    "alwaysShow": "Uvijek prikaži",
+                    "noPreference": "Bez preferencija",
+                    "noReload": "Preskoči ponovno učitavanje pri pokretanju"
                 }
             },
             "subtitles": {
-                "title": "Postavke titlova",
+                "title": "Titlovi",
                 "options": {
-                    "showLocalSubtitle": "Prikaži lokalne titlove",
-                    "showHiddenSubtitles": "Prikaži skrivene titlove"
+                    "showLocalSubtitle": "Lokalni jezik",
+                    "showHiddenSubtitles": "Više jezika",
+                    "persistCaptionStyle": "Zapamti stil",
+                    "showLocalSubtitleHint": "Dodaj u prijedloge za automatski prijevod",
+                    "showHiddenSubtitlesHint": "Više jezika za automatski prijevod",
+                    "persistCaptionStyleHint": "Zadrži veličinu i boju teksta"
                 }
             },
             "videoPlayer": {
-                "title": "Postavke video playera",
+                "title": "Reproduktor",
                 "options": {
                     "patching": {
-                        "title": "Zakrpe za sučelje playera",
+                        "title": "Gumbi reproduktora",
                         "options": {
-                            "enableVPUIPatching": "Omogući zakrpe za UI playera",
-                            "showSpeedCtrlBtn": "Prikaži kontrole brzine"
-                        }
+                            "enableVPUIPatching": "Prilagodi gumbe",
+                            "showSpeedCtrlBtn": "Brzina reprodukcije",
+                            "hidePreviousNextButtons": "Prethodni i sljedeći",
+                            "hideSubscribeButton": "Pretplati se",
+                            "hideLikeButton": "Sviđa mi se",
+                            "hideDislikeButton": "Ne sviđa mi se",
+                            "hideSaveButton": "Spremi",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Pitaj AI",
+                            "enableVPUIPatchingHint": "Za primjenu postavke ponovno pokrenite aplikaciju",
+                            "showSpeedCtrlBtnHint": "Dodaj kontrolama reproduktora",
+                            "mini": "Gumb minireproduktora",
+                            "hideSubscribeButtonHint": "Samo kanali na koje niste pretplaćeni",
+                            "hideSuperThanksButtonHint": "Skriva i gumb Shopping",
+                            "noButton": "Nemoj dodati gumb",
+                            "miniPlayer": "Minireproduktor za YouTube",
+                            "miniPlayerHint": "Gledajte videozapis dok pregledavate YouTube",
+                            "androidPip": "Način PiP na Androidu",
+                            "androidPipHint": "Reproduciraj preko drugih aplikacija"
+                        },
+                        "description": "Dodajte ili sakrijte gumbe",
+                        "hide": "Gumbi koje treba sakriti",
+                        "hideHint": "Odaberite gumbe koje želite sakriti.",
+                        "gear": "Izbornik sa zupčanikom",
+                        "screenOff": "Isključivanje zaslona",
+                        "share": "Podijeli",
+                        "customSpeed": "Prilagođeni izbornik brzine",
+                        "customSpeedHint": "Zamijeni izbornik brzine u postavkama"
                     },
                     "preferredVideoQuality": {
-                        "title": "Željena kvaliteta videozapisa",
-                        "subtitle": "Odaberite željenu ili sljedeću najbolju kvalitetu pri pokretanju"
+                        "title": "Željena kvaliteta",
+                        "subtitle": "Koristi najbližu dostupnu kvalitetu."
                     },
                     "speedSettings": {
-                        "title": "Koraci promjene brzine",
-                        "subtitle": "Postavite korake za prilagodbu brzine reprodukcije"
+                        "title": "Korak promjene brzine",
+                        "subtitle": "Razlika između ponuđenih brzina reprodukcije."
                     },
                     "preferredVideoCodec": {
-                        "title": "Željeni video kodek",
-                        "subtitle": "Odaberite željeni video kodek za reprodukciju"
+                        "title": "Željeni kodek",
+                        "subtitle": "Koristi kad je dostupan."
                     },
-                    "afr": "Automatska frekvencija osvježavanja (AFR)",
+                    "afr": "Uskladi brzinu sličica",
                     "afrPauseDuration": {
-                        "title": "Trajanje pauze za AFR",
-                        "subtitle": "Postavite trajanje pauze (u sekundama) pri prilagodbi frekvencije osvježavanja"
-                    }
+                        "title": "Pauza pri promjeni",
+                        "subtitle": "Pauziraj reprodukciju pri promjeni načina prikaza."
+                    },
+                    "seekInterval": {
+                        "title": "Interval premotavanja",
+                        "subtitle": "Odaberite za koliko sekundi premotati pritiskom na strelicu lijevo ili desno",
+                        "perPress": "{{count}} s po pritisku"
+                    },
+                    "codecAny": "Bilo koji",
+                    "qualityAuto": "Automatski",
+                    "overlays": {
+                        "title": "Elementi preko videozapisa",
+                        "description": "Povezani videozapisi i završni zasloni",
+                        "related": "Povezani videozapisi",
+                        "relatedHint": "Prijedlozi tijekom reprodukcije",
+                        "endCards": "Kartice završnog zaslona",
+                        "endCardsHint": "Veze na kraju videozapisa",
+                        "paidPromo": "Oznaka plaćene promocije",
+                        "paidPromoHint": "„Sadrži plaćenu promociju”",
+                        "inactivity": "Upit pri neaktivnosti",
+                        "inactivityHint": "„Gledate li još?”"
+                    },
+                    "afrHint": "Osvježavanje zaslona prati video"
                 }
             },
             "uiSettings": {
-                "title": "Postavke korisničkog sučelja",
+                "title": "Izgled",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Sakrij pogledane videozapise"
                     },
                     "screenDimming": {
-                        "title": "Zatamnjenje zaslona",
+                        "title": "Automatsko zatamnjenje",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Vrijeme do zatamnjenja"
+                                "title": "Zatamni nakon"
                             },
                             "dimmingOpacity": {
                                 "title": "Razina zatamnjenja"
-                            }
-                        }
+                            },
+                            "description": "Zatamni zaslon pri neaktivnosti"
+                        },
+                        "subtitle": "Zaslon se ne zatamnjuje tijekom reprodukcije."
                     },
                     "launchToOnStartup": {
-                        "title": "Početna stranica pri pokretanju"
+                        "title": "Stranica pri pokretanju"
                     },
-                    "sortSubscriptionsByAlphabet": "Poredaj pretplate abecedno",
-                    "disableChannelsOnSidebar": "Onemogući kanale na bočnoj traci",
+                    "sortSubscriptionsByAlphabet": "Poredaj po nazivu",
+                    "disableChannelsOnSidebar": "Sakrij kanale",
                     "clock": {
                         "title": "Sat",
                         "options": {
-                            "enableClock": "Omogući sat",
-                            "isClock12HourFormat": "Koristi 12-satni format za sat",
-                            "clockShowSeconds": "Prikaži sekunde na satu"
+                            "enableClock": "Uključi",
+                            "isClock12HourFormat": "12-satni prikaz",
+                            "clockShowSeconds": "Prikaži sekunde",
+                            "clockHideWhenVideoPlaying": "Sakrij u reproduktoru",
+                            "enableClockHint": "U gornjem desnom kutu zaslona"
                         }
+                    },
+                    "customizeSidebar": {
+                        "title": "Stavke bočne trake",
+                        "subtitle": "Prikaži označene stavke."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Redoslijed na bočnoj traci",
+                        "subtitle": "Odaberite stavku za premještanje.",
+                        "moveUp": {
+                            "title": "Pomakni gore"
+                        },
+                        "moveDown": {
+                            "title": "Pomakni dolje"
+                        },
+                        "addToSidebar": "Dodaj kanal na bočnu traku",
+                        "removeFromSidebar": "Ukloni kanal s bočne trake"
+                    },
+                    "categories": {
+                        "search": "Pretraživanje",
+                        "home": "Početna",
+                        "sports": "Sport",
+                        "news": "Vijesti",
+                        "music": "Glazba",
+                        "podcasts": "Podcasti",
+                        "moviesAndTv": "Filmovi i TV",
+                        "live": "Uživo",
+                        "gaming": "Igre",
+                        "subscriptions": "Pretplate",
+                        "library": "Biblioteka",
+                        "more": "Više",
+                        "searchResults": "Rezultati pretraživanja"
+                    },
+                    "disableEnlargingThumbnails": "Ne povećavaj minijature",
+                    "enableShrinkingThumbnails": "Smanji minijature",
+                    "hideVoiceSearchButton": "Sakrij gumb mikrofona",
+                    "microphoneHint": "Na stranici za pretraživanje",
+                    "theme": {
+                        "title": "Boje teme",
+                        "description": "Pozadine bočne trake i stranica",
+                        "sidebar": "Bočna traka",
+                        "main": "Glavni zaslon",
+                        "reset": "Vrati zadane boje",
+                        "resetHint": "Bočna traka i glavni zaslon",
+                        "resetTitle": "Vratiti obje zadane boje?",
+                        "resetDescription": "Za obje pozadine upotrijebit će se zadane boje za YouTube.",
+                        "nearBlack": "Gotovo crna",
+                        "black": "Crna",
+                        "charcoal": "Antracitna",
+                        "navy": "Tamnoplava",
+                        "green": "Šumskozelena",
+                        "purple": "Ljubičasta",
+                        "red": "Boja crnog vina",
+                        "custom": "Prilagođena boja",
+                        "customHint": "Unesite kod boje",
+                        "hex": "Unesite HEX kod od šest znakova",
+                        "editHint": "← → Odaberi znak  ·  ↑ ↓ Promijeni znak",
+                        "saveHint": "OK za primjenu · Natrag za odustajanje"
                     }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced ažuriranje",
-                "versionSubtitle": "Trenutačna verzija: {{version}}",
+                "title": "Ažuriranja za TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Instalirana verzija {{version}}",
                 "options": {
                     "checkForUpdates": "Provjeri ažuriranja",
-                    "checkForUpdatesOnStartup": "Provjeri ažuriranja pri pokretanju"
+                    "checkForUpdatesOnStartup": "Provjeri pri pokretanju",
+                    "dev": "Uključi i probne verzije"
+                },
+                "label": "Ažuriranja",
+                "updateAvailable": {
+                    "title": "Dostupno je ažuriranje",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Datum izdanja: {{date}}",
+                "updateNow": {
+                    "title": "Preuzmi ažuriranje",
+                    "subtitle": "Nakon preuzimanja Android će zatražiti potvrdu instalacije."
+                },
+                "remindLater": {
+                    "title": "Podsjeti me kasnije",
+                    "subtitle": "Pauziraj provjere pri pokretanju na 24 sata."
+                },
+                "upToDate": {
+                    "title": "Imate najnoviju verziju"
+                },
+                "checkFailed": {
+                    "title": "Provjera ažuriranja nije uspjela",
+                    "subtitle": "Provjerite vezu i dostupnost izdanja pa pokušajte ponovno."
+                },
+                "downloadFailed": {
+                    "title": "Nije moguće pokrenuti preuzimanje",
+                    "subtitle": "Pričekajte završetak trenutačnog preuzimanja pa pokušajte ponovno."
+                },
+                "downloading": {
+                    "title": "Preuzimanje ažuriranja",
+                    "subtitle": "Pričekajte da se dovrši provjera datoteke."
                 }
+            },
+            "adBlock": "Sakrij oglase",
+            "aiChannelFilter": {
+                "title": "Filtar kanala s AI sadržajem",
+                "enable": "Uključi",
+                "description": "Uspoređuje kanale s popisom AiSList na ovom televizoru.",
+                "warnlist": "Uključi i srednju razinu pouzdanosti",
+                "warnlistDescription": "Filtar može pogreškom sakriti neke kanale.",
+                "home": "Početna",
+                "search": "Rezultati pretraživanja",
+                "suggestions": "Prijedlozi u reproduktoru",
+                "locations": "Dodatni filtar",
+                "locationsHelp": "Samo na stranicama odabranima u oba izbornika.",
+                "privacy": "Može slati ID videozapisa na YouTube",
+                "lists": "Popisi i statistika",
+                "credit": "AiSList izradili Override92 i suradnici · CC BY-NC 4.0",
+                "exceptions": "Dopušteni kanali",
+                "guide": "Dopustite nedavno skriveni kanal pa ponovno otvorite stranicu.",
+                "empty": "Još nema skrivenih kanala",
+                "allow": "Dopusti {{name}}",
+                "remove": "Ukloni {{name}}",
+                "refresh": "Osvježi sada",
+                "check": "Odaberite za provjeru statusa",
+                "help": "Kad se popisi učitaju, osvježite stranicu. Videozapisi nepoznatih autora ostaju vidljivi.",
+                "last": "Zadnje potpuno osvježavanje · {{time}}",
+                "never": "Popisi još nisu u cijelosti preuzeti",
+                "counts": "Skriveno u 24 sata: {{daily}} · Ukupno: {{total}}",
+                "scope": "Uključena su i ponovna pojavljivanja istog videozapisa.",
+                "ready": "Popisi su ažurni",
+                "off": "Filtar nije aktivan",
+                "loading": "Ažuriranje popisa…",
+                "unavailable": "Popis nije dostupan",
+                "stale": "Ažuriranje nije uspjelo · Koriste se spremljeni popisi",
+                "reopen": "Nakon promjena ponovno otvorite stranicu.",
+                "moderate": "Srednja razina pouzdanosti · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Prikaži broj ocjena",
+                    "privacy": "Kad je uključeno, šalje ID videozapisa",
+                    "full": "Prikaži brojeve bez skraćivanja",
+                    "estimate": "Broj negativnih ocjena je približan.",
+                    "example": "12,3 tis. → 12.345"
+                }
+            },
+            "time": {
+                "second": "{{count}} s",
+                "seconds": "{{count}} s",
+                "minute": "{{count}} min",
+                "minutes": "{{count}} min"
+            },
+            "restart": {
+                "title": "Ponovno pokreni",
+                "confirm": "Ponovno pokrenuti aplikaciju?"
+            },
+            "feed": {
+                "title": "Sažetak sadržaja",
+                "hideShorts": "Sakrij Shorts",
+                "expandPreviews": "Prikaži pretpregled za više videozapisa",
+                "watched": "Postotak pregledanog videozapisa",
+                "over": "Više od {{percent}} %",
+                "pages": "Stranice"
+            },
+            "navigation": {
+                "title": "Navigacija",
+                "itemsHint": "Odaberite što će se prikazivati",
+                "orderHint": "Pomicanje stavki gore ili dolje",
+                "channelsHint": "Osim prikvačenih kanala",
+                "pinButton": "Gumb „Dodaj na bočnu traku”",
+                "pinHint": "Na stranicama kanala",
+                "sortHint": "Odnosi se na pretplate",
+                "hidden": "Skriveno"
             }
+        },
+        "ttSettings": {
+            "open": "Otvori postavke"
         }
     },
     "sponsorblock": {
@@ -104,18 +362,68 @@
             "sponsor": "sponzorski segment",
             "intro": "uvod",
             "outro": "odjava",
-            "interaction": "podsjetnik za interakciju",
+            "interaction": "poziv na „Sviđa mi se” i pretplatu",
             "selfpromo": "samopromocija",
             "preview": "sažetak ili najava",
             "filler": "skretanje s teme",
-            "music_offtopic": "nemuzički dio",
-            "poi_highlight": "istaknuto"
+            "music_offtopic": "dio bez glazbe"
         },
         "toasts": {
-            "skipping": "Preskačem {{segment}}",
-            "notSkipping": "Ne preskačem {{segment}} (preskočeno {{count}} puta)",
-            "skip": "Preskoči {{segment}}",
+            "skipping": "Preskačem: {{segment}}",
+            "notSkipping": "Ne preskačem: {{segment}} (ranije preskočeno: {{count}})",
+            "skip": "Preskoči: {{segment}}",
             "skipToHighlight": "Preskoči na istaknuti dio"
+        }
+    },
+    "common": {
+        "back": "Natrag",
+        "cancel": "Odustani",
+        "enable": "Uključi",
+        "on": "Uključeno",
+        "off": "Isključeno",
+        "showChecked": "Prikaži označene stavke.",
+        "noneSelected": "Ništa nije odabrano",
+        "selected": "Odabrano: {{count}}",
+        "default": "Zadano"
+    },
+    "player": {
+        "like": "Sviđa mi se",
+        "playbackSpeed": {
+            "title": "Brzina reprodukcije",
+            "button": "Kontrole brzine",
+            "fixStuttering": "Ukloni zastajkivanje (1,0001×)"
+        },
+        "miniPlayer": "Minireproduktor",
+        "pictureInPicture": "Slika u slici",
+        "share": {
+            "title": "Podijeli",
+            "button": "Podijeli",
+            "qrCodeScanMessage": "Skenirajte QR kod u nastavku da biste podijelili videozapis."
+        },
+        "screenOff": "Isključi zaslon",
+        "queue": {
+            "title": "Videozapisi u redu čekanja",
+            "clear": "Isprazni red čekanja"
+        },
+        "subtitles": {
+            "otherLanguages": "Ostali jezici"
+        }
+    },
+    "sidebar": {
+        "refresh": "Osvježi početnu stranicu"
+    },
+    "videoMenu": {
+        "customize": "Prilagodi izbornik dugog pritiska",
+        "discover": "Na odabranom videozapisu zadržite OK da ovdje vidite dostupne radnje.",
+        "order": "Redoslijed stavki izbornika",
+        "addToQueue": "Dodaj u red čekanja"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videozapis je dodan u red čekanja.",
+        "videoQueueCleared": "Red čekanja videozapisa je ispražnjen.",
+        "sidebarContentsUpdated": {
+            "title": "Bočna traka je ažurirana",
+            "subtitle": "Sadržaj bočne trake je ažuriran."
         }
     }
 }

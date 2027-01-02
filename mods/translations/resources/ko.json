@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "뒤로",
+        "cancel": "취소",
+        "enable": "사용",
+        "on": "켜짐",
+        "off": "꺼짐",
+        "showChecked": "선택한 항목이 표시됩니다.",
+        "noneSelected": "선택한 항목 없음",
+        "selected": "{{count}}개 선택됨",
+        "default": "기본값"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "광고 숨기기",
+            "aiChannelFilter": {
+                "title": "AI 채널 필터",
+                "enable": "사용",
+                "description": "이 TV에서 AiSList와 대조합니다.",
+                "warnlist": "일치 가능성이 보통인 채널도 숨기기",
+                "warnlistDescription": "일부 채널이 잘못 숨겨질 수 있습니다.",
+                "home": "홈",
+                "search": "검색 결과",
+                "suggestions": "플레이어 추천 동영상",
+                "locations": "추가 필터",
+                "locationsHelp": "두 메뉴에서 모두 선택한 페이지에만 적용됩니다.",
+                "privacy": "동영상 ID가 YouTube로 전송될 수 있음",
+                "lists": "목록 및 통계",
+                "credit": "AiSList 제작: Override92 외 기여자 · CC BY-NC 4.0",
+                "exceptions": "허용된 채널",
+                "guide": "최근에 숨긴 채널을 허용한 후 페이지를 다시 여세요.",
+                "empty": "아직 숨긴 채널 없음",
+                "allow": "{{name}} 허용",
+                "remove": "허용 목록에서 {{name}} 삭제",
+                "refresh": "지금 새로고침",
+                "check": "선택하여 상태 확인",
+                "help": "목록을 불러온 후 페이지를 새로고침하세요. 게시자를 알 수 없는 동영상은 계속 표시됩니다.",
+                "last": "마지막 전체 새로고침 · {{time}}",
+                "never": "아직 전체 목록을 다운로드하지 않음",
+                "counts": "24시간 동안 {{daily}}회 숨김 · 누적 {{total}}회",
+                "scope": "같은 동영상도 숨길 때마다 횟수에 포함됩니다.",
+                "ready": "목록이 최신 상태임",
+                "off": "필터 비활성 상태",
+                "loading": "목록 업데이트 중…",
+                "unavailable": "목록을 불러올 수 없음",
+                "stale": "업데이트 실패 · 저장된 목록 사용 중",
+                "reopen": "변경 후 페이지를 다시 여세요.",
+                "moderate": "일치 가능성 보통 · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "사용",
+                    "segmentLabels": {
+                        "sponsor": "스폰서 광고",
+                        "intro": "인트로",
+                        "outro": "아웃트로",
+                        "interaction": "좋아요 및 구독 요청",
+                        "selfpromo": "자기 홍보",
+                        "preview": "미리보기 또는 요약",
+                        "filler": "여담 및 농담",
+                        "music_offtopic": "음악이 나오지 않는 부분"
+                    },
+                    "showSBToasts": "건너뛰기 알림",
+                    "enableSBHint": "시청자가 등록한 구간 사용",
+                    "behavior": "건너뛰기 방식",
+                    "behaviorHint": "자동, 수동 또는 표시만",
+                    "highlight": "하이라이트 버튼",
+                    "highlightHint": "하이라이트로 이동",
+                    "showSBToastsHint": "자동 건너뛰기 결과 표시",
+                    "auto": "자동 건너뛰기",
+                    "autoHint": "해당 구간을 자동으로 건너뜀",
+                    "manual": "수동 건너뛰기",
+                    "manualHint": "건너뛰기 버튼 표시",
+                    "marker": "표시만",
+                    "markerHint": "진행률 표시줄에 구간 표시"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "동영상 ID를 SponsorBlock에 전송",
+                    "thumbnailPrivacy": "동영상 ID와 썸네일로 쓸 장면의 시간도 전송",
+                    "description": "커뮤니티에서 제안한 제목과 썸네일",
+                    "originals": "원본 유지",
+                    "titles": "제목만",
+                    "both": "제목 및 썸네일"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "좋아요 및 싫어요 수 표시",
+                    "privacy": "사용 시 동영상 ID 전송",
+                    "full": "숫자를 줄이지 않고 표시",
+                    "estimate": "싫어요 수는 추정치입니다.",
+                    "example": "1.2만 → 12,345"
+                }
+            },
+            "misc": {
+                "title": "일반",
+                "options": {
+                    "fixUI": "모든 애니메이션 사용",
+                    "fixUISubtitle": "앱을 다시 시작하면 적용됨",
+                    "hqThumbnails": "고화질 썸네일",
+                    "skipProfilesOnExit": "종료 시 프로필 선택 건너뛰기",
+                    "skipProfilesOnExitHint": "앱 바로 종료",
+                    "hideSignIn": "로그인 안내 숨기기",
+                    "hideSignInHint": "게스트 모드에서만 적용",
+                    "profiles": "시작 시 프로필 선택",
+                    "resume": "앱으로 돌아올 때도 적용됩니다.",
+                    "neverShow": "표시 안 함",
+                    "autoShow": "자동",
+                    "alwaysShow": "항상 표시",
+                    "noPreference": "지정 안 함",
+                    "noReload": "시작 시 새로고침 건너뛰기"
+                }
+            },
+            "subtitles": {
+                "title": "자막",
+                "options": {
+                    "showLocalSubtitle": "지역 언어",
+                    "showHiddenSubtitles": "언어 더보기",
+                    "persistCaptionStyle": "자막 스타일 기억",
+                    "showLocalSubtitleHint": "자동 번역 추천 언어에 추가",
+                    "showHiddenSubtitlesHint": "자동 번역 언어 선택 범위 확대",
+                    "persistCaptionStyleHint": "글자 크기와 색상 유지"
+                }
+            },
+            "videoPlayer": {
+                "title": "플레이어",
+                "options": {
+                    "patching": {
+                        "title": "플레이어 버튼",
+                        "options": {
+                            "enableVPUIPatching": "버튼 맞춤설정",
+                            "hidePreviousNextButtons": "이전 및 다음",
+                            "hideSubscribeButton": "구독",
+                            "hideLikeButton": "좋아요",
+                            "hideDislikeButton": "싫어요",
+                            "hideSaveButton": "저장",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "AI에게 질문",
+                            "showSpeedCtrlBtn": "재생 속도",
+                            "enableVPUIPatchingHint": "앱을 다시 시작하면 설정이 적용됩니다.",
+                            "showSpeedCtrlBtnHint": "플레이어 컨트롤에 추가",
+                            "mini": "미니 플레이어 버튼",
+                            "hideSubscribeButtonHint": "구독하지 않은 채널만",
+                            "hideSuperThanksButtonHint": "쇼핑도 숨김",
+                            "noButton": "버튼 추가 안 함",
+                            "miniPlayer": "YouTube 미니 플레이어",
+                            "miniPlayerHint": "YouTube를 탐색하면서 시청",
+                            "androidPip": "Android PIP 모드",
+                            "androidPipHint": "다른 앱 위에서 재생"
+                        },
+                        "description": "버튼 추가 또는 숨기기",
+                        "hide": "숨길 버튼",
+                        "hideHint": "숨길 버튼을 선택하세요.",
+                        "gear": "설정 메뉴(톱니바퀴)",
+                        "screenOff": "화면 끄기",
+                        "share": "공유",
+                        "customSpeed": "맞춤 속도 메뉴",
+                        "customSpeedHint": "설정의 재생 속도 메뉴 교체"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "선호 화질",
+                        "subtitle": "사용 가능한 화질 중 가장 가까운 화질로 재생합니다."
+                    },
+                    "speedSettings": {
+                        "title": "재생 속도 조절 단위",
+                        "subtitle": "속도를 한 번에 얼마나 조절할지 선택하세요."
+                    },
+                    "seekInterval": {
+                        "title": "되감기 및 빨리 감기 간격",
+                        "subtitle": "왼쪽 또는 오른쪽 버튼을 한 번 누를 때 몇 초씩 이동할지 선택하세요.",
+                        "perPress": "누를 때마다 {{count}}초"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "선호 코덱",
+                        "subtitle": "사용할 수 있는 경우 우선 적용합니다."
+                    },
+                    "afr": "프레임 속도 맞추기",
+                    "afrPauseDuration": {
+                        "title": "전환 시 일시중지",
+                        "subtitle": "화면 모드가 전환되는 동안 재생을 일시중지합니다."
+                    },
+                    "codecAny": "제한 없음",
+                    "qualityAuto": "자동",
+                    "overlays": {
+                        "title": "재생 화면 표시 항목",
+                        "description": "관련 동영상, 최종 화면 등",
+                        "related": "관련 동영상",
+                        "relatedHint": "재생 중 추천 동영상",
+                        "endCards": "최종 화면 카드",
+                        "endCardsHint": "동영상 끝에 표시되는 링크",
+                        "paidPromo": "유료 프로모션 표시",
+                        "paidPromoHint": "“유료 프로모션 포함”",
+                        "inactivity": "시청 여부 확인",
+                        "inactivityHint": "“계속 시청하시겠어요?”"
+                    },
+                    "afrHint": "화면 주사율을 동영상에 맞춤"
+                }
+            },
+            "time": {
+                "second": "{{count}}초",
+                "seconds": "{{count}}초",
+                "minute": "{{count}}분",
+                "minutes": "{{count}}분"
+            },
+            "uiSettings": {
+                "title": "디자인",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "시청한 동영상 숨기기"
+                    },
+                    "screenDimming": {
+                        "title": "화면 밝기 자동 조절",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "화면이 어두워지기까지의 시간"
+                            },
+                            "dimmingOpacity": {
+                                "title": "어두워지는 정도"
+                            },
+                            "description": "아무 작업도 하지 않으면 화면을 어둡게 함"
+                        },
+                        "subtitle": "동영상 재생 중에는 화면이 어두워지지 않습니다."
+                    },
+                    "customizeSidebar": {
+                        "title": "사이드바 항목",
+                        "subtitle": "선택한 항목이 표시됩니다."
+                    },
+                    "sortSidebarContents": {
+                        "title": "사이드바 순서",
+                        "subtitle": "이동할 항목을 선택하세요.",
+                        "moveUp": {
+                            "title": "위로 이동"
+                        },
+                        "moveDown": {
+                            "title": "아래로 이동"
+                        },
+                        "addToSidebar": "사이드바에 채널 추가",
+                        "removeFromSidebar": "사이드바에서 채널 삭제"
+                    },
+                    "launchToOnStartup": {
+                        "title": "시작 페이지"
+                    },
+                    "categories": {
+                        "search": "검색",
+                        "home": "홈",
+                        "sports": "스포츠",
+                        "news": "뉴스",
+                        "music": "음악",
+                        "podcasts": "팟캐스트",
+                        "moviesAndTv": "영화 및 TV",
+                        "live": "실시간",
+                        "gaming": "게임",
+                        "subscriptions": "구독",
+                        "library": "보관함",
+                        "more": "더보기",
+                        "searchResults": "검색 결과"
+                    },
+                    "sortSubscriptionsByAlphabet": "이름순 정렬",
+                    "disableChannelsOnSidebar": "채널 숨기기",
+                    "clock": {
+                        "title": "시계",
+                        "options": {
+                            "enableClock": "사용",
+                            "isClock12HourFormat": "12시간 형식",
+                            "clockShowSeconds": "초 표시",
+                            "clockHideWhenVideoPlaying": "플레이어에서 숨기기",
+                            "enableClockHint": "화면 오른쪽 상단에 표시"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "썸네일 확대 안 함",
+                    "enableShrinkingThumbnails": "썸네일 축소",
+                    "hideVoiceSearchButton": "마이크 버튼 숨기기",
+                    "microphoneHint": "검색 페이지에 적용",
+                    "theme": {
+                        "title": "테마 색상",
+                        "description": "사이드바와 페이지 배경색",
+                        "sidebar": "사이드바",
+                        "main": "기본 화면",
+                        "reset": "색상 초기화",
+                        "resetHint": "사이드바 및 기본 화면",
+                        "resetTitle": "두 색상을 모두 초기화할까요?",
+                        "resetDescription": "두 색상 모두 YouTube 기본 색상으로 되돌립니다.",
+                        "nearBlack": "검정에 가까운 회색",
+                        "black": "검정",
+                        "charcoal": "진회색",
+                        "navy": "남색",
+                        "green": "짙은 녹색",
+                        "purple": "보라색",
+                        "red": "와인색",
+                        "custom": "맞춤 색상",
+                        "customHint": "색상 코드 입력",
+                        "hex": "6자리 16진수 코드 입력",
+                        "editHint": "← → 자리 선택  ·  ↑ ↓ 값 변경",
+                        "saveHint": "확인 버튼으로 적용 · 뒤로 버튼으로 취소"
+                    }
+                }
+            },
+            "updater": {
+                "label": "업데이트",
+                "title": "TizenTube Cobalt Enhanced 업데이트",
+                "versionSubtitle": "설치된 버전 {{version}}",
+                "options": {
+                    "checkForUpdates": "업데이트 확인",
+                    "checkForUpdatesOnStartup": "시작 시 확인",
+                    "dev": "사전 출시 버전 포함"
+                },
+                "updateAvailable": {
+                    "title": "업데이트 가능",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "출시일: {{date}}",
+                "updateNow": {
+                    "title": "업데이트 다운로드",
+                    "subtitle": "다운로드가 끝나면 Android에서 설치 여부를 묻습니다."
+                },
+                "remindLater": {
+                    "title": "나중에 알림",
+                    "subtitle": "24시간 동안 시작 시 업데이트 확인을 중지합니다."
+                },
+                "upToDate": {
+                    "title": "최신 버전입니다"
+                },
+                "checkFailed": {
+                    "title": "업데이트를 확인할 수 없음",
+                    "subtitle": "인터넷 연결과 새 버전의 배포 상태를 확인한 후 다시 시도하세요."
+                },
+                "downloadFailed": {
+                    "title": "다운로드를 시작할 수 없음",
+                    "subtitle": "진행 중인 다운로드가 끝나면 다시 시도하세요."
+                },
+                "downloading": {
+                    "title": "업데이트 다운로드 중",
+                    "subtitle": "파일을 확인하는 동안 잠시 기다려 주세요."
+                }
+            },
+            "restart": {
+                "title": "다시 시작",
+                "confirm": "앱을 다시 시작할까요?"
+            },
+            "feed": {
+                "title": "피드",
+                "hideShorts": "Shorts 숨기기",
+                "expandPreviews": "더 많은 동영상 미리보기",
+                "watched": "시청 비율",
+                "over": "{{percent}}% 초과",
+                "pages": "페이지"
+            },
+            "navigation": {
+                "title": "탐색",
+                "itemsHint": "표시할 항목 선택",
+                "orderHint": "항목을 위아래로 이동",
+                "channelsHint": "고정된 채널 제외",
+                "pinButton": "‘사이드바에 채널 추가’ 버튼",
+                "pinHint": "채널 페이지에 표시",
+                "sortHint": "구독 목록에 적용",
+                "hidden": "숨김"
+            }
+        },
+        "ttSettings": {
+            "open": "설정 열기"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "스폰서 광고 구간",
+            "intro": "인트로",
+            "outro": "아웃트로",
+            "interaction": "좋아요 및 구독 요청",
+            "selfpromo": "자기 홍보",
+            "preview": "요약 또는 미리보기",
+            "filler": "여담",
+            "music_offtopic": "음악이 나오지 않는 부분"
+        },
+        "toasts": {
+            "skipping": "{{segment}} 건너뛰는 중",
+            "notSkipping": "{{segment}} 건너뛰기 안 함 (이전에 {{count}}회 건너뜀)",
+            "skip": "{{segment}} 건너뛰기",
+            "skipToHighlight": "하이라이트로 이동"
+        }
+    },
+    "player": {
+        "like": "좋아요",
+        "playbackSpeed": {
+            "title": "재생 속도",
+            "button": "속도 조절",
+            "fixStuttering": "끊김 완화(1.0001배)"
+        },
+        "miniPlayer": "미니 플레이어",
+        "pictureInPicture": "PIP 모드",
+        "share": {
+            "title": "공유",
+            "button": "공유",
+            "qrCodeScanMessage": "아래 QR 코드를 스캔하여 이 동영상을 공유하세요."
+        },
+        "screenOff": "화면 끄기",
+        "queue": {
+            "title": "현재 재생목록의 동영상",
+            "clear": "현재 재생목록 비우기"
+        },
+        "subtitles": {
+            "otherLanguages": "기타 언어"
+        }
+    },
+    "sidebar": {
+        "refresh": "홈 새로고침"
+    },
+    "videoMenu": {
+        "customize": "길게 누르기 메뉴 맞춤설정",
+        "discover": "동영상에 커서를 놓고 리모컨의 확인 버튼을 길게 누르면 여기에 메뉴 항목이 표시됩니다.",
+        "order": "메뉴 순서",
+        "addToQueue": "현재 재생목록에 추가"
+    },
+    "toasts": {
+        "videoAddedToQueue": "현재 재생목록에 동영상을 추가했습니다.",
+        "videoQueueCleared": "현재 재생목록을 비웠습니다.",
+        "sidebarContentsUpdated": {
+            "title": "사이드바 업데이트 완료",
+            "subtitle": "사이드바 항목이 업데이트되었습니다."
+        }
+    }
 }

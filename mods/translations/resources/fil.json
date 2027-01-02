@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "Bumalik",
+        "cancel": "Kanselahin",
+        "enable": "I-on",
+        "on": "Naka-on",
+        "off": "Naka-off",
+        "showChecked": "Ipakita ang mga naka-check.",
+        "noneSelected": "Walang napili",
+        "selected": "{{count}} ang napili",
+        "default": "Default"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "Itago ang mga ad",
+            "aiChannelFilter": {
+                "title": "Filter para sa mga AI channel",
+                "enable": "I-on",
+                "description": "Sinusuri ang mga channel gamit ang AiSList sa TV na ito.",
+                "warnlist": "Isama ang mga posibleng tugma",
+                "warnlistDescription": "Maaaring may channel na maitago nang hindi sadya.",
+                "home": "Home",
+                "search": "Mga resulta ng paghahanap",
+                "suggestions": "Mga mungkahi sa player",
+                "locations": "Karagdagang filter",
+                "locationsHelp": "Sa mga page lang na napili sa dalawang menu.",
+                "privacy": "Maaaring magpadala ng mga video ID sa YouTube",
+                "lists": "Mga listahan at istatistika",
+                "credit": "AiSList ni Override92 at ng mga nag-ambag · CC BY-NC 4.0",
+                "exceptions": "Mga pinapayagang channel",
+                "guide": "Payagan ang isang channel na itinago kamakailan, saka buksan ulit ang page.",
+                "empty": "Wala pang nakatagong channel",
+                "allow": "Payagan ang {{name}}",
+                "remove": "Alisin ang {{name}}",
+                "refresh": "I-refresh ngayon",
+                "check": "Piliin para tingnan ang status",
+                "help": "I-refresh ang page kapag handa na ang mga listahan. Makikita pa rin ang video kung hindi kilala ang uploader.",
+                "last": "Huling kumpletong pag-refresh · {{time}}",
+                "never": "Wala pang nakumpletong pag-download",
+                "counts": "Mga itinagong video: {{daily}} sa 24 na oras · {{total}} sa kabuuan",
+                "scope": "Kasama sa bilang ang bawat paglitaw ng iisang video.",
+                "ready": "Pinakabago na ang mga listahan",
+                "off": "Hindi aktibo ang filter",
+                "loading": "Ina-update ang mga listahan…",
+                "unavailable": "Hindi available ang listahan",
+                "stale": "Hindi na-update · Ginagamit ang mga naka-save na listahan",
+                "reopen": "Buksan ulit ang page pagkatapos ng mga pagbabago.",
+                "moderate": "Katamtamang katiyakan · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "I-on",
+                    "segmentLabels": {
+                        "sponsor": "Mga sponsor",
+                        "intro": "Intro",
+                        "outro": "Outro",
+                        "interaction": "Mag-like at mag-subscribe",
+                        "selfpromo": "Pag-promote sa sarili",
+                        "preview": "Pasilip o pagbabalik-tanaw",
+                        "filler": "Paglihis sa paksa at mga biro",
+                        "music_offtopic": "Mga bahaging walang musika"
+                    },
+                    "showSBToasts": "Mga abiso sa paglaktaw",
+                    "enableSBHint": "Gamitin ang mga segment mula sa mga manonood",
+                    "behavior": "Paraan ng paglaktaw",
+                    "behaviorHint": "Awtomatiko, manu-mano, o marka lang",
+                    "highlight": "Button para sa highlight",
+                    "highlightHint": "Dumiretso sa highlight",
+                    "showSBToastsHint": "Ipakita ang mga awtomatikong nilaktawan",
+                    "auto": "Awtomatikong paglaktaw",
+                    "autoHint": "Awtomatikong laktawan ang segment",
+                    "manual": "Manu-manong paglaktaw",
+                    "manualHint": "Magpakita ng button para lumaktaw",
+                    "marker": "Markahan lang",
+                    "markerHint": "Markahan sa progress bar"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Ipadala ang mga video ID sa SponsorBlock",
+                    "thumbnailPrivacy": "Ipadala rin ang mga ID at oras ng mga frame",
+                    "description": "Mga pamagat at thumbnail mula sa komunidad",
+                    "originals": "Panatilihin ang mga orihinal",
+                    "titles": "Mga pamagat lang",
+                    "both": "Mga pamagat at thumbnail"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Ipakita ang bilang ng mga like at dislike",
+                    "privacy": "Nagpapadala ng mga video ID kapag naka-on",
+                    "full": "Ipakita ang buong bilang",
+                    "estimate": "Tantiya lang ang bilang ng mga dislike.",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "Pangkalahatan",
+                "options": {
+                    "fixUI": "Kumpletong animation",
+                    "fixUISubtitle": "I-restart para magkabisa",
+                    "hqThumbnails": "Mga thumbnail na mataas ang kalidad",
+                    "skipProfilesOnExit": "Laktawan ang pagpili ng profile sa paglabas",
+                    "skipProfilesOnExitHint": "Isara agad ang app",
+                    "hideSignIn": "Itago ang paalalang mag-sign in",
+                    "hideSignInHint": "Kapag nasa guest mode",
+                    "profiles": "Mga profile sa pagbukas",
+                    "resume": "Ganoon din pagbalik sa app.",
+                    "neverShow": "Huwag ipakita",
+                    "autoShow": "Awtomatiko",
+                    "alwaysShow": "Palaging ipakita",
+                    "noPreference": "Walang itinakda",
+                    "noReload": "Huwag i-reload sa pagbukas"
+                }
+            },
+            "subtitles": {
+                "title": "Mga subtitle",
+                "options": {
+                    "showLocalSubtitle": "Lokal na wika",
+                    "showHiddenSubtitles": "Higit pang wika",
+                    "persistCaptionStyle": "Tandaan ang istilo",
+                    "showLocalSubtitleHint": "Isama sa mga mungkahi sa awtomatikong pagsasalin",
+                    "showHiddenSubtitlesHint": "Dagdagan ang mga wika sa awtomatikong pagsasalin",
+                    "persistCaptionStyleHint": "Panatilihin ang laki at kulay ng teksto"
+                }
+            },
+            "videoPlayer": {
+                "title": "Player",
+                "options": {
+                    "patching": {
+                        "title": "Mga button ng player",
+                        "options": {
+                            "enableVPUIPatching": "I-customize ang mga button",
+                            "hidePreviousNextButtons": "Nauna at susunod",
+                            "hideSubscribeButton": "Mag-subscribe",
+                            "hideLikeButton": "I-like",
+                            "hideDislikeButton": "I-dislike",
+                            "hideSaveButton": "I-save",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Magtanong sa AI",
+                            "showSpeedCtrlBtn": "Bilis ng pag-play",
+                            "enableVPUIPatchingHint": "I-restart ang app para magkabisa ang setting",
+                            "showSpeedCtrlBtnHint": "Idagdag sa mga kontrol ng player",
+                            "mini": "Button ng mini player",
+                            "hideSubscribeButtonHint": "Kung hindi ka naka-subscribe sa channel",
+                            "hideSuperThanksButtonHint": "Itinatago rin ang Shopping",
+                            "noButton": "Huwag magdagdag ng button",
+                            "miniPlayer": "Mini player ng YouTube",
+                            "miniPlayerHint": "Manood habang nagba-browse sa YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "I-play sa ibabaw ng ibang app"
+                        },
+                        "description": "Magdagdag o magtago ng mga button",
+                        "hide": "Mga button na itatago",
+                        "hideHint": "Piliin ang mga button na itatago.",
+                        "gear": "Menu ng mga setting",
+                        "screenOff": "I-off ang screen",
+                        "share": "Ibahagi",
+                        "customSpeed": "Custom na menu ng bilis",
+                        "customSpeedHint": "Palitan ang menu ng bilis sa Mga Setting"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Gustong kalidad",
+                        "subtitle": "Gamitin ang pinakamalapit na kalidad na available."
+                    },
+                    "speedSettings": {
+                        "title": "Agwat ng bilis ng pag-play",
+                        "subtitle": "Pagitan ng mga pagpipiliang bilis."
+                    },
+                    "seekInterval": {
+                        "title": "Pag-atras at pag-abante",
+                        "subtitle": "Piliin kung ilang segundo ang iaatras o iaabante sa bawat pindot sa Kaliwa o Kanan",
+                        "perPress": "{{count}} segundo sa bawat pindot"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Gustong codec",
+                        "subtitle": "Gamitin kapag available."
+                    },
+                    "afr": "Itugma ang frame rate",
+                    "afrPauseDuration": {
+                        "title": "I-pause sa paglipat ng mode",
+                        "subtitle": "I-pause habang nagpapalit ng mode ang screen."
+                    },
+                    "codecAny": "Kahit alin",
+                    "qualityAuto": "Awtomatiko",
+                    "overlays": {
+                        "title": "Mga overlay ng player",
+                        "description": "Mga kaugnay na video at end screen",
+                        "related": "Mga kaugnay na video",
+                        "relatedHint": "Mga mungkahi habang nagpe-play",
+                        "endCards": "Mga card sa end screen",
+                        "endCardsHint": "Mga link sa dulo ng video",
+                        "paidPromo": "Label ng bayad na promosyon",
+                        "paidPromoHint": "“May kasamang bayad na promosyon”",
+                        "inactivity": "Paalala kapag walang aktibidad",
+                        "inactivityHint": "“Nanonood ka pa ba?”"
+                    },
+                    "afrHint": "Itugma ang refresh rate sa video"
+                }
+            },
+            "time": {
+                "second": "{{count}} segundo",
+                "seconds": "{{count}} segundo",
+                "minute": "{{count}} minuto",
+                "minutes": "{{count}} minuto"
+            },
+            "uiSettings": {
+                "title": "Hitsura",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Itago ang mga napanood na video"
+                    },
+                    "screenDimming": {
+                        "title": "Awtomatikong pagdilim",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "Padilimin pagkalipas ng"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Antas ng pagdilim"
+                            },
+                            "description": "Padilimin ang screen kapag walang aktibidad"
+                        },
+                        "subtitle": "Hindi didilim ang screen habang nagpe-play."
+                    },
+                    "customizeSidebar": {
+                        "title": "Mga item sa sidebar",
+                        "subtitle": "Ipakita ang mga naka-check."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Ayos ng mga item sa sidebar",
+                        "subtitle": "Pumili ng item na ililipat.",
+                        "moveUp": {
+                            "title": "Ilipat pataas"
+                        },
+                        "moveDown": {
+                            "title": "Ilipat pababa"
+                        },
+                        "addToSidebar": "Idagdag ang channel sa sidebar",
+                        "removeFromSidebar": "Alisin ang channel sa sidebar"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Page sa pagbukas"
+                    },
+                    "categories": {
+                        "search": "Maghanap",
+                        "home": "Home",
+                        "sports": "Palakasan",
+                        "news": "Balita",
+                        "music": "Musika",
+                        "podcasts": "Mga podcast",
+                        "moviesAndTv": "Mga pelikula at TV",
+                        "live": "Live",
+                        "gaming": "Gaming",
+                        "subscriptions": "Mga subscription",
+                        "library": "Library",
+                        "more": "Higit pa",
+                        "searchResults": "Mga resulta ng paghahanap"
+                    },
+                    "sortSubscriptionsByAlphabet": "Ayusin ayon sa pangalan",
+                    "disableChannelsOnSidebar": "Itago ang mga channel",
+                    "clock": {
+                        "title": "Orasan",
+                        "options": {
+                            "enableClock": "I-on",
+                            "isClock12HourFormat": "12-oras na format",
+                            "clockShowSeconds": "Ipakita ang mga segundo",
+                            "clockHideWhenVideoPlaying": "Itago sa player",
+                            "enableClockHint": "Sa kanang itaas ng screen"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Huwag palakihin ang mga thumbnail",
+                    "enableShrinkingThumbnails": "Paliitin ang mga thumbnail",
+                    "hideVoiceSearchButton": "Itago ang button ng mikropono",
+                    "microphoneHint": "Sa page ng paghahanap",
+                    "theme": {
+                        "title": "Mga kulay ng tema",
+                        "description": "Mga background ng sidebar at mga page",
+                        "sidebar": "Sidebar",
+                        "main": "Pangunahing screen",
+                        "reset": "I-reset ang mga kulay",
+                        "resetHint": "Sidebar at pangunahing screen",
+                        "resetTitle": "I-reset ang dalawang kulay?",
+                        "resetDescription": "Gamitin ang mga kulay ng YouTube para sa dalawa.",
+                        "nearBlack": "Halos itim",
+                        "black": "Itim",
+                        "charcoal": "Kulay-uling",
+                        "navy": "Asul na navy",
+                        "green": "Berdeng gubat",
+                        "purple": "Lila",
+                        "red": "Kulay ng pulang alak",
+                        "custom": "Sariling kulay",
+                        "customHint": "Maglagay ng code ng kulay",
+                        "hex": "Maglagay ng anim na digit na hex code",
+                        "editHint": "← → Pumili ng digit  ·  ↑ ↓ Palitan ang digit",
+                        "saveHint": "OK para ilapat · Bumalik para kanselahin"
+                    }
+                }
+            },
+            "updater": {
+                "label": "Mga update",
+                "title": "Mga update sa TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Naka-install na bersyon {{version}}",
+                "options": {
+                    "checkForUpdates": "Tingnan kung may mga update",
+                    "checkForUpdatesOnStartup": "Tingnan sa pagbukas",
+                    "dev": "Isama ang mga paunang bersyon"
+                },
+                "updateAvailable": {
+                    "title": "May available na update",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Petsa ng paglabas: {{date}}",
+                "updateNow": {
+                    "title": "I-download ang update",
+                    "subtitle": "Pagka-download, hihilingin ng Android na kumpirmahin mo ang pag-install."
+                },
+                "remindLater": {
+                    "title": "Ipaalala sa akin mamaya",
+                    "subtitle": "Sa loob ng 24 na oras, huwag maghanap ng update sa pagbukas."
+                },
+                "upToDate": {
+                    "title": "Pinakabago na ang bersyon mo"
+                },
+                "checkFailed": {
+                    "title": "Hindi matingnan kung may mga update",
+                    "subtitle": "Tingnan ang koneksyon mo at kung available ang bersyon, saka subukan ulit."
+                },
+                "downloadFailed": {
+                    "title": "Hindi masimulan ang pag-download",
+                    "subtitle": "Hintaying matapos ang kasalukuyang pag-download, saka subukan ulit."
+                },
+                "downloading": {
+                    "title": "Dina-download ang update",
+                    "subtitle": "Maghintay habang sinusuri ang file."
+                }
+            },
+            "restart": {
+                "title": "I-restart",
+                "confirm": "I-restart ang app?"
+            },
+            "feed": {
+                "title": "Feed",
+                "hideShorts": "Itago ang Shorts",
+                "expandPreviews": "Mag-preview ng higit pang video",
+                "watched": "Porsiyentong napanood",
+                "over": "Higit sa {{percent}}%",
+                "pages": "Mga page"
+            },
+            "navigation": {
+                "title": "Pag-navigate",
+                "itemsHint": "Piliin kung ano ang ipapakita",
+                "orderHint": "Ilipat ang mga item pataas o pababa",
+                "channelsHint": "Hindi kasama ang mga naka-pin na channel",
+                "pinButton": "Button na ‘Idagdag sa sidebar’",
+                "pinHint": "Sa mga page ng channel",
+                "sortHint": "Para sa mga subscription",
+                "hidden": "Nakatago"
+            }
+        },
+        "ttSettings": {
+            "open": "Buksan ang mga setting"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "segment na may sponsor",
+            "intro": "intro",
+            "outro": "outro",
+            "interaction": "paalalang mag-like at mag-subscribe",
+            "selfpromo": "pag-promote sa sarili",
+            "preview": "pagbabalik-tanaw o pasilip",
+            "filler": "paglihis sa paksa",
+            "music_offtopic": "bahaging walang musika"
+        },
+        "toasts": {
+            "skipping": "Nilalaktawan ang {{segment}}",
+            "notSkipping": "Hindi lalaktawan ang {{segment}} (mga dating paglaktaw: {{count}})",
+            "skip": "Laktawan ang {{segment}}",
+            "skipToHighlight": "Dumiretso sa highlight"
+        }
+    },
+    "player": {
+        "like": "I-like",
+        "playbackSpeed": {
+            "title": "Bilis ng pag-play",
+            "button": "Mga kontrol sa bilis",
+            "fixStuttering": "Ayusin ang putol-putol na pag-play (1.0001x)"
+        },
+        "miniPlayer": "Mini player",
+        "pictureInPicture": "Picture-in-picture",
+        "share": {
+            "title": "Ibahagi",
+            "button": "Ibahagi",
+            "qrCodeScanMessage": "I-scan ang QR code sa ibaba para ibahagi ang video na ito."
+        },
+        "screenOff": "I-off ang screen",
+        "queue": {
+            "title": "Mga video sa queue",
+            "clear": "I-clear ang queue"
+        },
+        "subtitles": {
+            "otherLanguages": "Iba pang wika"
+        }
+    },
+    "sidebar": {
+        "refresh": "I-refresh ang Home"
+    },
+    "videoMenu": {
+        "customize": "I-customize ang menu sa matagal na pagpindot",
+        "discover": "Pindutin nang matagal ang OK sa isang video para makita rito ang mga opsyon.",
+        "order": "Ayos ng menu",
+        "addToQueue": "Idagdag sa queue"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Naidagdag ang video sa queue.",
+        "videoQueueCleared": "Na-clear na ang queue ng mga video.",
+        "sidebarContentsUpdated": {
+            "title": "Na-update ang sidebar",
+            "subtitle": "Na-update na ang mga nilalaman ng sidebar."
+        }
+    }
 }

@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "Tillbaka",
+        "cancel": "Avbryt",
+        "enable": "Aktivera",
+        "on": "På",
+        "off": "Av",
+        "showChecked": "Visa markerade objekt.",
+        "noneSelected": "Inget valt",
+        "selected": "Antal valda: {{count}}",
+        "default": "Standard"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "Dölj annonser",
+            "aiChannelFilter": {
+                "title": "Filter för AI-kanaler",
+                "enable": "Aktivera",
+                "description": "Kontrollerar kanaler mot AiSList på den här tv:n.",
+                "warnlist": "Ta med mindre säkra träffar",
+                "warnlistDescription": "Kan dölja kanaler av misstag.",
+                "home": "Hem",
+                "search": "Sökresultat",
+                "suggestions": "Förslag i spelaren",
+                "locations": "Extra filter",
+                "locationsHelp": "Bara på sidor som valts i båda menyerna.",
+                "privacy": "Kan skicka video-id:n till YouTube",
+                "lists": "Listor och statistik",
+                "credit": "AiSList av Override92 och medverkande · CC BY-NC 4.0",
+                "exceptions": "Tillåtna kanaler",
+                "guide": "Tillåt en kanal som nyligen dolts och öppna sedan sidan igen.",
+                "empty": "Inga kanaler har dolts än",
+                "allow": "Tillåt {{name}}",
+                "remove": "Ta bort {{name}}",
+                "refresh": "Uppdatera nu",
+                "check": "Välj för att se status",
+                "help": "Läs in sidan igen när listorna har laddats. Videor från okända uppladdare visas fortfarande.",
+                "last": "Senaste fullständiga uppdatering · {{time}}",
+                "never": "Ingen fullständig nedladdning än",
+                "counts": "Dolda på 24 timmar: {{daily}} · Totalt: {{total}}",
+                "scope": "Varje gång samma video visas räknas den på nytt.",
+                "ready": "Listorna är aktuella",
+                "off": "Filtret är inaktivt",
+                "loading": "Uppdaterar listorna…",
+                "unavailable": "Listan är inte tillgänglig",
+                "stale": "Uppdateringen misslyckades · Sparade listor används",
+                "reopen": "Öppna sidan igen efter ändringar.",
+                "moderate": "Medelhög säkerhet · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "Aktivera",
+                    "segmentLabels": {
+                        "sponsor": "Sponsorer",
+                        "intro": "Intro",
+                        "outro": "Outro",
+                        "interaction": "Gilla och prenumerera",
+                        "selfpromo": "Egenreklam",
+                        "preview": "Förhandsvisning eller sammanfattning",
+                        "filler": "Sidospår och skämt",
+                        "music_offtopic": "Avsnitt utan musik"
+                    },
+                    "showSBToasts": "Aviseringar när avsnitt hoppas över",
+                    "enableSBHint": "Använd avsnitt som tittare har markerat",
+                    "behavior": "Så hoppar du över avsnitt",
+                    "behaviorHint": "Automatiskt, manuellt eller bara markering",
+                    "highlight": "Knapp för höjdpunkten",
+                    "highlightHint": "Hoppa till höjdpunkten",
+                    "showSBToastsHint": "Visa vad som hoppats över automatiskt",
+                    "auto": "Hoppa över automatiskt",
+                    "autoHint": "Hoppa över avsnittet automatiskt",
+                    "manual": "Hoppa över manuellt",
+                    "manualHint": "Visa en knapp för att hoppa över",
+                    "marker": "Markera bara",
+                    "markerHint": "Markera på tidslinjen"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Skicka video-id:n till SponsorBlock",
+                    "thumbnailPrivacy": "Skicka även id:n och tidskoder för bildrutor",
+                    "description": "Titlar och miniatyrbilder från användare",
+                    "originals": "Behåll originalen",
+                    "titles": "Endast titlar",
+                    "both": "Titlar och miniatyrbilder"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Visa antal gilla- och ogilla-markeringar",
+                    "privacy": "Skickar video-id:n när funktionen är på",
+                    "full": "Visa alla siffror",
+                    "estimate": "Antalet ogilla-markeringar är en uppskattning.",
+                    "example": "12,3 tn → 12 345"
+                }
+            },
+            "misc": {
+                "title": "Allmänt",
+                "options": {
+                    "fixUI": "Fullständiga animeringar",
+                    "fixUISubtitle": "Kräver omstart",
+                    "hqThumbnails": "Miniatyrbilder av hög kvalitet",
+                    "skipProfilesOnExit": "Hoppa över profilval vid avslut",
+                    "skipProfilesOnExitHint": "Stäng appen direkt",
+                    "hideSignIn": "Dölj inloggningspåminnelsen",
+                    "hideSignInHint": "I gästläge",
+                    "profiles": "Profiler vid start",
+                    "resume": "Gäller även när du återgår till appen.",
+                    "neverShow": "Visa inte",
+                    "autoShow": "Automatiskt",
+                    "alwaysShow": "Visa alltid",
+                    "noPreference": "Ingen särskild sida",
+                    "noReload": "Läs inte in sidan igen vid start"
+                }
+            },
+            "subtitles": {
+                "title": "Undertexter",
+                "options": {
+                    "showLocalSubtitle": "Lokalt språk",
+                    "showHiddenSubtitles": "Fler språk",
+                    "persistCaptionStyle": "Kom ihåg stilen",
+                    "showLocalSubtitleHint": "Lägg till bland förslagen för automatisk översättning",
+                    "showHiddenSubtitlesHint": "Visa fler språk för automatisk översättning",
+                    "persistCaptionStyleHint": "Behåll textstorlek och färg"
+                }
+            },
+            "videoPlayer": {
+                "title": "Spelare",
+                "options": {
+                    "patching": {
+                        "title": "Knappar i spelaren",
+                        "options": {
+                            "enableVPUIPatching": "Anpassa knappar",
+                            "hidePreviousNextButtons": "Föregående och nästa",
+                            "hideSubscribeButton": "Prenumerera",
+                            "hideLikeButton": "Gilla",
+                            "hideDislikeButton": "Ogilla",
+                            "hideSaveButton": "Spara",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Fråga AI",
+                            "showSpeedCtrlBtn": "Uppspelningshastighet",
+                            "enableVPUIPatchingHint": "Starta om appen för att använda inställningen",
+                            "showSpeedCtrlBtnHint": "Lägg till bland uppspelningskontrollerna",
+                            "mini": "Knapp för minispelaren",
+                            "hideSubscribeButtonHint": "Bara kanaler du inte prenumererar på",
+                            "hideSuperThanksButtonHint": "Döljer även Shopping",
+                            "noButton": "Lägg inte till någon knapp",
+                            "miniPlayer": "YouTubes minispelare",
+                            "miniPlayerHint": "Titta medan du bläddrar på YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "Spela upp ovanpå andra appar"
+                        },
+                        "description": "Lägg till eller dölj knappar",
+                        "hide": "Knappar att dölja",
+                        "hideHint": "Välj vilka knappar som ska döljas.",
+                        "gear": "Kugghjulsmeny",
+                        "screenOff": "Stäng av skärmen",
+                        "share": "Dela",
+                        "customSpeed": "Anpassad hastighetsmeny",
+                        "customSpeedHint": "Ersätt hastighetsmenyn i Inställningar"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Önskad kvalitet",
+                        "subtitle": "Använd den kvalitet som ligger närmast."
+                    },
+                    "speedSettings": {
+                        "title": "Hastighetssteg",
+                        "subtitle": "Skillnad mellan valbara uppspelningshastigheter."
+                    },
+                    "seekInterval": {
+                        "title": "Spolintervall",
+                        "subtitle": "Välj hur långt du spolar bakåt eller framåt per tryck på vänster- eller högerpilen",
+                        "perPress": "{{count}} sekunder per tryck"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Önskad kodek",
+                        "subtitle": "Använd om den är tillgänglig."
+                    },
+                    "afr": "Matcha bildfrekvensen",
+                    "afrPauseDuration": {
+                        "title": "Paus vid byte",
+                        "subtitle": "Pausa medan skärmen byter läge."
+                    },
+                    "codecAny": "Vilken som helst",
+                    "qualityAuto": "Automatiskt",
+                    "overlays": {
+                        "title": "Överlägg i spelaren",
+                        "description": "Relaterade videor och slutskärmar",
+                        "related": "Relaterade videor",
+                        "relatedHint": "Förslag under uppspelning",
+                        "endCards": "Kort på slutskärmen",
+                        "endCardsHint": "Länkar i slutet av en video",
+                        "paidPromo": "Etikett för betald marknadsföring",
+                        "paidPromoHint": "”Innehåller betald marknadsföring”",
+                        "inactivity": "Fråga vid inaktivitet",
+                        "inactivityHint": "”Tittar du fortfarande?”"
+                    },
+                    "afrHint": "Synkronisera skärmen med videon"
+                }
+            },
+            "time": {
+                "second": "{{count}} sekund",
+                "seconds": "{{count}} sekunder",
+                "minute": "{{count}} minut",
+                "minutes": "{{count}} minuter"
+            },
+            "uiSettings": {
+                "title": "Utseende",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Dölj sedda videor"
+                    },
+                    "screenDimming": {
+                        "title": "Automatisk nedtoning",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "Tona ned efter"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Nedtoningsnivå"
+                            },
+                            "description": "Tona ned skärmen vid inaktivitet"
+                        },
+                        "subtitle": "Skärmen tonas inte ned under uppspelning."
+                    },
+                    "customizeSidebar": {
+                        "title": "Objekt i sidofältet",
+                        "subtitle": "Visa markerade objekt."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Ordning i sidofältet",
+                        "subtitle": "Välj ett objekt att flytta.",
+                        "moveUp": {
+                            "title": "Flytta upp"
+                        },
+                        "moveDown": {
+                            "title": "Flytta ned"
+                        },
+                        "addToSidebar": "Lägg till kanalen i sidofältet",
+                        "removeFromSidebar": "Ta bort kanalen från sidofältet"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Startsida"
+                    },
+                    "categories": {
+                        "search": "Sök",
+                        "home": "Hem",
+                        "sports": "Sport",
+                        "news": "Nyheter",
+                        "music": "Musik",
+                        "podcasts": "Poddar",
+                        "moviesAndTv": "Filmer och tv",
+                        "live": "Live",
+                        "gaming": "Spel",
+                        "subscriptions": "Prenumerationer",
+                        "library": "Bibliotek",
+                        "more": "Mer",
+                        "searchResults": "Sökresultat"
+                    },
+                    "sortSubscriptionsByAlphabet": "Sortera efter namn",
+                    "disableChannelsOnSidebar": "Dölj kanaler",
+                    "clock": {
+                        "title": "Klocka",
+                        "options": {
+                            "enableClock": "Aktivera",
+                            "isClock12HourFormat": "12-timmarsformat",
+                            "clockShowSeconds": "Visa sekunder",
+                            "clockHideWhenVideoPlaying": "Dölj i spelaren",
+                            "enableClockHint": "Uppe till höger på skärmen"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Förstora inte miniatyrbilder",
+                    "enableShrinkingThumbnails": "Förminska miniatyrbilder",
+                    "hideVoiceSearchButton": "Dölj mikrofonknappen",
+                    "microphoneHint": "På söksidan",
+                    "theme": {
+                        "title": "Temafärger",
+                        "description": "Bakgrunder för sidofältet och sidorna",
+                        "sidebar": "Sidofält",
+                        "main": "Huvudskärm",
+                        "reset": "Återställ färger",
+                        "resetHint": "Sidofält och huvudskärm",
+                        "resetTitle": "Återställa båda färgerna?",
+                        "resetDescription": "Använd YouTubes färger för båda.",
+                        "nearBlack": "Nästan svart",
+                        "black": "Svart",
+                        "charcoal": "Kolgrå",
+                        "navy": "Marinblå",
+                        "green": "Skogsgrön",
+                        "purple": "Lila",
+                        "red": "Vinröd",
+                        "custom": "Egen färg",
+                        "customHint": "Ange en färgkod",
+                        "hex": "Ange en sexsiffrig hexkod",
+                        "editHint": "← → Välj siffra  ·  ↑ ↓ Ändra siffra",
+                        "saveHint": "OK för att använda · Tillbaka för att avbryta"
+                    }
+                }
+            },
+            "updater": {
+                "label": "Uppdateringar",
+                "title": "Uppdateringar för TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Installerad version {{version}}",
+                "options": {
+                    "checkForUpdates": "Sök efter uppdateringar",
+                    "checkForUpdatesOnStartup": "Sök vid start",
+                    "dev": "Ta med förhandsversioner"
+                },
+                "updateAvailable": {
+                    "title": "Uppdatering tillgänglig",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Utgivningsdatum: {{date}}",
+                "updateNow": {
+                    "title": "Ladda ned uppdateringen",
+                    "subtitle": "När nedladdningen är klar ber Android dig att bekräfta installationen."
+                },
+                "remindLater": {
+                    "title": "Påminn mig senare",
+                    "subtitle": "Pausa sökningen vid start i 24 timmar."
+                },
+                "upToDate": {
+                    "title": "Du har den senaste versionen"
+                },
+                "checkFailed": {
+                    "title": "Det gick inte att söka efter uppdateringar",
+                    "subtitle": "Kontrollera anslutningen och att versionen finns tillgänglig. Försök sedan igen."
+                },
+                "downloadFailed": {
+                    "title": "Det gick inte att starta nedladdningen",
+                    "subtitle": "Vänta tills den pågående nedladdningen är klar och försök igen."
+                },
+                "downloading": {
+                    "title": "Laddar ned uppdateringen",
+                    "subtitle": "Vänta medan filen verifieras."
+                }
+            },
+            "restart": {
+                "title": "Starta om",
+                "confirm": "Starta om appen?"
+            },
+            "feed": {
+                "title": "Flöde",
+                "hideShorts": "Dölj Shorts",
+                "expandPreviews": "Förhandsvisa fler videor",
+                "watched": "Andel du har sett",
+                "over": "Över {{percent}} %",
+                "pages": "Sidor"
+            },
+            "navigation": {
+                "title": "Navigering",
+                "itemsHint": "Välj vad som ska visas",
+                "orderHint": "Flytta objekt uppåt eller nedåt",
+                "channelsHint": "Utom fästa kanaler",
+                "pinButton": "Knappen ”Lägg till i sidofältet”",
+                "pinHint": "På kanalsidor",
+                "sortHint": "Gäller prenumerationer",
+                "hidden": "Dold"
+            }
+        },
+        "ttSettings": {
+            "open": "Öppna inställningar"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "det sponsrade avsnittet",
+            "intro": "introt",
+            "outro": "outrot",
+            "interaction": "uppmaningen att gilla och prenumerera",
+            "selfpromo": "egenreklamen",
+            "preview": "sammanfattningen eller förhandsvisningen",
+            "filler": "sidospåren",
+            "music_offtopic": "avsnittet utan musik"
+        },
+        "toasts": {
+            "skipping": "Hoppar över {{segment}}",
+            "notSkipping": "Hoppar inte över {{segment}} (tidigare överhopp: {{count}})",
+            "skip": "Hoppa över {{segment}}",
+            "skipToHighlight": "Hoppa till höjdpunkten"
+        }
+    },
+    "player": {
+        "like": "Gilla",
+        "playbackSpeed": {
+            "title": "Uppspelningshastighet",
+            "button": "Hastighetsreglage",
+            "fixStuttering": "Åtgärda hackig uppspelning (1,0001×)"
+        },
+        "miniPlayer": "Minispelare",
+        "pictureInPicture": "Bild i bild",
+        "share": {
+            "title": "Dela",
+            "button": "Dela",
+            "qrCodeScanMessage": "Skanna QR-koden nedan för att dela videon."
+        },
+        "screenOff": "Stäng av skärmen",
+        "queue": {
+            "title": "Videor i kön",
+            "clear": "Rensa kön"
+        },
+        "subtitles": {
+            "otherLanguages": "Andra språk"
+        }
+    },
+    "sidebar": {
+        "refresh": "Uppdatera Hem"
+    },
+    "videoMenu": {
+        "customize": "Anpassa menyn vid långt tryck",
+        "discover": "Håll in OK på en video för att se alternativen här.",
+        "order": "Menyordning",
+        "addToQueue": "Lägg till i kön"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videon har lagts till i kön.",
+        "videoQueueCleared": "Videokön har rensats.",
+        "sidebarContentsUpdated": {
+            "title": "Sidofältet har uppdaterats",
+            "subtitle": "Innehållet i sidofältet har uppdaterats."
+        }
+    }
 }

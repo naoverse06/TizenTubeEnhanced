@@ -5,104 +5,425 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock-indstillinger",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Aktivér SponsorBlock",
-                    "showSBToasts": "Vis SponsorBlock-beskeder"
+                    "enableSB": "Aktivér",
+                    "showSBToasts": "Besked, når afsnit springes over",
+                    "segmentLabels": {
+                        "sponsor": "Sponsorer",
+                        "intro": "Indledning",
+                        "outro": "Afslutning",
+                        "interaction": "Opfordring til at like og abonnere",
+                        "selfpromo": "Selvpromovering",
+                        "preview": "Smugkig eller opsummering",
+                        "filler": "Sidespor og vittigheder",
+                        "music_offtopic": "Afsnit uden musik"
+                    },
+                    "enableSBHint": "Brug afsnit indsendt af seere",
+                    "behavior": "Sådan springes afsnit over",
+                    "behaviorHint": "Automatisk, manuelt eller kun markering",
+                    "highlight": "Knap til højdepunkt",
+                    "highlightHint": "Spring til højdepunktet",
+                    "showSBToastsHint": "Vis, hvad der springes over automatisk",
+                    "auto": "Spring automatisk over",
+                    "autoHint": "Spring automatisk afsnittet over",
+                    "manual": "Spring manuelt over",
+                    "manualHint": "Vis en knap til at springe over",
+                    "marker": "Markér kun",
+                    "markerHint": "Markér afsnittet på tidslinjen"
                 }
             },
             "dearrow": {
-                "title": "DeArrow-indstillinger"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Send video-id'er til SponsorBlock",
+                    "thumbnailPrivacy": "Send også id'er og tidskoder for videobilleder",
+                    "description": "Titler og miniaturebilleder fra seere",
+                    "originals": "Behold de oprindelige",
+                    "titles": "Kun titler",
+                    "both": "Titler og miniaturebilleder"
+                }
             },
             "misc": {
-                "title": "Diverse Indstillinger",
+                "title": "Generelt",
                 "options": {
-                    "fixUI": "Reparér UI",
-                    "hqThumbnails": "Aktivér Højkvalitets-thumbnails"
+                    "fixUI": "Alle animationer",
+                    "hqThumbnails": "Miniaturebilleder i høj kvalitet",
+                    "fixUISubtitle": "Kræver genstart",
+                    "skipProfilesOnExit": "Spring profilvalg over ved afslutning",
+                    "skipProfilesOnExitHint": "Luk appen med det samme",
+                    "hideSignIn": "Skjul påmindelse om login",
+                    "hideSignInHint": "Når du bruger gæstetilstand",
+                    "profiles": "Profiler ved start",
+                    "resume": "Gælder også, når du vender tilbage til appen.",
+                    "neverShow": "Vis ikke",
+                    "autoShow": "Automatisk",
+                    "alwaysShow": "Vis altid",
+                    "noPreference": "Ingen præference",
+                    "noReload": "Undlad at genindlæse ved start"
                 }
             },
             "subtitles": {
-                "title": "Undertekstindstillinger",
+                "title": "Undertekster",
                 "options": {
-                    "showLocalSubtitle": "Vis Lokale Undertekster",
-                    "showHiddenSubtitles": "Vis Skjulte Undertekster"
+                    "showLocalSubtitle": "Lokalt sprog",
+                    "showHiddenSubtitles": "Flere sprog",
+                    "persistCaptionStyle": "Husk stil",
+                    "showLocalSubtitleHint": "Foreslå ved automatisk oversættelse",
+                    "showHiddenSubtitlesHint": "Flere sprog til automatisk oversættelse",
+                    "persistCaptionStyleHint": "Behold skriftstørrelse og farve"
                 }
             },
             "videoPlayer": {
-                "title": "Videoafspillerindstillinger",
+                "title": "Afspiller",
                 "options": {
                     "patching": {
-                        "title": "Patch Videoafspiller-UI",
+                        "title": "Knapper i afspilleren",
                         "options": {
-                            "enableVPUIPatching": "Aktivér Patchning af Videoafspiller-UI",
-                            "showSpeedCtrlBtn": "Vis Knap til Hastighedskontrol"
-                        }
+                            "enableVPUIPatching": "Tilpas knapper",
+                            "showSpeedCtrlBtn": "Afspilningshastighed",
+                            "hidePreviousNextButtons": "Forrige og næste",
+                            "hideSubscribeButton": "Abonner",
+                            "hideLikeButton": "Synes godt om",
+                            "hideDislikeButton": "Synes ikke om",
+                            "hideSaveButton": "Gem",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Spørg AI",
+                            "enableVPUIPatchingHint": "Genstart for at anvende indstillingen",
+                            "showSpeedCtrlBtnHint": "Føj til afspillerens knapper",
+                            "mini": "Knap til miniafspiller",
+                            "hideSubscribeButtonHint": "Kun kanaler, du ikke abonnerer på",
+                            "hideSuperThanksButtonHint": "Skjuler også Shopping",
+                            "noButton": "Tilføj ingen knap",
+                            "miniPlayer": "YouTubes miniafspiller",
+                            "miniPlayerHint": "Se videre, mens du udforsker YouTube",
+                            "androidPip": "Billede i billede på Android",
+                            "androidPipHint": "Afspil oven på andre apps"
+                        },
+                        "description": "Tilføj eller skjul knapper",
+                        "hide": "Knapper, der skal skjules",
+                        "hideHint": "Vælg de knapper, der skal skjules.",
+                        "gear": "Tandhjulsmenu",
+                        "screenOff": "Sluk skærm",
+                        "share": "Del",
+                        "customSpeed": "Tilpasset hastighedsmenu",
+                        "customSpeedHint": "Erstat hastighedsmenuen i Indstillinger"
                     },
                     "preferredVideoQuality": {
-                        "title": "Foretrukken Videokvalitet",
-                        "subtitle": "Vælg den foretrukne eller næstbedste videokvalitet, der bruges ved afspilningsstart"
+                        "title": "Foretrukken kvalitet",
+                        "subtitle": "Brug den kvalitet, der er tættest på."
                     },
                     "speedSettings": {
-                        "title": "Intervaller for Hastighedsindstillinger",
-                        "subtitle": "Angiv intervallerne for justering af videoafspilningshastighed"
+                        "title": "Hastighedstrin",
+                        "subtitle": "Forskel mellem hastighederne."
                     },
                     "preferredVideoCodec": {
-                        "title": "Foretrukken Videocodec",
-                        "subtitle": "Vælg den foretrukne videocodec til afspilning"
+                        "title": "Foretrukket codec",
+                        "subtitle": "Brug, hvis det er tilgængeligt."
                     },
-                    "afr": "Automatisk Billedfrekvens",
+                    "afr": "Tilpas billedhastighed",
                     "afrPauseDuration": {
-                        "title": "Pausevarighed for Automatisk Billedfrekvens",
-                        "subtitle": "Angiv varigheden (i sekunder) for at sætte videoafspilning på pause ved justering af billedfrekvens"
-                    }
+                        "title": "Pause ved skift",
+                        "subtitle": "Sæt på pause, mens skærmen skifter."
+                    },
+                    "seekInterval": {
+                        "title": "Spoleinterval",
+                        "subtitle": "Vælg, hvor langt du vil spole tilbage eller frem pr. tryk på venstre eller højre pil.",
+                        "perPress": "{{count}} sek. pr. tryk"
+                    },
+                    "codecAny": "Ingen præference",
+                    "qualityAuto": "Automatisk",
+                    "overlays": {
+                        "title": "Elementer over videoen",
+                        "description": "Relaterede videoer og slutskærme",
+                        "related": "Relaterede videoer",
+                        "relatedHint": "Forslag under afspilning",
+                        "endCards": "Kort på slutskærmen",
+                        "endCardsHint": "Links sidst i en video",
+                        "paidPromo": "Mærkat for betalt promovering",
+                        "paidPromoHint": "»Indeholder betalt promovering«",
+                        "inactivity": "Spørgsmål ved inaktivitet",
+                        "inactivityHint": "»Ser du stadig med?«"
+                    },
+                    "afrHint": "Synkroniser skærmen med videoen"
                 }
             },
             "uiSettings": {
-                "title": "Brugerfladeindstillinger",
+                "title": "Udseende",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Skjul Sete Videoer"
+                        "title": "Skjul sete videoer"
                     },
                     "screenDimming": {
-                        "title": "Skærmdæmpning",
+                        "title": "Automatisk dæmpning",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Timeout for Skærmdæmpning"
+                                "title": "Dæmp efter"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacitet for Skærmdæmpning"
-                            }
-                        }
+                                "title": "Dæmpningsniveau"
+                            },
+                            "description": "Dæmp skærmen ved inaktivitet"
+                        },
+                        "subtitle": "Ingen dæmpning under afspilning."
                     },
                     "launchToOnStartup": {
-                        "title": "Startside ved Opstart"
+                        "title": "Side ved start"
+                    },
+                    "customizeSidebar": {
+                        "title": "Elementer i sidepanelet",
+                        "subtitle": "Vis markerede elementer."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Rækkefølge i sidepanelet",
+                        "subtitle": "Vælg et element, du vil flytte.",
+                        "moveUp": {
+                            "title": "Flyt op"
+                        },
+                        "moveDown": {
+                            "title": "Flyt ned"
+                        },
+                        "addToSidebar": "Føj kanal til sidepanelet",
+                        "removeFromSidebar": "Fjern kanal fra sidepanelet"
+                    },
+                    "categories": {
+                        "search": "Søg",
+                        "home": "Startside",
+                        "sports": "Sport",
+                        "news": "Nyheder",
+                        "music": "Musik",
+                        "podcasts": "Podcasts",
+                        "moviesAndTv": "Film og tv",
+                        "live": "Live",
+                        "gaming": "Spil",
+                        "subscriptions": "Abonnementer",
+                        "library": "Samling",
+                        "more": "Mere",
+                        "searchResults": "Søgeresultater"
+                    },
+                    "sortSubscriptionsByAlphabet": "Sortér efter navn",
+                    "disableChannelsOnSidebar": "Skjul kanaler",
+                    "clock": {
+                        "title": "Ur",
+                        "options": {
+                            "enableClock": "Aktivér",
+                            "isClock12HourFormat": "12-timersformat",
+                            "clockShowSeconds": "Vis sekunder",
+                            "clockHideWhenVideoPlaying": "Skjul i afspilleren",
+                            "enableClockHint": "Øverst til højre på skærmen"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Forstør ikke miniaturebilleder",
+                    "enableShrinkingThumbnails": "Formindsk miniaturebilleder",
+                    "hideVoiceSearchButton": "Skjul mikrofonknap",
+                    "microphoneHint": "På søgesiden",
+                    "theme": {
+                        "title": "Temafarver",
+                        "description": "Baggrunde i sidepanelet og på sider",
+                        "sidebar": "Sidepanel",
+                        "main": "Hovedskærm",
+                        "reset": "Nulstil farver",
+                        "resetHint": "Sidepanel og hovedskærm",
+                        "resetTitle": "Nulstil begge farver?",
+                        "resetDescription": "Brug YouTubes farver til begge dele.",
+                        "nearBlack": "Næsten sort",
+                        "black": "Sort",
+                        "charcoal": "Koksgrå",
+                        "navy": "Marineblå",
+                        "green": "Skovgrøn",
+                        "purple": "Lilla",
+                        "red": "Vinrød",
+                        "custom": "Egen farve",
+                        "customHint": "Indtast en farvekode",
+                        "hex": "Indtast en sekscifret hexkode",
+                        "editHint": "← → Vælg ciffer  ·  ↑ ↓ Skift ciffer",
+                        "saveHint": "OK for at anvende · Tilbage for at annullere"
                     }
                 }
             },
             "updater": {
-                "versionSubtitle": "Nuværende version: {{version}}",
+                "versionSubtitle": "Installeret version {{version}}",
                 "options": {
                     "checkForUpdates": "Søg efter opdateringer",
-                    "checkForUpdatesOnStartup": "Søg efter opdateringer ved opstart"
+                    "checkForUpdatesOnStartup": "Tjek ved start",
+                    "dev": "Medtag testversioner"
+                },
+                "label": "Opdateringer",
+                "title": "Opdateringer til TizenTube Cobalt Enhanced",
+                "updateAvailable": {
+                    "title": "Ny opdatering",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Udgivelsesdato: {{date}}",
+                "updateNow": {
+                    "title": "Hent opdatering",
+                    "subtitle": "Når filen er hentet, beder Android dig om at bekræfte installationen."
+                },
+                "remindLater": {
+                    "title": "Påmind mig senere",
+                    "subtitle": "Spring opdateringstjek ved start over i 24 timer."
+                },
+                "upToDate": {
+                    "title": "Du har den nyeste version"
+                },
+                "checkFailed": {
+                    "title": "Kunne ikke søge efter opdateringer",
+                    "subtitle": "Tjek forbindelsen, og se, om versionen er tilgængelig. Prøv derefter igen."
+                },
+                "downloadFailed": {
+                    "title": "Kunne ikke starte download",
+                    "subtitle": "Vent, til andre downloads er færdige, og prøv igen."
+                },
+                "downloading": {
+                    "title": "Henter opdatering",
+                    "subtitle": "Vent, mens filen kontrolleres."
                 }
+            },
+            "adBlock": "Skjul annoncer",
+            "aiChannelFilter": {
+                "title": "Filter for AI-kanaler",
+                "enable": "Aktivér",
+                "description": "Tjekker AiSList lokalt på dette tv.",
+                "warnlist": "Medtag mindre sikre match",
+                "warnlistDescription": "Kan skjule kanaler ved en fejl.",
+                "home": "Startside",
+                "search": "Søgeresultater",
+                "suggestions": "Forslag i afspilleren",
+                "locations": "Ekstra filter",
+                "locationsHelp": "Kun på sider, der er valgt i begge menuer.",
+                "privacy": "Kan sende video-id'er til YouTube",
+                "lists": "Lister og statistik",
+                "credit": "AiSList af Override92 og bidragydere · CC BY-NC 4.0",
+                "exceptions": "Tilladte kanaler",
+                "guide": "Tillad en nyligt skjult kanal, og åbn siden igen.",
+                "empty": "Ingen kanaler er skjult endnu",
+                "allow": "Tillad {{name}}",
+                "remove": "Fjern {{name}}",
+                "refresh": "Opdater nu",
+                "check": "Vælg for at tjekke status",
+                "help": "Genindlæs siden, når listerne er hentet. Videoer fra ukendte kanaler vises stadig.",
+                "last": "Seneste fulde opdatering · {{time}}",
+                "never": "Listerne er ikke hentet helt endnu",
+                "counts": "{{daily}} skjult på 24 timer · {{total}} i alt",
+                "scope": "Den samme video kan tælle med flere gange.",
+                "ready": "Listerne er opdateret",
+                "off": "Filteret er inaktivt",
+                "loading": "Opdaterer lister…",
+                "unavailable": "Listen er ikke tilgængelig",
+                "stale": "Opdatering mislykkedes · Bruger gemte lister",
+                "reopen": "Åbn siden igen efter ændringer.",
+                "moderate": "Middel sikkerhed · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Vis antal likes og dislikes",
+                    "privacy": "Sender video-id'er, når funktionen er slået til",
+                    "full": "Vis alle cifre",
+                    "estimate": "Antallet af dislikes er et skøn.",
+                    "example": "12,3 tusind → 12.345"
+                }
+            },
+            "time": {
+                "second": "{{count}} sek.",
+                "seconds": "{{count}} sek.",
+                "minute": "{{count}} minut",
+                "minutes": "{{count}} minutter"
+            },
+            "restart": {
+                "title": "Genstart",
+                "confirm": "Genstart appen?"
+            },
+            "feed": {
+                "title": "Videofeed",
+                "hideShorts": "Skjul Shorts",
+                "expandPreviews": "Forhåndsvis flere videoer",
+                "watched": "Andel set",
+                "over": "Over {{percent}} %",
+                "pages": "Sider"
+            },
+            "navigation": {
+                "title": "Navigation",
+                "itemsHint": "Vælg, hvad der skal vises",
+                "orderHint": "Flyt elementer op eller ned",
+                "channelsHint": "Undtagen fastgjorte kanaler",
+                "pinButton": "Knappen »Føj til sidepanelet«",
+                "pinHint": "På kanalsider",
+                "sortHint": "Gælder for abonnementer",
+                "hidden": "Skjult"
             }
+        },
+        "ttSettings": {
+            "open": "Åbn indstillinger"
         }
     },
     "sponsorblock": {
         "segments": {
-            "sponsor": "sponsoreret segment",
-            "interaction": "interaktionspåmindelse",
-            "selfpromo": "selvpromovering",
-            "preview": "opsummering eller preview",
-            "filler": "sidespor",
-            "music_offtopic": "segment uden musik",
-            "poi_highlight": "højdepunkt"
+            "sponsor": "det sponsorerede afsnit",
+            "interaction": "opfordringen til at like og abonnere",
+            "selfpromo": "selvpromoveringen",
+            "preview": "opsummeringen eller smugkigget",
+            "filler": "sidesporet",
+            "music_offtopic": "afsnittet uden musik",
+            "intro": "indledningen",
+            "outro": "afslutningen"
         },
         "toasts": {
             "skipping": "Springer {{segment}} over",
-            "notSkipping": "Springer ikke {{segment}} over (blev sprunget over {{count}} gange)",
+            "notSkipping": "Springer ikke {{segment}} over (tidligere spring: {{count}})",
             "skip": "Spring {{segment}} over",
-            "skipToHighlight": "Spring til højdepunkt"
+            "skipToHighlight": "Spring til højdepunktet"
+        }
+    },
+    "common": {
+        "back": "Tilbage",
+        "cancel": "Annuller",
+        "enable": "Aktivér",
+        "on": "Til",
+        "off": "Fra",
+        "showChecked": "Vis markerede elementer.",
+        "noneSelected": "Intet valgt",
+        "selected": "{{count}} valgt",
+        "default": "Standard"
+    },
+    "player": {
+        "like": "Synes godt om",
+        "playbackSpeed": {
+            "title": "Afspilningshastighed",
+            "button": "Justér hastighed",
+            "fixStuttering": "Undgå hakken (1,0001×)"
+        },
+        "miniPlayer": "Miniafspiller",
+        "pictureInPicture": "Billede i billede",
+        "share": {
+            "title": "Del",
+            "button": "Del",
+            "qrCodeScanMessage": "Scan QR-koden nedenfor for at dele videoen."
+        },
+        "screenOff": "Sluk skærmen",
+        "queue": {
+            "title": "Videoer i kø",
+            "clear": "Ryd køen"
+        },
+        "subtitles": {
+            "otherLanguages": "Andre sprog"
+        }
+    },
+    "sidebar": {
+        "refresh": "Opdater startsiden"
+    },
+    "videoMenu": {
+        "customize": "Tilpas menuen ved langt tryk",
+        "discover": "Hold OK nede på en video for at se valgmulighederne her.",
+        "order": "Rækkefølge i menuen",
+        "addToQueue": "Føj til køen"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videoen er føjet til køen.",
+        "videoQueueCleared": "Videokøen er ryddet.",
+        "sidebarContentsUpdated": {
+            "title": "Sidepanelet er opdateret",
+            "subtitle": "Indholdet i sidepanelet er opdateret."
         }
     }
 }

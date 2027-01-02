@@ -37,8 +37,8 @@
                 "title": "DeArrow",
                 "options": {
                     "privacy": "動画IDをSponsorBlockに送信",
-                    "thumbnailPrivacy": "動画IDと画像の切り出し位置も送信",
-                    "description": "視聴者の提案を使う範囲",
+                    "thumbnailPrivacy": "動画IDとサムネイルの切り出し時刻も送信",
+                    "description": "視聴者が提案したタイトルやサムネイル",
                     "originals": "元のタイトルとサムネイルを表示",
                     "titles": "タイトルのみ",
                     "both": "タイトルとサムネイル"
@@ -47,9 +47,9 @@
             "misc": {
                 "title": "全般",
                 "options": {
-                    "fixUI": "フルアニメーション",
+                    "fixUI": "すべてのアニメーションを有効化",
                     "hqThumbnails": "高画質サムネイル",
-                    "fixUISubtitle": "再起動後に反映",
+                    "fixUISubtitle": "アプリの再起動後に反映",
                     "skipProfilesOnExit": "終了時のユーザー選択を省略",
                     "skipProfilesOnExitHint": "アプリを直接終了",
                     "hideSignIn": "ログインの案内を非表示",
@@ -80,7 +80,7 @@
                     "patching": {
                         "title": "操作ボタン",
                         "options": {
-                            "enableVPUIPatching": "カスタマイズ",
+                            "enableVPUIPatching": "ボタンをカスタマイズ",
                             "showSpeedCtrlBtn": "再生速度ボタン",
                             "hidePreviousNextButtons": "前へ・次へ",
                             "hideSubscribeButton": "チャンネル登録",
@@ -89,7 +89,7 @@
                             "hideSaveButton": "保存",
                             "hideSuperThanksButton": "Super Thanks",
                             "hideAIAskButton": "AIに質問",
-                            "enableVPUIPatchingHint": "オン・オフは再起動後に反映",
+                            "enableVPUIPatchingHint": "アプリの再起動後に設定を反映",
                             "showSpeedCtrlBtnHint": "操作バーに追加",
                             "mini": "小窓再生ボタン",
                             "hideSubscribeButtonHint": "未登録のチャンネルのみ",
@@ -98,12 +98,14 @@
                             "miniPlayer": "ミニプレーヤー",
                             "miniPlayerHint": "YouTube内で小窓再生",
                             "androidPip": "AndroidのPiP",
-                            "androidPipHint": "他のアプリの上でも再生"
+                            "androidPipHint": "他のアプリの上でも再生",
+                            "hideRemixButton": "リミックス",
+                            "hideRemixButtonHint": "ショートのみ"
                         },
                         "description": "ボタンの追加と非表示",
                         "hide": "非表示にするボタン",
-                        "hideHint": "チェックしたボタンを隠します",
-                        "gear": "歯車メニュー",
+                        "hideHint": "非表示にするボタンを選んでください",
+                        "gear": "設定メニュー（歯車）",
                         "screenOff": "画面オフボタン",
                         "share": "共有",
                         "customSpeed": "独自の再生速度メニュー",
@@ -121,14 +123,14 @@
                         "title": "優先コーデック",
                         "subtitle": "利用できる場合に優先します"
                     },
-                    "afr": "自動フレームレート",
+                    "afr": "フレームレートを合わせる",
                     "afrPauseDuration": {
                         "title": "切り替え時の一時停止",
                         "subtitle": "画面の切り替え中は再生を一時停止します"
                     },
                     "qualityAuto": "自動",
                     "seekInterval": {
-                        "title": "早送り・巻き戻し",
+                        "title": "早送り・巻き戻しの秒数",
                         "subtitle": "左右キーで何秒ずつ移動するか選びます",
                         "perPress": "1回につき{{count}}秒"
                     },
@@ -164,14 +166,14 @@
                         "title": "自動減光",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "減光までの時間"
+                                "title": "画面が暗くなるまでの時間"
                             },
                             "dimmingOpacity": {
                                 "title": "減光の強さ"
                             },
                             "description": "操作がないと画面を暗くする"
                         },
-                        "subtitle": "動画の再生中は減光しません"
+                        "subtitle": "動画の再生中は画面を暗くしません"
                     },
                     "sortSidebarContents": {
                         "title": "サイドバーの並び順",
@@ -212,9 +214,7 @@
                             "isClock12HourFormat": "12時間表示",
                             "clockShowSeconds": "秒を表示",
                             "clockHideWhenVideoPlaying": "再生画面で非表示",
-                            "enableClockHint": "画面の右上に表示",
-                            "isClock12HourFormatHint": "14:05 → 02:05 PM",
-                            "clockShowSecondsHint": "14:05 → 14:05:30"
+                            "enableClockHint": "画面の右上に表示"
                         }
                     },
                     "disableEnlargingThumbnails": "サムネイルを拡大しない",
@@ -264,10 +264,10 @@
                 "releaseDate": "公開日 {{date}}",
                 "updateNow": {
                     "title": "更新をダウンロード",
-                    "subtitle": "ダウンロード後にAndroidの確認画面でインストールします。"
+                    "subtitle": "ダウンロード後にAndroidのインストール確認画面が開きます。"
                 },
                 "remindLater": {
-                    "title": "後で確認する",
+                    "title": "後で通知する",
                     "subtitle": "起動時の更新確認を24時間停止します。"
                 },
                 "upToDate": {
@@ -291,29 +291,29 @@
             "aiChannelFilter": {
                 "title": "AIチャンネルを除外",
                 "enable": "有効にする",
-                "description": "このテレビでAiSListと照合",
-                "warnlist": "確度「中」も除外",
+                "description": "このテレビ上でAiSListと照合します",
+                "warnlist": "確度が「中」のチャンネルも除外",
                 "warnlistDescription": "誤って除外する場合があります",
                 "home": "ホーム",
                 "search": "検索結果",
                 "suggestions": "再生中のおすすめ",
                 "locations": "追加フィルター",
-                "locationsHelp": "両方で選んだページにのみ適用します",
+                "locationsHelp": "両方のメニューで選んだページにのみ適用します",
                 "privacy": "必要に応じて動画IDをYouTubeに送信",
                 "lists": "リストと統計",
                 "credit": "AiSList · Override92ほか · CC BY-NC 4.0",
                 "exceptions": "除外しないチャンネル",
-                "guide": "最近の除外を解除したらページを開き直す",
+                "guide": "除外を解除するチャンネルを選び、ページを開き直してください",
                 "empty": "最近除外したチャンネルはありません",
                 "allow": "{{name}}の除外を解除",
                 "remove": "{{name}}を除外対象に戻す",
                 "refresh": "今すぐ更新",
                 "check": "選択して更新状況を確認",
-                "help": "取得後に再読み込み。投稿者不明の動画は表示",
+                "help": "リストの取得後に再読み込みしてください。投稿者が不明な動画は表示されます",
                 "last": "前回の全件更新 · {{time}}",
                 "never": "リストの取得はまだ完了していません",
-                "counts": "非表示　24時間で{{daily}}回・計{{total}}回",
-                "scope": "同じ動画を複数回除外した場合も含みます",
+                "counts": "非表示にした回数　直近24時間で{{daily}}回・累計{{total}}回",
+                "scope": "同じ動画も非表示にするたびに数えます",
                 "ready": "リストは最新です",
                 "off": "フィルター停止中",
                 "loading": "リストを更新中…",
@@ -323,12 +323,11 @@
                 "moderate": "確度「中」のチャンネル・{{status}}"
             },
             "ryd": {
-                "label": "Return YouTube Dislike",
                 "title": "Return YouTube Dislike",
                 "options": {
-                    "enable": "評価数を表示",
+                    "enable": "高評価数と低評価数を表示",
                     "privacy": "オンにすると動画IDを送信",
-                    "full": "全桁を表示",
+                    "full": "数値を省略せずに表示",
                     "estimate": "低評価数は推定値です",
                     "example": "1.2万 → 12,345"
                 }
@@ -338,16 +337,14 @@
                 "confirm": "アプリを再起動しますか？"
             },
             "feed": {
-                "label": "フィード",
                 "title": "フィード",
                 "hideShorts": "ショートを非表示",
                 "watched": "再生済みの割合",
                 "over": "{{percent}}%超",
                 "pages": "対象ページ",
-                "expandPreviews": "プレビュー対象を拡大"
+                "expandPreviews": "プレビューできる動画を増やす"
             },
             "navigation": {
-                "label": "ナビゲーション",
                 "title": "ナビゲーション",
                 "itemsHint": "表示する項目を選択",
                 "orderHint": "項目を上下に移動",
@@ -371,12 +368,11 @@
             "selfpromo": "自己宣伝",
             "preview": "予告・振り返り",
             "filler": "余談",
-            "music_offtopic": "曲以外の部分",
-            "poi_highlight": "ハイライト"
+            "music_offtopic": "曲以外の部分"
         },
         "toasts": {
             "skipping": "{{segment}}をスキップしました",
-            "notSkipping": "{{segment}}はスキップしません（{{count}}回スキップ済み）",
+            "notSkipping": "今回は{{segment}}をスキップしません（過去に{{count}}回スキップ）",
             "skip": "{{segment}}をスキップ",
             "skipToHighlight": "ハイライトに移動"
         }
@@ -389,7 +385,6 @@
         },
         "miniPlayer": "ミニプレーヤー",
         "pictureInPicture": "ピクチャー イン ピクチャー",
-        "withTizenTube": "TizenTube Cobalt Enhanced",
         "share": {
             "title": "共有",
             "button": "共有",
@@ -416,7 +411,7 @@
     "videoMenu": {
         "addToQueue": "キューに追加",
         "customize": "長押しメニューをカスタマイズ",
-        "discover": "動画を長押しすると、ここにメニュー項目が表示されます",
+        "discover": "動画に合わせて決定ボタンを長押しすると、ここにメニューが表示されます",
         "order": "メニューを並べ替え"
     },
     "common": {

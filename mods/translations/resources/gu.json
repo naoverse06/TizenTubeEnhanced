@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "પાછા જાઓ",
+        "cancel": "રદ કરો",
+        "enable": "ચાલુ કરો",
+        "on": "ચાલુ",
+        "off": "બંધ",
+        "showChecked": "ટિક કરેલી આઇટમ બતાવો.",
+        "noneSelected": "કંઈ પસંદ કર્યું નથી",
+        "selected": "{{count}} આઇટમ પસંદ કરી",
+        "default": "ડિફૉલ્ટ"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "જાહેરાતો છુપાવો",
+            "aiChannelFilter": {
+                "title": "AI ચૅનલ ફિલ્ટર",
+                "enable": "ચાલુ કરો",
+                "description": "આ ટીવી પર જ AiSList તપાસે છે.",
+                "warnlist": "મધ્યમ સંભાવના ધરાવતી ચૅનલો પણ ઉમેરો",
+                "warnlistDescription": "ભૂલથી અમુક ચૅનલો છુપાઈ શકે છે.",
+                "home": "હોમ",
+                "search": "શોધ પરિણામો",
+                "suggestions": "પ્લેયરમાં સૂચવેલા વીડિયો",
+                "locations": "વધારાનું ફિલ્ટર",
+                "locationsHelp": "બંને મેનૂમાં પસંદ કરેલાં પેજ પર જ લાગુ પડે છે.",
+                "privacy": "વીડિયોના આઇડી YouTube ને મોકલવામાં આવી શકે છે",
+                "lists": "સૂચિઓ અને આંકડા",
+                "credit": "Override92 અને સહયોગીઓની AiSList · CC BY-NC 4.0",
+                "exceptions": "મંજૂરી આપેલી ચૅનલો",
+                "guide": "તાજેતરમાં છુપાવેલી કોઈ ચૅનલને મંજૂરી આપો અને પેજ ફરીથી ખોલો.",
+                "empty": "હજી કોઈ ચૅનલ છુપાવી નથી",
+                "allow": "{{name}} ને મંજૂરી આપો",
+                "remove": "{{name}} ને સૂચિમાંથી કાઢો",
+                "refresh": "હમણાં રિફ્રેશ કરો",
+                "check": "સ્થિતિ તપાસવા માટે પસંદ કરો",
+                "help": "સૂચિઓ લોડ થયા પછી પેજ રિફ્રેશ કરો. અપલોડ કરનાર અજાણ્યા હોય તો વીડિયો દેખાતા રહેશે.",
+                "last": "છેલ્લું સંપૂર્ણ રિફ્રેશ · {{time}}",
+                "never": "હજી આખી સૂચિ ડાઉનલોડ થઈ નથી",
+                "counts": "૨૪ કલાકમાં {{daily}} વીડિયો છુપાવ્યા · અત્યાર સુધીમાં કુલ {{total}}",
+                "scope": "એક જ વીડિયો વારંવાર દેખાય તો દર વખતે ગણાય છે.",
+                "ready": "સૂચિઓ અપ ટુ ડેટ છે",
+                "off": "ફિલ્ટર બંધ છે",
+                "loading": "સૂચિઓ અપડેટ થઈ રહી છે…",
+                "unavailable": "સૂચિ ઉપલબ્ધ નથી",
+                "stale": "અપડેટ નિષ્ફળ ગયું · સાચવેલી સૂચિઓ વપરાય છે",
+                "reopen": "ફેરફાર કર્યા પછી પેજ ફરીથી ખોલો.",
+                "moderate": "મધ્યમ સંભાવના · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "ચાલુ કરો",
+                    "segmentLabels": {
+                        "sponsor": "પ્રાયોજકો",
+                        "intro": "પ્રસ્તાવના",
+                        "outro": "સમાપન",
+                        "interaction": "લાઇક અને સબ્સ્ક્રાઇબ કરવાની વિનંતી",
+                        "selfpromo": "પોતાનો પ્રચાર",
+                        "preview": "ઝલક અથવા સારાંશ",
+                        "filler": "આડવાતો અને મજાક",
+                        "music_offtopic": "સંગીત વગરના ભાગ"
+                    },
+                    "showSBToasts": "ભાગ છોડ્યાની સૂચનાઓ",
+                    "enableSBHint": "દર્શકોએ નોંધાવેલા ભાગ વાપરો",
+                    "behavior": "ભાગ છોડવાની રીત",
+                    "behaviorHint": "આપમેળે, બટન દબાવીને અથવા ફક્ત નિશાની",
+                    "highlight": "હાઇલાઇટનું બટન",
+                    "highlightHint": "સીધા હાઇલાઇટ પર જાઓ",
+                    "showSBToastsHint": "કયા ભાગ આપમેળે છોડ્યા તે બતાવો",
+                    "auto": "આપમેળે છોડો",
+                    "autoHint": "આ ભાગ આપમેળે છોડી દો",
+                    "manual": "બટન દબાવીને છોડો",
+                    "manualHint": "ભાગ છોડવાનું બટન બતાવો",
+                    "marker": "ફક્ત નિશાની",
+                    "markerHint": "પ્રોગ્રેસ બાર પર નિશાની કરો"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "વીડિયોના આઇડી SponsorBlock ને મોકલો",
+                    "thumbnailPrivacy": "આઇડી અને ફ્રેમનો સમય પણ મોકલો",
+                    "description": "સમુદાયે સૂચવેલાં શીર્ષકો અને થંબનેલ",
+                    "originals": "મૂળ શીર્ષકો અને થંબનેલ રાખો",
+                    "titles": "ફક્ત શીર્ષકો",
+                    "both": "શીર્ષકો અને થંબનેલ"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "લાઇક અને ડિસલાઇકની સંખ્યા બતાવો",
+                    "privacy": "ચાલુ કરવાથી વીડિયોના આઇડી મોકલાય છે",
+                    "full": "પૂરી સંખ્યા બતાવો",
+                    "estimate": "ડિસલાઇકની સંખ્યા અંદાજિત છે.",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "સામાન્ય",
+                "options": {
+                    "fixUI": "સંપૂર્ણ ઍનિમેશન",
+                    "fixUISubtitle": "ફેરફાર લાગુ કરવા ઍપ ફરી શરૂ કરો",
+                    "hqThumbnails": "ઉચ્ચ ગુણવત્તાની થંબનેલ",
+                    "skipProfilesOnExit": "બહાર નીકળતી વખતે પ્રોફાઇલની પસંદગી ટાળો",
+                    "skipProfilesOnExitHint": "ઍપ સીધી બંધ કરો",
+                    "hideSignIn": "સાઇન ઇન કરવાનું રિમાઇન્ડર છુપાવો",
+                    "hideSignInHint": "અતિથિ મોડ વાપરતી વખતે",
+                    "profiles": "ઍપ શરૂ કરતી વખતે પ્રોફાઇલ",
+                    "resume": "ઍપ પર પાછા આવો ત્યારે પણ લાગુ પડે છે.",
+                    "neverShow": "બતાવશો નહીં",
+                    "autoShow": "આપમેળે",
+                    "alwaysShow": "હંમેશાં બતાવો",
+                    "noPreference": "કોઈ પસંદગી નથી",
+                    "noReload": "ઍપ શરૂ કરતી વખતે ફરી લોડ ન કરો"
+                }
+            },
+            "subtitles": {
+                "title": "સબટાઇટલ",
+                "options": {
+                    "showLocalSubtitle": "સ્થાનિક ભાષા",
+                    "showHiddenSubtitles": "વધુ ભાષાઓ",
+                    "persistCaptionStyle": "સ્ટાઇલ યાદ રાખો",
+                    "showLocalSubtitleHint": "આપમેળે અનુવાદ માટે સૂચવેલી ભાષાઓમાં ઉમેરો",
+                    "showHiddenSubtitlesHint": "આપમેળે અનુવાદ માટે વધુ ભાષાઓ બતાવો",
+                    "persistCaptionStyleHint": "લખાણનું કદ અને રંગ જાળવી રાખો"
+                }
+            },
+            "videoPlayer": {
+                "title": "પ્લેયર",
+                "options": {
+                    "patching": {
+                        "title": "પ્લેયરનાં બટન",
+                        "options": {
+                            "enableVPUIPatching": "બટન કસ્ટમાઇઝ કરો",
+                            "hidePreviousNextButtons": "અગાઉનો અને આગલો",
+                            "hideSubscribeButton": "સબ્સ્ક્રાઇબ કરો",
+                            "hideLikeButton": "લાઇક કરો",
+                            "hideDislikeButton": "ડિસલાઇક કરો",
+                            "hideSaveButton": "સાચવો",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "AI ને પૂછો",
+                            "showSpeedCtrlBtn": "પ્લેબૅકની ઝડપ",
+                            "enableVPUIPatchingHint": "આ સેટિંગ લાગુ કરવા ઍપ ફરી શરૂ કરો",
+                            "showSpeedCtrlBtnHint": "પ્લેયરનાં નિયંત્રણોમાં ઉમેરો",
+                            "mini": "મિની પ્લેયરનું બટન",
+                            "hideSubscribeButtonHint": "ફક્ત તમે સબ્સ્ક્રાઇબ ન કરેલી ચૅનલો",
+                            "hideSuperThanksButtonHint": "Shopping નું બટન પણ છુપાય છે",
+                            "noButton": "બટન ઉમેરશો નહીં",
+                            "miniPlayer": "YouTube મિની પ્લેયર",
+                            "miniPlayerHint": "YouTube બ્રાઉઝ કરતી વખતે પણ વીડિયો જુઓ",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "અન્ય ઍપની ઉપર વીડિયો ચલાવો"
+                        },
+                        "description": "બટન ઉમેરો કે છુપાવો",
+                        "hide": "છુપાવવાનાં બટન",
+                        "hideHint": "જે બટન છુપાવવા હોય તે પસંદ કરો.",
+                        "gear": "સેટિંગ મેનૂ",
+                        "screenOff": "સ્ક્રીન બંધ",
+                        "share": "શેર કરો",
+                        "customSpeed": "ઝડપનું કસ્ટમ મેનૂ",
+                        "customSpeedHint": "સેટિંગમાં ઝડપનું મેનૂ બદલો"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "પસંદગીની ગુણવત્તા",
+                        "subtitle": "ઉપલબ્ધ વિકલ્પોમાંથી સૌથી નજીકની ગુણવત્તા વાપરો."
+                    },
+                    "speedSettings": {
+                        "title": "પ્લેબૅકની ઝડપમાં ફેરફાર",
+                        "subtitle": "ઝડપના બે ક્રમિક વિકલ્પો વચ્ચેનો તફાવત."
+                    },
+                    "seekInterval": {
+                        "title": "આગળ-પાછળ જવાનો સમય",
+                        "subtitle": "ડાબું કે જમણું બટન દબાવતાં દર વખતે કેટલી સેકન્ડ પાછળ કે આગળ જવું તે પસંદ કરો",
+                        "perPress": "દરેક વખતે {{count}} સેકન્ડ"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "પસંદગીનો કોડેક",
+                        "subtitle": "ઉપલબ્ધ હોય ત્યારે વાપરો."
+                    },
+                    "afr": "ફ્રેમ રેટ સરખા રાખો",
+                    "afrPauseDuration": {
+                        "title": "ફેરફાર વખતે વિરામ",
+                        "subtitle": "ડિસ્પ્લેનો મોડ બદલાય ત્યારે વીડિયો થોભાવો."
+                    },
+                    "codecAny": "કોઈ પણ",
+                    "qualityAuto": "આપમેળે",
+                    "overlays": {
+                        "title": "પ્લેયર પર દેખાતી આઇટમ",
+                        "description": "સંબંધિત વીડિયો, એન્ડ સ્ક્રીન",
+                        "related": "સંબંધિત વીડિયો",
+                        "relatedHint": "વીડિયો ચાલતો હોય ત્યારે મળતાં સૂચનો",
+                        "endCards": "એન્ડ સ્ક્રીન કાર્ડ",
+                        "endCardsHint": "વીડિયોના અંતે દેખાતી લિંક",
+                        "paidPromo": "પેઇડ પ્રમોશનનું લેબલ",
+                        "paidPromoHint": "“પેઇડ પ્રમોશન સામેલ છે”",
+                        "inactivity": "નિષ્ક્રિયતા વખતે સંદેશ",
+                        "inactivityHint": "“શું તમે હજી પણ જોઈ રહ્યા છો?”"
+                    },
+                    "afrHint": "વીડિયો પ્રમાણે રિફ્રેશ રેટ બદલો"
+                }
+            },
+            "time": {
+                "second": "{{count}} સેકન્ડ",
+                "seconds": "{{count}} સેકન્ડ",
+                "minute": "{{count}} મિનિટ",
+                "minutes": "{{count}} મિનિટ"
+            },
+            "uiSettings": {
+                "title": "દેખાવ",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "જોયેલા વીડિયો છુપાવો"
+                    },
+                    "screenDimming": {
+                        "title": "આપમેળે પ્રકાશ ઓછો કરો",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "કેટલા સમય પછી પ્રકાશ ઓછો કરવો"
+                            },
+                            "dimmingOpacity": {
+                                "title": "પ્રકાશ કેટલો ઓછો કરવો"
+                            },
+                            "description": "ઉપયોગ ન થતો હોય ત્યારે સ્ક્રીનનો પ્રકાશ ઓછો કરો"
+                        },
+                        "subtitle": "વીડિયો ચાલતો હોય ત્યારે પ્રકાશ ઓછો નહીં થાય."
+                    },
+                    "customizeSidebar": {
+                        "title": "સાઇડબારની આઇટમ",
+                        "subtitle": "ટિક કરેલી આઇટમ બતાવો."
+                    },
+                    "sortSidebarContents": {
+                        "title": "સાઇડબારનો ક્રમ",
+                        "subtitle": "ખસેડવા માટે આઇટમ પસંદ કરો.",
+                        "moveUp": {
+                            "title": "ઉપર ખસેડો"
+                        },
+                        "moveDown": {
+                            "title": "નીચે ખસેડો"
+                        },
+                        "addToSidebar": "સાઇડબારમાં ચૅનલ ઉમેરો",
+                        "removeFromSidebar": "સાઇડબારમાંથી ચૅનલ કાઢો"
+                    },
+                    "launchToOnStartup": {
+                        "title": "ઍપ શરૂ કરતી વખતે ખૂલતું પેજ"
+                    },
+                    "categories": {
+                        "search": "શોધો",
+                        "home": "હોમ",
+                        "sports": "રમતગમત",
+                        "news": "સમાચાર",
+                        "music": "સંગીત",
+                        "podcasts": "પૉડકાસ્ટ",
+                        "moviesAndTv": "મૂવી અને ટીવી",
+                        "live": "લાઇવ",
+                        "gaming": "ગેમિંગ",
+                        "subscriptions": "સબ્સ્ક્રિપ્શન",
+                        "library": "લાઇબ્રેરી",
+                        "more": "વધુ",
+                        "searchResults": "શોધ પરિણામો"
+                    },
+                    "sortSubscriptionsByAlphabet": "નામ પ્રમાણે ગોઠવો",
+                    "disableChannelsOnSidebar": "ચૅનલો છુપાવો",
+                    "clock": {
+                        "title": "ઘડિયાળ",
+                        "options": {
+                            "enableClock": "ચાલુ કરો",
+                            "isClock12HourFormat": "૧૨ કલાકની ઘડિયાળ",
+                            "clockShowSeconds": "સેકન્ડ બતાવો",
+                            "clockHideWhenVideoPlaying": "પ્લેયરમાં છુપાવો",
+                            "enableClockHint": "સ્ક્રીનની ઉપર જમણા ખૂણે"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "થંબનેલ મોટી ન કરો",
+                    "enableShrinkingThumbnails": "થંબનેલ નાની કરો",
+                    "hideVoiceSearchButton": "માઇક્રોફોનનું બટન છુપાવો",
+                    "microphoneHint": "શોધ પેજ પર",
+                    "theme": {
+                        "title": "થીમના રંગો",
+                        "description": "સાઇડબાર અને પેજની પૃષ્ઠભૂમિ",
+                        "sidebar": "સાઇડબાર",
+                        "main": "મુખ્ય સ્ક્રીન",
+                        "reset": "રંગો રીસેટ કરો",
+                        "resetHint": "સાઇડબાર અને મુખ્ય સ્ક્રીન",
+                        "resetTitle": "બંને રંગો રીસેટ કરવા છે?",
+                        "resetDescription": "બંને માટે YouTube ના રંગો વાપરો.",
+                        "nearBlack": "લગભગ કાળો",
+                        "black": "કાળો",
+                        "charcoal": "કોલસા જેવો રાખોડી",
+                        "navy": "ઘેરો વાદળી",
+                        "green": "ઘેરો લીલો",
+                        "purple": "જાંબલી",
+                        "red": "વાઇન જેવો લાલ",
+                        "custom": "કસ્ટમ રંગ",
+                        "customHint": "રંગનો કોડ દાખલ કરો",
+                        "hex": "છ અંકનો હેક્સ કોડ દાખલ કરો",
+                        "editHint": "← → અંક પસંદ કરો  ·  ↑ ↓ અંક બદલો",
+                        "saveHint": "લાગુ કરવા OK · રદ કરવા પાછા જાઓ"
+                    }
+                }
+            },
+            "updater": {
+                "label": "અપડેટ",
+                "title": "TizenTube Cobalt Enhanced માટેનાં અપડેટ",
+                "versionSubtitle": "ઇન્સ્ટૉલ કરેલું વર્ઝન {{version}}",
+                "options": {
+                    "checkForUpdates": "અપડેટ છે કે નહીં તે તપાસો",
+                    "checkForUpdatesOnStartup": "ઍપ શરૂ કરતી વખતે તપાસો",
+                    "dev": "પ્રી-રિલીઝ વર્ઝન પણ સામેલ કરો"
+                },
+                "updateAvailable": {
+                    "title": "અપડેટ ઉપલબ્ધ છે",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "રિલીઝની તારીખ: {{date}}",
+                "updateNow": {
+                    "title": "અપડેટ ડાઉનલોડ કરો",
+                    "subtitle": "ડાઉનલોડ થયા પછી Android તમને ઇન્સ્ટૉલ કરવાની પુષ્ટિ કરવા કહેશે."
+                },
+                "remindLater": {
+                    "title": "મને પછી યાદ કરાવો",
+                    "subtitle": "૨૪ કલાક સુધી ઍપ શરૂ કરતી વખતે અપડેટ તપાસશો નહીં."
+                },
+                "upToDate": {
+                    "title": "તમારું વર્ઝન અપ ટુ ડેટ છે"
+                },
+                "checkFailed": {
+                    "title": "અપડેટ છે કે નહીં તે તપાસી શકાયું નહીં",
+                    "subtitle": "ઇન્ટરનેટ કનેક્શન અને વર્ઝનની ઉપલબ્ધતા તપાસીને ફરી પ્રયાસ કરો."
+                },
+                "downloadFailed": {
+                    "title": "ડાઉનલોડ શરૂ થઈ શક્યું નહીં",
+                    "subtitle": "ચાલુ ડાઉનલોડ પૂરું થાય પછી ફરી પ્રયાસ કરો."
+                },
+                "downloading": {
+                    "title": "અપડેટ ડાઉનલોડ થઈ રહ્યું છે",
+                    "subtitle": "ફાઇલની ચકાસણી પૂરી થાય ત્યાં સુધી રાહ જુઓ."
+                }
+            },
+            "restart": {
+                "title": "ફરી શરૂ કરો",
+                "confirm": "ઍપ ફરી શરૂ કરવી છે?"
+            },
+            "feed": {
+                "title": "ફીડ",
+                "hideShorts": "Shorts છુપાવો",
+                "expandPreviews": "વધુ વીડિયોની ઝલક જુઓ",
+                "watched": "જોયેલા ભાગની ટકાવારી",
+                "over": "{{percent}}% કરતાં વધુ",
+                "pages": "પેજ"
+            },
+            "navigation": {
+                "title": "નૅવિગેશન",
+                "itemsHint": "શું બતાવવું તે પસંદ કરો",
+                "orderHint": "આઇટમ ઉપર કે નીચે ખસેડો",
+                "channelsHint": "પિન કરેલી ચૅનલો સિવાય",
+                "pinButton": "સાઇડબારમાં ઉમેરવાનું બટન",
+                "pinHint": "ચૅનલનાં પેજ પર",
+                "sortHint": "સબ્સ્ક્રિપ્શનને લાગુ પડે છે",
+                "hidden": "છુપાવેલું"
+            }
+        },
+        "ttSettings": {
+            "open": "સેટિંગ ખોલો"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "પ્રાયોજિત ભાગ",
+            "intro": "પ્રસ્તાવના",
+            "outro": "સમાપન",
+            "interaction": "લાઇક અને સબ્સ્ક્રાઇબ કરવાનું રિમાઇન્ડર",
+            "selfpromo": "પોતાનો પ્રચાર",
+            "preview": "સારાંશ અથવા ઝલક",
+            "filler": "આડવાતો",
+            "music_offtopic": "સંગીત વગરનો ભાગ"
+        },
+        "toasts": {
+            "skipping": "{{segment}} છોડી રહ્યા છીએ",
+            "notSkipping": "{{segment}} છોડતા નથી (અગાઉ છોડ્યાની સંખ્યા: {{count}})",
+            "skip": "{{segment}} છોડો",
+            "skipToHighlight": "સીધા હાઇલાઇટ પર જાઓ"
+        }
+    },
+    "player": {
+        "like": "લાઇક કરો",
+        "playbackSpeed": {
+            "title": "પ્લેબૅકની ઝડપ",
+            "button": "ઝડપનાં નિયંત્રણો",
+            "fixStuttering": "વીડિયો અટકી અટકીને ચાલતો હોય તો સુધારો (1.0001x)"
+        },
+        "miniPlayer": "મિની પ્લેયર",
+        "pictureInPicture": "પિક્ચર-ઇન-પિક્ચર",
+        "share": {
+            "title": "શેર કરો",
+            "button": "શેર કરો",
+            "qrCodeScanMessage": "આ વીડિયો શેર કરવા માટે નીચેનો QR કોડ સ્કૅન કરો."
+        },
+        "screenOff": "સ્ક્રીન બંધ કરો",
+        "queue": {
+            "title": "કતારમાંના વીડિયો",
+            "clear": "કતાર ખાલી કરો"
+        },
+        "subtitles": {
+            "otherLanguages": "અન્ય ભાષાઓ"
+        }
+    },
+    "sidebar": {
+        "refresh": "હોમ પેજ રિફ્રેશ કરો"
+    },
+    "videoMenu": {
+        "customize": "દબાવી રાખતાં ખૂલતું મેનૂ કસ્ટમાઇઝ કરો",
+        "discover": "વીડિયોના વિકલ્પો અહીં જોવા માટે તેના પર બટન દબાવી રાખો.",
+        "order": "મેનૂનો ક્રમ",
+        "addToQueue": "કતારમાં ઉમેરો"
+    },
+    "toasts": {
+        "videoAddedToQueue": "વીડિયો કતારમાં ઉમેર્યો.",
+        "videoQueueCleared": "વીડિયોની કતાર ખાલી કરી.",
+        "sidebarContentsUpdated": {
+            "title": "સાઇડબાર અપડેટ થયો",
+            "subtitle": "સાઇડબારની આઇટમ અપડેટ થઈ છે."
+        }
+    }
 }

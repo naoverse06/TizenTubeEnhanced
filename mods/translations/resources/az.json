@@ -5,58 +5,147 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock parametrləri",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "SponsorBlock funksiyasını aktivləşdir",
-                    "showSBToasts": "SponsorBlock bildirişlərini göstər"
+                    "enableSB": "Aktiv et",
+                    "showSBToasts": "Keçilən hissələr barədə bildirişlər",
+                    "segmentLabels": {
+                        "sponsor": "Sponsor hissələri",
+                        "intro": "Giriş",
+                        "outro": "Sonluq",
+                        "interaction": "Bəyənməyə və abunə olmağa çağırış",
+                        "selfpromo": "Özünüreklam",
+                        "preview": "Önbaxış və ya xülasə",
+                        "filler": "Mövzudan yayınmalar və zarafatlar",
+                        "music_offtopic": "Musiqisiz hissələr"
+                    },
+                    "enableSBHint": "İzləyicilərin qeyd etdiyi hissələrdən istifadə et",
+                    "behavior": "Hissələri keçmə üsulu",
+                    "behaviorHint": "Avtomatik, əl ilə və ya yalnız işarə",
+                    "highlight": "Əsas məqam düyməsi",
+                    "highlightHint": "Əsas məqama keç",
+                    "showSBToastsHint": "Avtomatik keçilən hissələri göstər",
+                    "auto": "Avtomatik keç",
+                    "autoHint": "Hissəni avtomatik keç",
+                    "manual": "Əl ilə keç",
+                    "manualHint": "“Keç” düyməsini göstər",
+                    "marker": "Yalnız işarə",
+                    "markerHint": "Oxutma zolağında işarələ"
                 }
             },
             "dearrow": {
-                "title": "DeArrow parametrləri"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Video ID-lərini SponsorBlock-a göndər",
+                    "thumbnailPrivacy": "ID-ləri və kadrların vaxtını da göndər",
+                    "description": "İcmanın təklif etdiyi başlıqlar və miniatürlər",
+                    "originals": "Orijinalları saxla",
+                    "titles": "Yalnız başlıqlar",
+                    "both": "Başlıqlar və miniatürlər"
+                }
             },
             "misc": {
-                "title": "Digər parametrlər",
+                "title": "Ümumi",
                 "options": {
-                    "fixUI": "İnterfeysi düzəlt",
-                    "hqThumbnails": "Yüksək keyfiyyətli miniatürləri aktivləşdir"
+                    "fixUI": "Tam animasiyalar",
+                    "hqThumbnails": "Yüksək keyfiyyətli miniatürlər",
+                    "fixUISubtitle": "Tətbiq etmək üçün yenidən başlat",
+                    "skipProfilesOnExit": "Çıxışda profil seçimini keç",
+                    "skipProfilesOnExitHint": "Tətbiqi birbaşa bağla",
+                    "hideSignIn": "Giriş xatırlatmasını gizlət",
+                    "hideSignInHint": "Qonaq rejimində",
+                    "profiles": "Açılışda profil seçimi",
+                    "resume": "Tətbiqə qayıdanda da qüvvədədir.",
+                    "neverShow": "Göstərmə",
+                    "autoShow": "Avtomatik",
+                    "alwaysShow": "Həmişə göstər",
+                    "noPreference": "Üstünlük yoxdur",
+                    "noReload": "Açılışda yenidən yükləməni keç"
                 }
             },
             "subtitles": {
-                "title": "Subtitr parametrləri",
+                "title": "Subtitrlər",
                 "options": {
-                    "showLocalSubtitle": "Yerli subtitri göstər",
-                    "showHiddenSubtitles": "Gizli subtitrləri göstər"
+                    "showLocalSubtitle": "Yerli dil",
+                    "showHiddenSubtitles": "Daha çox dil",
+                    "persistCaptionStyle": "Üslubu yadda saxla",
+                    "showLocalSubtitleHint": "Avtomatik tərcümə təkliflərinə əlavə et",
+                    "showHiddenSubtitlesHint": "Avtomatik tərcümə üçün daha çox dil göstər",
+                    "persistCaptionStyleHint": "Mətnin ölçüsünü və rəngini saxla"
                 }
             },
             "videoPlayer": {
-                "title": "Video pleyerinin parametrləri",
+                "title": "Pleyer",
                 "options": {
                     "patching": {
-                        "title": "Video pleyerinin interfeysinin düzəlişi",
+                        "title": "Pleyer düymələri",
                         "options": {
-                            "enableVPUIPatching": "Video pleyerinin interfeysinin düzəlişini aktivləşdir",
-                            "showSpeedCtrlBtn": "Sürət idarəsi düyməsini göstər"
-                        }
+                            "enableVPUIPatching": "Düymələri fərdiləşdir",
+                            "showSpeedCtrlBtn": "Oxutma sürəti",
+                            "hidePreviousNextButtons": "Əvvəlki və növbəti",
+                            "hideSubscribeButton": "Abunə ol",
+                            "hideLikeButton": "Bəyən",
+                            "hideDislikeButton": "Bəyənmə",
+                            "hideSaveButton": "Yadda saxla",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Süni intellektdən soruş",
+                            "enableVPUIPatchingHint": "Bu ayarın qüvvəyə minməsi üçün yenidən başlat",
+                            "showSpeedCtrlBtnHint": "Pleyerin idarəetmə panelinə əlavə et",
+                            "mini": "Kiçik pleyer düyməsi",
+                            "hideSubscribeButtonHint": "Yalnız abunə olmadığın kanallarda",
+                            "hideSuperThanksButtonHint": "Shopping düyməsini də gizlədir",
+                            "noButton": "Düymə əlavə etmə",
+                            "miniPlayer": "YouTube kiçik pleyeri",
+                            "miniPlayerHint": "YouTube-da gəzişərkən videoya bax",
+                            "androidPip": "Android-də PiP rejimi",
+                            "androidPipHint": "Digər tətbiqlərin üzərində oxut"
+                        },
+                        "description": "Düymələri əlavə et və ya gizlət",
+                        "hide": "Gizlədiləcək düymələr",
+                        "hideHint": "Gizlətmək istədiyin düymələri seç.",
+                        "gear": "Ayarlar menyusu",
+                        "screenOff": "Ekranı söndür",
+                        "share": "Paylaş",
+                        "customSpeed": "Fərdi sürət menyusu",
+                        "customSpeedHint": "Ayarlardakı sürət menyusunu əvəz et"
                     },
                     "preferredVideoQuality": {
-                        "title": "Üstün tutulan video keyfiyyəti",
-                        "subtitle": "Oxutma üçün üstün tutulan və ya ona ən yaxın video keyfiyyətini seç"
+                        "title": "Üstünlük verilən keyfiyyət",
+                        "subtitle": "Mövcud olan ən yaxın keyfiyyəti seç."
                     },
                     "speedSettings": {
-                        "title": "Sürət dəyişmə addımı",
-                        "subtitle": "Video oxutma sürətinin dəyişmə addımını təyin et"
+                        "title": "Sürət addımı",
+                        "subtitle": "Ardıcıl sürət seçimləri arasındakı fərq."
                     },
                     "preferredVideoCodec": {
-                        "title": "Üstün tutulan video kodeki",
-                        "subtitle": "Oxutma üçün üstün tutulan video kodekini seç"
+                        "title": "Üstünlük verilən kodek",
+                        "subtitle": "Mövcud olduqda istifadə et."
                     },
-                    "afr": "Avtomatik kadr tezliyi",
+                    "afr": "Kadr tezliyini uyğunlaşdır",
                     "afrPauseDuration": {
-                        "title": "Avtomatik kadr tezliyi fasiləsi",
-                        "subtitle": "Kadr tezliyi dəyişərkən oxutma fasiləsini saniyə ilə təyin et"
+                        "title": "Keçid zamanı fasilə",
+                        "subtitle": "Ekran rejimi dəyişərkən oxutmaya fasilə ver."
                     },
                     "codecAny": "İstənilən",
-                    "qualityAuto": "Avtomatik"
+                    "qualityAuto": "Avtomatik",
+                    "seekInterval": {
+                        "title": "İrəli və geri çəkmə intervalı",
+                        "subtitle": "Sol və ya sağ düyməyə hər basanda videonun neçə saniyə geri və ya irəli gedəcəyini seç",
+                        "perPress": "Hər basanda {{count}} saniyə"
+                    },
+                    "overlays": {
+                        "title": "Video üzərindəki elementlər",
+                        "description": "Əlaqəli videolar, son ekranlar",
+                        "related": "Əlaqəli videolar",
+                        "relatedHint": "Oxutma zamanı tövsiyələr",
+                        "endCards": "Son ekran kartları",
+                        "endCardsHint": "Videonun sonundakı keçidlər",
+                        "paidPromo": "Ödənişli reklam etiketi",
+                        "paidPromoHint": "“Ödənişli reklam var”",
+                        "inactivity": "Fəaliyyətsizlik zamanı sorğu",
+                        "inactivityHint": "“Hələ də baxırsan?”"
+                    },
+                    "afrHint": "Videoya uyğun yenilənmə tezliyi"
                 }
             },
             "time": {
@@ -66,30 +155,32 @@
                 "minutes": "{{count}} dəqiqə"
             },
             "uiSettings": {
-                "title": "İstifadəçi interfeysi parametrləri",
+                "title": "Görünüş",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Baxılmış videoların gizlədilməsi"
+                        "title": "Baxılmış videoları gizlət"
                     },
                     "screenDimming": {
-                        "title": "Ekranın qaraldılması",
+                        "title": "Avtomatik qaraltma",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Qaralma gecikməsi"
+                                "title": "Qaraltmaya qədər vaxt"
                             },
                             "dimmingOpacity": {
-                                "title": "Qaralma səviyyəsi"
-                            }
-                        }
+                                "title": "Qaraltma səviyyəsi"
+                            },
+                            "description": "Fəaliyyət olmadıqda ekranı qaralt"
+                        },
+                        "subtitle": "Video oxudularkən ekran qaralmır."
                     },
                     "sortSidebarContents": {
-                        "title": "Yan panel bölmələrinin sıralanması",
-                        "subtitle": "Yan panel bölmələrini istədiyin kimi sırala",
+                        "title": "Yan paneldəki sıra",
+                        "subtitle": "Yerini dəyişmək istədiyin elementi seç.",
                         "moveUp": {
-                            "title": "Yuxarı apar"
+                            "title": "Yuxarı köçür"
                         },
                         "moveDown": {
-                            "title": "Aşağı apar"
+                            "title": "Aşağı köçür"
                         },
                         "addToSidebar": "Kanalı yan panelə əlavə et",
                         "removeFromSidebar": "Kanalı yan paneldən çıxar"
@@ -112,40 +203,158 @@
                         "more": "Daha çox",
                         "searchResults": "Axtarış nəticələri"
                     },
-                    "sortSubscriptionsByAlphabet": "Abunəlikləri əlifba sırası ilə düz",
-                    "disableChannelsOnSidebar": "Yan paneldə kanalları söndür",
+                    "sortSubscriptionsByAlphabet": "Ada görə sırala",
+                    "disableChannelsOnSidebar": "Kanalları gizlət",
                     "clock": {
                         "title": "Saat",
                         "options": {
-                            "enableClock": "Saatı aktivləşdir",
-                            "isClock12HourFormat": "Saatı 12 saatlıq formatda göstər",
-                            "clockShowSeconds": "Saatda saniyələri göstər",
-                            "clockHideWhenVideoPlaying": "Video oxudularkən saatı gizlət"
+                            "enableClock": "Aktiv et",
+                            "isClock12HourFormat": "12 saatlıq format",
+                            "clockShowSeconds": "Saniyələri göstər",
+                            "clockHideWhenVideoPlaying": "Pleyerdə gizlət",
+                            "enableClockHint": "Ekranın yuxarı sağ küncündə"
                         }
                     },
-                    "disableEnlargingThumbnails": "Böyüdülmüş miniatürləri söndür",
-                    "enableShrinkingThumbnails": "Kiçildilmiş miniatürləri aktivləşdir"
+                    "disableEnlargingThumbnails": "Miniatürləri böyütmə",
+                    "enableShrinkingThumbnails": "Miniatürləri kiçilt",
+                    "customizeSidebar": {
+                        "title": "Yan panel elementləri",
+                        "subtitle": "İşarələnmiş elementləri göstər."
+                    },
+                    "hideVoiceSearchButton": "Mikrofon düyməsini gizlət",
+                    "microphoneHint": "Axtarış səhifəsində",
+                    "theme": {
+                        "title": "Tema rəngləri",
+                        "description": "Yan panelin və səhifələrin fonu",
+                        "sidebar": "Yan panel",
+                        "main": "Əsas ekran",
+                        "reset": "Rəngləri sıfırla",
+                        "resetHint": "Yan panel və əsas ekran",
+                        "resetTitle": "Hər iki rəng sıfırlansın?",
+                        "resetDescription": "Hər iki fon üçün YouTube rəngləri istifadə olunacaq.",
+                        "nearBlack": "Qaraya yaxın",
+                        "black": "Qara",
+                        "charcoal": "Kömür rəngi",
+                        "navy": "Tünd göy",
+                        "green": "Meşə yaşılı",
+                        "purple": "Bənövşəyi",
+                        "red": "Şərab qırmızısı",
+                        "custom": "Fərdi rəng",
+                        "customHint": "Rəng kodunu daxil et",
+                        "hex": "6 rəqəmli HEX kodu daxil et",
+                        "editHint": "← → Rəqəmi seç  ·  ↑ ↓ Rəqəmi dəyiş",
+                        "saveHint": "Təsdiq üçün OK · Ləğv etmək üçün Geri"
+                    }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced yeniləyicisi",
-                "versionSubtitle": "Cari versiya: {{version}}",
+                "title": "TizenTube Cobalt Enhanced yeniləmələri",
+                "versionSubtitle": "Quraşdırılmış versiya {{version}}",
                 "options": {
                     "checkForUpdates": "Yeniləmələri yoxla",
-                    "checkForUpdatesOnStartup": "Başlanğıcda yeniləmələri yoxla"
+                    "checkForUpdatesOnStartup": "Açılışda yoxla",
+                    "dev": "Sınaq versiyalarını da daxil et"
                 },
                 "updateAvailable": {
                     "title": "Yeniləmə mövcuddur",
-                    "subtitle": "TizenTube Cobalt Enhanced üçün yeni versiya: {{latestVersion}}, cari: {{currentVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
                 "releaseDate": "Buraxılış tarixi: {{date}}",
                 "remindLater": {
-                    "title": "Sonra xatırlat"
+                    "title": "Sonra xatırlat",
+                    "subtitle": "Açılışda yeniləmə yoxlamalarını 24 saat dayandır."
                 },
                 "checkFailed": {
-                    "title": "TizenTube Cobalt Enhanced yeniləmələri yoxlanılmadı"
+                    "title": "Yeniləmələri yoxlamaq mümkün olmadı",
+                    "subtitle": "Bağlantını və versiyanın əlçatanlığını yoxla, sonra yenidən cəhd et."
+                },
+                "label": "Yeniləmələr",
+                "updateNow": {
+                    "title": "Yeniləməni endir",
+                    "subtitle": "Fayl endiriləndən sonra Android quraşdırmanı təsdiqləməyini istəyəcək."
+                },
+                "upToDate": {
+                    "title": "Ən son versiya quraşdırılıb"
+                },
+                "downloadFailed": {
+                    "title": "Endirməni başlatmaq mümkün olmadı",
+                    "subtitle": "Cari endirmənin tamamlanmasını gözlə və yenidən cəhd et."
+                },
+                "downloading": {
+                    "title": "Yeniləmə endirilir",
+                    "subtitle": "Faylın yoxlanılmasını gözlə."
                 }
+            },
+            "adBlock": "Reklamları gizlət",
+            "aiChannelFilter": {
+                "title": "Süni intellekt kanalları üçün filtr",
+                "enable": "Aktiv et",
+                "description": "Kanalları bu televizorda AiSList siyahısı ilə müqayisə edir.",
+                "warnlist": "Orta ehtimallı uyğunluqları da əlavə et",
+                "warnlistDescription": "Bəzi kanallar səhvən gizlədilə bilər.",
+                "home": "Əsas səhifə",
+                "search": "Axtarış nəticələri",
+                "suggestions": "Pleyerdəki tövsiyələr",
+                "locations": "Əlavə filtr",
+                "locationsHelp": "Yalnız hər iki menyuda seçilmiş səhifələrdə.",
+                "privacy": "Video ID-lərini YouTube-a göndərə bilər",
+                "lists": "Siyahılar və statistika",
+                "credit": "AiSList — Override92 və digər müəlliflər · CC BY-NC 4.0",
+                "exceptions": "İcazə verilən kanallar",
+                "guide": "Bu yaxınlarda gizlədilən kanala icazə ver və səhifəni yenidən aç.",
+                "empty": "Hələ heç bir kanal gizlədilməyib",
+                "allow": "İcazə ver: {{name}}",
+                "remove": "Siyahıdan çıxar: {{name}}",
+                "refresh": "İndi yenilə",
+                "check": "Statusu yoxlamaq üçün seç",
+                "help": "Siyahılar yüklənəndə səhifəni yenilə. Yükləyəni bilinməyən videolar gizlədilmir.",
+                "last": "Son tam yeniləmə · {{time}}",
+                "never": "Siyahılar hələ tam endirilməyib",
+                "counts": "24 saatda gizlədilib: {{daily}} · Cəmi: {{total}}",
+                "scope": "Eyni videonun təkrar göstərilməsi də nəzərə alınır.",
+                "ready": "Siyahılar aktualdır",
+                "off": "Filtr aktiv deyil",
+                "loading": "Siyahılar yenilənir…",
+                "unavailable": "Siyahı əlçatan deyil",
+                "stale": "Yeniləmə alınmadı · Saxlanmış siyahılardan istifadə edilir",
+                "reopen": "Dəyişikliklərdən sonra səhifəni yenidən aç.",
+                "moderate": "Orta ehtimal · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Qiymətləndirmələrin sayını göstər",
+                    "privacy": "Aktiv olduqda video ID-lərini göndərir",
+                    "full": "Sayları qısaltmadan göstər",
+                    "estimate": "Bəyənməmə sayı təxminidir.",
+                    "example": "12,3 min → 12 345"
+                }
+            },
+            "restart": {
+                "title": "Yenidən başlat",
+                "confirm": "Tətbiq yenidən başladılsın?"
+            },
+            "feed": {
+                "title": "Video lenti",
+                "hideShorts": "Shorts videolarını gizlət",
+                "expandPreviews": "Daha çox videoya önbaxış",
+                "watched": "Baxılmış hissənin faizi",
+                "over": "{{percent}}%-dən çox",
+                "pages": "Səhifələr"
+            },
+            "navigation": {
+                "title": "Naviqasiya",
+                "itemsHint": "Nələrin göstəriləcəyini seç",
+                "orderHint": "Elementləri yuxarı və ya aşağı köçür",
+                "channelsHint": "Bərkidilmiş kanallar istisnadır",
+                "pinButton": "“Yan panelə əlavə et” düyməsi",
+                "pinHint": "Kanal səhifələrində",
+                "sortHint": "Abunəliklərə tətbiq olunur",
+                "hidden": "Gizli"
             }
+        },
+        "ttSettings": {
+            "open": "Ayarları aç"
         }
     },
     "sponsorblock": {
@@ -153,16 +362,15 @@
             "sponsor": "sponsor hissəsi",
             "intro": "giriş",
             "outro": "sonluq",
-            "interaction": "qarşılıqlı əlaqə xatırlatması",
+            "interaction": "bəyənmək və abunə olmaq üçün xatırlatma",
             "selfpromo": "özünüreklam",
             "preview": "xülasə və ya önbaxış",
             "filler": "mövzudan yayınmalar",
-            "music_offtopic": "musiqisiz hissə",
-            "poi_highlight": "əsas məqam"
+            "music_offtopic": "musiqisiz hissə"
         },
         "toasts": {
             "skipping": "{{segment}} keçilir",
-            "notSkipping": "{{segment}} keçilmir ({{count}} dəfə keçilib)",
+            "notSkipping": "{{segment}} keçilmir (indiyədək {{count}} dəfə keçilib)",
             "skip": "Keç: {{segment}}",
             "skipToHighlight": "Əsas məqama keç"
         }
@@ -171,24 +379,51 @@
         "playbackSpeed": {
             "title": "Oxutma sürəti",
             "button": "Sürət idarəsi",
-            "fixStuttering": "Donmaları düzəlt (1.0001x)"
+            "fixStuttering": "Videoda ilişmələri aradan qaldır (1,0001×)"
         },
         "miniPlayer": "Kiçik pleyer",
         "pictureInPicture": "Şəkil içində şəkil",
-        "withTizenTube": "TizenTube Cobalt Enhanced ilə",
         "share": {
-            "title": "Paylaşma",
+            "title": "Paylaş",
             "button": "Paylaş",
             "qrCodeScanMessage": "Videonu paylaşmaq üçün aşağıdakı QR kodunu oxut."
         },
-        "screenOff": "Ekranı söndür"
+        "screenOff": "Ekranı söndür",
+        "like": "Bəyən",
+        "queue": {
+            "title": "Növbədəki videolar",
+            "clear": "Növbəni təmizlə"
+        },
+        "subtitles": {
+            "otherLanguages": "Digər dillər"
+        }
     },
     "toasts": {
         "videoAddedToQueue": "Video növbəyə əlavə edildi.",
         "videoQueueCleared": "Video növbəsi təmizləndi.",
         "sidebarContentsUpdated": {
-            "title": "Yan panel bölmələri yeniləndi",
+            "title": "Yan panel yeniləndi",
             "subtitle": "Yan panel bölmələri yeniləndi."
         }
+    },
+    "common": {
+        "back": "Geri",
+        "cancel": "Ləğv et",
+        "enable": "Aktiv et",
+        "on": "Aktiv",
+        "off": "Deaktiv",
+        "showChecked": "İşarələnmiş elementləri göstər.",
+        "noneSelected": "Heç nə seçilməyib",
+        "selected": "Seçilənlərin sayı: {{count}}",
+        "default": "Standart"
+    },
+    "sidebar": {
+        "refresh": "Əsas səhifəni yenilə"
+    },
+    "videoMenu": {
+        "customize": "Uzun basma menyusunu fərdiləşdir",
+        "discover": "Seçimləri burada görmək üçün videonun üzərinə basıb saxla.",
+        "order": "Menyu elementlərinin sırası",
+        "addToQueue": "Növbəyə əlavə et"
     }
 }

@@ -5,89 +5,356 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "„SponsorBlock“ nustatymai",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Įjungti „SponsorBlock“",
-                    "showSBToasts": "Rodyti „SponsorBlock“ trumpalaikius pranešimus"
+                    "enableSB": "Įjungti",
+                    "showSBToasts": "Pranešimai apie praleidimą",
+                    "segmentLabels": {
+                        "sponsor": "Rėmėjai",
+                        "intro": "Įžanga",
+                        "outro": "Pabaiga",
+                        "interaction": "Raginimas spausti „Patinka“ ir prenumeruoti",
+                        "selfpromo": "Savireklama",
+                        "preview": "Anonsas arba santrauka",
+                        "filler": "Nukrypimai nuo temos ir juokai",
+                        "music_offtopic": "Dalys be muzikos"
+                    },
+                    "enableSBHint": "Naudoti žiūrovų pažymėtas dalis",
+                    "behavior": "Praleidimo būdas",
+                    "behaviorHint": "Automatiškai, rankiniu būdu arba tik pažymėti",
+                    "highlight": "Svarbiausios vietos mygtukas",
+                    "highlightHint": "Pereiti į svarbiausią vietą",
+                    "showSBToastsHint": "Rodyti, kas praleista automatiškai",
+                    "auto": "Automatinis praleidimas",
+                    "autoHint": "Automatiškai praleisti dalį",
+                    "manual": "Praleidimas rankiniu būdu",
+                    "manualHint": "Rodyti praleidimo mygtuką",
+                    "marker": "Tik pažymėti",
+                    "markerHint": "Pažymėti eigos juostoje"
                 }
             },
             "dearrow": {
-                "title": "„DeArrow“ nustatymai"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Siųsti vaizdo įrašų ID į „SponsorBlock“",
+                    "thumbnailPrivacy": "Taip pat siųsti ID ir kadrų laiko žymas",
+                    "description": "Bendruomenės siūlomi pavadinimai ir miniatiūros",
+                    "originals": "Palikti originalus",
+                    "titles": "Tik pavadinimai",
+                    "both": "Pavadinimai ir miniatiūros"
+                }
             },
             "misc": {
-                "title": "Kiti nustatymai",
+                "title": "Bendrieji",
                 "options": {
-                    "fixUI": "Taisyti vartotojo sąsają",
-                    "hqThumbnails": "Įjungti aukštos kokybės miniatiūras"
+                    "fixUI": "Visos animacijos",
+                    "hqThumbnails": "Aukštos kokybės miniatiūros",
+                    "fixUISubtitle": "Įsigalios paleidus iš naujo",
+                    "skipProfilesOnExit": "Išeinant praleisti profilių pasirinkimą",
+                    "skipProfilesOnExitHint": "Iškart užverti programą",
+                    "hideSignIn": "Slėpti priminimą prisijungti",
+                    "hideSignInHint": "Svečio režimu",
+                    "profiles": "Profiliai paleidžiant",
+                    "resume": "Taikoma ir tęsiant darbą.",
+                    "neverShow": "Nerodyti",
+                    "autoShow": "Automatiškai",
+                    "alwaysShow": "Visada rodyti",
+                    "noPreference": "Nenurodyta",
+                    "noReload": "Paleidžiant neįkelti iš naujo"
                 }
             },
             "subtitles": {
-                "title": "Subtitrų nustatymai",
+                "title": "Subtitrai",
                 "options": {
-                    "showLocalSubtitle": "Rodyti vietinius subtitrus",
-                    "showHiddenSubtitles": "Rodyti paslėptus subtitrus"
+                    "showLocalSubtitle": "Vietinė kalba",
+                    "showHiddenSubtitles": "Daugiau kalbų",
+                    "persistCaptionStyle": "Įsiminti stilių",
+                    "showLocalSubtitleHint": "Siūlyti verčiant automatiškai",
+                    "showHiddenSubtitlesHint": "Daugiau automatinio vertimo kalbų",
+                    "persistCaptionStyleHint": "Išlaikyti teksto dydį ir spalvą"
                 }
             },
             "videoPlayer": {
-                "title": "Vaizdo grotuvo nustatymai",
+                "title": "Leistuvė",
                 "options": {
                     "patching": {
-                        "title": "Vaizdo grotuvo vartotojo sąsajos pataisos",
+                        "title": "Leistuvės mygtukai",
                         "options": {
-                            "enableVPUIPatching": "Įjungti vaizdo grotuvo vartotojo sąsajos pataisas",
-                            "showSpeedCtrlBtn": "Rodyti greičio valdymo mygtuką"
-                        }
+                            "enableVPUIPatching": "Tinkinti mygtukus",
+                            "showSpeedCtrlBtn": "Atkūrimo greitis",
+                            "hidePreviousNextButtons": "Ankstesnis ir kitas",
+                            "hideSubscribeButton": "Prenumeruoti",
+                            "hideLikeButton": "Patinka",
+                            "hideDislikeButton": "Nepatinka",
+                            "hideSaveButton": "Išsaugoti",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Klausti DI",
+                            "enableVPUIPatchingHint": "Nustatymas įsigalios paleidus iš naujo",
+                            "showSpeedCtrlBtnHint": "Pridėti prie atkūrimo valdiklių",
+                            "mini": "Minileistuvės mygtukas",
+                            "hideSubscribeButtonHint": "Tik neprenumeruojamuose kanaluose",
+                            "hideSuperThanksButtonHint": "Taip pat slepia mygtuką „Shopping“",
+                            "noButton": "Nepridėti mygtuko",
+                            "miniPlayer": "„YouTube“ minileistuvė",
+                            "miniPlayerHint": "Žiūrėti naršant „YouTube“",
+                            "androidPip": "„Android“ PiP režimas",
+                            "androidPipHint": "Rodyti virš kitų programų"
+                        },
+                        "description": "Pridėti arba slėpti mygtukus",
+                        "hide": "Kuriuos mygtukus slėpti",
+                        "hideHint": "Pasirinkite, kuriuos mygtukus slėpti.",
+                        "gear": "Meniu su krumpliaračio piktograma",
+                        "screenOff": "Išjungti ekraną",
+                        "share": "Bendrinti",
+                        "customSpeed": "Tinkintas greičio meniu",
+                        "customSpeedHint": "Pakeisti greičio meniu nustatymuose"
                     },
                     "preferredVideoQuality": {
-                        "title": "Pageidaujama vaizdo kokybė",
-                        "subtitle": "Pasirinkite pageidaujamą arba antrą geriausią vaizdo kokybę, kuri bus taikoma pradedant atkūrimą"
+                        "title": "Pageidaujama kokybė",
+                        "subtitle": "Naudoti artimiausią galimą kokybę."
                     },
                     "speedSettings": {
-                        "title": "Greičio nustatymų žingsniai",
-                        "subtitle": "Nustatykite vaizdo įrašo atkūrimo greičio keitimo žingsnius"
+                        "title": "Atkūrimo greičio žingsnis",
+                        "subtitle": "Skirtumas tarp greičio parinkčių."
                     },
                     "preferredVideoCodec": {
-                        "title": "Pageidaujamas vaizdo kodekas",
-                        "subtitle": "Pasirinkite norimą vaizdo kodeką atkūrimui"
+                        "title": "Pageidaujamas kodekas",
+                        "subtitle": "Naudoti, jei pasiekiamas."
                     },
-                    "afr": "Automatinis kadrų dažnis",
+                    "afr": "Derinti kadrų dažnį",
                     "afrPauseDuration": {
-                        "title": "Automatinio kadrų dažnio pauzės trukmė",
-                        "subtitle": "Nustatykite trukmę (sekundėmis), kuriai vaizdo įrašo atkūrimas bus pristabdytas, kai keičiate kadrų dažnį"
-                    }
+                        "title": "Pristabdyti perjungiant",
+                        "subtitle": "Pristabdyti atkūrimą keičiantis ekrano režimui."
+                    },
+                    "seekInterval": {
+                        "title": "Persukimo intervalas",
+                        "subtitle": "Pasirinkite, kiek persukti vienu rodyklės kairėn ar dešinėn paspaudimu.",
+                        "perPress": "{{count}} sek. vienu paspaudimu"
+                    },
+                    "codecAny": "Bet kuris",
+                    "qualityAuto": "Automatiškai",
+                    "overlays": {
+                        "title": "Elementai virš vaizdo įrašo",
+                        "description": "Susiję įrašai ir pabaigos užsklandos",
+                        "related": "Susiję vaizdo įrašai",
+                        "relatedHint": "Pasiūlymai atkūrimo metu",
+                        "endCards": "Pabaigos užsklandos kortelės",
+                        "endCardsHint": "Nuorodos įrašo pabaigoje",
+                        "paidPromo": "Mokamos reklamos žyma",
+                        "paidPromoHint": "„Yra mokamos reklamos“",
+                        "inactivity": "Klausimas po neveiklos",
+                        "inactivityHint": "„Ar vis dar žiūrite?“"
+                    },
+                    "afrHint": "Ekrano dažnis pagal vaizdo įrašą"
                 }
             },
             "uiSettings": {
-                "title": "Vartotojo sąsajos nustatymai",
+                "title": "Išvaizda",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Paslėpti peržiūrėtus vaizdo įrašus"
+                        "title": "Slėpti žiūrėtus įrašus"
                     },
                     "screenDimming": {
-                        "title": "Ekrano pritemdymas",
+                        "title": "Automatinis pritemdymas",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Pritemdymo delsa"
+                                "title": "Pritemdyti po"
                             },
                             "dimmingOpacity": {
                                 "title": "Pritemdymo lygis"
-                            }
-                        }
+                            },
+                            "description": "Pritemdyti nenaudojamą ekraną"
+                        },
+                        "subtitle": "Atkuriant vaizdo įrašą ekranas nepritemdomas."
                     },
                     "launchToOnStartup": {
-                        "title": "Pradinis puslapis paleidžiant"
+                        "title": "Pradžios puslapis"
                     },
-                    "sortSubscriptionsByAlphabet": "Rūšiuoti prenumeratas abėcėlės tvarka"
+                    "sortSubscriptionsByAlphabet": "Rikiuoti pagal pavadinimą",
+                    "customizeSidebar": {
+                        "title": "Šoninės juostos elementai",
+                        "subtitle": "Rodyti pažymėtus elementus."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Šoninės juostos tvarka",
+                        "subtitle": "Pasirinkite elementą, kurį norite perkelti.",
+                        "moveUp": {
+                            "title": "Perkelti aukštyn"
+                        },
+                        "moveDown": {
+                            "title": "Perkelti žemyn"
+                        },
+                        "addToSidebar": "Pridėti kanalą prie šoninės juostos",
+                        "removeFromSidebar": "Pašalinti kanalą iš šoninės juostos"
+                    },
+                    "categories": {
+                        "search": "Paieška",
+                        "home": "Pagrindinis",
+                        "sports": "Sportas",
+                        "news": "Naujienos",
+                        "music": "Muzika",
+                        "podcasts": "Tinklalaidės",
+                        "moviesAndTv": "Filmai ir TV",
+                        "live": "Tiesiogiai",
+                        "gaming": "Žaidimai",
+                        "subscriptions": "Prenumeratos",
+                        "library": "Biblioteka",
+                        "more": "Daugiau",
+                        "searchResults": "Paieškos rezultatai"
+                    },
+                    "disableChannelsOnSidebar": "Slėpti kanalus",
+                    "clock": {
+                        "title": "Laikrodis",
+                        "options": {
+                            "enableClock": "Įjungti",
+                            "isClock12HourFormat": "12 valandų formatas",
+                            "clockShowSeconds": "Rodyti sekundes",
+                            "clockHideWhenVideoPlaying": "Slėpti leistuvėje",
+                            "enableClockHint": "Viršutiniame dešiniajame ekrano kampe"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Nedidinti miniatiūrų",
+                    "enableShrinkingThumbnails": "Sumažinti miniatiūras",
+                    "hideVoiceSearchButton": "Slėpti mikrofono mygtuką",
+                    "microphoneHint": "Paieškos puslapyje",
+                    "theme": {
+                        "title": "Temos spalvos",
+                        "description": "Šoninės juostos ir puslapių fonas",
+                        "sidebar": "Šoninė juosta",
+                        "main": "Pagrindinis ekranas",
+                        "reset": "Atkurti spalvas",
+                        "resetHint": "Šoninė juosta ir pagrindinis ekranas",
+                        "resetTitle": "Atkurti abi spalvas?",
+                        "resetDescription": "Abiem naudoti „YouTube“ spalvas.",
+                        "nearBlack": "Beveik juoda",
+                        "black": "Juoda",
+                        "charcoal": "Anglies pilka",
+                        "navy": "Tamsiai mėlyna",
+                        "green": "Miško žalia",
+                        "purple": "Violetinė",
+                        "red": "Vyno raudona",
+                        "custom": "Pasirinktinė spalva",
+                        "customHint": "Įvesti spalvos kodą",
+                        "hex": "Įveskite šešių ženklų HEX kodą",
+                        "editHint": "← → Pasirinkti ženklą  ·  ↑ ↓ Keisti ženklą",
+                        "saveHint": "OK – taikyti · Atgal – atšaukti"
+                    }
                 }
             },
             "updater": {
-                "title": "„TizenTube Cobalt Enhanced“ naujinimo įrankis",
-                "versionSubtitle": "Dabartinė versija: {{version}}",
+                "title": "„TizenTube Cobalt Enhanced“ naujiniai",
+                "versionSubtitle": "Įdiegta versija {{version}}",
                 "options": {
-                    "checkForUpdates": "Tikrinti ar yra naujinimų",
-                    "checkForUpdatesOnStartup": "Tikrinti naujinimus paleidžiant"
+                    "checkForUpdates": "Tikrinti, ar yra naujinimų",
+                    "checkForUpdatesOnStartup": "Tikrinti paleidžiant",
+                    "dev": "Įtraukti išankstines versijas"
+                },
+                "label": "Naujiniai",
+                "updateAvailable": {
+                    "title": "Yra naujinys",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Išleidimo data: {{date}}",
+                "updateNow": {
+                    "title": "Atsisiųsti naujinį",
+                    "subtitle": "Baigus atsisiųsti, „Android“ paprašys patvirtinti diegimą."
+                },
+                "remindLater": {
+                    "title": "Priminti vėliau",
+                    "subtitle": "24 val. netikrinti naujinių paleidžiant programą."
+                },
+                "upToDate": {
+                    "title": "Naudojate naujausią versiją"
+                },
+                "checkFailed": {
+                    "title": "Nepavyko patikrinti, ar yra naujinių",
+                    "subtitle": "Patikrinkite ryšį ir versijos pasiekiamumą, tada bandykite dar kartą."
+                },
+                "downloadFailed": {
+                    "title": "Nepavyko pradėti atsisiuntimo",
+                    "subtitle": "Palaukite, kol bus baigti kiti atsisiuntimai, ir bandykite dar kartą."
+                },
+                "downloading": {
+                    "title": "Atsisiunčiamas naujinys",
+                    "subtitle": "Palaukite, kol bus patikrintas failas."
                 }
+            },
+            "adBlock": "Slėpti skelbimus",
+            "aiChannelFilter": {
+                "title": "Kanalų su DI turiniu filtras",
+                "enable": "Įjungti",
+                "description": "Tikrina kanalus pagal „AiSList“ sąrašą šiame televizoriuje.",
+                "warnlist": "Įtraukti ir vidutinio patikimumo atitiktis",
+                "warnlistDescription": "Gali per klaidą paslėpti kanalus.",
+                "home": "Pagrindinis",
+                "search": "Paieškos rezultatai",
+                "suggestions": "Leistuvės pasiūlymai",
+                "locations": "Papildomas filtras",
+                "locationsHelp": "Tik abiejuose meniu pasirinktuose puslapiuose.",
+                "privacy": "Gali siųsti vaizdo įrašų ID į „YouTube“",
+                "lists": "Sąrašai ir statistika",
+                "credit": "„AiSList“ sukūrė Override92 ir kiti autoriai · CC BY-NC 4.0",
+                "exceptions": "Leidžiami kanalai",
+                "guide": "Leiskite rodyti neseniai paslėptą kanalą ir vėl atverkite puslapį.",
+                "empty": "Dar nėra paslėptų kanalų",
+                "allow": "Leisti rodyti „{{name}}“",
+                "remove": "Pašalinti {{name}}",
+                "refresh": "Atnaujinti dabar",
+                "check": "Pasirinkite, kad patikrintumėte būseną",
+                "help": "Kai sąrašai bus įkelti, atnaujinkite puslapį. Nežinomų autorių įrašai liks matomi.",
+                "last": "Paskutinis visų sąrašų atnaujinimas · {{time}}",
+                "never": "Dar neatsisiųsti visi sąrašai",
+                "counts": "Per 24 val. paslėpta: {{daily}} · Iš viso: {{total}}",
+                "scope": "Įskaičiuojami ir pakartotiniai to paties įrašo parodymai.",
+                "ready": "Sąrašai atnaujinti",
+                "off": "Filtras neaktyvus",
+                "loading": "Atnaujinami sąrašai…",
+                "unavailable": "Sąrašas nepasiekiamas",
+                "stale": "Nepavyko atnaujinti · Naudojami išsaugoti sąrašai",
+                "reopen": "Atlikę pakeitimus iš naujo atverkite puslapį.",
+                "moderate": "Vidutinis patikimumas · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Rodyti įvertinimų skaičių",
+                    "privacy": "Įjungus siunčiami vaizdo įrašų ID",
+                    "full": "Rodyti visus skaitmenis",
+                    "estimate": "Žymų „Nepatinka“ skaičius apytikslis.",
+                    "example": "12,3 tūkst. → 12 345"
+                }
+            },
+            "time": {
+                "second": "{{count}} sekundė",
+                "seconds": "{{count}} sek.",
+                "minute": "{{count}} minutė",
+                "minutes": "{{count}} min."
+            },
+            "restart": {
+                "title": "Paleisti iš naujo",
+                "confirm": "Paleisti programą iš naujo?"
+            },
+            "feed": {
+                "title": "Sklaidos kanalas",
+                "hideShorts": "Slėpti „Shorts“",
+                "expandPreviews": "Daugiau išankstinių peržiūrų",
+                "watched": "Peržiūrėta dalis procentais",
+                "over": "Daugiau nei {{percent}} %",
+                "pages": "Puslapiai"
+            },
+            "navigation": {
+                "title": "Naršymas",
+                "itemsHint": "Pasirinkite, ką rodyti",
+                "orderHint": "Perkelkite elementus aukštyn ar žemyn",
+                "channelsHint": "Išskyrus prisegtus kanalus",
+                "pinButton": "Mygtukas „Pridėti prie šoninės juostos“",
+                "pinHint": "Kanalų puslapiuose",
+                "sortHint": "Taikoma prenumeratoms",
+                "hidden": "Paslėpta"
             }
+        },
+        "ttSettings": {
+            "open": "Atverti nustatymus"
         }
     },
     "sponsorblock": {
@@ -95,18 +362,68 @@
             "sponsor": "remiamas segmentas",
             "intro": "įžanga",
             "outro": "pabaiga",
-            "interaction": "sąveikos priminimas",
+            "interaction": "raginimas spausti „Patinka“ ir prenumeruoti",
             "selfpromo": "savireklama",
             "preview": "santrauka arba anonsas",
             "filler": "pašaliniai komentarai",
-            "music_offtopic": "nemuzikinė dalis",
-            "poi_highlight": "svarbiausias momentas"
+            "music_offtopic": "nemuzikinė dalis"
         },
         "toasts": {
             "skipping": "Praleidžiama: {{segment}}",
-            "notSkipping": "Nepraleidžiama: {{segment}} (praleidimų skaičius: {{count}})",
+            "notSkipping": "Nepraleidžiama: {{segment}} (anksčiau praleista: {{count}})",
             "skip": "Praleisti: {{segment}}",
-            "skipToHighlight": "Pešokti prie svarbiausio momento"
+            "skipToHighlight": "Pereiti į svarbiausią vietą"
+        }
+    },
+    "common": {
+        "back": "Atgal",
+        "cancel": "Atšaukti",
+        "enable": "Įjungti",
+        "on": "Įjungta",
+        "off": "Išjungta",
+        "showChecked": "Rodyti pažymėtus elementus.",
+        "noneSelected": "Nieko nepasirinkta",
+        "selected": "Pasirinkta: {{count}}",
+        "default": "Numatytasis"
+    },
+    "player": {
+        "like": "Patinka",
+        "playbackSpeed": {
+            "title": "Atkūrimo greitis",
+            "button": "Greičio valdikliai",
+            "fixStuttering": "Šalinti trūkčiojimą (1,0001×)"
+        },
+        "miniPlayer": "Minileistuvė",
+        "pictureInPicture": "Vaizdas vaizde",
+        "share": {
+            "title": "Bendrinti",
+            "button": "Bendrinti",
+            "qrCodeScanMessage": "Norėdami bendrinti įrašą, nuskaitykite žemiau pateiktą QR kodą."
+        },
+        "screenOff": "Išjungti ekraną",
+        "queue": {
+            "title": "Vaizdo įrašai eilėje",
+            "clear": "Išvalyti eilę"
+        },
+        "subtitles": {
+            "otherLanguages": "Kitos kalbos"
+        }
+    },
+    "sidebar": {
+        "refresh": "Atnaujinti pagrindinį puslapį"
+    },
+    "videoMenu": {
+        "customize": "Tinkinti ilgo paspaudimo meniu",
+        "discover": "Pažymėkite įrašą ir palaikykite OK, kad čia pamatytumėte galimus veiksmus.",
+        "order": "Meniu tvarka",
+        "addToQueue": "Pridėti prie eilės"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Vaizdo įrašas pridėtas prie eilės.",
+        "videoQueueCleared": "Vaizdo įrašų eilė išvalyta.",
+        "sidebarContentsUpdated": {
+            "title": "Šoninė juosta atnaujinta",
+            "subtitle": "Šoninės juostos turinys atnaujintas."
         }
     }
 }

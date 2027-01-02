@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "بازگشت",
+        "cancel": "لغو",
+        "enable": "فعال کردن",
+        "on": "روشن",
+        "off": "خاموش",
+        "showChecked": "موارد علامت‌خورده نمایش داده می‌شوند.",
+        "noneSelected": "چیزی انتخاب نشده",
+        "selected": "{{count}} مورد انتخاب شده",
+        "default": "پیش‌فرض"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "پنهان کردن تبلیغات",
+            "aiChannelFilter": {
+                "title": "فیلتر کانال‌های هوش مصنوعی",
+                "enable": "فعال کردن",
+                "description": "فهرست AiSList را روی همین تلویزیون بررسی می‌کند.",
+                "warnlist": "فیلتر موارد با احتمال متوسط",
+                "warnlistDescription": "ممکن است بعضی کانال‌ها به‌اشتباه پنهان شوند.",
+                "home": "صفحه اصلی",
+                "search": "نتایج جستجو",
+                "suggestions": "پیشنهادهای پخش‌کننده",
+                "locations": "فیلتر تکمیلی",
+                "locationsHelp": "فقط در صفحه‌هایی که در هر دو منو انتخاب شده‌اند.",
+                "privacy": "ممکن است شناسه ویدیوها به YouTube فرستاده شود",
+                "lists": "فهرست‌ها و آمار",
+                "credit": "فهرست AiSList از Override92 و مشارکت‌کنندگان · CC BY-NC 4.0",
+                "exceptions": "کانال‌های مجاز",
+                "guide": "یکی از کانال‌های تازه پنهان‌شده را مجاز کنید و صفحه را دوباره باز کنید.",
+                "empty": "هنوز هیچ کانالی پنهان نشده",
+                "allow": "مجاز کردن {{name}}",
+                "remove": "حذف {{name}} از فهرست",
+                "refresh": "تازه‌سازی اکنون",
+                "check": "برای بررسی وضعیت انتخاب کنید",
+                "help": "پس از دریافت فهرست‌ها صفحه را تازه کنید. ویدیوهای کانال‌های ناشناس پنهان نمی‌شوند.",
+                "last": "آخرین به‌روزرسانی کامل · {{time}}",
+                "never": "هنوز دانلود کاملی انجام نشده",
+                "counts": "در ۲۴ ساعت گذشته {{daily}} مورد پنهان شد · در مجموع {{total}} مورد",
+                "scope": "هر بار نمایش یک ویدیو جداگانه شمرده می‌شود.",
+                "ready": "فهرست‌ها به‌روز هستند",
+                "off": "فیلتر غیرفعال است",
+                "loading": "در حال به‌روزرسانی فهرست‌ها…",
+                "unavailable": "فهرست در دسترس نیست",
+                "stale": "به‌روزرسانی ناموفق بود · استفاده از فهرست‌های ذخیره‌شده",
+                "reopen": "پس از تغییر تنظیمات، صفحه را دوباره باز کنید.",
+                "moderate": "احتمال متوسط · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "فعال کردن",
+                    "segmentLabels": {
+                        "sponsor": "حامیان مالی",
+                        "intro": "مقدمه",
+                        "outro": "پایان‌بندی",
+                        "interaction": "درخواست پسندیدن و مشترک شدن",
+                        "selfpromo": "تبلیغ خود",
+                        "preview": "پیش‌نمایش یا مرور",
+                        "filler": "حاشیه‌روی و شوخی",
+                        "music_offtopic": "بخش‌های بدون موسیقی"
+                    },
+                    "showSBToasts": "اعلان‌های رد کردن بخش‌ها",
+                    "enableSBHint": "استفاده از بخش‌های ثبت‌شده توسط بینندگان",
+                    "behavior": "نحوه رد کردن بخش‌ها",
+                    "behaviorHint": "خودکار، دستی یا فقط علامت‌گذاری",
+                    "highlight": "دکمه بخش برگزیده",
+                    "highlightHint": "رفتن به بخش برگزیده",
+                    "showSBToastsHint": "نمایش بخش‌هایی که خودکار رد شده‌اند",
+                    "auto": "رد کردن خودکار",
+                    "autoHint": "بخش به‌طور خودکار رد می‌شود",
+                    "manual": "رد کردن دستی",
+                    "manualHint": "نمایش دکمه رد کردن",
+                    "marker": "فقط علامت‌گذاری",
+                    "markerHint": "علامت‌گذاری روی نوار پیشرفت پخش"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "ارسال شناسه ویدیوها به SponsorBlock",
+                    "thumbnailPrivacy": "شناسه‌ها و زمان فریم‌ها هم ارسال می‌شوند",
+                    "description": "عنوان‌ها و تصاویر بندانگشتی پیشنهادی کاربران",
+                    "originals": "حفظ عنوان و تصویر اصلی",
+                    "titles": "فقط عنوان‌ها",
+                    "both": "عنوان‌ها و تصاویر بندانگشتی"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "نمایش تعداد پسندها و نپسندها",
+                    "privacy": "با فعال شدن، شناسه ویدیوها ارسال می‌شود",
+                    "full": "نمایش کامل اعداد",
+                    "estimate": "تعداد نپسندها تخمینی است.",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "عمومی",
+                "options": {
+                    "fixUI": "انیمیشن‌های کامل",
+                    "fixUISubtitle": "برای اعمال تغییر، برنامه را دوباره اجرا کنید",
+                    "hqThumbnails": "تصاویر بندانگشتی باکیفیت",
+                    "skipProfilesOnExit": "رد کردن انتخاب نمایه هنگام خروج",
+                    "skipProfilesOnExitHint": "بستن مستقیم برنامه",
+                    "hideSignIn": "پنهان کردن یادآوری ورود به حساب",
+                    "hideSignInHint": "هنگام استفاده از حالت مهمان",
+                    "profiles": "نمایه‌ها هنگام شروع",
+                    "resume": "هنگام بازگشت به برنامه هم اعمال می‌شود.",
+                    "neverShow": "نمایش نده",
+                    "autoShow": "خودکار",
+                    "alwaysShow": "همیشه نمایش بده",
+                    "noPreference": "بدون ترجیح",
+                    "noReload": "بدون بارگذاری مجدد هنگام شروع"
+                }
+            },
+            "subtitles": {
+                "title": "زیرنویس",
+                "options": {
+                    "showLocalSubtitle": "زبان محلی",
+                    "showHiddenSubtitles": "زبان‌های بیشتر",
+                    "persistCaptionStyle": "به خاطر سپردن سبک زیرنویس",
+                    "showLocalSubtitleHint": "افزودن به پیشنهادهای ترجمه خودکار",
+                    "showHiddenSubtitlesHint": "نمایش زبان‌های بیشتر برای ترجمه خودکار",
+                    "persistCaptionStyleHint": "حفظ اندازه و رنگ متن"
+                }
+            },
+            "videoPlayer": {
+                "title": "پخش‌کننده",
+                "options": {
+                    "patching": {
+                        "title": "دکمه‌های پخش‌کننده",
+                        "options": {
+                            "enableVPUIPatching": "سفارشی کردن دکمه‌ها",
+                            "hidePreviousNextButtons": "قبلی و بعدی",
+                            "hideSubscribeButton": "مشترک شدن",
+                            "hideLikeButton": "پسندیدن",
+                            "hideDislikeButton": "نپسندیدن",
+                            "hideSaveButton": "ذخیره",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "پرسش از هوش مصنوعی",
+                            "showSpeedCtrlBtn": "سرعت پخش",
+                            "enableVPUIPatchingHint": "برای اعمال این تنظیم، برنامه را دوباره اجرا کنید",
+                            "showSpeedCtrlBtnHint": "افزودن به دکمه‌های پخش‌کننده",
+                            "mini": "دکمه پخش‌کننده کوچک",
+                            "hideSubscribeButtonHint": "فقط کانال‌هایی که مشترکشان نیستید",
+                            "hideSuperThanksButtonHint": "دکمه Shopping هم پنهان می‌شود",
+                            "noButton": "دکمه‌ای اضافه نشود",
+                            "miniPlayer": "پخش‌کننده کوچک YouTube",
+                            "miniPlayerHint": "تماشای ویدیو هنگام مرور YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "پخش روی برنامه‌های دیگر"
+                        },
+                        "description": "افزودن یا پنهان کردن دکمه‌ها",
+                        "hide": "دکمه‌هایی که پنهان می‌شوند",
+                        "hideHint": "دکمه‌هایی را که می‌خواهید پنهان شوند انتخاب کنید.",
+                        "gear": "منوی تنظیمات",
+                        "screenOff": "خاموشی صفحه",
+                        "share": "اشتراک‌گذاری",
+                        "customSpeed": "منوی سفارشی سرعت پخش",
+                        "customSpeedHint": "جایگزینی منوی سرعت پخش در تنظیمات"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "کیفیت دلخواه",
+                        "subtitle": "نزدیک‌ترین کیفیت موجود استفاده می‌شود."
+                    },
+                    "speedSettings": {
+                        "title": "گام تغییر سرعت پخش",
+                        "subtitle": "اختلاف بین دو سرعت پیاپی."
+                    },
+                    "seekInterval": {
+                        "title": "گام عقب و جلو بردن",
+                        "subtitle": "انتخاب کنید با هر فشار دکمه چپ یا راست، ویدیو چند ثانیه عقب یا جلو برود",
+                        "perPress": "هر بار {{count}} ثانیه"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "کدک دلخواه",
+                        "subtitle": "در صورت دسترسی استفاده شود."
+                    },
+                    "afr": "هماهنگی نرخ فریم",
+                    "afrPauseDuration": {
+                        "title": "مکث هنگام تغییر",
+                        "subtitle": "مکث تا پایان تغییر حالت نمایشگر."
+                    },
+                    "codecAny": "فرقی ندارد",
+                    "qualityAuto": "خودکار",
+                    "overlays": {
+                        "title": "موارد روی ویدیو",
+                        "description": "ویدیوهای مرتبط، صفحه‌های پایانی",
+                        "related": "ویدیوهای مرتبط",
+                        "relatedHint": "پیشنهادها هنگام پخش",
+                        "endCards": "کارت‌های صفحه پایانی",
+                        "endCardsHint": "پیوندهای انتهای ویدیو",
+                        "paidPromo": "برچسب تبلیغ پولی",
+                        "paidPromoHint": "«شامل تبلیغ پولی است»",
+                        "inactivity": "پیام در صورت عدم فعالیت",
+                        "inactivityHint": "«هنوز تماشا می‌کنید؟»"
+                    },
+                    "afrHint": "هماهنگی نرخ نوسازی صفحه با ویدیو"
+                }
+            },
+            "time": {
+                "second": "{{count}} ثانیه",
+                "seconds": "{{count}} ثانیه",
+                "minute": "{{count}} دقیقه",
+                "minutes": "{{count}} دقیقه"
+            },
+            "uiSettings": {
+                "title": "ظاهر",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "پنهان کردن ویدیوهای تماشاشده"
+                    },
+                    "screenDimming": {
+                        "title": "کاهش خودکار روشنایی",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "زمان انتظار تا کم‌نور شدن"
+                            },
+                            "dimmingOpacity": {
+                                "title": "میزان کاهش روشنایی"
+                            },
+                            "description": "کم‌نور کردن صفحه هنگام بیکاری"
+                        },
+                        "subtitle": "هنگام پخش، روشنایی کم نمی‌شود."
+                    },
+                    "customizeSidebar": {
+                        "title": "موارد نوار کناری",
+                        "subtitle": "موارد علامت‌خورده نمایش داده می‌شوند."
+                    },
+                    "sortSidebarContents": {
+                        "title": "ترتیب نوار کناری",
+                        "subtitle": "موردی را برای جابه‌جایی انتخاب کنید.",
+                        "moveUp": {
+                            "title": "انتقال به بالا"
+                        },
+                        "moveDown": {
+                            "title": "انتقال به پایین"
+                        },
+                        "addToSidebar": "افزودن کانال به نوار کناری",
+                        "removeFromSidebar": "حذف کانال از نوار کناری"
+                    },
+                    "launchToOnStartup": {
+                        "title": "صفحه آغازین"
+                    },
+                    "categories": {
+                        "search": "جستجو",
+                        "home": "صفحه اصلی",
+                        "sports": "ورزش",
+                        "news": "اخبار",
+                        "music": "موسیقی",
+                        "podcasts": "پادکست‌ها",
+                        "moviesAndTv": "فیلم و تلویزیون",
+                        "live": "پخش زنده",
+                        "gaming": "بازی",
+                        "subscriptions": "اشتراک‌ها",
+                        "library": "کتابخانه",
+                        "more": "بیشتر",
+                        "searchResults": "نتایج جستجو"
+                    },
+                    "sortSubscriptionsByAlphabet": "مرتب‌سازی بر اساس نام",
+                    "disableChannelsOnSidebar": "پنهان کردن کانال‌ها",
+                    "clock": {
+                        "title": "ساعت",
+                        "options": {
+                            "enableClock": "فعال کردن",
+                            "isClock12HourFormat": "ساعت ۱۲ ساعته",
+                            "clockShowSeconds": "نمایش ثانیه",
+                            "clockHideWhenVideoPlaying": "پنهان کردن در پخش‌کننده",
+                            "enableClockHint": "گوشه سمت راست بالای صفحه"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "جلوگیری از بزرگ‌نمایی تصاویر بندانگشتی",
+                    "enableShrinkingThumbnails": "کوچک کردن تصاویر بندانگشتی",
+                    "hideVoiceSearchButton": "پنهان کردن دکمه میکروفون",
+                    "microphoneHint": "در صفحه جستجو",
+                    "theme": {
+                        "title": "رنگ‌های پوسته",
+                        "description": "پس‌زمینه نوار کناری و صفحه‌ها",
+                        "sidebar": "نوار کناری",
+                        "main": "صفحه اصلی",
+                        "reset": "بازنشانی رنگ‌ها",
+                        "resetHint": "نوار کناری و صفحه اصلی",
+                        "resetTitle": "هر دو رنگ بازنشانی شوند؟",
+                        "resetDescription": "برای هر دو از رنگ‌های YouTube استفاده شود.",
+                        "nearBlack": "نزدیک به سیاه",
+                        "black": "سیاه",
+                        "charcoal": "زغالی",
+                        "navy": "سرمه‌ای",
+                        "green": "سبز جنگلی",
+                        "purple": "بنفش",
+                        "red": "قرمز شرابی",
+                        "custom": "رنگ سفارشی",
+                        "customHint": "کد رنگ را وارد کنید",
+                        "hex": "کد هگز شش‌رقمی را وارد کنید",
+                        "editHint": "← → انتخاب رقم  ·  ↑ ↓ تغییر رقم",
+                        "saveHint": "برای اعمال OK · برای لغو دکمه بازگشت"
+                    }
+                }
+            },
+            "updater": {
+                "label": "به‌روزرسانی‌ها",
+                "title": "به‌روزرسانی‌های TizenTube Cobalt Enhanced",
+                "versionSubtitle": "نسخه نصب‌شده {{version}}",
+                "options": {
+                    "checkForUpdates": "بررسی به‌روزرسانی‌ها",
+                    "checkForUpdatesOnStartup": "بررسی هنگام شروع",
+                    "dev": "شامل نسخه‌های پیش‌انتشار"
+                },
+                "updateAvailable": {
+                    "title": "به‌روزرسانی موجود است",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "تاریخ انتشار: {{date}}",
+                "updateNow": {
+                    "title": "دانلود به‌روزرسانی",
+                    "subtitle": "پس از دانلود، Android از شما می‌خواهد نصب را تأیید کنید."
+                },
+                "remindLater": {
+                    "title": "بعداً یادآوری کن",
+                    "subtitle": "بررسی به‌روزرسانی هنگام شروع برای ۲۴ ساعت متوقف می‌شود."
+                },
+                "upToDate": {
+                    "title": "نسخه شما به‌روز است"
+                },
+                "checkFailed": {
+                    "title": "بررسی به‌روزرسانی‌ها ممکن نشد",
+                    "subtitle": "اتصال اینترنت و در دسترس بودن نسخه را بررسی کنید و دوباره تلاش کنید."
+                },
+                "downloadFailed": {
+                    "title": "دانلود شروع نشد",
+                    "subtitle": "صبر کنید تا دانلود فعلی تمام شود، سپس دوباره تلاش کنید."
+                },
+                "downloading": {
+                    "title": "در حال دانلود به‌روزرسانی",
+                    "subtitle": "لطفاً تا پایان بررسی فایل صبر کنید."
+                }
+            },
+            "restart": {
+                "title": "راه‌اندازی مجدد",
+                "confirm": "برنامه دوباره راه‌اندازی شود؟"
+            },
+            "feed": {
+                "title": "فید",
+                "hideShorts": "پنهان کردن Shorts",
+                "expandPreviews": "پیش‌نمایش ویدیوهای بیشتر",
+                "watched": "درصد تماشاشده",
+                "over": "بیشتر از {{percent}}٪",
+                "pages": "صفحه‌ها"
+            },
+            "navigation": {
+                "title": "پیمایش",
+                "itemsHint": "انتخاب کنید چه مواردی نمایش داده شوند",
+                "orderHint": "موارد را بالا یا پایین ببرید",
+                "channelsHint": "به‌جز کانال‌های سنجاق‌شده",
+                "pinButton": "دکمه افزودن به نوار کناری",
+                "pinHint": "در صفحه کانال‌ها",
+                "sortHint": "برای اشتراک‌ها اعمال می‌شود",
+                "hidden": "پنهان"
+            }
+        },
+        "ttSettings": {
+            "open": "باز کردن تنظیمات"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "بخش دارای حامی مالی",
+            "intro": "مقدمه",
+            "outro": "پایان‌بندی",
+            "interaction": "یادآوری پسندیدن و مشترک شدن",
+            "selfpromo": "تبلیغ خود",
+            "preview": "مرور یا پیش‌نمایش",
+            "filler": "حاشیه‌روی",
+            "music_offtopic": "بخش بدون موسیقی"
+        },
+        "toasts": {
+            "skipping": "در حال رد کردن {{segment}}",
+            "notSkipping": "{{segment}} رد نمی‌شود (قبلاً {{count}} بار رد شده)",
+            "skip": "رد کردن {{segment}}",
+            "skipToHighlight": "رفتن به بخش برگزیده"
+        }
+    },
+    "player": {
+        "like": "پسندیدن",
+        "playbackSpeed": {
+            "title": "سرعت پخش",
+            "button": "تنظیم سرعت",
+            "fixStuttering": "رفع گیر کردن پخش (1.0001x)"
+        },
+        "miniPlayer": "پخش‌کننده کوچک",
+        "pictureInPicture": "تصویر در تصویر",
+        "share": {
+            "title": "اشتراک‌گذاری",
+            "button": "اشتراک‌گذاری",
+            "qrCodeScanMessage": "برای اشتراک‌گذاری این ویدیو، کد QR زیر را اسکن کنید."
+        },
+        "screenOff": "خاموش کردن صفحه",
+        "queue": {
+            "title": "ویدیوهای در صف",
+            "clear": "پاک کردن صف"
+        },
+        "subtitles": {
+            "otherLanguages": "زبان‌های دیگر"
+        }
+    },
+    "sidebar": {
+        "refresh": "تازه‌سازی صفحه اصلی"
+    },
+    "videoMenu": {
+        "customize": "سفارشی کردن منوی فشار طولانی",
+        "discover": "روی ویدیو دکمه تأیید را نگه دارید تا گزینه‌های آن را اینجا ببینید.",
+        "order": "ترتیب منو",
+        "addToQueue": "افزودن به صف"
+    },
+    "toasts": {
+        "videoAddedToQueue": "ویدیو به صف اضافه شد.",
+        "videoQueueCleared": "صف ویدیوها پاک شد.",
+        "sidebarContentsUpdated": {
+            "title": "نوار کناری به‌روز شد",
+            "subtitle": "موارد نوار کناری به‌روز شدند."
+        }
+    }
 }

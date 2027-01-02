@@ -5,89 +5,356 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock 設定",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "啟用 SponsorBlock",
-                    "showSBToasts": "顯示 SponsorBlock 提示通知"
+                    "enableSB": "啟用",
+                    "showSBToasts": "略過片段時通知我",
+                    "segmentLabels": {
+                        "sponsor": "贊助內容",
+                        "intro": "片頭",
+                        "outro": "片尾",
+                        "interaction": "按讚和訂閱提醒",
+                        "selfpromo": "自我宣傳",
+                        "preview": "預告或回顧",
+                        "filler": "題外話和玩笑",
+                        "music_offtopic": "非音樂片段"
+                    },
+                    "enableSBHint": "使用觀眾提交的片段",
+                    "behavior": "略過方式",
+                    "behaviorHint": "自動、手動或僅標記",
+                    "highlight": "精華片段按鈕",
+                    "highlightHint": "跳至精華片段",
+                    "showSBToastsHint": "顯示自動略過了哪些片段",
+                    "auto": "自動略過",
+                    "autoHint": "自動略過這個片段",
+                    "manual": "手動略過",
+                    "manualHint": "顯示略過按鈕",
+                    "marker": "僅標記",
+                    "markerHint": "在進度列標記片段"
                 }
             },
             "dearrow": {
-                "title": "DeArrow 設定"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "將影片 ID 傳送至 SponsorBlock",
+                    "thumbnailPrivacy": "一併傳送影片 ID 和縮圖在影片中的時間點",
+                    "description": "社群提供的標題和縮圖",
+                    "originals": "保留原始標題和縮圖",
+                    "titles": "僅標題",
+                    "both": "標題和縮圖"
+                }
             },
             "misc": {
-                "title": "其他設定",
+                "title": "一般",
                 "options": {
-                    "fixUI": "修復介面",
-                    "hqThumbnails": "啟用高畫質縮圖"
+                    "fixUI": "完整動畫效果",
+                    "hqThumbnails": "高畫質縮圖",
+                    "fixUISubtitle": "重新啟動後生效",
+                    "skipProfilesOnExit": "結束時略過個人資料選擇畫面",
+                    "skipProfilesOnExitHint": "直接關閉應用程式",
+                    "hideSignIn": "隱藏登入提醒",
+                    "hideSignInHint": "使用訪客模式時",
+                    "profiles": "啟動時顯示個人資料選擇畫面",
+                    "resume": "返回應用程式時也會套用。",
+                    "neverShow": "不顯示",
+                    "autoShow": "自動",
+                    "alwaysShow": "一律顯示",
+                    "noPreference": "不指定",
+                    "noReload": "啟動時不重新載入頁面"
                 }
             },
             "subtitles": {
-                "title": "字幕設定",
+                "title": "字幕",
                 "options": {
-                    "showLocalSubtitle": "顯示本地字幕",
-                    "showHiddenSubtitles": "顯示隱藏字幕"
+                    "showLocalSubtitle": "當地語言",
+                    "showHiddenSubtitles": "更多語言",
+                    "persistCaptionStyle": "記住字幕樣式",
+                    "showLocalSubtitleHint": "加入自動翻譯的建議語言",
+                    "showHiddenSubtitlesHint": "增加自動翻譯的語言選項",
+                    "persistCaptionStyleHint": "保留文字大小和顏色"
                 }
             },
             "videoPlayer": {
-                "title": "影片播放器設定",
+                "title": "播放器",
                 "options": {
                     "patching": {
-                        "title": "Patch(修正)影片播放器介面",
+                        "title": "播放器按鈕",
                         "options": {
-                            "enableVPUIPatching": "啟用影片播放器介面修正",
-                            "showSpeedCtrlBtn": "顯示速度控制按鈕"
-                        }
+                            "enableVPUIPatching": "自訂按鈕",
+                            "showSpeedCtrlBtn": "播放速度",
+                            "hidePreviousNextButtons": "上一部和下一部",
+                            "hideSubscribeButton": "訂閱",
+                            "hideLikeButton": "喜歡",
+                            "hideDislikeButton": "不喜歡",
+                            "hideSaveButton": "儲存",
+                            "hideSuperThanksButton": "超級感謝",
+                            "hideAIAskButton": "詢問 AI",
+                            "enableVPUIPatchingHint": "重新啟動後套用這項設定",
+                            "showSpeedCtrlBtnHint": "加入播放器控制列",
+                            "mini": "迷你播放器按鈕",
+                            "hideSubscribeButtonHint": "僅限未訂閱的頻道",
+                            "hideSuperThanksButtonHint": "也會隱藏購物按鈕",
+                            "noButton": "不新增按鈕",
+                            "miniPlayer": "YouTube 迷你播放器",
+                            "miniPlayerHint": "一邊觀看一邊瀏覽 YouTube",
+                            "androidPip": "Android 子母畫面",
+                            "androidPipHint": "在其他應用程式上方播放"
+                        },
+                        "description": "新增或隱藏按鈕",
+                        "hide": "要隱藏的按鈕",
+                        "hideHint": "選取要隱藏的按鈕。",
+                        "gear": "齒輪選單",
+                        "screenOff": "關閉螢幕",
+                        "share": "分享",
+                        "customSpeed": "自訂速度選單",
+                        "customSpeedHint": "取代設定中的播放速度選單"
                     },
                     "preferredVideoQuality": {
-                        "title": "影片畫質偏好設定",
-                        "subtitle": "選擇影片開始播放時要使用的畫質，若無法套用則改用次佳畫質"
+                        "title": "偏好的畫質",
+                        "subtitle": "使用最接近的可用畫質。"
                     },
                     "speedSettings": {
-                        "title": "倍速間隔設定",
-                        "subtitle": "調整倍速間隔的大小"
+                        "title": "播放速度調整幅度",
+                        "subtitle": "選擇每次調整播放速度的幅度。"
                     },
                     "preferredVideoCodec": {
-                        "title": "影片編碼偏好設定",
-                        "subtitle": "選擇播放時偏好的影片編碼格式"
+                        "title": "偏好的編解碼器",
+                        "subtitle": "可用時優先使用。"
                     },
-                    "afr": "自動幀率",
+                    "afr": "配合影片的影格速率",
                     "afrPauseDuration": {
-                        "title": "調整幀率時的暫停時間",
-                        "subtitle": "設定調整幀率時，影片暫停的秒數"
-                    }
+                        "title": "切換時暫停",
+                        "subtitle": "切換顯示模式時暫停播放。"
+                    },
+                    "seekInterval": {
+                        "title": "快轉和倒轉秒數",
+                        "subtitle": "設定每按一下左鍵或右鍵要倒轉或快轉幾秒",
+                        "perPress": "每按一下快轉或倒轉 {{count}} 秒"
+                    },
+                    "codecAny": "不限",
+                    "qualityAuto": "自動",
+                    "overlays": {
+                        "title": "影片畫面上的顯示項目",
+                        "description": "相關影片、片尾畫面等",
+                        "related": "相關影片",
+                        "relatedHint": "播放時的推薦影片",
+                        "endCards": "片尾畫面資訊卡",
+                        "endCardsHint": "影片結束時顯示的連結",
+                        "paidPromo": "付費宣傳標籤",
+                        "paidPromoHint": "「包含付費宣傳內容」",
+                        "inactivity": "閒置提醒",
+                        "inactivityHint": "「你還在看嗎？」"
+                    },
+                    "afrHint": "讓螢幕更新率配合影片的影格速率"
                 }
             },
             "uiSettings": {
-                "title": "使用者介面設定",
+                "title": "外觀",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "隱藏已觀看影片"
+                        "title": "隱藏看過的影片"
                     },
                     "screenDimming": {
-                        "title": "螢幕調暗",
+                        "title": "自動調暗螢幕",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "調暗等待時間"
+                                "title": "調暗前的等待時間"
                             },
                             "dimmingOpacity": {
-                                "title": "調暗透明度"
-                            }
-                        }
+                                "title": "調暗程度"
+                            },
+                            "description": "閒置時調暗螢幕"
+                        },
+                        "subtitle": "播放期間不會調暗螢幕。"
                     },
                     "launchToOnStartup": {
-                        "title": "啟動時預設頁面"
+                        "title": "啟動頁面"
                     },
-                    "sortSubscriptionsByAlphabet": "訂閱依字母排序"
+                    "sortSubscriptionsByAlphabet": "依名稱排序",
+                    "customizeSidebar": {
+                        "title": "側邊欄項目",
+                        "subtitle": "顯示已勾選的項目。"
+                    },
+                    "sortSidebarContents": {
+                        "title": "側邊欄順序",
+                        "subtitle": "選取要移動的項目。",
+                        "moveUp": {
+                            "title": "上移"
+                        },
+                        "moveDown": {
+                            "title": "下移"
+                        },
+                        "addToSidebar": "將頻道加入側邊欄",
+                        "removeFromSidebar": "從側邊欄移除頻道"
+                    },
+                    "categories": {
+                        "search": "搜尋",
+                        "home": "首頁",
+                        "sports": "運動",
+                        "news": "新聞",
+                        "music": "音樂",
+                        "podcasts": "Podcast",
+                        "moviesAndTv": "電影和電視節目",
+                        "live": "直播",
+                        "gaming": "遊戲",
+                        "subscriptions": "訂閱內容",
+                        "library": "媒體庫",
+                        "more": "更多",
+                        "searchResults": "搜尋結果"
+                    },
+                    "disableChannelsOnSidebar": "隱藏頻道",
+                    "clock": {
+                        "title": "時鐘",
+                        "options": {
+                            "enableClock": "啟用",
+                            "isClock12HourFormat": "12 小時制",
+                            "clockShowSeconds": "顯示秒數",
+                            "clockHideWhenVideoPlaying": "在播放器中隱藏",
+                            "enableClockHint": "顯示在螢幕右上角"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "不放大縮圖",
+                    "enableShrinkingThumbnails": "縮小縮圖",
+                    "hideVoiceSearchButton": "隱藏麥克風按鈕",
+                    "microphoneHint": "在搜尋頁面上",
+                    "theme": {
+                        "title": "主題顏色",
+                        "description": "側邊欄和頁面背景色",
+                        "sidebar": "側邊欄",
+                        "main": "主畫面",
+                        "reset": "重設顏色",
+                        "resetHint": "側邊欄和主畫面",
+                        "resetTitle": "要重設這兩種顏色嗎？",
+                        "resetDescription": "兩者都會恢復為 YouTube 的預設顏色。",
+                        "nearBlack": "近黑色",
+                        "black": "黑色",
+                        "charcoal": "炭灰色",
+                        "navy": "海軍藍",
+                        "green": "森林綠",
+                        "purple": "紫色",
+                        "red": "酒紅色",
+                        "custom": "自訂顏色",
+                        "customHint": "輸入色碼",
+                        "hex": "輸入 6 位數的十六進位色碼",
+                        "editHint": "← → 選擇位置  ·  ↑ ↓ 變更數值",
+                        "saveHint": "按 OK 套用顏色 · 按返回鍵取消"
+                    }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced 更新工具",
-                "versionSubtitle": "目前版本:{{version}}",
+                "title": "TizenTube Cobalt Enhanced 更新",
+                "versionSubtitle": "已安裝的版本 {{version}}",
                 "options": {
                     "checkForUpdates": "檢查更新",
-                    "checkForUpdatesOnStartup": "啟動時檢查更新"
+                    "checkForUpdatesOnStartup": "啟動時檢查",
+                    "dev": "包含預先發布版本"
+                },
+                "label": "更新",
+                "updateAvailable": {
+                    "title": "有可用的更新",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "發布日期：{{date}}",
+                "updateNow": {
+                    "title": "下載更新",
+                    "subtitle": "下載完成後，Android 會請你確認是否安裝。"
+                },
+                "remindLater": {
+                    "title": "稍後提醒我",
+                    "subtitle": "接下來 24 小時內，啟動時不檢查更新。"
+                },
+                "upToDate": {
+                    "title": "已是最新版本"
+                },
+                "checkFailed": {
+                    "title": "無法檢查更新",
+                    "subtitle": "請檢查網路連線和版本發布狀態，然後再試一次。"
+                },
+                "downloadFailed": {
+                    "title": "無法開始下載",
+                    "subtitle": "請等到目前的下載完成後再試一次。"
+                },
+                "downloading": {
+                    "title": "正在下載更新",
+                    "subtitle": "正在驗證檔案，請稍候。"
                 }
+            },
+            "adBlock": "隱藏廣告",
+            "aiChannelFilter": {
+                "title": "AI 頻道篩選器",
+                "enable": "啟用",
+                "description": "在這台電視上將頻道與 AiSList 名單比對。",
+                "warnlist": "一併隱藏符合程度中等的頻道",
+                "warnlistDescription": "可能會誤判並隱藏部分頻道。",
+                "home": "首頁",
+                "search": "搜尋結果",
+                "suggestions": "播放器中的推薦影片",
+                "locations": "額外篩選條件",
+                "locationsHelp": "只套用至兩個選單皆有勾選的頁面。",
+                "privacy": "可能會將影片 ID 傳送至 YouTube",
+                "lists": "清單和統計資料",
+                "credit": "AiSList 由 Override92 和其他貢獻者製作 · CC BY-NC 4.0",
+                "exceptions": "允許顯示的頻道",
+                "guide": "允許顯示最近隱藏的頻道後，請重新開啟頁面。",
+                "empty": "尚未隱藏任何頻道",
+                "allow": "允許顯示 {{name}}",
+                "remove": "從允許清單移除 {{name}}",
+                "refresh": "立即重新整理",
+                "check": "選取即可查看狀態",
+                "help": "載入清單後請重新整理頁面。無法辨識上傳者的影片仍會顯示。",
+                "last": "上次完整更新 · {{time}}",
+                "never": "尚未完整下載清單",
+                "counts": "24 小時內隱藏 {{daily}} 次 · 累計 {{total}} 次",
+                "scope": "同一部影片重複出現也會計入。",
+                "ready": "清單已是最新版本",
+                "off": "篩選器未運作",
+                "loading": "正在更新清單…",
+                "unavailable": "無法取得清單",
+                "stale": "更新失敗 · 使用已儲存的清單",
+                "reopen": "變更後請重新開啟頁面。",
+                "moderate": "符合程度中等 · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "顯示「喜歡」和「不喜歡」的次數",
+                    "privacy": "啟用時會傳送影片 ID",
+                    "full": "顯示完整數字",
+                    "estimate": "「不喜歡」的次數為估計值。",
+                    "example": "1.2萬 → 12,345"
+                }
+            },
+            "time": {
+                "second": "{{count}} 秒",
+                "seconds": "{{count}} 秒",
+                "minute": "{{count}} 分鐘",
+                "minutes": "{{count}} 分鐘"
+            },
+            "restart": {
+                "title": "重新啟動",
+                "confirm": "要重新啟動應用程式嗎？"
+            },
+            "feed": {
+                "title": "動態消息",
+                "hideShorts": "隱藏 Shorts",
+                "expandPreviews": "預覽更多影片",
+                "watched": "已觀看的百分比",
+                "over": "超過 {{percent}}%",
+                "pages": "套用頁面"
+            },
+            "navigation": {
+                "title": "導覽",
+                "itemsHint": "選擇要顯示的項目",
+                "orderHint": "上下移動項目",
+                "channelsHint": "不含已固定的頻道",
+                "pinButton": "「加入側邊欄」按鈕",
+                "pinHint": "在頻道頁面上",
+                "sortHint": "套用至訂閱內容",
+                "hidden": "已隱藏"
             }
+        },
+        "ttSettings": {
+            "open": "開啟設定"
         }
     },
     "sponsorblock": {
@@ -95,17 +362,68 @@
             "sponsor": "贊助片段",
             "intro": "片頭",
             "outro": "片尾",
-            "interaction": "互動提醒",
+            "interaction": "按讚和訂閱提醒",
             "selfpromo": "自我宣傳",
-            "preview": "預告/回顧",
-            "filler": "無關內容",
-            "music_offtopic": "無關音樂片段",
-            "poi_highlight": "精華片段"
+            "preview": "回顧或預告",
+            "filler": "題外話",
+            "music_offtopic": "非音樂片段"
         },
         "toasts": {
-            "skipping": "正在略過 {{segment}}",
+            "skipping": "正在略過{{segment}}",
             "skip": "略過{{segment}}",
-            "skipToHighlight": "跳至精華片段"
+            "skipToHighlight": "跳至精華片段",
+            "notSkipping": "本次不略過{{segment}}（先前已略過 {{count}} 次）"
+        }
+    },
+    "common": {
+        "back": "返回",
+        "cancel": "取消",
+        "enable": "啟用",
+        "on": "開啟",
+        "off": "關閉",
+        "showChecked": "顯示已勾選的項目。",
+        "noneSelected": "未選取任何項目",
+        "selected": "已選取 {{count}} 項",
+        "default": "預設"
+    },
+    "player": {
+        "like": "喜歡",
+        "playbackSpeed": {
+            "title": "播放速度",
+            "button": "速度控制",
+            "fixStuttering": "減少卡頓（1.0001 倍速）"
+        },
+        "miniPlayer": "迷你播放器",
+        "pictureInPicture": "子母畫面",
+        "share": {
+            "title": "分享",
+            "button": "分享",
+            "qrCodeScanMessage": "掃描下方的 QR Code 即可分享這部影片。"
+        },
+        "screenOff": "關閉螢幕",
+        "queue": {
+            "title": "待播清單中的影片",
+            "clear": "清空待播清單"
+        },
+        "subtitles": {
+            "otherLanguages": "其他語言"
+        }
+    },
+    "sidebar": {
+        "refresh": "重新整理首頁"
+    },
+    "videoMenu": {
+        "customize": "自訂長按選單",
+        "discover": "選取影片後長按遙控器上的 OK 鍵，即可在這裡查看可用的操作。",
+        "order": "選單順序",
+        "addToQueue": "加入待播清單"
+    },
+    "toasts": {
+        "videoAddedToQueue": "已將影片加入待播清單。",
+        "videoQueueCleared": "已清空待播清單。",
+        "sidebarContentsUpdated": {
+            "title": "側邊欄內容已更新",
+            "subtitle": "側邊欄的顯示項目已更新。"
         }
     }
 }

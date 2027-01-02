@@ -5,89 +5,181 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Настройки SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Включить SponsorBlock",
-                    "showSBToasts": "Показывать уведомления SponsorBlock"
+                    "enableSB": "Включить",
+                    "showSBToasts": "Уведомления о пропуске",
+                    "segmentLabels": {
+                        "sponsor": "Спонсорские вставки",
+                        "intro": "Вступление",
+                        "outro": "Концовка",
+                        "interaction": "Просьбы поставить лайк и подписаться",
+                        "selfpromo": "Самореклама",
+                        "preview": "Анонс или краткий обзор",
+                        "filler": "Отступления от темы и шутки",
+                        "music_offtopic": "Фрагменты без музыки"
+                    },
+                    "enableSBHint": "Использовать сегменты, отмеченные зрителями",
+                    "behavior": "Способ пропуска",
+                    "behaviorHint": "Автоматически, вручную или только метка",
+                    "highlight": "Кнопка ключевого момента",
+                    "highlightHint": "Перейти к ключевому моменту",
+                    "showSBToastsHint": "Показывать результат автопропуска",
+                    "auto": "Автопропуск",
+                    "autoHint": "Пропускать сегмент автоматически",
+                    "manual": "Ручной пропуск",
+                    "manualHint": "Показывать кнопку пропуска",
+                    "marker": "Только метка",
+                    "markerHint": "Отмечать на шкале воспроизведения"
                 }
             },
             "dearrow": {
-                "title": "Настройки DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Отправлять ID видео в SponsorBlock",
+                    "thumbnailPrivacy": "Также отправлять ID видео и метки времени кадров",
+                    "description": "Названия и обложки от зрителей",
+                    "originals": "Оставить оригиналы",
+                    "titles": "Только названия",
+                    "both": "Названия и обложки"
+                }
             },
             "misc": {
-                "title": "Разное",
+                "title": "Общие",
                 "options": {
-                    "fixUI": "Исправить интерфейс",
-                    "hqThumbnails": "Включить миниатюры HD"
+                    "fixUI": "Все анимации",
+                    "hqThumbnails": "Обложки высокого качества",
+                    "fixUISubtitle": "Применится после перезапуска",
+                    "skipProfilesOnExit": "Пропускать выбор профиля при выходе",
+                    "skipProfilesOnExitHint": "Сразу закрывать приложение",
+                    "hideSignIn": "Скрывать напоминание о входе",
+                    "hideSignInHint": "В гостевом режиме",
+                    "profiles": "Выбор профиля при запуске",
+                    "resume": "Действует и при возобновлении работы.",
+                    "neverShow": "Не показывать",
+                    "autoShow": "Авто",
+                    "alwaysShow": "Всегда показывать",
+                    "noPreference": "Без предпочтений",
+                    "noReload": "Не перезагружать при запуске"
                 }
             },
             "subtitles": {
                 "title": "Субтитры",
                 "options": {
-                    "showLocalSubtitle": "Показывать локальные субтитры",
-                    "showHiddenSubtitles": "Показывать скрытые субтитры",
-                    "persistCaptionStyle": "Запоминать стиль субтитров"
+                    "showLocalSubtitle": "Язык региона",
+                    "showHiddenSubtitles": "Другие языки",
+                    "persistCaptionStyle": "Запоминать стиль",
+                    "showLocalSubtitleHint": "Добавить в рекомендации для автоперевода",
+                    "showHiddenSubtitlesHint": "Расширить выбор языков автоперевода",
+                    "persistCaptionStyleHint": "Сохранять размер и цвет текста"
                 }
             },
             "videoPlayer": {
-                "title": "Настройки видеоплеера",
+                "title": "Плеер",
                 "options": {
                     "patching": {
-                        "title": "Патч интерфейса",
+                        "title": "Кнопки плеера",
                         "options": {
-                            "enableVPUIPatching": "Включить патч интерфейса",
-                            "showSpeedCtrlBtn": "Кнопка скорости"
-                        }
+                            "enableVPUIPatching": "Настроить кнопки",
+                            "showSpeedCtrlBtn": "Скорость воспроизведения",
+                            "hidePreviousNextButtons": "Предыдущее и следующее видео",
+                            "hideSubscribeButton": "Подписаться",
+                            "hideLikeButton": "Нравится",
+                            "hideDislikeButton": "Не нравится",
+                            "hideSaveButton": "Сохранить",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Спросить ИИ",
+                            "enableVPUIPatchingHint": "Для применения настройки перезапустите приложение",
+                            "showSpeedCtrlBtnHint": "Добавить на панель управления плеером",
+                            "mini": "Кнопка мини-плеера",
+                            "hideSubscribeButtonHint": "Только для каналов без подписки",
+                            "hideSuperThanksButtonHint": "Скрывает и кнопку Shopping",
+                            "noButton": "Не добавлять кнопку",
+                            "miniPlayer": "Мини-плеер YouTube",
+                            "miniPlayerHint": "Смотреть видео, листая YouTube",
+                            "androidPip": "Режим PiP в Android",
+                            "androidPipHint": "Воспроизводить поверх других приложений"
+                        },
+                        "description": "Добавить или скрыть кнопки",
+                        "hide": "Какие кнопки скрыть",
+                        "hideHint": "Выберите кнопки, которые нужно скрыть.",
+                        "gear": "Меню с шестерёнкой",
+                        "screenOff": "Отключение экрана",
+                        "share": "Поделиться",
+                        "customSpeed": "Своё меню скорости",
+                        "customSpeedHint": "Заменить меню скорости в настройках"
                     },
                     "preferredVideoQuality": {
                         "title": "Предпочтительное качество",
-                        "subtitle": "Выберите предпочтительное или следующее лучшее качество видео при запуске воспроизведения"
+                        "subtitle": "Использовать ближайшее доступное качество."
                     },
                     "speedSettings": {
                         "title": "Шаг изменения скорости",
-                        "subtitle": "Установите шаг изменения скорости для регулировки скорости воспроизведения"
+                        "subtitle": "На сколько менять скорость за один шаг."
                     },
                     "preferredVideoCodec": {
                         "title": "Предпочтительный кодек",
-                        "subtitle": "Выберите предпочитаемый видеокодек"
+                        "subtitle": "Использовать, если доступен."
                     },
                     "afrPauseDuration": {
-                        "title": "Пауза Auto Frame Rate",
-                        "subtitle": "Установите длительность (в секундах) паузы воспроизведения при изменении частоты кадров"
+                        "title": "Пауза при переключении",
+                        "subtitle": "Ставить на паузу при смене режима экрана."
                     },
                     "codecAny": "Любой",
-                    "qualityAuto": "Авто"
+                    "qualityAuto": "Авто",
+                    "seekInterval": {
+                        "title": "Шаг перемотки",
+                        "subtitle": "Выберите шаг перемотки при нажатии стрелки влево или вправо",
+                        "perPress": "{{count}} с за нажатие"
+                    },
+                    "afr": "Подстройка частоты кадров",
+                    "overlays": {
+                        "title": "Элементы поверх видео",
+                        "description": "Похожие видео и конечные заставки",
+                        "related": "Похожие видео",
+                        "relatedHint": "Рекомендации во время просмотра",
+                        "endCards": "Карточки конечной заставки",
+                        "endCardsHint": "Ссылки в конце видео",
+                        "paidPromo": "Метка платной рекламы",
+                        "paidPromoHint": "«Содержит платную рекламу»",
+                        "inactivity": "Запрос при бездействии",
+                        "inactivityHint": "«Вы ещё смотрите?»"
+                    },
+                    "afrHint": "Частота экрана зависит от видео"
                 }
             },
             "uiSettings": {
-                "title": "Настройки интерфейса",
+                "title": "Внешний вид",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Скрыть просмотренные видео"
+                        "title": "Скрывать просмотренные видео"
                     },
                     "screenDimming": {
-                        "title": "Затемнение экрана",
+                        "title": "Автозатемнение",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Задержка затемнения"
+                                "title": "Затемнять через"
                             },
                             "dimmingOpacity": {
-                                "title": "Прозрачность затемнения"
-                            }
-                        }
+                                "title": "Степень затемнения"
+                            },
+                            "description": "Затемнять экран при бездействии"
+                        },
+                        "subtitle": "Во время воспроизведения экран не затемняется."
                     },
                     "launchToOnStartup": {
-                        "title": "Открыть при запуске"
+                        "title": "Стартовая страница"
                     },
-                    "sortSubscriptionsByAlphabet": "Сортировать подписки по алфавиту",
-                    "disableChannelsOnSidebar": "Отключить каналы в боковой панели",
+                    "sortSubscriptionsByAlphabet": "Сортировать по названию",
+                    "disableChannelsOnSidebar": "Скрывать каналы",
                     "clock": {
                         "title": "Часы",
                         "options": {
-                            "enableClock": "Включить часы",
+                            "enableClock": "Включить",
                             "isClock12HourFormat": "12-часовой формат",
                             "clockShowSeconds": "Показывать секунды",
-                            "clockHideWhenVideoPlaying": "Скрыть часы при просмотре"
+                            "clockHideWhenVideoPlaying": "Скрывать в плеере",
+                            "enableClockHint": "В правом верхнем углу экрана"
                         }
                     },
                     "categories": {
@@ -97,7 +189,7 @@
                         "news": "Новости",
                         "music": "Музыка",
                         "podcasts": "Подкасты",
-                        "moviesAndTv": "Фильмы",
+                        "moviesAndTv": "Фильмы и сериалы",
                         "live": "Прямые трансляции",
                         "gaming": "Видеоигры",
                         "subscriptions": "Подписки",
@@ -105,65 +197,181 @@
                         "more": "Ещё",
                         "searchResults": "Результаты поиска"
                     },
-                    "disableEnlargingThumbnails": "Отключить увеличение миниатюр",
-                    "enableShrinkingThumbnails": "Включить уменьшение миниатюр",
+                    "disableEnlargingThumbnails": "Не увеличивать обложки",
+                    "enableShrinkingThumbnails": "Уменьшать обложки",
                     "sortSidebarContents": {
-                        "title": "Сортировка бокового меню",
-                        "subtitle": "Настройте порядок разделов бокового меню",
+                        "title": "Порядок пунктов бокового меню",
+                        "subtitle": "Выберите пункт для перемещения.",
                         "moveUp": {
-                            "title": "Переместить выше"
+                            "title": "Переместить вверх"
                         },
                         "moveDown": {
-                            "title": "Переместить ниже"
+                            "title": "Переместить вниз"
                         },
                         "addToSidebar": "Добавить канал в боковое меню",
                         "removeFromSidebar": "Удалить канал из бокового меню"
+                    },
+                    "customizeSidebar": {
+                        "title": "Пункты бокового меню",
+                        "subtitle": "Показывать отмеченные пункты."
+                    },
+                    "hideVoiceSearchButton": "Скрывать кнопку микрофона",
+                    "microphoneHint": "На странице поиска",
+                    "theme": {
+                        "title": "Цвета темы",
+                        "description": "Фон бокового меню и страниц",
+                        "sidebar": "Боковое меню",
+                        "main": "Главный экран",
+                        "reset": "Сбросить цвета",
+                        "resetHint": "Боковое меню и главный экран",
+                        "resetTitle": "Сбросить оба цвета?",
+                        "resetDescription": "Для обоих элементов будут восстановлены цвета YouTube.",
+                        "nearBlack": "Почти чёрный",
+                        "black": "Чёрный",
+                        "charcoal": "Угольный",
+                        "navy": "Тёмно-синий",
+                        "green": "Тёмно-зелёный",
+                        "purple": "Фиолетовый",
+                        "red": "Бордовый",
+                        "custom": "Свой цвет",
+                        "customHint": "Введите код цвета",
+                        "hex": "Введите 6-значный HEX-код",
+                        "editHint": "← → Выбрать символ  ·  ↑ ↓ Изменить символ",
+                        "saveHint": "OK — применить · Назад — отменить"
                     }
                 }
             },
             "updater": {
-                "title": "Обновление TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Текущая версия: {{version}}",
+                "title": "Обновления TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Установлена версия {{version}}",
                 "options": {
                     "checkForUpdates": "Проверить обновления",
-                    "checkForUpdatesOnStartup": "Проверять обновления при запуске"
+                    "checkForUpdatesOnStartup": "Проверять при запуске",
+                    "dev": "Включать предварительные версии"
                 },
                 "updateAvailable": {
                     "title": "Доступно обновление",
-                    "subtitle": "Доступна новая версия TizenTube Cobalt Enhanced: {{latestVersion}}, текущая: {{currentVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
                 "releaseDate": "Дата выпуска: {{date}}",
                 "remindLater": {
-                    "title": "Напомнить позже"
+                    "title": "Напомнить позже",
+                    "subtitle": "Не проверять обновления при запуске в течение 24 часов."
                 },
                 "checkFailed": {
-                    "title": "Не удалось проверить обновления TizenTube Cobalt Enhanced"
+                    "title": "Не удалось проверить обновления",
+                    "subtitle": "Проверьте подключение к сети и доступность версии, затем повторите попытку."
+                },
+                "label": "Обновления",
+                "updateNow": {
+                    "title": "Скачать обновление",
+                    "subtitle": "После скачивания Android попросит подтвердить установку."
+                },
+                "upToDate": {
+                    "title": "У вас последняя версия"
+                },
+                "downloadFailed": {
+                    "title": "Не удалось начать скачивание",
+                    "subtitle": "Дождитесь завершения текущей загрузки и повторите попытку."
+                },
+                "downloading": {
+                    "title": "Загрузка обновления",
+                    "subtitle": "Дождитесь окончания проверки файла."
                 }
             },
             "time": {
-                "second": "{{count}} сек",
-                "seconds": "{{count}} сек",
+                "second": "{{count}} с",
+                "seconds": "{{count}} с",
                 "minute": "{{count}} мин",
                 "minutes": "{{count}} мин"
+            },
+            "adBlock": "Скрывать рекламу",
+            "aiChannelFilter": {
+                "title": "Фильтр каналов с ИИ-контентом",
+                "enable": "Включить",
+                "description": "Сверяет каналы с AiSList на этом телевизоре.",
+                "warnlist": "Скрывать и при средней уверенности",
+                "warnlistDescription": "Фильтр может скрыть каналы по ошибке.",
+                "home": "Главная",
+                "search": "Результаты поиска",
+                "suggestions": "Рекомендации в плеере",
+                "locations": "Дополнительный фильтр",
+                "locationsHelp": "Только на страницах, выбранных в обоих меню.",
+                "privacy": "Может отправлять ID видео на YouTube",
+                "lists": "Списки и статистика",
+                "credit": "AiSList от Override92 и соавторов · CC BY-NC 4.0",
+                "exceptions": "Разрешённые каналы",
+                "guide": "Разрешите недавно скрытый канал и заново откройте страницу.",
+                "empty": "Скрытых каналов пока нет",
+                "allow": "Разрешить {{name}}",
+                "remove": "Убрать {{name}}",
+                "refresh": "Обновить сейчас",
+                "check": "Выберите, чтобы проверить статус",
+                "help": "После загрузки списков обновите страницу. Видео неизвестных авторов останутся видны.",
+                "last": "Последнее полное обновление · {{time}}",
+                "never": "Списки ещё не загружены полностью",
+                "counts": "Скрыто за 24 часа: {{daily}} · Всего: {{total}}",
+                "scope": "Учитываются и повторные появления одного и того же видео.",
+                "ready": "Списки актуальны",
+                "off": "Фильтр неактивен",
+                "loading": "Обновление списков…",
+                "unavailable": "Список недоступен",
+                "stale": "Сбой обновления · Используются сохранённые списки",
+                "reopen": "После изменений заново откройте страницу.",
+                "moderate": "Средняя уверенность · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Показывать число оценок",
+                    "privacy": "При включении отправляет ID видео",
+                    "full": "Показывать числа целиком",
+                    "estimate": "Число дизлайков приблизительное.",
+                    "example": "12,3 тыс. → 12 345"
+                }
+            },
+            "restart": {
+                "title": "Перезапустить",
+                "confirm": "Перезапустить приложение?"
+            },
+            "feed": {
+                "title": "Лента",
+                "hideShorts": "Скрывать Shorts",
+                "expandPreviews": "Предпросмотр большего числа видео",
+                "watched": "Процент просмотра",
+                "over": "Более {{percent}}%",
+                "pages": "Страницы"
+            },
+            "navigation": {
+                "title": "Навигация",
+                "itemsHint": "Выберите, что показывать",
+                "orderHint": "Перемещение пунктов вверх и вниз",
+                "channelsHint": "Кроме закреплённых каналов",
+                "pinButton": "Кнопка «Добавить в боковое меню»",
+                "pinHint": "На страницах каналов",
+                "sortHint": "Применяется к подпискам",
+                "hidden": "Скрыто"
             }
+        },
+        "ttSettings": {
+            "open": "Открыть настройки"
         }
     },
     "sponsorblock": {
         "segments": {
             "sponsor": "спонсорский сегмент",
-            "intro": "интро",
-            "outro": "аутро",
-            "interaction": "напоминание о взаимодействии",
+            "intro": "вступление",
+            "outro": "концовка",
+            "interaction": "призыв к действию",
             "selfpromo": "самореклама",
-            "preview": "повтор или превью",
+            "preview": "краткий обзор или анонс",
             "filler": "отступления от темы",
-            "music_offtopic": "немузыкальная часть",
-            "poi_highlight": "ключевой момент"
+            "music_offtopic": "немузыкальная часть"
         },
         "toasts": {
-            "skipping": "Пропуск {{segment}}",
-            "notSkipping": "Не пропускается {{segment}} (уже пропущено {{count}} раз)",
-            "skip": "Пропустить {{segment}}",
+            "skipping": "Пропуск: {{segment}}",
+            "notSkipping": "Не пропускаем: {{segment}} (ранее пропущено: {{count}})",
+            "skip": "Пропустить: {{segment}}",
             "skipToHighlight": "Перейти к ключевому моменту"
         }
     },
@@ -171,11 +379,10 @@
         "playbackSpeed": {
             "title": "Скорость воспроизведения",
             "button": "Управление скоростью",
-            "fixStuttering": "Устранить рывки (1.0001x)"
+            "fixStuttering": "Устранить рывки (1,0001×)"
         },
         "miniPlayer": "Мини-плеер",
         "pictureInPicture": "Картинка в картинке",
-        "withTizenTube": "с TizenTube Cobalt Enhanced",
         "share": {
             "title": "Поделиться",
             "button": "Поделиться",
@@ -188,7 +395,8 @@
         },
         "subtitles": {
             "otherLanguages": "Другие языки"
-        }
+        },
+        "like": "Нравится"
     },
     "toasts": {
         "videoAddedToQueue": "Видео добавлено в очередь.",
@@ -199,9 +407,23 @@
         }
     },
     "videoMenu": {
-        "addToQueue": "Добавить в очередь"
+        "addToQueue": "Добавить в очередь",
+        "customize": "Настроить меню долгого нажатия",
+        "discover": "Выделите видео и удерживайте OK, чтобы увидеть здесь доступные действия.",
+        "order": "Порядок пунктов меню"
     },
     "common": {
-        "back": "Назад"
+        "back": "Назад",
+        "cancel": "Отмена",
+        "enable": "Включить",
+        "on": "Включено",
+        "off": "Выключено",
+        "showChecked": "Показывать отмеченные пункты.",
+        "noneSelected": "Ничего не выбрано",
+        "selected": "Выбрано {{count}}",
+        "default": "По умолчанию"
+    },
+    "sidebar": {
+        "refresh": "Обновить главную страницу"
     }
 }

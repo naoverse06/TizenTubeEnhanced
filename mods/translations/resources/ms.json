@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "Kembali",
+        "cancel": "Batal",
+        "enable": "Dayakan",
+        "on": "Aktif",
+        "off": "Tidak aktif",
+        "showChecked": "Tunjukkan item yang ditandai.",
+        "noneSelected": "Tiada yang dipilih",
+        "selected": "{{count}} dipilih",
+        "default": "Lalai"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "Sembunyikan iklan",
+            "aiChannelFilter": {
+                "title": "Penapis saluran AI",
+                "enable": "Dayakan",
+                "description": "Menyemak saluran dengan AiSList pada TV ini.",
+                "warnlist": "Sertakan padanan yang kurang pasti",
+                "warnlistDescription": "Penapis mungkin menyembunyikan saluran yang salah.",
+                "home": "Laman Utama",
+                "search": "Hasil carian",
+                "suggestions": "Cadangan dalam pemain",
+                "locations": "Penapis tambahan",
+                "locationsHelp": "Hanya pada halaman yang dipilih dalam kedua-dua menu.",
+                "privacy": "ID video mungkin dihantar kepada YouTube",
+                "lists": "Senarai dan statistik",
+                "credit": "AiSList oleh Override92 dan penyumbang · CC BY-NC 4.0",
+                "exceptions": "Saluran yang dibenarkan",
+                "guide": "Benarkan saluran yang baru disembunyikan, kemudian buka semula halaman.",
+                "empty": "Belum ada saluran yang disembunyikan",
+                "allow": "Benarkan {{name}}",
+                "remove": "Alih keluar {{name}}",
+                "refresh": "Muat semula sekarang",
+                "check": "Pilih untuk menyemak status",
+                "help": "Muat semula halaman selepas senarai dimuatkan. Video tetap dipaparkan jika pemuat naik tidak diketahui.",
+                "last": "Kemas kini penuh terakhir · {{time}}",
+                "never": "Muat turun penuh belum selesai",
+                "counts": "Video disembunyikan: {{daily}} dalam 24 jam · Jumlah: {{total}}",
+                "scope": "Video yang sama dikira setiap kali muncul.",
+                "ready": "Senarai sudah terkini",
+                "off": "Penapis tidak aktif",
+                "loading": "Mengemas kini senarai…",
+                "unavailable": "Senarai tidak tersedia",
+                "stale": "Kemas kini gagal · Menggunakan senarai yang disimpan",
+                "reopen": "Buka semula halaman selepas membuat perubahan.",
+                "moderate": "Tahap keyakinan sederhana · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "Dayakan",
+                    "segmentLabels": {
+                        "sponsor": "Penaja",
+                        "intro": "Pengenalan",
+                        "outro": "Penutup",
+                        "interaction": "Suka dan langgan",
+                        "selfpromo": "Promosi diri",
+                        "preview": "Pratonton atau imbas kembali",
+                        "filler": "Sembang luar topik dan jenaka",
+                        "music_offtopic": "Bahagian tanpa muzik"
+                    },
+                    "showSBToasts": "Makluman segmen dilangkau",
+                    "enableSBHint": "Gunakan segmen yang dihantar oleh penonton",
+                    "behavior": "Cara melangkau",
+                    "behaviorHint": "Automatik, manual atau penanda sahaja",
+                    "highlight": "Butang sorotan",
+                    "highlightHint": "Langkau ke sorotan",
+                    "showSBToastsHint": "Tunjukkan segmen yang dilangkau secara automatik",
+                    "auto": "Langkau secara automatik",
+                    "autoHint": "Langkau segmen secara automatik",
+                    "manual": "Langkau secara manual",
+                    "manualHint": "Tunjukkan butang langkau",
+                    "marker": "Penanda sahaja",
+                    "markerHint": "Tandakan pada bar kemajuan"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Hantar ID video kepada SponsorBlock",
+                    "thumbnailPrivacy": "Hantar juga ID video dan cap masa bingkai",
+                    "description": "Tajuk dan lakaran kecil daripada komuniti",
+                    "originals": "Kekalkan tajuk dan lakaran kecil asal",
+                    "titles": "Tajuk sahaja",
+                    "both": "Tajuk dan lakaran kecil"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Tunjukkan bilangan suka dan tidak suka",
+                    "privacy": "ID video dihantar apabila didayakan",
+                    "full": "Tunjukkan nombor penuh",
+                    "estimate": "Bilangan tidak suka ialah anggaran.",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "Umum",
+                "options": {
+                    "fixUI": "Animasi penuh",
+                    "fixUISubtitle": "Perlu mulakan semula apl",
+                    "hqThumbnails": "Lakaran kecil berkualiti tinggi",
+                    "skipProfilesOnExit": "Langkau pemilihan profil semasa keluar",
+                    "skipProfilesOnExitHint": "Terus tutup apl",
+                    "hideSignIn": "Sembunyikan peringatan log masuk",
+                    "hideSignInHint": "Semasa menggunakan mod tetamu",
+                    "profiles": "Profil semasa apl dibuka",
+                    "resume": "Turut digunakan apabila anda kembali ke apl.",
+                    "neverShow": "Jangan tunjukkan",
+                    "autoShow": "Automatik",
+                    "alwaysShow": "Sentiasa tunjukkan",
+                    "noPreference": "Tiada keutamaan",
+                    "noReload": "Jangan muat semula semasa apl dibuka"
+                }
+            },
+            "subtitles": {
+                "title": "Sari kata",
+                "options": {
+                    "showLocalSubtitle": "Bahasa tempatan",
+                    "showHiddenSubtitles": "Lebih banyak bahasa",
+                    "persistCaptionStyle": "Ingat gaya sari kata",
+                    "showLocalSubtitleHint": "Tambah pada cadangan terjemahan automatik",
+                    "showHiddenSubtitlesHint": "Tambah pilihan bahasa untuk terjemahan automatik",
+                    "persistCaptionStyleHint": "Kekalkan saiz dan warna teks"
+                }
+            },
+            "videoPlayer": {
+                "title": "Pemain",
+                "options": {
+                    "patching": {
+                        "title": "Butang pemain",
+                        "options": {
+                            "enableVPUIPatching": "Sesuaikan butang",
+                            "hidePreviousNextButtons": "Sebelumnya dan seterusnya",
+                            "hideSubscribeButton": "Langgan",
+                            "hideLikeButton": "Suka",
+                            "hideDislikeButton": "Tidak suka",
+                            "hideSaveButton": "Simpan",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Tanya AI",
+                            "showSpeedCtrlBtn": "Kelajuan main balik",
+                            "enableVPUIPatchingHint": "Mulakan semula apl untuk menggunakan tetapan ini",
+                            "showSpeedCtrlBtnHint": "Tambah pada kawalan pemain",
+                            "mini": "Butang pemain mini",
+                            "hideSubscribeButtonHint": "Hanya untuk saluran yang belum dilanggan",
+                            "hideSuperThanksButtonHint": "Turut menyembunyikan Shopping",
+                            "noButton": "Jangan tambah butang",
+                            "miniPlayer": "Pemain mini YouTube",
+                            "miniPlayerHint": "Tonton sambil menyemak imbas YouTube",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "Mainkan video di atas apl lain"
+                        },
+                        "description": "Tambah atau sembunyikan butang",
+                        "hide": "Butang untuk disembunyikan",
+                        "hideHint": "Pilih butang yang hendak disembunyikan.",
+                        "gear": "Menu ikon gear",
+                        "screenOff": "Matikan skrin",
+                        "share": "Kongsi",
+                        "customSpeed": "Menu kelajuan tersuai",
+                        "customSpeedHint": "Gantikan menu kelajuan dalam Tetapan"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Kualiti pilihan",
+                        "subtitle": "Gunakan kualiti terdekat yang tersedia."
+                    },
+                    "speedSettings": {
+                        "title": "Sela kelajuan main balik",
+                        "subtitle": "Perbezaan antara pilihan kelajuan."
+                    },
+                    "seekInterval": {
+                        "title": "Sela undur dan maju pantas",
+                        "subtitle": "Pilih tempoh undur atau maju pantas setiap kali butang kiri atau kanan ditekan",
+                        "perPress": "{{count}} saat setiap kali ditekan"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Kodek pilihan",
+                        "subtitle": "Gunakan jika tersedia."
+                    },
+                    "afr": "Padankan kadar bingkai",
+                    "afrPauseDuration": {
+                        "title": "Jeda semasa bertukar mod",
+                        "subtitle": "Jeda semasa paparan bertukar mod."
+                    },
+                    "codecAny": "Mana-mana",
+                    "qualityAuto": "Automatik",
+                    "overlays": {
+                        "title": "Tindanan pemain",
+                        "description": "Video berkaitan, skrin akhir",
+                        "related": "Video berkaitan",
+                        "relatedHint": "Cadangan semasa main balik",
+                        "endCards": "Kad skrin akhir",
+                        "endCardsHint": "Pautan pada akhir video",
+                        "paidPromo": "Label promosi berbayar",
+                        "paidPromoHint": "“Termasuk promosi berbayar”",
+                        "inactivity": "Gesaan apabila tiada aktiviti",
+                        "inactivityHint": "“Anda masih menonton?”"
+                    },
+                    "afrHint": "Selaraskan skrin dengan video"
+                }
+            },
+            "time": {
+                "second": "{{count}} saat",
+                "seconds": "{{count}} saat",
+                "minute": "{{count}} minit",
+                "minutes": "{{count}} minit"
+            },
+            "uiSettings": {
+                "title": "Penampilan",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Sembunyikan video yang sudah ditonton"
+                    },
+                    "screenDimming": {
+                        "title": "Malapkan skrin secara automatik",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "Malapkan selepas"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Tahap kemalapan"
+                            },
+                            "description": "Malapkan skrin apabila tidak aktif"
+                        },
+                        "subtitle": "Skrin tidak dimalapkan semasa main balik."
+                    },
+                    "customizeSidebar": {
+                        "title": "Item bar sisi",
+                        "subtitle": "Tunjukkan item yang ditandai."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Susunan item bar sisi",
+                        "subtitle": "Pilih item yang hendak dialihkan.",
+                        "moveUp": {
+                            "title": "Alih ke atas"
+                        },
+                        "moveDown": {
+                            "title": "Alih ke bawah"
+                        },
+                        "addToSidebar": "Tambah saluran pada bar sisi",
+                        "removeFromSidebar": "Alih keluar saluran daripada bar sisi"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Halaman permulaan"
+                    },
+                    "categories": {
+                        "search": "Cari",
+                        "home": "Laman Utama",
+                        "sports": "Sukan",
+                        "news": "Berita",
+                        "music": "Muzik",
+                        "podcasts": "Podcast",
+                        "moviesAndTv": "Filem & TV",
+                        "live": "Siaran langsung",
+                        "gaming": "Permainan",
+                        "subscriptions": "Langganan",
+                        "library": "Pustaka",
+                        "more": "Lagi",
+                        "searchResults": "Hasil carian"
+                    },
+                    "sortSubscriptionsByAlphabet": "Isih mengikut nama",
+                    "disableChannelsOnSidebar": "Sembunyikan saluran",
+                    "clock": {
+                        "title": "Jam",
+                        "options": {
+                            "enableClock": "Dayakan",
+                            "isClock12HourFormat": "Format 12 jam",
+                            "clockShowSeconds": "Tunjukkan saat",
+                            "clockHideWhenVideoPlaying": "Sembunyikan dalam pemain",
+                            "enableClockHint": "Di penjuru kanan atas skrin"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Jangan besarkan lakaran kecil",
+                    "enableShrinkingThumbnails": "Kecilkan lakaran kecil",
+                    "hideVoiceSearchButton": "Sembunyikan butang mikrofon",
+                    "microphoneHint": "Pada halaman carian",
+                    "theme": {
+                        "title": "Warna tema",
+                        "description": "Latar belakang bar sisi dan halaman",
+                        "sidebar": "Bar sisi",
+                        "main": "Skrin utama",
+                        "reset": "Tetapkan semula warna",
+                        "resetHint": "Bar sisi dan skrin utama",
+                        "resetTitle": "Tetapkan semula kedua-dua warna?",
+                        "resetDescription": "Gunakan warna YouTube untuk kedua-duanya.",
+                        "nearBlack": "Hampir hitam",
+                        "black": "Hitam",
+                        "charcoal": "Kelabu arang",
+                        "navy": "Biru tua",
+                        "green": "Hijau hutan",
+                        "purple": "Ungu",
+                        "red": "Merah wain",
+                        "custom": "Warna tersuai",
+                        "customHint": "Masukkan kod warna",
+                        "hex": "Masukkan kod heks enam digit",
+                        "editHint": "← → Pilih digit  ·  ↑ ↓ Ubah digit",
+                        "saveHint": "OK untuk mengesahkan · Kembali untuk membatalkan"
+                    }
+                }
+            },
+            "updater": {
+                "label": "Kemas kini",
+                "title": "Kemas kini TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Versi yang dipasang: {{version}}",
+                "options": {
+                    "checkForUpdates": "Semak kemas kini",
+                    "checkForUpdatesOnStartup": "Semak apabila apl dibuka",
+                    "dev": "Sertakan versi prakeluaran"
+                },
+                "updateAvailable": {
+                    "title": "Kemas kini tersedia",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Tarikh keluaran: {{date}}",
+                "updateNow": {
+                    "title": "Muat turun kemas kini",
+                    "subtitle": "Android akan meminta anda mengesahkan pemasangan selepas muat turun selesai."
+                },
+                "remindLater": {
+                    "title": "Ingatkan saya kemudian",
+                    "subtitle": "Selama 24 jam, langkau semakan kemas kini apabila apl dibuka."
+                },
+                "upToDate": {
+                    "title": "Anda menggunakan versi terkini"
+                },
+                "checkFailed": {
+                    "title": "Tidak dapat menyemak kemas kini",
+                    "subtitle": "Semak sambungan anda dan pastikan versi itu tersedia, kemudian cuba lagi."
+                },
+                "downloadFailed": {
+                    "title": "Tidak dapat memulakan muat turun",
+                    "subtitle": "Tunggu sehingga muat turun semasa selesai, kemudian cuba lagi."
+                },
+                "downloading": {
+                    "title": "Sedang memuat turun kemas kini",
+                    "subtitle": "Sila tunggu sementara fail disahkan."
+                }
+            },
+            "restart": {
+                "title": "Mulakan semula",
+                "confirm": "Mulakan semula apl?"
+            },
+            "feed": {
+                "title": "Suapan",
+                "hideShorts": "Sembunyikan Shorts",
+                "expandPreviews": "Pratonton lebih banyak video",
+                "watched": "Peratusan yang ditonton",
+                "over": "Melebihi {{percent}}%",
+                "pages": "Halaman"
+            },
+            "navigation": {
+                "title": "Navigasi",
+                "itemsHint": "Pilih perkara yang hendak dipaparkan",
+                "orderHint": "Alihkan item ke atas atau ke bawah",
+                "channelsHint": "Tidak termasuk saluran yang disematkan",
+                "pinButton": "Butang tambah saluran pada bar sisi",
+                "pinHint": "Pada halaman saluran",
+                "sortHint": "Untuk saluran yang dilanggan",
+                "hidden": "Tersembunyi"
+            }
+        },
+        "ttSettings": {
+            "open": "Buka tetapan"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "segmen tajaan",
+            "intro": "pengenalan",
+            "outro": "penutup",
+            "interaction": "ajakan untuk menyukai video dan melanggan saluran",
+            "selfpromo": "promosi diri",
+            "preview": "imbas kembali atau pratonton",
+            "filler": "sembang luar topik",
+            "music_offtopic": "bahagian tanpa muzik"
+        },
+        "toasts": {
+            "skipping": "Sedang melangkau {{segment}}",
+            "notSkipping": "Tidak melangkau {{segment}} (dilangkau sebelum ini: {{count}} kali)",
+            "skip": "Langkau {{segment}}",
+            "skipToHighlight": "Langkau ke sorotan"
+        }
+    },
+    "player": {
+        "like": "Suka",
+        "playbackSpeed": {
+            "title": "Kelajuan main balik",
+            "button": "Kawalan kelajuan",
+            "fixStuttering": "Atasi video tersekat-sekat (1.0001x)"
+        },
+        "miniPlayer": "Pemain mini",
+        "pictureInPicture": "Gambar dalam gambar",
+        "share": {
+            "title": "Kongsi",
+            "button": "Kongsi",
+            "qrCodeScanMessage": "Imbas kod QR di bawah untuk berkongsi video ini."
+        },
+        "screenOff": "Matikan skrin",
+        "queue": {
+            "title": "Video dalam baris gilir",
+            "clear": "Kosongkan baris gilir"
+        },
+        "subtitles": {
+            "otherLanguages": "Bahasa lain"
+        }
+    },
+    "sidebar": {
+        "refresh": "Muat semula Laman Utama"
+    },
+    "videoMenu": {
+        "customize": "Sesuaikan menu tekan lama",
+        "discover": "Tekan dan tahan OK pada video untuk melihat pilihannya di sini.",
+        "order": "Susunan menu",
+        "addToQueue": "Tambah pada baris gilir"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video telah ditambahkan pada baris gilir.",
+        "videoQueueCleared": "Baris gilir video telah dikosongkan.",
+        "sidebarContentsUpdated": {
+            "title": "Bar sisi dikemas kini",
+            "subtitle": "Kandungan bar sisi telah dikemas kini."
+        }
+    }
 }

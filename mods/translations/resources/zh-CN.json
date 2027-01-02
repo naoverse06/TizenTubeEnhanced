@@ -5,58 +5,147 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock 设置",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "启用 SponsorBlock",
-                    "showSBToasts": "显示 SponsorBlock 提示"
+                    "enableSB": "启用",
+                    "showSBToasts": "跳过片段时通知",
+                    "segmentLabels": {
+                        "sponsor": "赞助广告",
+                        "intro": "片头",
+                        "outro": "片尾",
+                        "interaction": "点赞和订阅提醒",
+                        "selfpromo": "自我推广",
+                        "preview": "预告或回顾",
+                        "filler": "题外话和玩笑",
+                        "music_offtopic": "非音乐片段"
+                    },
+                    "enableSBHint": "使用观众提交的片段",
+                    "behavior": "跳过方式",
+                    "behaviorHint": "自动、手动或仅标记",
+                    "highlight": "精彩片段按钮",
+                    "highlightHint": "跳转到精彩片段",
+                    "showSBToastsHint": "显示自动跳过了哪些片段",
+                    "auto": "自动跳过",
+                    "autoHint": "自动跳过该片段",
+                    "manual": "手动跳过",
+                    "manualHint": "显示跳过按钮",
+                    "marker": "仅标记",
+                    "markerHint": "在进度条上标记片段"
                 }
             },
             "dearrow": {
-                "title": "DeArrow 设置"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "向 SponsorBlock 发送视频 ID",
+                    "thumbnailPrivacy": "同时发送视频 ID 和缩略图对应的时间点",
+                    "description": "社区提供的标题和缩略图",
+                    "originals": "保留原有标题和缩略图",
+                    "titles": "仅标题",
+                    "both": "标题和缩略图"
+                }
             },
             "misc": {
-                "title": "其他设置",
+                "title": "常规",
                 "options": {
-                    "fixUI": "修复界面",
-                    "hqThumbnails": "启用高清缩略图"
+                    "fixUI": "完整动画效果",
+                    "hqThumbnails": "高清缩略图",
+                    "fixUISubtitle": "重启后生效",
+                    "skipProfilesOnExit": "退出时跳过个人资料选择",
+                    "skipProfilesOnExitHint": "直接关闭应用",
+                    "hideSignIn": "隐藏登录提醒",
+                    "hideSignInHint": "使用访客模式时",
+                    "profiles": "启动时显示个人资料选择页",
+                    "resume": "切回应用时也会生效。",
+                    "neverShow": "不显示",
+                    "autoShow": "自动",
+                    "alwaysShow": "始终显示",
+                    "noPreference": "无偏好",
+                    "noReload": "启动时不重新加载页面"
                 }
             },
             "subtitles": {
-                "title": "字幕设置",
+                "title": "字幕",
                 "options": {
-                    "showLocalSubtitle": "显示本地字幕",
-                    "showHiddenSubtitles": "显示隐藏字幕"
+                    "showLocalSubtitle": "本地语言",
+                    "showHiddenSubtitles": "更多语言",
+                    "persistCaptionStyle": "记住字幕样式",
+                    "showLocalSubtitleHint": "添加到自动翻译的推荐语言中",
+                    "showHiddenSubtitlesHint": "增加自动翻译的可选语言",
+                    "persistCaptionStyleHint": "保留字号和颜色"
                 }
             },
             "videoPlayer": {
-                "title": "视频播放器设置",
+                "title": "播放器",
                 "options": {
                     "patching": {
-                        "title": "视频播放器界面修补",
+                        "title": "播放器按钮",
                         "options": {
-                            "enableVPUIPatching": "启用视频播放器界面修补",
-                            "showSpeedCtrlBtn": "显示速度按钮"
-                        }
+                            "enableVPUIPatching": "自定义按钮",
+                            "showSpeedCtrlBtn": "播放速度",
+                            "hidePreviousNextButtons": "上一个和下一个",
+                            "hideSubscribeButton": "订阅",
+                            "hideLikeButton": "赞",
+                            "hideDislikeButton": "踩",
+                            "hideSaveButton": "保存",
+                            "hideSuperThanksButton": "超级感谢",
+                            "hideAIAskButton": "向 AI 提问",
+                            "enableVPUIPatchingHint": "重启后此设置生效",
+                            "showSpeedCtrlBtnHint": "添加到播放控制栏",
+                            "mini": "迷你播放器按钮",
+                            "hideSubscribeButtonHint": "仅限未订阅的频道",
+                            "hideSuperThanksButtonHint": "同时隐藏购物按钮",
+                            "noButton": "不添加按钮",
+                            "miniPlayer": "YouTube 迷你播放器",
+                            "miniPlayerHint": "边看边浏览 YouTube",
+                            "androidPip": "Android 画中画",
+                            "androidPipHint": "在其他应用上层播放"
+                        },
+                        "description": "添加或隐藏按钮",
+                        "hide": "要隐藏的按钮",
+                        "hideHint": "选择要隐藏的按钮。",
+                        "gear": "齿轮菜单",
+                        "screenOff": "关闭屏幕",
+                        "share": "分享",
+                        "customSpeed": "自定义速度菜单",
+                        "customSpeedHint": "替换设置中的播放速度菜单"
                     },
                     "preferredVideoQuality": {
-                        "title": "首选视频画质",
-                        "subtitle": "选择开始播放时使用的首选画质，不可用时使用次佳画质"
+                        "title": "首选画质",
+                        "subtitle": "使用最接近的可用画质。"
                     },
                     "speedSettings": {
-                        "title": "播放速度调节步长",
-                        "subtitle": "设置每次调整视频播放速度的幅度"
+                        "title": "播放速度调节幅度",
+                        "subtitle": "设置每次改变播放速度的幅度。"
                     },
                     "preferredVideoCodec": {
-                        "title": "首选视频编码格式",
-                        "subtitle": "选择播放时优先使用的视频编码格式"
+                        "title": "首选编解码器",
+                        "subtitle": "可用时优先使用。"
                     },
-                    "afr": "自动帧率",
+                    "afr": "匹配帧率",
                     "afrPauseDuration": {
-                        "title": "自动帧率暂停时长",
-                        "subtitle": "设置调整帧率时暂停视频播放的时长（秒）"
+                        "title": "切换时暂停",
+                        "subtitle": "切换显示模式时暂停播放。"
                     },
                     "codecAny": "不限",
-                    "qualityAuto": "自动"
+                    "qualityAuto": "自动",
+                    "seekInterval": {
+                        "title": "快进和快退秒数",
+                        "subtitle": "设置按一次左键或右键快退或快进多少秒",
+                        "perPress": "每按一次快进或快退 {{count}} 秒"
+                    },
+                    "overlays": {
+                        "title": "视频画面上的显示项",
+                        "description": "相关视频、片尾画面等",
+                        "related": "相关视频",
+                        "relatedHint": "播放期间的推荐内容",
+                        "endCards": "片尾画面卡片",
+                        "endCardsHint": "视频结束时显示的链接",
+                        "paidPromo": "付费宣传标签",
+                        "paidPromoHint": "“包含付费宣传内容”",
+                        "inactivity": "长时间未操作提示",
+                        "inactivityHint": "“是否还在观看？”"
+                    },
+                    "afrHint": "让屏幕刷新率与视频帧率匹配"
                 }
             },
             "time": {
@@ -66,25 +155,27 @@
                 "minutes": "{{count}} 分钟"
             },
             "uiSettings": {
-                "title": "界面设置",
+                "title": "外观",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "隐藏已观看的视频"
+                        "title": "隐藏看过的视频"
                     },
                     "screenDimming": {
-                        "title": "屏幕调暗",
+                        "title": "自动调暗屏幕",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "调暗等待时间"
+                                "title": "调暗前的等待时间"
                             },
                             "dimmingOpacity": {
-                                "title": "调暗遮罩不透明度"
-                            }
-                        }
+                                "title": "调暗程度"
+                            },
+                            "description": "闲置时调暗屏幕"
+                        },
+                        "subtitle": "播放期间不会调暗屏幕。"
                     },
                     "sortSidebarContents": {
-                        "title": "侧边栏内容排序",
-                        "subtitle": "按您的喜好调整侧边栏内容的顺序",
+                        "title": "侧边栏顺序",
+                        "subtitle": "选择要移动的项目。",
                         "moveUp": {
                             "title": "上移"
                         },
@@ -104,48 +195,166 @@
                         "news": "新闻",
                         "music": "音乐",
                         "podcasts": "播客",
-                        "moviesAndTv": "影视",
+                        "moviesAndTv": "电影和电视节目",
                         "live": "直播",
                         "gaming": "游戏",
-                        "subscriptions": "订阅",
+                        "subscriptions": "订阅内容",
                         "library": "媒体库",
                         "more": "更多",
                         "searchResults": "搜索结果"
                     },
-                    "sortSubscriptionsByAlphabet": "按字母顺序排列订阅",
-                    "disableChannelsOnSidebar": "禁用侧边栏频道",
+                    "sortSubscriptionsByAlphabet": "按名称排序",
+                    "disableChannelsOnSidebar": "隐藏频道",
                     "clock": {
                         "title": "时钟",
                         "options": {
-                            "enableClock": "启用时钟",
-                            "isClock12HourFormat": "使用 12 小时制",
+                            "enableClock": "启用",
+                            "isClock12HourFormat": "12 小时制",
                             "clockShowSeconds": "显示秒数",
-                            "clockHideWhenVideoPlaying": "播放视频时隐藏时钟"
+                            "clockHideWhenVideoPlaying": "在播放器中隐藏",
+                            "enableClockHint": "显示在屏幕右上角"
                         }
                     },
-                    "disableEnlargingThumbnails": "禁用缩略图放大",
-                    "enableShrinkingThumbnails": "启用缩略图缩小"
+                    "disableEnlargingThumbnails": "不放大缩略图",
+                    "enableShrinkingThumbnails": "缩小缩略图",
+                    "customizeSidebar": {
+                        "title": "侧边栏项目",
+                        "subtitle": "显示已勾选的项目。"
+                    },
+                    "hideVoiceSearchButton": "隐藏麦克风按钮",
+                    "microphoneHint": "在搜索页面上",
+                    "theme": {
+                        "title": "主题颜色",
+                        "description": "侧边栏和页面背景色",
+                        "sidebar": "侧边栏",
+                        "main": "主屏幕",
+                        "reset": "重置颜色",
+                        "resetHint": "侧边栏和主屏幕",
+                        "resetTitle": "要重置这两处的颜色吗？",
+                        "resetDescription": "两处都将恢复为 YouTube 的默认颜色。",
+                        "nearBlack": "近黑色",
+                        "black": "黑色",
+                        "charcoal": "炭灰色",
+                        "navy": "藏青色",
+                        "green": "森林绿",
+                        "purple": "紫色",
+                        "red": "酒红色",
+                        "custom": "自定义颜色",
+                        "customHint": "输入颜色代码",
+                        "hex": "输入 6 位十六进制颜色代码",
+                        "editHint": "← → 选择位置  ·  ↑ ↓ 更改数值",
+                        "saveHint": "按 OK 应用颜色 · 按返回键取消"
+                    }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced 更新工具",
-                "versionSubtitle": "当前版本：{{version}}",
+                "title": "TizenTube Cobalt Enhanced 更新",
+                "versionSubtitle": "已安装版本 {{version}}",
                 "options": {
                     "checkForUpdates": "检查更新",
-                    "checkForUpdatesOnStartup": "启动时检查更新"
+                    "checkForUpdatesOnStartup": "启动时检查",
+                    "dev": "包含预发布版本"
                 },
                 "updateAvailable": {
                     "title": "有可用更新",
-                    "subtitle": "TizenTube Cobalt Enhanced 有新版本：{{latestVersion}}，当前版本：{{currentVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
                 "releaseDate": "发布日期：{{date}}",
                 "remindLater": {
-                    "title": "稍后提醒我"
+                    "title": "稍后提醒我",
+                    "subtitle": "接下来 24 小时内，启动时不检查更新。"
                 },
                 "checkFailed": {
-                    "title": "TizenTube Cobalt Enhanced 检查更新失败"
+                    "title": "无法检查更新",
+                    "subtitle": "请检查网络连接并确认版本是否已发布，然后重试。"
+                },
+                "label": "更新",
+                "updateNow": {
+                    "title": "下载更新",
+                    "subtitle": "下载完成后，Android 会请你确认是否安装。"
+                },
+                "upToDate": {
+                    "title": "已是最新版本"
+                },
+                "downloadFailed": {
+                    "title": "无法开始下载",
+                    "subtitle": "请等待当前下载完成后重试。"
+                },
+                "downloading": {
+                    "title": "正在下载更新",
+                    "subtitle": "正在验证文件，请稍候。"
                 }
+            },
+            "adBlock": "隐藏广告",
+            "aiChannelFilter": {
+                "title": "AI 频道过滤器",
+                "enable": "启用",
+                "description": "在这台电视上将频道与 AiSList 名单比对。",
+                "warnlist": "同时隐藏匹配度中等的频道",
+                "warnlistDescription": "可能会误隐藏某些频道。",
+                "home": "首页",
+                "search": "搜索结果",
+                "suggestions": "播放器内的视频推荐",
+                "locations": "附加过滤条件",
+                "locationsHelp": "仅在两个菜单中均已选中的页面上生效。",
+                "privacy": "可能会向 YouTube 发送视频 ID",
+                "lists": "列表和统计信息",
+                "credit": "AiSList 由 Override92 和其他贡献者制作 · CC BY-NC 4.0",
+                "exceptions": "允许显示的频道",
+                "guide": "允许显示最近隐藏的频道，然后重新打开页面。",
+                "empty": "尚未隐藏任何频道",
+                "allow": "允许显示 {{name}}",
+                "remove": "从允许列表中移除 {{name}}",
+                "refresh": "立即刷新",
+                "check": "选择此项可查看状态",
+                "help": "列表加载后请刷新页面。无法识别上传者的视频仍会显示。",
+                "last": "上次完整刷新 · {{time}}",
+                "never": "尚未完整下载列表",
+                "counts": "24 小时内隐藏 {{daily}} 次 · 累计 {{total}} 次",
+                "scope": "包含同一视频重复出现的次数。",
+                "ready": "列表已是最新",
+                "off": "过滤器未运行",
+                "loading": "正在更新列表…",
+                "unavailable": "列表不可用",
+                "stale": "更新失败 · 正在使用已保存的列表",
+                "reopen": "更改后请重新打开页面。",
+                "moderate": "中等匹配度 · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "显示点赞和点踩次数",
+                    "privacy": "启用后会发送视频 ID",
+                    "full": "显示完整数字",
+                    "estimate": "点踩次数为估算值。",
+                    "example": "1.2万 → 12,345"
+                }
+            },
+            "restart": {
+                "title": "重启",
+                "confirm": "要重启应用吗？"
+            },
+            "feed": {
+                "title": "视频列表",
+                "hideShorts": "隐藏 Shorts",
+                "expandPreviews": "预览更多视频",
+                "watched": "已观看比例",
+                "over": "超过 {{percent}}%",
+                "pages": "适用页面"
+            },
+            "navigation": {
+                "title": "导航",
+                "itemsHint": "选择要显示的内容",
+                "orderHint": "上下移动项目",
+                "channelsHint": "不包括已固定的频道",
+                "pinButton": "“添加到侧边栏”按钮",
+                "pinHint": "在频道页面上",
+                "sortHint": "应用于订阅列表",
+                "hidden": "已隐藏"
             }
+        },
+        "ttSettings": {
+            "open": "打开设置"
         }
     },
     "sponsorblock": {
@@ -153,16 +362,15 @@
             "sponsor": "赞助广告片段",
             "intro": "片头",
             "outro": "片尾",
-            "interaction": "互动提醒片段",
+            "interaction": "点赞和订阅提醒",
             "selfpromo": "自我推广片段",
-            "preview": "回顾 / 预览片段",
+            "preview": "回顾或预告",
             "filler": "离题片段",
-            "music_offtopic": "非音乐片段",
-            "poi_highlight": "精彩片段"
+            "music_offtopic": "非音乐片段"
         },
         "toasts": {
             "skipping": "正在跳过{{segment}}",
-            "notSkipping": "不再跳过{{segment}}（已跳过 {{count}} 次）",
+            "notSkipping": "本次不跳过{{segment}}（此前已跳过 {{count}} 次）",
             "skip": "跳过{{segment}}",
             "skipToHighlight": "跳转到精彩片段"
         }
@@ -170,25 +378,52 @@
     "player": {
         "playbackSpeed": {
             "title": "播放速度",
-            "button": "速度",
+            "button": "调节速度",
             "fixStuttering": "修复卡顿（1.0001 倍速）"
         },
         "miniPlayer": "迷你播放器",
         "pictureInPicture": "画中画",
-        "withTizenTube": "使用 TizenTube Cobalt Enhanced",
         "share": {
             "title": "分享",
             "button": "分享",
             "qrCodeScanMessage": "扫描下方二维码分享此视频。"
         },
-        "screenOff": "关闭屏幕"
+        "screenOff": "关闭屏幕",
+        "like": "赞",
+        "queue": {
+            "title": "播放队列中的视频",
+            "clear": "清空播放队列"
+        },
+        "subtitles": {
+            "otherLanguages": "其他语言"
+        }
     },
     "toasts": {
         "videoAddedToQueue": "视频已添加到播放队列。",
         "videoQueueCleared": "播放队列已清空。",
         "sidebarContentsUpdated": {
             "title": "侧边栏内容已更新",
-            "subtitle": "侧边栏内容已完成更新。"
+            "subtitle": "侧边栏的显示项目已更新。"
         }
+    },
+    "common": {
+        "back": "返回",
+        "cancel": "取消",
+        "enable": "启用",
+        "on": "开",
+        "off": "关",
+        "showChecked": "显示已勾选的项目。",
+        "noneSelected": "未选择任何项目",
+        "selected": "已选择 {{count}} 项",
+        "default": "默认"
+    },
+    "sidebar": {
+        "refresh": "刷新首页"
+    },
+    "videoMenu": {
+        "customize": "自定义长按菜单",
+        "discover": "选中视频后长按遥控器上的 OK 键，即可在这里查看可用操作。",
+        "order": "菜单顺序",
+        "addToQueue": "添加到播放队列"
     }
 }

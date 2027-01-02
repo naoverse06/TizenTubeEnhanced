@@ -1,3 +1,427 @@
 {
-    "__contributors": []
+    "__contributors": [],
+    "common": {
+        "back": "వెనుకకు",
+        "cancel": "రద్దు",
+        "enable": "ఆన్ చేయండి",
+        "on": "ఆన్",
+        "off": "ఆఫ్",
+        "showChecked": "టిక్ చేసిన అంశాలను చూపండి.",
+        "noneSelected": "ఏదీ ఎంచుకోలేదు",
+        "selected": "{{count}} ఎంచుకున్నారు",
+        "default": "డిఫాల్ట్"
+    },
+    "settings": {
+        "options": {
+            "adBlock": "ప్రకటనలను దాచండి",
+            "aiChannelFilter": {
+                "title": "AI ఛానెల్ ఫిల్టర్",
+                "enable": "ఆన్ చేయండి",
+                "description": "ఈ టీవీలోనే AiSList జాబితాతో పోల్చి చూస్తుంది.",
+                "warnlist": "కొంతవరకు సరిపోలే ఛానెల్‌లనూ చేర్చండి",
+                "warnlistDescription": "పొరపాటున కొన్ని ఛానెల్‌లు దాగిపోవచ్చు.",
+                "home": "హోమ్",
+                "search": "శోధన ఫలితాలు",
+                "suggestions": "ప్లేయర్‌లో సూచనలు",
+                "locations": "అదనపు ఫిల్టర్",
+                "locationsHelp": "రెండు మెనూల్లోనూ ఎంచుకున్న పేజీల్లో మాత్రమే.",
+                "privacy": "వీడియో IDలను YouTubeకి పంపవచ్చు",
+                "lists": "జాబితాలు, గణాంకాలు",
+                "credit": "Override92, సహకారులు రూపొందించిన AiSList · CC BY-NC 4.0",
+                "exceptions": "అనుమతించిన ఛానెల్‌లు",
+                "guide": "ఇటీవల దాచిన ఛానెల్‌ను అనుమతించి, పేజీని మళ్లీ తెరవండి.",
+                "empty": "ఇంకా ఏ ఛానెల్‌నూ దాచలేదు",
+                "allow": "{{name}} ఛానెల్‌ను అనుమతించండి",
+                "remove": "{{name}} ఛానెల్‌ను జాబితా నుంచి తీసివేయండి",
+                "refresh": "ఇప్పుడే రిఫ్రెష్ చేయండి",
+                "check": "స్థితి తెలుసుకోవడానికి ఎంచుకోండి",
+                "help": "జాబితాలు లోడ్ అయ్యాక పేజీని రిఫ్రెష్ చేయండి. ఎవరు అప్‌లోడ్ చేశారో తెలియని వీడియోలు కనిపిస్తూనే ఉంటాయి.",
+                "last": "చివరి పూర్తి రిఫ్రెష్ · {{time}}",
+                "never": "డౌన్‌లోడ్ ఇంకా పూర్తి కాలేదు",
+                "counts": "24 గంటల్లో దాచినవి {{daily}} · మొత్తం {{total}}",
+                "scope": "ఒకే వీడియో మళ్లీ కనిపించినా ప్రతిసారీ లెక్కలోకి వస్తుంది.",
+                "ready": "జాబితాలు తాజాగా ఉన్నాయి",
+                "off": "ఫిల్టర్ ఆఫ్‌లో ఉంది",
+                "loading": "జాబితాలు అప్‌డేట్ అవుతున్నాయి…",
+                "unavailable": "జాబితా అందుబాటులో లేదు",
+                "stale": "అప్‌డేట్ కాలేదు · సేవ్ చేసిన జాబితాలు వాడుకలో ఉన్నాయి",
+                "reopen": "మార్పుల తర్వాత పేజీని మళ్లీ తెరవండి.",
+                "moderate": "మధ్యస్థ విశ్వసనీయత · {{status}}"
+            },
+            "sponsorblock": {
+                "title": "SponsorBlock",
+                "options": {
+                    "enableSB": "ఆన్ చేయండి",
+                    "segmentLabels": {
+                        "sponsor": "స్పాన్సర్ ప్రచారం",
+                        "intro": "పరిచయం",
+                        "outro": "ముగింపు",
+                        "interaction": "లైక్ చేసి సబ్‌స్క్రైబ్ చేయమనే అభ్యర్థన",
+                        "selfpromo": "సొంత ప్రచారం",
+                        "preview": "ప్రివ్యూ లేదా సారాంశం",
+                        "filler": "సంబంధం లేని మాటలు, జోకులు",
+                        "music_offtopic": "సంగీతం లేని భాగాలు"
+                    },
+                    "showSBToasts": "దాటేసినప్పుడు నోటిఫికేషన్‌లు",
+                    "enableSBHint": "వీక్షకులు సూచించిన భాగాలను వాడండి",
+                    "behavior": "దాటేసే విధానం",
+                    "behaviorHint": "ఆటోమేటిక్‌గా, మీరే లేదా గుర్తు మాత్రమే",
+                    "highlight": "హైలైట్ బటన్",
+                    "highlightHint": "నేరుగా హైలైట్‌కి వెళ్లండి",
+                    "showSBToastsHint": "ఆటోమేటిక్‌గా దాటేసిన భాగాలను చూపండి",
+                    "auto": "ఆటోమేటిక్‌గా దాటేయండి",
+                    "autoHint": "ఆ భాగాన్ని ఆటోమేటిక్‌గా దాటేయండి",
+                    "manual": "మీరే దాటేయండి",
+                    "manualHint": "దాటేసే బటన్‌ను చూపండి",
+                    "marker": "గుర్తు మాత్రమే",
+                    "markerHint": "ప్రోగ్రెస్ బార్‌పై గుర్తు పెట్టండి"
+                }
+            },
+            "dearrow": {
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "వీడియో IDలను SponsorBlockకి పంపండి",
+                    "thumbnailPrivacy": "IDలతో పాటు ఫ్రేమ్‌ల సమయాలనూ పంపండి",
+                    "description": "కమ్యూనిటీ అందించిన శీర్షికలు, థంబ్‌నెయిల్‌లు",
+                    "originals": "అసలు శీర్షికలు, థంబ్‌నెయిల్‌లనే ఉంచండి",
+                    "titles": "శీర్షికలు మాత్రమే",
+                    "both": "శీర్షికలు, థంబ్‌నెయిల్‌లు"
+                }
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "లైక్‌లు, డిస్‌లైక్‌ల సంఖ్య చూపండి",
+                    "privacy": "ఆన్ చేస్తే వీడియో IDలు పంపుతాం",
+                    "full": "సంఖ్యలను పూర్తిగా చూపండి",
+                    "estimate": "డిస్‌లైక్‌ల సంఖ్య ఒక అంచనా మాత్రమే.",
+                    "example": "12.3K → 12,345"
+                }
+            },
+            "misc": {
+                "title": "సాధారణం",
+                "options": {
+                    "fixUI": "పూర్తి యానిమేషన్‌లు",
+                    "fixUISubtitle": "మార్పు అమలుకు రీస్టార్ట్ చేయండి",
+                    "hqThumbnails": "అధిక నాణ్యత గల థంబ్‌నెయిల్‌లు",
+                    "skipProfilesOnExit": "బయటకు వెళ్లేటప్పుడు ప్రొఫైల్‌లను దాటేయండి",
+                    "skipProfilesOnExitHint": "యాప్‌ను నేరుగా మూసివేయండి",
+                    "hideSignIn": "సైన్ ఇన్ రిమైండర్‌ను దాచండి",
+                    "hideSignInHint": "గెస్ట్ మోడ్‌లో ఉన్నప్పుడు",
+                    "profiles": "యాప్ తెరిచినప్పుడు ప్రొఫైల్‌లు",
+                    "resume": "యాప్‌కి తిరిగి వచ్చినప్పుడు కూడా వర్తిస్తుంది.",
+                    "neverShow": "చూపించవద్దు",
+                    "autoShow": "ఆటోమేటిక్",
+                    "alwaysShow": "ఎప్పుడూ చూపండి",
+                    "noPreference": "ప్రత్యేక ప్రాధాన్యత లేదు",
+                    "noReload": "యాప్ తెరిచినప్పుడు మళ్లీ లోడ్ చేయవద్దు"
+                }
+            },
+            "subtitles": {
+                "title": "సబ్‌టైటిల్స్",
+                "options": {
+                    "showLocalSubtitle": "స్థానిక భాష",
+                    "showHiddenSubtitles": "మరిన్ని భాషలు",
+                    "persistCaptionStyle": "స్టైల్‌ను గుర్తుంచుకోండి",
+                    "showLocalSubtitleHint": "ఆటోమేటిక్ అనువాద సూచనల్లో చేర్చండి",
+                    "showHiddenSubtitlesHint": "ఆటోమేటిక్ అనువాదానికి మరిన్ని భాషలు చూపండి",
+                    "persistCaptionStyleHint": "అక్షరాల పరిమాణం, రంగు అలాగే ఉంచండి"
+                }
+            },
+            "videoPlayer": {
+                "title": "ప్లేయర్",
+                "options": {
+                    "patching": {
+                        "title": "ప్లేయర్ బటన్‌లు",
+                        "options": {
+                            "enableVPUIPatching": "బటన్‌లను అనుకూలీకరించండి",
+                            "hidePreviousNextButtons": "మునుపటిది, తర్వాతిది",
+                            "hideSubscribeButton": "సబ్‌స్క్రైబ్ చేయండి",
+                            "hideLikeButton": "లైక్",
+                            "hideDislikeButton": "డిస్‌లైక్",
+                            "hideSaveButton": "సేవ్ చేయండి",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "AIని అడగండి",
+                            "showSpeedCtrlBtn": "ప్లేబ్యాక్ వేగం",
+                            "enableVPUIPatchingHint": "ఈ సెట్టింగ్ అమలుకు రీస్టార్ట్ చేయండి",
+                            "showSpeedCtrlBtnHint": "ప్లేయర్ కంట్రోల్స్‌కు జోడించండి",
+                            "mini": "మినీ ప్లేయర్ బటన్",
+                            "hideSubscribeButtonHint": "సబ్‌స్క్రైబ్ చేయని ఛానెల్‌లలో మాత్రమే",
+                            "hideSuperThanksButtonHint": "Shopping కూడా దాగిపోతుంది",
+                            "noButton": "బటన్ జోడించవద్దు",
+                            "miniPlayer": "YouTube మినీ ప్లేయర్",
+                            "miniPlayerHint": "YouTubeలో బ్రౌజ్ చేస్తూనే వీడియో చూడండి",
+                            "androidPip": "Android PiP",
+                            "androidPipHint": "ఇతర యాప్‌ల పైన వీడియో ప్లే చేయండి"
+                        },
+                        "description": "బటన్‌లను జోడించండి లేదా దాచండి",
+                        "hide": "దాచాల్సిన బటన్‌లు",
+                        "hideHint": "దాచాల్సిన బటన్‌లను ఎంచుకోండి.",
+                        "gear": "గేర్ చిహ్నం మెనూ",
+                        "screenOff": "స్క్రీన్ ఆఫ్",
+                        "share": "షేర్ చేయండి",
+                        "customSpeed": "అనుకూల వేగం మెనూ",
+                        "customSpeedHint": "సెట్టింగ్‌లలోని వేగం మెనూ స్థానంలో వాడండి"
+                    },
+                    "preferredVideoQuality": {
+                        "title": "కావలసిన నాణ్యత",
+                        "subtitle": "మీ ఎంపికకు దగ్గరగా ఉన్న నాణ్యతను వాడండి."
+                    },
+                    "speedSettings": {
+                        "title": "ప్రతి దశలో వేగం మార్పు",
+                        "subtitle": "వేగం ఎంపికల మధ్య తేడా."
+                    },
+                    "seekInterval": {
+                        "title": "ముందుకు/వెనక్కి వెళ్లడం",
+                        "subtitle": "ఎడమ లేదా కుడి బటన్ నొక్కిన ప్రతిసారీ ఎన్ని సెకన్లు వెనక్కి లేదా ముందుకు వెళ్లాలో ఎంచుకోండి",
+                        "perPress": "ఒక్కోసారి నొక్కితే {{count}} సెకన్లు"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "కావలసిన కోడెక్",
+                        "subtitle": "అందుబాటులో ఉంటే వాడండి."
+                    },
+                    "afr": "ఫ్రేమ్ రేట్‌తో సరిపోల్చండి",
+                    "afrPauseDuration": {
+                        "title": "మారేటప్పుడు పాజ్ చేయండి",
+                        "subtitle": "డిస్‌ప్లే మారేటప్పుడు వీడియోను పాజ్ చేయండి."
+                    },
+                    "codecAny": "ఏదైనా",
+                    "qualityAuto": "ఆటోమేటిక్",
+                    "overlays": {
+                        "title": "ప్లేయర్ ఓవర్‌లేలు",
+                        "description": "సంబంధిత వీడియోలు, ముగింపు స్క్రీన్‌లు",
+                        "related": "సంబంధిత వీడియోలు",
+                        "relatedHint": "వీడియో ప్లే అవుతున్నప్పుడు సూచనలు",
+                        "endCards": "ముగింపు స్క్రీన్ కార్డ్‌లు",
+                        "endCardsHint": "వీడియో చివర్లో లింక్‌లు",
+                        "paidPromo": "పెయిడ్ ప్రమోషన్ లేబుల్",
+                        "paidPromoHint": "“పెయిడ్ ప్రమోషన్ ఉంది”",
+                        "inactivity": "చాలాసేపు ఏమీ చేయనప్పుడు వచ్చే సందేశం",
+                        "inactivityHint": "“మీరు ఇంకా చూస్తున్నారా?”"
+                    },
+                    "afrHint": "వీడియోకు తగ్గ స్క్రీన్ రిఫ్రెష్ రేట్"
+                }
+            },
+            "time": {
+                "second": "{{count}} సెకను",
+                "seconds": "{{count}} సెకన్లు",
+                "minute": "{{count}} నిమిషం",
+                "minutes": "{{count}} నిమిషాలు"
+            },
+            "uiSettings": {
+                "title": "రూపం",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "చూసిన వీడియోలను దాచండి"
+                    },
+                    "screenDimming": {
+                        "title": "ఆటోమేటిక్‌గా వెలుతురు తగ్గించండి",
+                        "options": {
+                            "dimmingTimeout": {
+                                "title": "వెలుతురు తగ్గడానికి పట్టే సమయం"
+                            },
+                            "dimmingOpacity": {
+                                "title": "వెలుతురు ఎంత తగ్గాలి"
+                            },
+                            "description": "వాడనప్పుడు స్క్రీన్ వెలుతురు తగ్గించండి"
+                        },
+                        "subtitle": "వీడియో ప్లే అవుతున్నప్పుడు వెలుతురు తగ్గదు."
+                    },
+                    "customizeSidebar": {
+                        "title": "సైడ్‌బార్ అంశాలు",
+                        "subtitle": "టిక్ చేసిన అంశాలను చూపండి."
+                    },
+                    "sortSidebarContents": {
+                        "title": "సైడ్‌బార్ క్రమం",
+                        "subtitle": "జరపాల్సిన అంశాన్ని ఎంచుకోండి.",
+                        "moveUp": {
+                            "title": "పైకి జరపండి"
+                        },
+                        "moveDown": {
+                            "title": "కిందికి జరపండి"
+                        },
+                        "addToSidebar": "ఛానెల్‌ను సైడ్‌బార్‌కు జోడించండి",
+                        "removeFromSidebar": "ఛానెల్‌ను సైడ్‌బార్ నుంచి తీసివేయండి"
+                    },
+                    "launchToOnStartup": {
+                        "title": "ప్రారంభ పేజీ"
+                    },
+                    "categories": {
+                        "search": "వెతకండి",
+                        "home": "హోమ్",
+                        "sports": "క్రీడలు",
+                        "news": "వార్తలు",
+                        "music": "సంగీతం",
+                        "podcasts": "పాడ్‌కాస్ట్‌లు",
+                        "moviesAndTv": "సినిమాలు, టీవీ",
+                        "live": "ప్రత్యక్ష ప్రసారం",
+                        "gaming": "గేమింగ్",
+                        "subscriptions": "సబ్‌స్క్రిప్షన్‌లు",
+                        "library": "లైబ్రరీ",
+                        "more": "మరిన్ని",
+                        "searchResults": "శోధన ఫలితాలు"
+                    },
+                    "sortSubscriptionsByAlphabet": "పేరు ప్రకారం వరుసలో పెట్టండి",
+                    "disableChannelsOnSidebar": "ఛానెల్‌లను దాచండి",
+                    "clock": {
+                        "title": "గడియారం",
+                        "options": {
+                            "enableClock": "ఆన్ చేయండి",
+                            "isClock12HourFormat": "12 గంటల ఫార్మాట్",
+                            "clockShowSeconds": "సెకన్లు చూపండి",
+                            "clockHideWhenVideoPlaying": "ప్లేయర్‌లో దాచండి",
+                            "enableClockHint": "స్క్రీన్ కుడి ఎగువ మూలలో"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "థంబ్‌నెయిల్‌లను పెద్దవి చేయవద్దు",
+                    "enableShrinkingThumbnails": "థంబ్‌నెయిల్‌లను చిన్నవి చేయండి",
+                    "hideVoiceSearchButton": "మైక్రోఫోన్ బటన్‌ను దాచండి",
+                    "microphoneHint": "శోధన పేజీలో",
+                    "theme": {
+                        "title": "థీమ్ రంగులు",
+                        "description": "సైడ్‌బార్, పేజీల నేపథ్యాలు",
+                        "sidebar": "సైడ్‌బార్",
+                        "main": "ప్రధాన స్క్రీన్",
+                        "reset": "రంగులను రీసెట్ చేయండి",
+                        "resetHint": "సైడ్‌బార్, ప్రధాన స్క్రీన్",
+                        "resetTitle": "రెండు రంగులనూ రీసెట్ చేయాలా?",
+                        "resetDescription": "రెండింటికీ YouTube రంగులు వాడండి.",
+                        "nearBlack": "దాదాపు నలుపు",
+                        "black": "నలుపు",
+                        "charcoal": "ముదురు బూడిద రంగు",
+                        "navy": "ముదురు నీలం",
+                        "green": "ముదురు ఆకుపచ్చ",
+                        "purple": "ఊదా",
+                        "red": "వైన్ ఎరుపు",
+                        "custom": "అనుకూల రంగు",
+                        "customHint": "రంగు కోడ్‌ను నమోదు చేయండి",
+                        "hex": "ఆరు అంకెల హెక్స్ కోడ్‌ను నమోదు చేయండి",
+                        "editHint": "← → అంకెను ఎంచుకోండి  ·  ↑ ↓ అంకెను మార్చండి",
+                        "saveHint": "అమలుకు OK · రద్దుకు వెనుకకు"
+                    }
+                }
+            },
+            "updater": {
+                "label": "అప్‌డేట్‌లు",
+                "title": "TizenTube Cobalt Enhanced అప్‌డేట్‌లు",
+                "versionSubtitle": "ఇన్‌స్టాల్ చేసిన వెర్షన్ {{version}}",
+                "options": {
+                    "checkForUpdates": "అప్‌డేట్‌ల కోసం చూడండి",
+                    "checkForUpdatesOnStartup": "యాప్ తెరిచినప్పుడు చూడండి",
+                    "dev": "ప్రీ-రిలీజ్ వెర్షన్‌లను కూడా చేర్చండి"
+                },
+                "updateAvailable": {
+                    "title": "అప్‌డేట్ అందుబాటులో ఉంది",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "విడుదల తేదీ: {{date}}",
+                "updateNow": {
+                    "title": "అప్‌డేట్ డౌన్‌లోడ్ చేయండి",
+                    "subtitle": "డౌన్‌లోడ్ పూర్తయ్యాక ఇన్‌స్టాలేషన్‌ను నిర్ధారించమని Android అడుగుతుంది."
+                },
+                "remindLater": {
+                    "title": "తర్వాత గుర్తు చేయండి",
+                    "subtitle": "24 గంటల పాటు యాప్ తెరిచినప్పుడు అప్‌డేట్‌ల కోసం చూడవద్దు."
+                },
+                "upToDate": {
+                    "title": "మీరు తాజా వెర్షన్ వాడుతున్నారు"
+                },
+                "checkFailed": {
+                    "title": "అప్‌డేట్‌ల కోసం చూడలేకపోయాం",
+                    "subtitle": "ఇంటర్నెట్ కనెక్షన్ సరిగ్గా ఉందో, వెర్షన్ అందుబాటులో ఉందో చూసి మళ్లీ ప్రయత్నించండి."
+                },
+                "downloadFailed": {
+                    "title": "డౌన్‌లోడ్ ప్రారంభించలేకపోయాం",
+                    "subtitle": "మరో డౌన్‌లోడ్ జరుగుతుంటే అది పూర్తయ్యాక మళ్లీ ప్రయత్నించండి."
+                },
+                "downloading": {
+                    "title": "అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది",
+                    "subtitle": "ఫైల్‌ను తనిఖీ చేస్తున్నాం. దయచేసి వేచి ఉండండి."
+                }
+            },
+            "restart": {
+                "title": "రీస్టార్ట్ చేయండి",
+                "confirm": "యాప్‌ను రీస్టార్ట్ చేయాలా?"
+            },
+            "feed": {
+                "title": "ఫీడ్",
+                "hideShorts": "Shorts దాచండి",
+                "expandPreviews": "మరిన్ని వీడియోల ప్రివ్యూలు చూపండి",
+                "watched": "చూసిన శాతం",
+                "over": "{{percent}}% కంటే ఎక్కువ",
+                "pages": "పేజీలు"
+            },
+            "navigation": {
+                "title": "నావిగేషన్",
+                "itemsHint": "ఏవి చూపించాలో ఎంచుకోండి",
+                "orderHint": "అంశాలను పైకి లేదా కిందికి జరపండి",
+                "channelsHint": "పిన్ చేసిన ఛానెల్‌లు మినహా",
+                "pinButton": "సైడ్‌బార్‌కు జోడించే బటన్",
+                "pinHint": "ఛానెల్ పేజీల్లో",
+                "sortHint": "సబ్‌స్క్రైబ్ చేసిన ఛానెల్‌లకు వర్తిస్తుంది",
+                "hidden": "దాచబడింది"
+            }
+        },
+        "ttSettings": {
+            "open": "సెట్టింగ్‌లు తెరవండి"
+        }
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "స్పాన్సర్ ప్రచారం",
+            "intro": "పరిచయం",
+            "outro": "ముగింపు",
+            "interaction": "లైక్ చేసి సబ్‌స్క్రైబ్ చేయమనే అభ్యర్థన",
+            "selfpromo": "సొంత ప్రచారం",
+            "preview": "సారాంశం లేదా ప్రివ్యూ",
+            "filler": "సంబంధం లేని మాటలు",
+            "music_offtopic": "సంగీతం లేని భాగం"
+        },
+        "toasts": {
+            "skipping": "{{segment}} దాటేస్తున్నాం",
+            "notSkipping": "{{segment}} దాటేయడం లేదు (గతంలో దాటేసిన సార్లు: {{count}})",
+            "skip": "{{segment}} దాటేయండి",
+            "skipToHighlight": "హైలైట్‌కి వెళ్లండి"
+        }
+    },
+    "player": {
+        "like": "లైక్",
+        "playbackSpeed": {
+            "title": "ప్లేబ్యాక్ వేగం",
+            "button": "వేగం నియంత్రణలు",
+            "fixStuttering": "వీడియో ఆగి ఆగి ప్లే అవడాన్ని సరిచేయండి (1.0001x)"
+        },
+        "miniPlayer": "మినీ ప్లేయర్",
+        "pictureInPicture": "పిక్చర్ ఇన్ పిక్చర్",
+        "share": {
+            "title": "షేర్ చేయండి",
+            "button": "షేర్ చేయండి",
+            "qrCodeScanMessage": "ఈ వీడియోను షేర్ చేయడానికి కింద ఉన్న QR కోడ్‌ను స్కాన్ చేయండి."
+        },
+        "screenOff": "స్క్రీన్ ఆఫ్ చేయండి",
+        "queue": {
+            "title": "క్యూలోని వీడియోలు",
+            "clear": "క్యూ ఖాళీ చేయండి"
+        },
+        "subtitles": {
+            "otherLanguages": "ఇతర భాషలు"
+        }
+    },
+    "sidebar": {
+        "refresh": "హోమ్‌ను రిఫ్రెష్ చేయండి"
+    },
+    "videoMenu": {
+        "customize": "నొక్కి పట్టుకుంటే వచ్చే మెనూను మార్చండి",
+        "discover": "వీడియోపై బటన్‌ను నొక్కి పట్టుకుంటే దాని ఎంపికలు ఇక్కడ కనిపిస్తాయి.",
+        "order": "మెనూ క్రమం",
+        "addToQueue": "క్యూకు జోడించండి"
+    },
+    "toasts": {
+        "videoAddedToQueue": "వీడియోను క్యూకు జోడించాం.",
+        "videoQueueCleared": "వీడియో క్యూ ఖాళీ అయింది.",
+        "sidebarContentsUpdated": {
+            "title": "సైడ్‌బార్ అప్‌డేట్ అయింది",
+            "subtitle": "సైడ్‌బార్‌లోని అంశాలు అప్‌డేట్ అయ్యాయి."
+        }
+    }
 }

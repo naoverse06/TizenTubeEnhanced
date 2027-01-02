@@ -5,84 +5,176 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Налаштування SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Увімкнути SponsorBlock",
-                    "showSBToasts": "Сповіщення SponsorBlock"
+                    "enableSB": "Увімкнути",
+                    "showSBToasts": "Сповіщення про пропуск",
+                    "segmentLabels": {
+                        "sponsor": "Спонсорські вставки",
+                        "intro": "Вступ",
+                        "outro": "Завершення",
+                        "interaction": "Заклики вподобати й підписатися",
+                        "selfpromo": "Самореклама",
+                        "preview": "Анонс або підсумок",
+                        "filler": "Відступи від теми й жарти",
+                        "music_offtopic": "Частини без музики"
+                    },
+                    "enableSBHint": "Використовувати сегменти від глядачів",
+                    "behavior": "Спосіб пропуску",
+                    "behaviorHint": "Автоматично, вручну або лише позначка",
+                    "highlight": "Кнопка ключового моменту",
+                    "highlightHint": "Перейти до ключового моменту",
+                    "showSBToastsHint": "Показувати результати автопропуску",
+                    "auto": "Автоматичний пропуск",
+                    "autoHint": "Автоматично пропускати сегмент",
+                    "manual": "Ручний пропуск",
+                    "manualHint": "Показувати кнопку пропуску",
+                    "marker": "Лише позначка",
+                    "markerHint": "Позначити на шкалі відтворення"
                 }
             },
             "dearrow": {
-                "title": "Налаштування DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Надсилати ID відео в SponsorBlock",
+                    "thumbnailPrivacy": "Також надсилати ID відео й часові мітки кадрів",
+                    "description": "Назви й обкладинки від спільноти",
+                    "originals": "Залишити оригінали",
+                    "titles": "Лише назви",
+                    "both": "Назви й обкладинки"
+                }
             },
             "misc": {
-                "title": "Різне",
+                "title": "Загальні",
                 "options": {
-                    "fixUI": "Виправлення інтерфейсу",
-                    "hqThumbnails": "Мініатюри високої якості"
+                    "fixUI": "Повна анімація",
+                    "hqThumbnails": "Обкладинки високої якості",
+                    "fixUISubtitle": "Зміни діятимуть після перезапуску",
+                    "skipProfilesOnExit": "Пропускати вибір профілю при виході",
+                    "skipProfilesOnExitHint": "Одразу закривати додаток",
+                    "hideSignIn": "Приховувати нагадування про вхід",
+                    "hideSignInHint": "У гостьовому режимі",
+                    "profiles": "Вибір профілю при запуску",
+                    "resume": "Діє і після відновлення роботи.",
+                    "neverShow": "Не показувати",
+                    "autoShow": "Авто",
+                    "alwaysShow": "Завжди показувати",
+                    "noPreference": "Без уподобань",
+                    "noReload": "Не перезавантажувати при запуску"
                 }
             },
             "subtitles": {
                 "title": "Субтитри",
                 "options": {
-                    "showLocalSubtitle": "Локальні субтитри",
-                    "showHiddenSubtitles": "Приховані субтитри"
+                    "showLocalSubtitle": "Місцева мова",
+                    "showHiddenSubtitles": "Інші мови",
+                    "persistCaptionStyle": "Запам’ятовувати стиль",
+                    "showLocalSubtitleHint": "Додати до пропозицій автоперекладу",
+                    "showHiddenSubtitlesHint": "Більше мов для автоперекладу",
+                    "persistCaptionStyleHint": "Зберігати розмір і колір тексту"
                 }
             },
             "videoPlayer": {
-                "title": "Налаштування відеоплеєра",
+                "title": "Плеєр",
                 "options": {
                     "patching": {
-                        "title": "Патч інтерфейсу відеоплеєра",
+                        "title": "Кнопки плеєра",
                         "options": {
-                            "enableVPUIPatching": "Патч інтерфейсу відеоплеєра",
-                            "showSpeedCtrlBtn": "Кнопка «Швидкість»"
-                        }
+                            "enableVPUIPatching": "Налаштувати кнопки",
+                            "showSpeedCtrlBtn": "Швидкість відтворення",
+                            "hidePreviousNextButtons": "Попереднє й наступне відео",
+                            "hideSubscribeButton": "Підписатися",
+                            "hideLikeButton": "Подобається",
+                            "hideDislikeButton": "Не подобається",
+                            "hideSaveButton": "Зберегти",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Запитати ШІ",
+                            "enableVPUIPatchingHint": "Щоб застосувати зміни, перезапустіть додаток",
+                            "showSpeedCtrlBtnHint": "Додати на панель керування плеєром",
+                            "mini": "Кнопка мініплеєра",
+                            "hideSubscribeButtonHint": "Лише для каналів без підписки",
+                            "hideSuperThanksButtonHint": "Також приховує кнопку Shopping",
+                            "noButton": "Не додавати кнопку",
+                            "miniPlayer": "Мініплеєр YouTube",
+                            "miniPlayerHint": "Дивитися відео під час навігації на YouTube",
+                            "androidPip": "Режим PiP в Android",
+                            "androidPipHint": "Відтворювати поверх інших додатків"
+                        },
+                        "description": "Додати або приховати кнопки",
+                        "hide": "Які кнопки приховати",
+                        "hideHint": "Виберіть кнопки, які потрібно приховати.",
+                        "gear": "Меню зі значком шестірні",
+                        "screenOff": "Вимкнення екрана",
+                        "share": "Поділитися",
+                        "customSpeed": "Власне меню швидкості",
+                        "customSpeedHint": "Замінити меню швидкості в налаштуваннях"
                     },
                     "preferredVideoQuality": {
-                        "title": "Якість відео",
-                        "subtitle": "Вибирає найближчу доступну якість під час запуску"
+                        "title": "Бажана якість",
+                        "subtitle": "Використовувати найближчу доступну якість."
                     },
                     "speedSettings": {
                         "title": "Крок зміни швидкості",
-                        "subtitle": "Виберіть крок зміни швидкості відтворення"
+                        "subtitle": "На скільки змінювати швидкість за один крок."
                     },
                     "preferredVideoCodec": {
-                        "title": "Відеокодек",
-                        "subtitle": "Виберіть бажаний відеокодек"
+                        "title": "Бажаний кодек",
+                        "subtitle": "Використовувати, якщо доступний."
                     },
                     "afrPauseDuration": {
-                        "title": "Пауза Auto Frame Rate",
-                        "subtitle": "Встановіть тривалість паузи відтворення (у секундах) під час зміни частоти кадрів"
+                        "title": "Пауза під час перемикання",
+                        "subtitle": "Призупиняти відтворення на час зміни режиму екрана."
                     },
                     "codecAny": "Будь-який",
-                    "qualityAuto": "Авто"
+                    "qualityAuto": "Авто",
+                    "seekInterval": {
+                        "title": "Крок перемотування",
+                        "subtitle": "Виберіть, на скільки секунд перемотувати відео стрілками вліво та вправо",
+                        "perPress": "{{count}} с за натискання"
+                    },
+                    "afr": "Узгоджувати частоту кадрів",
+                    "overlays": {
+                        "title": "Елементи поверх відео",
+                        "description": "Схожі відео, кінцеві заставки",
+                        "related": "Схожі відео",
+                        "relatedHint": "Рекомендації під час відтворення",
+                        "endCards": "Картки на кінцевій заставці",
+                        "endCardsHint": "Посилання наприкінці відео",
+                        "paidPromo": "Позначка платної реклами",
+                        "paidPromoHint": "«Містить платну рекламу»",
+                        "inactivity": "Запит у разі бездіяльності",
+                        "inactivityHint": "«Ви ще дивитеся?»"
+                    },
+                    "afrHint": "Узгодити частоту екрана з відео"
                 }
             },
             "time": {
-                "second": "{{count}} сек",
-                "seconds": "{{count}} сек",
+                "second": "{{count}} с",
+                "seconds": "{{count}} с",
                 "minute": "{{count}} хв",
                 "minutes": "{{count}} хв"
             },
             "uiSettings": {
-                "title": "Налаштування інтерфейсу",
+                "title": "Вигляд",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Приховувати переглянуті відео"
                     },
                     "screenDimming": {
-                        "title": "Затемнення екрана",
+                        "title": "Автозатемнення",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Затримка затемнення"
+                                "title": "Затемнювати через"
                             },
                             "dimmingOpacity": {
                                 "title": "Рівень затемнення"
-                            }
-                        }
+                            },
+                            "description": "Затемнювати екран у разі бездіяльності"
+                        },
+                        "subtitle": "Під час відтворення екран не затемнюється."
                     },
                     "launchToOnStartup": {
-                        "title": "Сторінка запуску"
+                        "title": "Початкова сторінка"
                     },
                     "categories": {
                         "search": "Пошук",
@@ -99,52 +191,170 @@
                         "more": "Більше",
                         "searchResults": "Результати пошуку"
                     },
-                    "sortSubscriptionsByAlphabet": "Сортувати підписки за алфавітом",
-                    "disableChannelsOnSidebar": "Приховати канали в боковому меню",
+                    "sortSubscriptionsByAlphabet": "Сортувати за назвою",
+                    "disableChannelsOnSidebar": "Приховувати канали",
                     "clock": {
                         "title": "Годинник",
                         "options": {
-                            "enableClock": "Увімкнути годинник",
-                            "isClock12HourFormat": "Використовувати 12-годинний формат",
-                            "clockShowSeconds": "Секунди",
-                            "clockHideWhenVideoPlaying": "Приховувати годинник під час перегляду відео"
+                            "enableClock": "Увімкнути",
+                            "isClock12HourFormat": "12-годинний формат",
+                            "clockShowSeconds": "Показувати секунди",
+                            "clockHideWhenVideoPlaying": "Приховувати в плеєрі",
+                            "enableClockHint": "У правому верхньому куті екрана"
                         }
                     },
-                    "disableEnlargingThumbnails": "Не збільшувати мініатюри",
-                    "enableShrinkingThumbnails": "Зменшувати мініатюри",
+                    "disableEnlargingThumbnails": "Не збільшувати обкладинки",
+                    "enableShrinkingThumbnails": "Зменшувати обкладинки",
                     "sortSidebarContents": {
-                        "title": "Порядок бокового меню",
-                        "subtitle": "Змініть порядок розділів меню",
+                        "title": "Порядок у боковому меню",
+                        "subtitle": "Виберіть пункт для переміщення.",
                         "moveUp": {
-                            "title": "Перемістити вище"
+                            "title": "Перемістити вгору"
                         },
                         "moveDown": {
-                            "title": "Перемістити нижче"
+                            "title": "Перемістити вниз"
                         },
                         "addToSidebar": "Додати канал до бокового меню",
                         "removeFromSidebar": "Видалити канал із бокового меню"
+                    },
+                    "customizeSidebar": {
+                        "title": "Пункти бокового меню",
+                        "subtitle": "Показувати позначені пункти."
+                    },
+                    "hideVoiceSearchButton": "Приховувати кнопку мікрофона",
+                    "microphoneHint": "На сторінці пошуку",
+                    "theme": {
+                        "title": "Кольори теми",
+                        "description": "Тло бокового меню й сторінок",
+                        "sidebar": "Бокове меню",
+                        "main": "Головний екран",
+                        "reset": "Скинути кольори",
+                        "resetHint": "Бокове меню й головний екран",
+                        "resetTitle": "Скинути обидва кольори?",
+                        "resetDescription": "Для обох буде відновлено кольори YouTube.",
+                        "nearBlack": "Майже чорний",
+                        "black": "Чорний",
+                        "charcoal": "Вугільний",
+                        "navy": "Темно-синій",
+                        "green": "Темно-зелений",
+                        "purple": "Фіолетовий",
+                        "red": "Бордовий",
+                        "custom": "Власний колір",
+                        "customHint": "Введіть код кольору",
+                        "hex": "Введіть 6-значний HEX-код",
+                        "editHint": "← → Вибрати символ  ·  ↑ ↓ Змінити символ",
+                        "saveHint": "OK — застосувати · Назад — скасувати"
                     }
                 }
             },
             "updater": {
                 "title": "Оновлення TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Поточна версія: {{version}}",
+                "versionSubtitle": "Установлена версія {{version}}",
                 "options": {
                     "checkForUpdates": "Перевірити оновлення",
-                    "checkForUpdatesOnStartup": "Перевіряти оновлення під час запуску"
+                    "checkForUpdatesOnStartup": "Перевіряти під час запуску",
+                    "dev": "Включати й тестові версії"
                 },
                 "updateAvailable": {
                     "title": "Доступне оновлення",
-                    "subtitle": "Доступна нова версія TizenTube Cobalt Enhanced: {{latestVersion}}, поточна версія: {{currentVersion}}"
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
                 "releaseDate": "Дата випуску: {{date}}",
                 "remindLater": {
-                    "title": "Нагадати пізніше"
+                    "title": "Нагадати пізніше",
+                    "subtitle": "Не перевіряти оновлення під час запуску протягом 24 годин."
                 },
                 "checkFailed": {
-                    "title": "Не вдалося перевірити оновлення TizenTube Cobalt Enhanced"
+                    "title": "Не вдалося перевірити оновлення",
+                    "subtitle": "Перевірте з’єднання та доступність версії й повторіть спробу."
+                },
+                "label": "Оновлення",
+                "updateNow": {
+                    "title": "Завантажити оновлення",
+                    "subtitle": "Після завантаження Android попросить підтвердити встановлення."
+                },
+                "upToDate": {
+                    "title": "У вас найновіша версія"
+                },
+                "downloadFailed": {
+                    "title": "Не вдалося почати завантаження",
+                    "subtitle": "Дочекайтеся завершення поточного завантаження й повторіть спробу."
+                },
+                "downloading": {
+                    "title": "Завантаження оновлення",
+                    "subtitle": "Дочекайтеся завершення перевірки файлу."
                 }
+            },
+            "adBlock": "Приховувати рекламу",
+            "aiChannelFilter": {
+                "title": "Фільтр каналів із ШІ-контентом",
+                "enable": "Увімкнути",
+                "description": "Звіряє канали з AiSList на цьому телевізорі.",
+                "warnlist": "Приховувати й за середньої впевненості",
+                "warnlistDescription": "Фільтр може помилково приховати канали.",
+                "home": "Головна",
+                "search": "Результати пошуку",
+                "suggestions": "Рекомендації в плеєрі",
+                "locations": "Додатковий фільтр",
+                "locationsHelp": "Лише на сторінках, вибраних в обох меню.",
+                "privacy": "Може надсилати ID відео на YouTube",
+                "lists": "Списки й статистика",
+                "credit": "AiSList від Override92 та співавторів · CC BY-NC 4.0",
+                "exceptions": "Дозволені канали",
+                "guide": "Дозвольте нещодавно прихований канал і знову відкрийте сторінку.",
+                "empty": "Прихованих каналів ще немає",
+                "allow": "Дозволити {{name}}",
+                "remove": "Вилучити {{name}}",
+                "refresh": "Оновити зараз",
+                "check": "Виберіть, щоб перевірити стан",
+                "help": "Після завантаження списків оновіть сторінку. Відео невідомих авторів залишаться видимими.",
+                "last": "Останнє повне оновлення · {{time}}",
+                "never": "Списки ще не завантажено повністю",
+                "counts": "Приховано за 24 год: {{daily}} · Усього: {{total}}",
+                "scope": "Повторні появи того самого відео теж враховано.",
+                "ready": "Списки актуальні",
+                "off": "Фільтр неактивний",
+                "loading": "Оновлення списків…",
+                "unavailable": "Список недоступний",
+                "stale": "Збій оновлення · Використано збережені списки",
+                "reopen": "Після змін знову відкрийте сторінку.",
+                "moderate": "Середня впевненість · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Показувати кількість оцінок",
+                    "privacy": "Після ввімкнення надсилає ID відео",
+                    "full": "Показувати числа без скорочень",
+                    "estimate": "Кількість негативних оцінок приблизна.",
+                    "example": "12,3 тис. → 12 345"
+                }
+            },
+            "restart": {
+                "title": "Перезапустити",
+                "confirm": "Перезапустити додаток?"
+            },
+            "feed": {
+                "title": "Стрічка",
+                "hideShorts": "Приховувати Shorts",
+                "expandPreviews": "Попередній перегляд більшої кількості відео",
+                "watched": "Відсоток перегляду",
+                "over": "Понад {{percent}}%",
+                "pages": "Сторінки"
+            },
+            "navigation": {
+                "title": "Навігація",
+                "itemsHint": "Виберіть, що показувати",
+                "orderHint": "Переміщення пунктів угору або вниз",
+                "channelsHint": "Крім закріплених каналів",
+                "pinButton": "Кнопка «Додати до бокового меню»",
+                "pinHint": "На сторінках каналів",
+                "sortHint": "Застосовується до підписок",
+                "hidden": "Приховано"
             }
+        },
+        "ttSettings": {
+            "open": "Відкрити налаштування"
         }
     },
     "sponsorblock": {
@@ -154,15 +364,14 @@
             "outro": "завершення",
             "interaction": "заклик до взаємодії",
             "selfpromo": "самореклама",
-            "preview": "повтор або прев’ю",
+            "preview": "підсумок або анонс",
             "filler": "відступ від теми",
-            "music_offtopic": "немузична частина",
-            "poi_highlight": "ключовий момент"
+            "music_offtopic": "немузична частина"
         },
         "toasts": {
-            "skipping": "Пропускається {{segment}}",
-            "notSkipping": "{{segment}} не пропускається (вже пропущено {{count}} разів)",
-            "skip": "Пропустити {{segment}}",
+            "skipping": "Пропуск: {{segment}}",
+            "notSkipping": "Без пропуску: {{segment}} (пропущено раніше: {{count}})",
+            "skip": "Пропустити: {{segment}}",
             "skipToHighlight": "Перейти до ключового моменту"
         }
     },
@@ -170,24 +379,51 @@
         "playbackSpeed": {
             "title": "Швидкість відтворення",
             "button": "Керування швидкістю",
-            "fixStuttering": "Усунути підгальмовування (1.0001x)"
+            "fixStuttering": "Усунути ривки (1,0001×)"
         },
         "miniPlayer": "Мініплеєр",
-        "pictureInPicture": "Картинка в картинці — PiP",
-        "withTizenTube": "з TizenTube Cobalt Enhanced",
+        "pictureInPicture": "Картинка в картинці",
         "share": {
             "title": "Поділитися",
             "button": "Поділитися",
             "qrCodeScanMessage": "Відскануйте QR-код нижче, щоб поділитися цим відео."
         },
-        "screenOff": "Вимкнути екран"
+        "screenOff": "Вимкнути екран",
+        "like": "Подобається",
+        "queue": {
+            "title": "Відео в черзі",
+            "clear": "Очистити чергу"
+        },
+        "subtitles": {
+            "otherLanguages": "Інші мови"
+        }
     },
     "toasts": {
-        "videoAddedToQueue": "Додано до черги відтворення.",
+        "videoAddedToQueue": "Відео додано до черги.",
         "videoQueueCleared": "Чергу відтворення очищено.",
         "sidebarContentsUpdated": {
             "title": "Бокове меню оновлено",
             "subtitle": "Вміст бокового меню оновлено."
         }
+    },
+    "common": {
+        "back": "Назад",
+        "cancel": "Скасувати",
+        "enable": "Увімкнути",
+        "on": "Увімкнено",
+        "off": "Вимкнено",
+        "showChecked": "Показувати позначені пункти.",
+        "noneSelected": "Нічого не вибрано",
+        "selected": "Вибрано {{count}}",
+        "default": "Типово"
+    },
+    "sidebar": {
+        "refresh": "Оновити головну сторінку"
+    },
+    "videoMenu": {
+        "customize": "Налаштувати меню довгого натискання",
+        "discover": "Виділіть відео й утримуйте OK, щоб побачити тут доступні дії.",
+        "order": "Порядок пунктів меню",
+        "addToQueue": "Додати до черги"
     }
 }

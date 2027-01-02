@@ -5,97 +5,425 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock-asetukset",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Ota SponsorBlock käyttöön",
-                    "showSBToasts": "Näytä SponsorBlock-ilmoitukset"
+                    "enableSB": "Ota käyttöön",
+                    "showSBToasts": "Ohitusilmoitukset",
+                    "segmentLabels": {
+                        "sponsor": "Sponsorit",
+                        "intro": "Alkutunnus",
+                        "outro": "Lopputunnus",
+                        "interaction": "Tykkäys- ja tilauspyynnöt",
+                        "selfpromo": "Itsemainonta",
+                        "preview": "Ennakko tai kertaus",
+                        "filler": "Aiheesta poikkeaminen ja vitsit",
+                        "music_offtopic": "Musiikittomat osuudet"
+                    },
+                    "enableSBHint": "Käytä katsojien merkitsemiä osuuksia",
+                    "behavior": "Ohitustapa",
+                    "behaviorHint": "Automaattinen, manuaalinen tai vain merkintä",
+                    "highlight": "Kohokohtapainike",
+                    "highlightHint": "Siirry kohokohtaan",
+                    "showSBToastsHint": "Näytä automaattisen ohituksen tulos",
+                    "auto": "Automaattinen ohitus",
+                    "autoHint": "Ohita osuus automaattisesti",
+                    "manual": "Manuaalinen ohitus",
+                    "manualHint": "Näytä ohituspainike",
+                    "marker": "Vain merkintä",
+                    "markerHint": "Merkitse osuus aikajanalle"
                 }
             },
             "dearrow": {
-                "title": "DeArrow-asetukset"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Lähetä videotunnukset SponsorBlockiin",
+                    "thumbnailPrivacy": "Lähetä myös tunnukset ja kuvien aikaleimat",
+                    "description": "Yhteisön otsikot ja pikkukuvat",
+                    "originals": "Säilytä alkuperäiset",
+                    "titles": "Vain otsikot",
+                    "both": "Otsikot ja pikkukuvat"
+                }
             },
             "misc": {
-                "title": "Muut asetukset",
+                "title": "Yleiset",
                 "options": {
-                    "fixUI": "Korjaa käyttöliittymä",
-                    "hqThumbnails": "Ota korkealaatuiset pikkukuvat käyttöön"
+                    "fixUI": "Kaikki animaatiot",
+                    "hqThumbnails": "Tarkat pikkukuvat",
+                    "fixUISubtitle": "Käynnistä sovellus uudelleen",
+                    "skipProfilesOnExit": "Ohita profiilin valinta suljettaessa",
+                    "skipProfilesOnExitHint": "Sulje sovellus suoraan",
+                    "hideSignIn": "Piilota kirjautumismuistutus",
+                    "hideSignInHint": "Vierastilassa",
+                    "profiles": "Profiilit käynnistettäessä",
+                    "resume": "Koskee myös sovellukseen palaamista.",
+                    "neverShow": "Älä näytä",
+                    "autoShow": "Automaattinen",
+                    "alwaysShow": "Näytä aina",
+                    "noPreference": "Ei valintaa",
+                    "noReload": "Älä lataa uudelleen käynnistettäessä"
                 }
             },
             "subtitles": {
-                "title": "Tekstitysasetukset",
+                "title": "Tekstitykset",
                 "options": {
-                    "showLocalSubtitle": "Näytä paikallinen tekstitys",
-                    "showHiddenSubtitles": "Näytä piilotetut tekstitykset"
+                    "showLocalSubtitle": "Paikallinen kieli",
+                    "showHiddenSubtitles": "Lisää kieliä",
+                    "persistCaptionStyle": "Muista tyyli",
+                    "showLocalSubtitleHint": "Lisää automaattikäännösten ehdotuksiin",
+                    "showHiddenSubtitlesHint": "Lisää kieliä automaattikäännökseen",
+                    "persistCaptionStyleHint": "Säilytä tekstin koko ja väri"
                 }
             },
             "videoPlayer": {
-                "title": "Videosoittimen asetukset",
+                "title": "Soitin",
                 "options": {
                     "patching": {
-                        "title": "Muokkaa videosoittimen käyttöliittymää",
+                        "title": "Soittimen painikkeet",
                         "options": {
-                            "enableVPUIPatching": "Ota videosoittimen käyttöliittymän muokkaus käyttöön",
-                            "showSpeedCtrlBtn": "Näytä nopeudensäätöpainike"
-                        }
+                            "enableVPUIPatching": "Muokkaa painikkeita",
+                            "showSpeedCtrlBtn": "Toistonopeus",
+                            "hidePreviousNextButtons": "Edellinen ja seuraava",
+                            "hideSubscribeButton": "Tilaa",
+                            "hideLikeButton": "Tykkään",
+                            "hideDislikeButton": "En tykkää",
+                            "hideSaveButton": "Tallenna",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Kysy tekoälyltä",
+                            "enableVPUIPatchingHint": "Ota asetus käyttöön käynnistämällä uudelleen",
+                            "showSpeedCtrlBtnHint": "Lisää soittimen säätimiin",
+                            "mini": "Minisoittimen painike",
+                            "hideSubscribeButtonHint": "Vain kanavat, joita et tilaa",
+                            "hideSuperThanksButtonHint": "Piilottaa myös Shopping-painikkeen",
+                            "noButton": "Älä lisää painiketta",
+                            "miniPlayer": "YouTuben minisoitin",
+                            "miniPlayerHint": "Jatka katselua YouTubea selatessasi",
+                            "androidPip": "Androidin kuva kuvassa ‑tila",
+                            "androidPipHint": "Toista muiden sovellusten päällä"
+                        },
+                        "description": "Lisää tai piilota painikkeita",
+                        "hide": "Piilotettavat painikkeet",
+                        "hideHint": "Valitse piilotettavat painikkeet.",
+                        "gear": "Ratasvalikko",
+                        "screenOff": "Näyttö pois",
+                        "share": "Jaa",
+                        "customSpeed": "Oma nopeusvalikko",
+                        "customSpeedHint": "Korvaa asetusten nopeusvalikko"
                     },
                     "preferredVideoQuality": {
-                        "title": "Ensisijainen videonlaatu",
-                        "subtitle": "Valitse ensisijainen tai seuraavaksi paras videonlaatu, jota käytetään toiston alkaessa"
+                        "title": "Ensisijainen kuvanlaatu",
+                        "subtitle": "Käytä lähintä saatavilla olevaa laatua."
                     },
                     "speedSettings": {
-                        "title": "Nopeusasetusten portaat",
-                        "subtitle": "Aseta videon toistonopeuden säätöaskeleet"
+                        "title": "Toistonopeuden säätöväli",
+                        "subtitle": "Nopeusvaihtoehtojen välinen ero."
                     },
                     "preferredVideoCodec": {
-                        "title": "Ensisijainen videokoodekki",
-                        "subtitle": "Valitse toistolle ensisijainen videokoodekki"
+                        "title": "Ensisijainen koodekki",
+                        "subtitle": "Käytä, jos saatavilla."
                     },
-                    "afr": "Automaattinen kuvataajuus",
+                    "afr": "Sovita kuvataajuus",
                     "afrPauseDuration": {
-                        "title": "Automaattisen kuvataajuuden tauon kesto",
-                        "subtitle": "Aseta kesto (sekunteina), jonka ajaksi videon toisto keskeytetään kuvataajuutta säädettäessä"
-                    }
+                        "title": "Tauko vaihdettaessa",
+                        "subtitle": "Keskeytä toisto näyttötilan vaihtuessa."
+                    },
+                    "seekInterval": {
+                        "title": "Kelausväli",
+                        "subtitle": "Valitse, kuinka paljon vasen ja oikea nuoli kelaavat taakse- tai eteenpäin kerralla.",
+                        "perPress": "{{count}} s painallusta kohti"
+                    },
+                    "codecAny": "Mikä tahansa",
+                    "qualityAuto": "Automaattinen",
+                    "overlays": {
+                        "title": "Kohteet videon päällä",
+                        "description": "Aiheeseen liittyvät videot ja päätösruudut",
+                        "related": "Aiheeseen liittyvät videot",
+                        "relatedHint": "Ehdotukset toiston aikana",
+                        "endCards": "Päätösruudun kortit",
+                        "endCardsHint": "Linkit videon lopussa",
+                        "paidPromo": "Kaupallisen yhteistyön merkintä",
+                        "paidPromoHint": "”Sisältää maksettua mainossisältöä”",
+                        "inactivity": "Kysely käyttötauon jälkeen",
+                        "inactivityHint": "”Katseletko vielä?”"
+                    },
+                    "afrHint": "Sovita virkistystaajuus videoon"
                 }
             },
             "uiSettings": {
-                "title": "Käyttöliittymäasetukset",
+                "title": "Ulkoasu",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Piilota katsotut videot"
                     },
                     "screenDimming": {
-                        "title": "Näytön himmennys",
+                        "title": "Automaattinen himmennys",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Himmennyksen aikakatkaisu"
+                                "title": "Himmennysviive"
                             },
                             "dimmingOpacity": {
-                                "title": "Himmennyksen peittävyys"
-                            }
-                        }
+                                "title": "Himmennyksen voimakkuus"
+                            },
+                            "description": "Himmennä näyttö käyttötauon aikana"
+                        },
+                        "subtitle": "Ei himmennystä toiston aikana."
                     },
                     "launchToOnStartup": {
-                        "title": "Aloitussivu käynnistyksessä"
+                        "title": "Aloitussivu"
+                    },
+                    "customizeSidebar": {
+                        "title": "Sivupalkin kohteet",
+                        "subtitle": "Näytä valitut kohteet."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Sivupalkin järjestys",
+                        "subtitle": "Valitse siirrettävä kohde.",
+                        "moveUp": {
+                            "title": "Siirrä ylös"
+                        },
+                        "moveDown": {
+                            "title": "Siirrä alas"
+                        },
+                        "addToSidebar": "Lisää kanava sivupalkkiin",
+                        "removeFromSidebar": "Poista kanava sivupalkista"
+                    },
+                    "categories": {
+                        "search": "Haku",
+                        "home": "Etusivu",
+                        "sports": "Urheilu",
+                        "news": "Uutiset",
+                        "music": "Musiikki",
+                        "podcasts": "Podcastit",
+                        "moviesAndTv": "Elokuvat ja TV",
+                        "live": "Suorat lähetykset",
+                        "gaming": "Pelaaminen",
+                        "subscriptions": "Tilaukset",
+                        "library": "Kirjasto",
+                        "more": "Lisää",
+                        "searchResults": "Hakutulokset"
+                    },
+                    "sortSubscriptionsByAlphabet": "Lajittele nimen mukaan",
+                    "disableChannelsOnSidebar": "Piilota kanavat",
+                    "clock": {
+                        "title": "Kello",
+                        "options": {
+                            "enableClock": "Ota käyttöön",
+                            "isClock12HourFormat": "12 tunnin kello",
+                            "clockShowSeconds": "Näytä sekunnit",
+                            "clockHideWhenVideoPlaying": "Piilota soittimessa",
+                            "enableClockHint": "Näytön oikeassa yläkulmassa"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Älä suurenna pikkukuvia",
+                    "enableShrinkingThumbnails": "Pienennä pikkukuvia",
+                    "hideVoiceSearchButton": "Piilota mikrofonipainike",
+                    "microphoneHint": "Hakusivulla",
+                    "theme": {
+                        "title": "Teeman värit",
+                        "description": "Sivupalkin ja sivujen taustat",
+                        "sidebar": "Sivupalkki",
+                        "main": "Päänäkymä",
+                        "reset": "Palauta oletusvärit",
+                        "resetHint": "Sivupalkki ja päänäkymä",
+                        "resetTitle": "Palautetaanko molemmat värit?",
+                        "resetDescription": "Käytä molemmissa YouTuben värejä.",
+                        "nearBlack": "Lähes musta",
+                        "black": "Musta",
+                        "charcoal": "Hiilenharmaa",
+                        "navy": "Laivastonsininen",
+                        "green": "Metsänvihreä",
+                        "purple": "Violetti",
+                        "red": "Viininpunainen",
+                        "custom": "Oma väri",
+                        "customHint": "Anna värikoodi",
+                        "hex": "Anna kuusimerkkinen heksakoodi",
+                        "editHint": "← → Valitse merkki  ·  ↑ ↓ Vaihda merkkiä",
+                        "saveHint": "OK hyväksyy · Takaisin peruuttaa"
                     }
                 }
+            },
+            "adBlock": "Piilota mainokset",
+            "aiChannelFilter": {
+                "title": "Tekoälykanavien suodatin",
+                "enable": "Ota käyttöön",
+                "description": "Vertaa kanavia AiSList-luetteloon tällä TV:llä.",
+                "warnlist": "Suodata myös melko varmat osumat",
+                "warnlistDescription": "Voi piilottaa kanavia vahingossa.",
+                "home": "Etusivu",
+                "search": "Hakutulokset",
+                "suggestions": "Soittimen suositukset",
+                "locations": "Lisäsuodatin",
+                "locationsHelp": "Vain molemmissa valikoissa valituilla sivuilla.",
+                "privacy": "Saattaa lähettää videotunnuksia YouTubeen",
+                "lists": "Luettelot ja tilastot",
+                "credit": "AiSList – Override92 ja muut tekijät · CC BY-NC 4.0",
+                "exceptions": "Sallitut kanavat",
+                "guide": "Salli äskettäin piilotettu kanava ja avaa sivu uudelleen.",
+                "empty": "Kanavia ei ole vielä piilotettu",
+                "allow": "Salli {{name}}",
+                "remove": "Poista {{name}}",
+                "refresh": "Päivitä nyt",
+                "check": "Valitse tämä, niin näet tilan",
+                "help": "Päivitä sivu, kun luettelot on ladattu. Tuntemattomien julkaisijoiden videot näkyvät edelleen.",
+                "last": "Viimeisin täysi päivitys · {{time}}",
+                "never": "Lataus ei ole vielä valmistunut",
+                "counts": "Piilotettu 24 tunnissa {{daily}} · Yhteensä {{total}}",
+                "scope": "Sama video voidaan laskea useaan kertaan.",
+                "ready": "Luettelot ovat ajan tasalla",
+                "off": "Suodatin ei ole käytössä",
+                "loading": "Päivitetään luetteloita…",
+                "unavailable": "Luettelo ei ole saatavilla",
+                "stale": "Päivitys epäonnistui · Käytetään tallennettuja luetteloita",
+                "reopen": "Avaa sivu uudelleen muutosten jälkeen.",
+                "moderate": "Melko varmat osumat · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Näytä tykkäysten ja ei-tykkäysten määrät",
+                    "privacy": "Lähettää videotunnukset, kun käytössä",
+                    "full": "Näytä luvut lyhentämättä",
+                    "estimate": "Ei-tykkäysten määrä on arvio.",
+                    "example": "12,3 t. → 12 345"
+                }
+            },
+            "time": {
+                "second": "{{count}} sekunti",
+                "seconds": "{{count}} sekuntia",
+                "minute": "{{count}} minuutti",
+                "minutes": "{{count}} minuuttia"
+            },
+            "updater": {
+                "label": "Päivitykset",
+                "title": "TizenTube Cobalt Enhanced ‑päivitykset",
+                "versionSubtitle": "Asennettu versio {{version}}",
+                "options": {
+                    "checkForUpdates": "Tarkista päivitykset",
+                    "checkForUpdatesOnStartup": "Tarkista käynnistettäessä",
+                    "dev": "Sisällytä ennakkoversiot"
+                },
+                "updateAvailable": {
+                    "title": "Päivitys saatavilla",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Julkaisupäivä: {{date}}",
+                "updateNow": {
+                    "title": "Lataa päivitys",
+                    "subtitle": "Latauksen jälkeen Android pyytää vahvistamaan asennuksen."
+                },
+                "remindLater": {
+                    "title": "Muistuta myöhemmin",
+                    "subtitle": "Ohita päivitystarkistus käynnistettäessä 24 tunnin ajan."
+                },
+                "upToDate": {
+                    "title": "Käytössäsi on uusin versio"
+                },
+                "checkFailed": {
+                    "title": "Päivitysten tarkistus epäonnistui",
+                    "subtitle": "Tarkista yhteys ja version saatavuus. Yritä sitten uudelleen."
+                },
+                "downloadFailed": {
+                    "title": "Latauksen käynnistys epäonnistui",
+                    "subtitle": "Odota, että muut lataukset valmistuvat, ja yritä uudelleen."
+                },
+                "downloading": {
+                    "title": "Ladataan päivitystä",
+                    "subtitle": "Odota, kunnes tiedosto on tarkistettu."
+                }
+            },
+            "restart": {
+                "title": "Käynnistä uudelleen",
+                "confirm": "Käynnistetäänkö sovellus uudelleen?"
+            },
+            "feed": {
+                "title": "Syöte",
+                "hideShorts": "Piilota Shorts-videot",
+                "expandPreviews": "Esikatsele useampia videoita",
+                "watched": "Katsottu osuus",
+                "over": "Yli {{percent}} %",
+                "pages": "Sivut"
+            },
+            "navigation": {
+                "title": "Siirtyminen",
+                "itemsHint": "Valitse näytettävät kohteet",
+                "orderHint": "Siirrä kohteita ylös tai alas",
+                "channelsHint": "Ei koske kiinnitettyjä kanavia",
+                "pinButton": "Lisää sivupalkkiin ‑painike",
+                "pinHint": "Kanavasivuilla",
+                "sortHint": "Koskee tilauksia",
+                "hidden": "Piilotettu"
             }
+        },
+        "ttSettings": {
+            "open": "Avaa asetukset"
         }
     },
     "sponsorblock": {
         "segments": {
             "sponsor": "sponsoriosio",
-            "interaction": "vuorovaikutusmuistutus",
+            "interaction": "tykkäys- ja tilauspyyntö",
             "selfpromo": "itsemainonta",
             "preview": "kertaus tai ennakko",
-            "filler": "tangentit",
-            "music_offtopic": "ei-musiikkiosio",
-            "poi_highlight": "kohokohta"
+            "filler": "aiheesta poikkeava osuus",
+            "music_offtopic": "musiikiton osuus",
+            "intro": "alkutunnus",
+            "outro": "lopputunnus"
         },
         "toasts": {
             "skipping": "Ohitetaan {{segment}}",
-            "notSkipping": "Ei ohiteta: {{segment}} (ohitettu {{count}} kertaa)",
+            "notSkipping": "Ei ohiteta: {{segment}} (aiemmat ohitukset: {{count}})",
             "skip": "Ohita {{segment}}",
-            "skipToHighlight": "Ohita kohokohtaan"
+            "skipToHighlight": "Siirry kohokohtaan"
+        }
+    },
+    "common": {
+        "back": "Takaisin",
+        "cancel": "Peruuta",
+        "enable": "Ota käyttöön",
+        "on": "Käytössä",
+        "off": "Pois",
+        "showChecked": "Näytä valitut kohteet.",
+        "noneSelected": "Ei valintoja",
+        "selected": "Valittu {{count}}",
+        "default": "Oletus"
+    },
+    "player": {
+        "like": "Tykkään",
+        "playbackSpeed": {
+            "title": "Toistonopeus",
+            "button": "Säädä nopeutta",
+            "fixStuttering": "Korjaa nykiminen (1,0001×)"
+        },
+        "miniPlayer": "Minisoitin",
+        "pictureInPicture": "Kuva kuvassa",
+        "share": {
+            "title": "Jaa",
+            "button": "Jaa",
+            "qrCodeScanMessage": "Jaa video skannaamalla alla oleva QR-koodi."
+        },
+        "screenOff": "Sammuta näyttö",
+        "queue": {
+            "title": "Jonossa olevat videot",
+            "clear": "Tyhjennä jono"
+        },
+        "subtitles": {
+            "otherLanguages": "Muut kielet"
+        }
+    },
+    "sidebar": {
+        "refresh": "Päivitä etusivu"
+    },
+    "videoMenu": {
+        "customize": "Muokkaa pitkän painalluksen valikkoa",
+        "discover": "Näet toiminnot tässä, kun painat pitkään OK:ta videon kohdalla.",
+        "order": "Valikon järjestys",
+        "addToQueue": "Lisää jonoon"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video lisättiin jonoon.",
+        "videoQueueCleared": "Videojono tyhjennettiin.",
+        "sidebarContentsUpdated": {
+            "title": "Sivupalkki päivitettiin",
+            "subtitle": "Sivupalkin sisältö on päivitetty."
         }
     }
 }

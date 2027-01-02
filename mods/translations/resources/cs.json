@@ -5,117 +5,425 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Nastavení SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Povolit SponsorBlock",
-                    "showSBToasts": "Zobrazovat SponsorBlock Oznámení"
+                    "enableSB": "Zapnout",
+                    "showSBToasts": "Oznámení o přeskočení",
+                    "segmentLabels": {
+                        "sponsor": "Sponzorované části",
+                        "intro": "Úvod",
+                        "outro": "Závěr",
+                        "interaction": "Výzvy k označení „To se mi líbí“ a odběru",
+                        "selfpromo": "Vlastní propagace",
+                        "preview": "Upoutávka nebo shrnutí",
+                        "filler": "Odbočky a vtipy",
+                        "music_offtopic": "Části bez hudby"
+                    },
+                    "enableSBHint": "Používat úseky označené diváky",
+                    "behavior": "Způsob přeskakování",
+                    "behaviorHint": "Automaticky, ručně nebo jen značka",
+                    "highlight": "Tlačítko pro hlavní moment",
+                    "highlightHint": "Přejít na hlavní moment",
+                    "showSBToastsHint": "Zobrazit výsledek automatického přeskočení",
+                    "auto": "Automatické přeskakování",
+                    "autoHint": "Přeskočit úsek automaticky",
+                    "manual": "Ruční přeskakování",
+                    "manualHint": "Zobrazit tlačítko pro přeskočení",
+                    "marker": "Jen značka",
+                    "markerHint": "Označit úsek na časové ose"
                 }
             },
             "dearrow": {
-                "title": "Nastavení DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Odesílat ID videí službě SponsorBlock",
+                    "thumbnailPrivacy": "Odesílat také ID videí a časy snímků",
+                    "description": "Názvy a miniatury od komunity",
+                    "originals": "Ponechat původní",
+                    "titles": "Jen názvy",
+                    "both": "Názvy a miniatury"
+                }
             },
             "misc": {
-                "title": "Ostatní Nastavení",
+                "title": "Obecné",
                 "options": {
-                    "fixUI": "Opravit UI",
-                    "hqThumbnails": "Povolit Miniatury Videí Ve Vysoké Kvalitě"
+                    "fixUI": "Všechny animace",
+                    "hqThumbnails": "Miniatury ve vysoké kvalitě",
+                    "fixUISubtitle": "Změny se projeví po restartu",
+                    "skipProfilesOnExit": "Při ukončení přeskočit výběr profilu",
+                    "skipProfilesOnExitHint": "Rovnou ukončit aplikaci",
+                    "hideSignIn": "Skrýt výzvu k přihlášení",
+                    "hideSignInHint": "V režimu hosta",
+                    "profiles": "Výběr profilu při spuštění",
+                    "resume": "Platí i při obnovení aplikace.",
+                    "neverShow": "Nezobrazovat",
+                    "autoShow": "Automaticky",
+                    "alwaysShow": "Zobrazit vždy",
+                    "noPreference": "Bez preference",
+                    "noReload": "Při spuštění přeskočit opětovné načtení"
                 }
             },
             "subtitles": {
-                "title": "Nastavení Titulků",
+                "title": "Titulky",
                 "options": {
-                    "showLocalSubtitle": "Zobrazovat Lokální Titulky",
-                    "showHiddenSubtitles": "Zobrazovat Skryté Titulky"
+                    "showLocalSubtitle": "Místní jazyk",
+                    "showHiddenSubtitles": "Další jazyky",
+                    "persistCaptionStyle": "Zapamatovat styl",
+                    "showLocalSubtitleHint": "Přidat mezi návrhy automatického překladu",
+                    "showHiddenSubtitlesHint": "Nabídnout více jazyků automatického překladu",
+                    "persistCaptionStyleHint": "Zachovat velikost a barvu textu"
                 }
             },
             "videoPlayer": {
-                "title": "Nastavení Přehrávače",
+                "title": "Přehrávač",
                 "options": {
                     "patching": {
-                        "title": "Opravy UI Přehrávače",
+                        "title": "Tlačítka přehrávače",
                         "options": {
-                            "enableVPUIPatching": "Povolit Opravy UI Přehrávače",
-                            "showSpeedCtrlBtn": "Zobrazovat Tlačítko Ovládání Rychlosti"
-                        }
+                            "enableVPUIPatching": "Přizpůsobit tlačítka",
+                            "showSpeedCtrlBtn": "Rychlost přehrávání",
+                            "hidePreviousNextButtons": "Předchozí a další",
+                            "hideSubscribeButton": "Odebírat",
+                            "hideLikeButton": "To se mi líbí",
+                            "hideDislikeButton": "To se mi nelíbí",
+                            "hideSaveButton": "Uložit",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Zeptat se AI",
+                            "enableVPUIPatchingHint": "Nastavení se projeví po restartu",
+                            "showSpeedCtrlBtnHint": "Přidat k ovládacím prvkům přehrávače",
+                            "mini": "Tlačítko minipřehrávače",
+                            "hideSubscribeButtonHint": "Jen u kanálů, které neodebíráte",
+                            "hideSuperThanksButtonHint": "Skryje i tlačítko Shopping",
+                            "noButton": "Nepřidávat tlačítko",
+                            "miniPlayer": "Minipřehrávač YouTube",
+                            "miniPlayerHint": "Sledovat video při procházení YouTube",
+                            "androidPip": "Režim PiP v Androidu",
+                            "androidPipHint": "Přehrávat přes jiné aplikace"
+                        },
+                        "description": "Přidat nebo skrýt tlačítka",
+                        "hide": "Tlačítka ke skrytí",
+                        "hideHint": "Vyberte tlačítka, která chcete skrýt.",
+                        "gear": "Nabídka s ozubeným kolem",
+                        "screenOff": "Vypnutí obrazovky",
+                        "share": "Sdílet",
+                        "customSpeed": "Vlastní nabídka rychlostí",
+                        "customSpeedHint": "Nahradit nabídku rychlostí v nastavení"
                     },
                     "preferredVideoQuality": {
-                        "title": "Preferovaná Kvalita Videa",
-                        "subtitle": "Zvolte preferovanou nebo nejlepší dostupnou kvalitu videa při spuštění přehrávání"
+                        "title": "Preferovaná kvalita",
+                        "subtitle": "Použít nejbližší dostupnou kvalitu."
                     },
                     "speedSettings": {
-                        "title": "Kroky Nastavení Rychlosti",
-                        "subtitle": "Nastavte kroky pro úpravy rychlosti přehrávání videa"
+                        "title": "Krok změny rychlosti",
+                        "subtitle": "Rozdíl mezi nabízenými rychlostmi přehrávání."
                     },
                     "preferredVideoCodec": {
-                        "title": "Preferovaný Kodek Videa",
-                        "subtitle": "Zvolte preferovaný kodek videa pro přehrávání"
+                        "title": "Preferovaný kodek",
+                        "subtitle": "Použít, pokud je k dispozici."
                     },
-                    "afr": "Automatická Frekvence Snímků",
+                    "afr": "Sladit snímkovou frekvenci",
                     "afrPauseDuration": {
-                        "title": "Doba Pauzy při Automatické Frekvenci Snímků",
-                        "subtitle": "Nastavte dobu (v sekundách) pro pozastavení přehrávání videa při úpravě frekvence snímků"
-                    }
+                        "title": "Pozastavit při přepnutí",
+                        "subtitle": "Pozastavit přehrávání při změně režimu obrazovky."
+                    },
+                    "seekInterval": {
+                        "title": "Interval přetáčení",
+                        "subtitle": "Vyberte, o kolik sekund se video posune stisknutím šipky vlevo či vpravo",
+                        "perPress": "{{count}} s na stisknutí"
+                    },
+                    "codecAny": "Libovolný",
+                    "qualityAuto": "Automatická",
+                    "overlays": {
+                        "title": "Prvky přes video",
+                        "description": "Související videa a závěrečné obrazovky",
+                        "related": "Související videa",
+                        "relatedHint": "Návrhy během přehrávání",
+                        "endCards": "Karty na závěrečné obrazovce",
+                        "endCardsHint": "Odkazy na konci videa",
+                        "paidPromo": "Označení placené propagace",
+                        "paidPromoHint": "„Obsahuje placenou propagaci“",
+                        "inactivity": "Dotaz při nečinnosti",
+                        "inactivityHint": "„Stále se díváte?“"
+                    },
+                    "afrHint": "Obnovování obrazovky podle videa"
                 }
             },
             "uiSettings": {
-                "title": "Nastavení Uživatelského Rozhraní",
+                "title": "Vzhled",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Skrýt Zhlédnutá Videa"
+                        "title": "Skrýt zhlédnutá videa"
                     },
                     "screenDimming": {
-                        "title": "Stmívání Obrazovky",
+                        "title": "Automatické ztlumení jasu",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Prodleva Stmívání"
+                                "title": "Ztlumit jas po"
                             },
                             "dimmingOpacity": {
-                                "title": "Průhlednost Stmívání"
-                            }
-                        }
+                                "title": "Míra ztlumení"
+                            },
+                            "description": "Při nečinnosti ztlumit jas obrazovky"
+                        },
+                        "subtitle": "Při přehrávání se jas nesnižuje."
                     },
                     "launchToOnStartup": {
-                        "title": "Spustit Na při Startu"
+                        "title": "Úvodní stránka"
                     },
-                    "sortSubscriptionsByAlphabet": "Seřadit Odběry Abecedně",
-                    "disableChannelsOnSidebar": "Zakázat Kanály v Postranním Panelu",
+                    "sortSubscriptionsByAlphabet": "Seřadit podle názvu",
+                    "disableChannelsOnSidebar": "Skrýt kanály",
                     "clock": {
                         "title": "Hodiny",
                         "options": {
-                            "enableClock": "Povolit hodiny",
-                            "isClock12HourFormat": "Použít 12-ti hodinový formát hodin",
-                            "clockShowSeconds": "Zobrazovat sekundy na hodinách"
+                            "enableClock": "Zapnout",
+                            "isClock12HourFormat": "12hodinový formát",
+                            "clockShowSeconds": "Zobrazit sekundy",
+                            "clockHideWhenVideoPlaying": "Skrýt v přehrávači",
+                            "enableClockHint": "V pravém horním rohu obrazovky"
                         }
+                    },
+                    "customizeSidebar": {
+                        "title": "Položky postranního panelu",
+                        "subtitle": "Zobrazit zaškrtnuté položky."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Pořadí na postranním panelu",
+                        "subtitle": "Vyberte položku k přesunutí.",
+                        "moveUp": {
+                            "title": "Přesunout nahoru"
+                        },
+                        "moveDown": {
+                            "title": "Přesunout dolů"
+                        },
+                        "addToSidebar": "Přidat kanál na postranní panel",
+                        "removeFromSidebar": "Odebrat kanál z postranního panelu"
+                    },
+                    "categories": {
+                        "search": "Hledat",
+                        "home": "Domů",
+                        "sports": "Sport",
+                        "news": "Zprávy",
+                        "music": "Hudba",
+                        "podcasts": "Podcasty",
+                        "moviesAndTv": "Filmy a televize",
+                        "live": "Živě",
+                        "gaming": "Hry",
+                        "subscriptions": "Odběry",
+                        "library": "Knihovna",
+                        "more": "Více",
+                        "searchResults": "Výsledky vyhledávání"
+                    },
+                    "disableEnlargingThumbnails": "Nezvětšovat miniatury",
+                    "enableShrinkingThumbnails": "Zmenšit miniatury",
+                    "hideVoiceSearchButton": "Skrýt tlačítko mikrofonu",
+                    "microphoneHint": "Na stránce vyhledávání",
+                    "theme": {
+                        "title": "Barvy motivu",
+                        "description": "Pozadí postranního panelu a stránek",
+                        "sidebar": "Postranní panel",
+                        "main": "Hlavní obrazovka",
+                        "reset": "Obnovit výchozí barvy",
+                        "resetHint": "Postranní panel a hlavní obrazovka",
+                        "resetTitle": "Obnovit obě výchozí barvy?",
+                        "resetDescription": "Pro obě pozadí se použijí barvy YouTube.",
+                        "nearBlack": "Téměř černá",
+                        "black": "Černá",
+                        "charcoal": "Antracitová",
+                        "navy": "Tmavě modrá",
+                        "green": "Lesní zelená",
+                        "purple": "Fialová",
+                        "red": "Vínová",
+                        "custom": "Vlastní barva",
+                        "customHint": "Zadejte kód barvy",
+                        "hex": "Zadejte šestimístný kód HEX",
+                        "editHint": "← → Vybrat znak  ·  ↑ ↓ Změnit znak",
+                        "saveHint": "OK pro potvrzení · Zpět pro zrušení"
                     }
                 }
             },
             "updater": {
-                "title": "Aktualizátor TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Aktuální verze: {{version}}",
+                "title": "Aktualizace TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Nainstalovaná verze {{version}}",
                 "options": {
                     "checkForUpdates": "Zkontrolovat aktualizace",
-                    "checkForUpdatesOnStartup": "Zkontrolovat aktualizace při spuštění"
+                    "checkForUpdatesOnStartup": "Kontrolovat při spuštění",
+                    "dev": "Zahrnout i předběžné verze"
+                },
+                "label": "Aktualizace",
+                "updateAvailable": {
+                    "title": "Je dostupná aktualizace",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Datum vydání: {{date}}",
+                "updateNow": {
+                    "title": "Stáhnout aktualizaci",
+                    "subtitle": "Po stažení vás Android požádá o potvrzení instalace."
+                },
+                "remindLater": {
+                    "title": "Připomenout později",
+                    "subtitle": "Na 24 hodin pozastavit kontrolu při spuštění."
+                },
+                "upToDate": {
+                    "title": "Máte nejnovější verzi"
+                },
+                "checkFailed": {
+                    "title": "Aktualizace se nepodařilo zkontrolovat",
+                    "subtitle": "Zkontrolujte připojení a dostupnost verze a zkuste to znovu."
+                },
+                "downloadFailed": {
+                    "title": "Stahování se nepodařilo spustit",
+                    "subtitle": "Počkejte na dokončení probíhajícího stahování a zkuste to znovu."
+                },
+                "downloading": {
+                    "title": "Stahování aktualizace",
+                    "subtitle": "Počkejte na dokončení ověření souboru."
                 }
+            },
+            "adBlock": "Skrýt reklamy",
+            "aiChannelFilter": {
+                "title": "Filtr kanálů s obsahem od AI",
+                "enable": "Zapnout",
+                "description": "Porovnává kanály se seznamem AiSList přímo v televizi.",
+                "warnlist": "Zahrnout i střední míru jistoty",
+                "warnlistDescription": "Filtr může některé kanály skrýt omylem.",
+                "home": "Domů",
+                "search": "Výsledky vyhledávání",
+                "suggestions": "Návrhy v přehrávači",
+                "locations": "Další filtr",
+                "locationsHelp": "Jen na stránkách vybraných v obou nabídkách.",
+                "privacy": "Může odesílat ID videí na YouTube",
+                "lists": "Seznamy a statistiky",
+                "credit": "AiSList od Override92 a dalších přispěvatelů · CC BY-NC 4.0",
+                "exceptions": "Povolené kanály",
+                "guide": "Povolte nedávno skrytý kanál a znovu otevřete stránku.",
+                "empty": "Zatím nebyly skryty žádné kanály",
+                "allow": "Povolit {{name}}",
+                "remove": "Odebrat {{name}}",
+                "refresh": "Aktualizovat nyní",
+                "check": "Výběrem zkontrolujete stav",
+                "help": "Po načtení seznamů obnovte stránku. Videa neznámých autorů zůstanou viditelná.",
+                "last": "Poslední úplná aktualizace · {{time}}",
+                "never": "Seznamy ještě nejsou zcela stažené",
+                "counts": "Skryto za 24 hodin: {{daily}} · Celkem: {{total}}",
+                "scope": "Započítávají se i opakované výskyty téhož videa.",
+                "ready": "Seznamy jsou aktuální",
+                "off": "Filtr je neaktivní",
+                "loading": "Aktualizace seznamů…",
+                "unavailable": "Seznam není dostupný",
+                "stale": "Aktualizace se nezdařila · Používají se uložené seznamy",
+                "reopen": "Po změnách znovu otevřete stránku.",
+                "moderate": "Střední míra jistoty · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Zobrazit počty hodnocení",
+                    "privacy": "Po zapnutí odesílá ID videí",
+                    "full": "Zobrazit čísla bez zkracování",
+                    "estimate": "Počet negativních hodnocení je odhad.",
+                    "example": "12,3 tis. → 12 345"
+                }
+            },
+            "time": {
+                "second": "{{count}} s",
+                "seconds": "{{count}} s",
+                "minute": "{{count}} min",
+                "minutes": "{{count}} min"
+            },
+            "restart": {
+                "title": "Restartovat",
+                "confirm": "Restartovat aplikaci?"
+            },
+            "feed": {
+                "title": "Přehled videí",
+                "hideShorts": "Skrýt Shorts",
+                "expandPreviews": "Náhledy více videí",
+                "watched": "Zhlédnutá část v procentech",
+                "over": "Více než {{percent}} %",
+                "pages": "Stránky"
+            },
+            "navigation": {
+                "title": "Navigace",
+                "itemsHint": "Vyberte, co zobrazit",
+                "orderHint": "Přesun položek nahoru nebo dolů",
+                "channelsHint": "Kromě připnutých kanálů",
+                "pinButton": "Tlačítko „Přidat na postranní panel“",
+                "pinHint": "Na stránkách kanálů",
+                "sortHint": "Platí pro odběry",
+                "hidden": "Skryto"
             }
+        },
+        "ttSettings": {
+            "open": "Otevřít nastavení"
         }
     },
     "sponsorblock": {
         "segments": {
-            "sponsor": "segment se sponzorem",
+            "sponsor": "sponzorovaná část",
             "intro": "úvod",
-            "outro": "konec",
-            "interaction": "připomenutí interakce",
-            "selfpromo": "sebepropagace",
-            "preview": "rekapitulace nebo úkázka",
-            "filler": "výplň",
-            "music_offtopic": "část bez hudby",
-            "poi_highlight": "zvýraznění"
+            "outro": "závěr",
+            "interaction": "výzva k lajku a odběru",
+            "selfpromo": "vlastní propagace",
+            "preview": "rekapitulace nebo ukázka",
+            "filler": "odbočky od tématu",
+            "music_offtopic": "část bez hudby"
         },
         "toasts": {
-            "skipping": "Přeskakuje se {{segment}}",
-            "notSkipping": "Nepřeskakuje se {{segment}} (přeskočeno {{count}} krát)",
-            "skip": "Přeskočit přes {{segment}}",
-            "skipToHighlight": "Přeskočit na zvýraznění"
+            "skipping": "Přeskakuji: {{segment}}",
+            "notSkipping": "Nepřeskakuji: {{segment}} (dříve přeskočeno: {{count}})",
+            "skip": "Přeskočit: {{segment}}",
+            "skipToHighlight": "Přejít na hlavní moment"
+        }
+    },
+    "common": {
+        "back": "Zpět",
+        "cancel": "Zrušit",
+        "enable": "Zapnout",
+        "on": "Zapnuto",
+        "off": "Vypnuto",
+        "showChecked": "Zobrazit zaškrtnuté položky.",
+        "noneSelected": "Nic nevybráno",
+        "selected": "Vybráno {{count}}",
+        "default": "Výchozí"
+    },
+    "player": {
+        "like": "To se mi líbí",
+        "playbackSpeed": {
+            "title": "Rychlost přehrávání",
+            "button": "Ovládání rychlosti",
+            "fixStuttering": "Odstranit zadrhávání (1,0001×)"
+        },
+        "miniPlayer": "Minipřehrávač",
+        "pictureInPicture": "Obraz v obraze",
+        "share": {
+            "title": "Sdílet",
+            "button": "Sdílet",
+            "qrCodeScanMessage": "Pro sdílení videa naskenujte níže uvedený QR kód."
+        },
+        "screenOff": "Vypnout obrazovku",
+        "queue": {
+            "title": "Videa ve frontě",
+            "clear": "Vymazat frontu"
+        },
+        "subtitles": {
+            "otherLanguages": "Další jazyky"
+        }
+    },
+    "sidebar": {
+        "refresh": "Obnovit domovskou stránku"
+    },
+    "videoMenu": {
+        "customize": "Upravit nabídku po dlouhém stisknutí",
+        "discover": "Na vybraném videu podržte OK. Zde se zobrazí dostupné akce.",
+        "order": "Pořadí položek nabídky",
+        "addToQueue": "Přidat do fronty"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video bylo přidáno do fronty.",
+        "videoQueueCleared": "Fronta videí byla vymazána.",
+        "sidebarContentsUpdated": {
+            "title": "Postranní panel byl aktualizován",
+            "subtitle": "Obsah postranního panelu byl aktualizován."
         }
     }
 }

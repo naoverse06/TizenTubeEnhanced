@@ -6,89 +6,181 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Cài đặt SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Bật SponsorBlock",
-                    "showSBToasts": "Hiển thị thông báo SponsorBlock"
+                    "enableSB": "Bật",
+                    "showSBToasts": "Thông báo khi bỏ qua",
+                    "segmentLabels": {
+                        "sponsor": "Nhà tài trợ",
+                        "intro": "Mở đầu",
+                        "outro": "Kết thúc",
+                        "interaction": "Kêu gọi thích và đăng ký kênh",
+                        "selfpromo": "Tự quảng cáo",
+                        "preview": "Xem trước hoặc tóm tắt",
+                        "filler": "Chuyện ngoài lề và câu đùa",
+                        "music_offtopic": "Đoạn không có nhạc"
+                    },
+                    "enableSBHint": "Dùng các đoạn do người xem gửi",
+                    "behavior": "Cách bỏ qua đoạn",
+                    "behaviorHint": "Tự động, thủ công hoặc chỉ đánh dấu",
+                    "highlight": "Nút chuyển đến đoạn nổi bật",
+                    "highlightHint": "Chuyển đến đoạn nổi bật",
+                    "showSBToastsHint": "Hiện các đoạn đã tự động bỏ qua",
+                    "auto": "Tự động bỏ qua",
+                    "autoHint": "Tự động bỏ qua đoạn này",
+                    "manual": "Bỏ qua thủ công",
+                    "manualHint": "Hiện nút bỏ qua",
+                    "marker": "Chỉ đánh dấu",
+                    "markerHint": "Đánh dấu trên thanh tiến trình"
                 }
             },
             "dearrow": {
-                "title": "Cài đặt DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Gửi mã video cho SponsorBlock",
+                    "thumbnailPrivacy": "Gửi cả mã video và mốc thời gian của khung hình",
+                    "description": "Tiêu đề và hình thu nhỏ do cộng đồng đề xuất",
+                    "originals": "Giữ bản gốc",
+                    "titles": "Chỉ tiêu đề",
+                    "both": "Tiêu đề và hình thu nhỏ"
+                }
             },
             "misc": {
-                "title": "Cài đặt khác",
+                "title": "Cài đặt chung",
                 "options": {
-                    "fixUI": "Sửa lỗi giao diện",
-                    "hqThumbnails": "Bật hình thu nhỏ chất lượng cao"
+                    "fixUI": "Hiệu ứng chuyển động đầy đủ",
+                    "hqThumbnails": "Hình thu nhỏ chất lượng cao",
+                    "fixUISubtitle": "Khởi động lại để áp dụng",
+                    "skipProfilesOnExit": "Bỏ qua bước chọn hồ sơ khi thoát",
+                    "skipProfilesOnExitHint": "Đóng ứng dụng ngay",
+                    "hideSignIn": "Ẩn lời nhắc đăng nhập",
+                    "hideSignInHint": "Khi dùng chế độ khách",
+                    "profiles": "Chọn hồ sơ khi khởi động",
+                    "resume": "Cũng áp dụng khi quay lại ứng dụng.",
+                    "neverShow": "Không hiển thị",
+                    "autoShow": "Tự động",
+                    "alwaysShow": "Luôn hiển thị",
+                    "noPreference": "Không ưu tiên",
+                    "noReload": "Không tải lại khi khởi động"
                 }
             },
             "subtitles": {
-                "title": "Cài đặt phụ đề",
+                "title": "Phụ đề",
                 "options": {
-                    "showLocalSubtitle": "Hiển thị phụ đề cục bộ",
-                    "showHiddenSubtitles": "Hiển thị phụ đề bị ẩn"
+                    "showLocalSubtitle": "Ngôn ngữ địa phương",
+                    "showHiddenSubtitles": "Thêm ngôn ngữ",
+                    "persistCaptionStyle": "Ghi nhớ kiểu phụ đề",
+                    "showLocalSubtitleHint": "Thêm vào đề xuất dịch tự động",
+                    "showHiddenSubtitlesHint": "Thêm lựa chọn cho tính năng dịch tự động",
+                    "persistCaptionStyleHint": "Giữ nguyên cỡ chữ và màu chữ"
                 }
             },
             "videoPlayer": {
-                "title": "Cài đặt trình phát video",
+                "title": "Trình phát",
                 "options": {
                     "patching": {
-                        "title": "Vá giao diện trình phát video",
+                        "title": "Các nút trên trình phát",
                         "options": {
-                            "enableVPUIPatching": "Bật vá giao diện trình phát video",
-                            "showSpeedCtrlBtn": "Hiển thị nút Điều khiển tốc độ"
-                        }
+                            "enableVPUIPatching": "Tuỳ chỉnh nút",
+                            "showSpeedCtrlBtn": "Tốc độ phát video",
+                            "hidePreviousNextButtons": "Trước và tiếp theo",
+                            "hideSubscribeButton": "Đăng ký",
+                            "hideLikeButton": "Thích",
+                            "hideDislikeButton": "Không thích",
+                            "hideSaveButton": "Lưu",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Hỏi AI",
+                            "enableVPUIPatchingHint": "Khởi động lại để áp dụng cài đặt này",
+                            "showSpeedCtrlBtnHint": "Thêm vào thanh điều khiển",
+                            "mini": "Nút trình phát nhỏ",
+                            "hideSubscribeButtonHint": "Chỉ với kênh bạn chưa đăng ký",
+                            "hideSuperThanksButtonHint": "Cũng ẩn nút Shopping",
+                            "noButton": "Không thêm nút",
+                            "miniPlayer": "Trình phát nhỏ của YouTube",
+                            "miniPlayerHint": "Vừa xem vừa duyệt YouTube",
+                            "androidPip": "PiP của Android",
+                            "androidPipHint": "Phát video nổi trên ứng dụng khác"
+                        },
+                        "description": "Thêm hoặc ẩn nút",
+                        "hide": "Các nút cần ẩn",
+                        "hideHint": "Chọn các nút cần ẩn.",
+                        "gear": "Trình đơn bánh răng",
+                        "screenOff": "Tắt màn hình",
+                        "share": "Chia sẻ",
+                        "customSpeed": "Trình đơn tốc độ tuỳ chỉnh",
+                        "customSpeedHint": "Thay trình đơn tốc độ trong phần Cài đặt"
                     },
                     "preferredVideoQuality": {
-                        "title": "Chất lượng video ưu tiên",
-                        "subtitle": "Chọn chất lượng video được áp dụng khi bắt đầu phát"
+                        "title": "Chất lượng ưu tiên",
+                        "subtitle": "Dùng mức chất lượng gần nhất hiện có."
                     },
                     "speedSettings": {
-                        "title": "Mức tăng cài đặt tốc độ",
-                        "subtitle": "Đặt mức tăng tốc độ để điều chỉnh tốc độ phát video"
+                        "title": "Bước chỉnh tốc độ phát",
+                        "subtitle": "Khoảng cách giữa các mức tốc độ."
                     },
                     "preferredVideoCodec": {
-                        "title": "Bộ giải mã ưu tiên",
-                        "subtitle": "Bộ giải mã sẽ được dùng khi bắt đầu xem video"
+                        "title": "Bộ mã hoá và giải mã ưu tiên",
+                        "subtitle": "Dùng nếu có."
                     },
-                    "afr": "Tốc độ khung hình tự động (AFR)",
+                    "afr": "Khớp tốc độ khung hình",
                     "afrPauseDuration": {
-                        "title": "Thời gian tạm dừng AFR",
-                        "subtitle": "Đặt thời gian (tính bằng giây) để tạm dừng phát video khi điều chỉnh tốc độ khung hình"
+                        "title": "Tạm dừng khi chuyển chế độ",
+                        "subtitle": "Tạm dừng phát khi màn hình chuyển chế độ."
                     },
                     "codecAny": "Bất kỳ",
-                    "qualityAuto": "Tự động"
+                    "qualityAuto": "Tự động",
+                    "seekInterval": {
+                        "title": "Khoảng tua",
+                        "subtitle": "Chọn số giây tua lùi hoặc tua tới mỗi lần nhấn phím trái hoặc phải",
+                        "perPress": "{{count}} giây mỗi lần nhấn"
+                    },
+                    "overlays": {
+                        "title": "Lớp phủ trên trình phát",
+                        "description": "Video liên quan, màn hình kết thúc",
+                        "related": "Video liên quan",
+                        "relatedHint": "Đề xuất trong khi phát",
+                        "endCards": "Thẻ trên màn hình kết thúc",
+                        "endCardsHint": "Đường liên kết ở cuối video",
+                        "paidPromo": "Nhãn quảng cáo trả phí",
+                        "paidPromoHint": "“Có chứa nội dung quảng cáo trả phí”",
+                        "inactivity": "Lời nhắc khi không có thao tác",
+                        "inactivityHint": "“Bạn vẫn đang xem chứ?”"
+                    },
+                    "afrHint": "Khớp tần số quét màn hình với video"
                 }
             },
             "uiSettings": {
-                "title": "Cài đặt giao diện người dùng",
+                "title": "Giao diện",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Ẩn video đã xem"
                     },
                     "screenDimming": {
-                        "title": "Làm mờ màn hình",
+                        "title": "Tự động giảm độ sáng",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Thời gian chờ làm mờ"
+                                "title": "Giảm độ sáng sau"
                             },
                             "dimmingOpacity": {
-                                "title": "Độ mờ của màn hình"
-                            }
-                        }
+                                "title": "Mức giảm độ sáng"
+                            },
+                            "description": "Giảm độ sáng màn hình khi không thao tác"
+                        },
+                        "subtitle": "Không giảm độ sáng khi đang phát video."
                     },
                     "launchToOnStartup": {
-                        "title": "Trang khởi động"
+                        "title": "Trang khi khởi động"
                     },
-                    "sortSubscriptionsByAlphabet": "Sắp xếp các kênh đăng ký theo bảng chữ cái",
-                    "disableChannelsOnSidebar": "Ẩn kênh khỏi thanh điều hướng",
+                    "sortSubscriptionsByAlphabet": "Sắp xếp theo tên",
+                    "disableChannelsOnSidebar": "Ẩn kênh",
                     "clock": {
                         "title": "Đồng hồ",
                         "options": {
-                            "enableClock": "Hiển thị đồng hồ",
-                            "isClock12HourFormat": "Sử dụng dịnh dạng đồng hồ 12H",
-                            "clockShowSeconds": "Hiển thị số giây",
-                            "clockHideWhenVideoPlaying": "Ẩn đồng hồ khi video đang phát"
+                            "enableClock": "Bật",
+                            "isClock12HourFormat": "Định dạng 12 giờ",
+                            "clockShowSeconds": "Hiện giây",
+                            "clockHideWhenVideoPlaying": "Ẩn trong trình phát",
+                            "enableClockHint": "Ở góc trên bên phải màn hình"
                         }
                     },
                     "categories": {
@@ -103,38 +195,89 @@
                         "subscriptions": "Kênh đăng ký",
                         "library": "Thư viện",
                         "more": "Xem thêm",
-                        "searchResults": "Kết quả tìm kiếm"
+                        "searchResults": "Kết quả tìm kiếm",
+                        "podcasts": "Podcast"
                     },
-                    "disableEnlargingThumbnails": "Tắt phóng to hình thu nhỏ",
-                    "enableShrinkingThumbnails": "Bật thu nhỏ hình thu nhỏ",
+                    "disableEnlargingThumbnails": "Không phóng to hình thu nhỏ",
+                    "enableShrinkingThumbnails": "Giảm kích thước hình thu nhỏ",
                     "sortSidebarContents": {
-                        "title": "Sắp xếp các mục ở thanh điều hướng",
-                        "subtitle": "Di chuyển các mục theo sở thích của bạn",
+                        "title": "Thứ tự các mục trên thanh điều hướng",
+                        "subtitle": "Chọn mục cần di chuyển.",
                         "moveUp": {
-                            "title": "Đi lên"
+                            "title": "Chuyển lên"
                         },
                         "moveDown": {
-                            "title": "Hạ xuống"
+                            "title": "Chuyển xuống"
                         },
                         "addToSidebar": "Thêm kênh vào thanh điều hướng",
                         "removeFromSidebar": "Xoá kênh khỏi thanh điều hướng"
+                    },
+                    "customizeSidebar": {
+                        "title": "Các mục trên thanh điều hướng",
+                        "subtitle": "Hiện các mục đã đánh dấu."
+                    },
+                    "hideVoiceSearchButton": "Ẩn nút micrô",
+                    "microphoneHint": "Trên trang tìm kiếm",
+                    "theme": {
+                        "title": "Màu giao diện",
+                        "description": "Màu nền thanh điều hướng và trang",
+                        "sidebar": "Thanh điều hướng",
+                        "main": "Màn hình chính",
+                        "reset": "Đặt lại màu",
+                        "resetHint": "Thanh điều hướng và màn hình chính",
+                        "resetTitle": "Đặt lại cả hai màu?",
+                        "resetDescription": "Dùng màu mặc định của YouTube cho cả hai.",
+                        "nearBlack": "Gần đen",
+                        "black": "Đen",
+                        "charcoal": "Xám than",
+                        "navy": "Xanh hải quân",
+                        "green": "Xanh lá đậm",
+                        "purple": "Tím",
+                        "red": "Đỏ rượu vang",
+                        "custom": "Màu tuỳ chỉnh",
+                        "customHint": "Nhập mã màu",
+                        "hex": "Nhập mã màu hex gồm 6 ký tự",
+                        "editHint": "← → Chọn ký tự  ·  ↑ ↓ Đổi ký tự",
+                        "saveHint": "OK để áp dụng · Quay lại để hủy"
                     }
                 }
             },
             "updater": {
-                "title": "Trình cập nhật TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Phiên bản hiện tại: {{version}}",
+                "title": "Bản cập nhật TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Phiên bản đã cài đặt {{version}}",
                 "options": {
                     "checkForUpdates": "Kiểm tra cập nhật",
-                    "checkForUpdatesOnStartup": "Kiểm tra cập nhật khi khởi động"
+                    "checkForUpdatesOnStartup": "Kiểm tra khi khởi động",
+                    "dev": "Bao gồm bản phát hành thử"
                 },
                 "updateAvailable": {
-                    "title": "Có bản cập nhất mới",
-                    "subtitle": "Có một phiên bản mới của TizenTube Cobalt Enhanced là: {{latestVersion}}, hiện tại đang là: {{currentVersion}}"
+                    "title": "Có bản cập nhật mới",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
                 },
-                "releaseDate": "Ra mắt vào ngày: {{date}}",
+                "releaseDate": "Ngày phát hành: {{date}}",
                 "remindLater": {
-                    "title": "Nhắc tôi sau"
+                    "title": "Nhắc tôi sau",
+                    "subtitle": "Tạm ngừng kiểm tra lúc khởi động trong 24 giờ."
+                },
+                "label": "Bản cập nhật",
+                "updateNow": {
+                    "title": "Tải bản cập nhật",
+                    "subtitle": "Sau khi tải xong, Android sẽ yêu cầu bạn xác nhận cài đặt."
+                },
+                "upToDate": {
+                    "title": "Bạn đang dùng phiên bản mới nhất"
+                },
+                "checkFailed": {
+                    "title": "Không thể kiểm tra bản cập nhật",
+                    "subtitle": "Kiểm tra kết nối và xem bản phát hành có sẵn không rồi thử lại."
+                },
+                "downloadFailed": {
+                    "title": "Không thể bắt đầu tải xuống",
+                    "subtitle": "Đợi quá trình tải xuống hiện tại hoàn tất rồi thử lại."
+                },
+                "downloading": {
+                    "title": "Đang tải bản cập nhật",
+                    "subtitle": "Vui lòng đợi trong khi xác minh tệp."
                 }
             },
             "time": {
@@ -142,24 +285,93 @@
                 "seconds": "{{count}} giây",
                 "minute": "{{count}} phút",
                 "minutes": "{{count}} phút"
+            },
+            "adBlock": "Ẩn quảng cáo",
+            "aiChannelFilter": {
+                "title": "Bộ lọc kênh AI",
+                "enable": "Bật",
+                "description": "Đối chiếu với AiSList ngay trên TV này.",
+                "warnlist": "Lọc cả khi độ tin cậy ở mức trung bình",
+                "warnlistDescription": "Có thể ẩn nhầm kênh.",
+                "home": "Trang chủ",
+                "search": "Kết quả tìm kiếm",
+                "suggestions": "Đề xuất trong trình phát",
+                "locations": "Bộ lọc bổ sung",
+                "locationsHelp": "Chỉ áp dụng cho các trang được chọn ở cả hai trình đơn.",
+                "privacy": "Có thể gửi mã video cho YouTube",
+                "lists": "Danh sách và số liệu thống kê",
+                "credit": "AiSList của Override92 và các cộng tác viên · CC BY-NC 4.0",
+                "exceptions": "Kênh được phép hiển thị",
+                "guide": "Cho phép hiện một kênh vừa bị ẩn rồi mở lại trang.",
+                "empty": "Chưa có kênh nào bị ẩn",
+                "allow": "Cho phép hiện {{name}}",
+                "remove": "Bỏ {{name}} khỏi danh sách",
+                "refresh": "Cập nhật ngay",
+                "check": "Chọn để kiểm tra trạng thái",
+                "help": "Tải lại trang sau khi tải xong các danh sách. Video không rõ người đăng vẫn hiển thị.",
+                "last": "Lần cập nhật đầy đủ gần nhất · {{time}}",
+                "never": "Chưa tải xong toàn bộ danh sách",
+                "counts": "Số lần ẩn · {{daily}} trong 24 giờ · Tổng cộng {{total}}",
+                "scope": "Tính cả những lần cùng một video xuất hiện lại.",
+                "ready": "Danh sách đã cập nhật",
+                "off": "Bộ lọc đang tắt",
+                "loading": "Đang cập nhật danh sách…",
+                "unavailable": "Không có sẵn danh sách",
+                "stale": "Cập nhật không thành công · Đang dùng danh sách đã lưu",
+                "reopen": "Mở lại trang sau khi thay đổi.",
+                "moderate": "Độ tin cậy trung bình · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Hiện số lượt thích và không thích",
+                    "privacy": "Gửi mã video khi bật",
+                    "full": "Hiện số liệu đầy đủ",
+                    "estimate": "Số lượt không thích chỉ là ước tính.",
+                    "example": "12,3 N → 12.345"
+                }
+            },
+            "restart": {
+                "title": "Khởi động lại",
+                "confirm": "Khởi động lại ứng dụng?"
+            },
+            "feed": {
+                "title": "Bảng tin",
+                "hideShorts": "Ẩn Shorts",
+                "expandPreviews": "Xem trước thêm video",
+                "watched": "Tỷ lệ đã xem",
+                "over": "Trên {{percent}}%",
+                "pages": "Trang"
+            },
+            "navigation": {
+                "title": "Điều hướng",
+                "itemsHint": "Chọn mục hiển thị",
+                "orderHint": "Di chuyển mục lên hoặc xuống",
+                "channelsHint": "Trừ các kênh đã ghim",
+                "pinButton": "Nút “Thêm vào thanh điều hướng”",
+                "pinHint": "Trên trang kênh",
+                "sortHint": "Áp dụng cho các kênh đã đăng ký",
+                "hidden": "Đã ẩn"
             }
+        },
+        "ttSettings": {
+            "open": "Mở phần cài đặt"
         }
     },
     "sponsorblock": {
         "segments": {
-            "sponsor": "đoạn tài trợ",
+            "sponsor": "đoạn được tài trợ",
             "intro": "đoạn mở đầu",
             "outro": "đoạn kết thúc",
-            "interaction": "đoạn nhắc nhở tương tác",
+            "interaction": "lời nhắc thích và đăng ký kênh",
             "selfpromo": "đoạn tự quảng cáo",
             "preview": "đoạn tóm tắt hoặc xem trước",
             "filler": "đoạn nói lan man",
-            "music_offtopic": "phần không phải âm nhạc",
-            "poi_highlight": "đoạn nổi bật"
+            "music_offtopic": "đoạn không có nhạc"
         },
         "toasts": {
             "skipping": "Đang bỏ qua {{segment}}...",
-            "notSkipping": "Không bỏ qua {{segment}} (đã bỏ qua {{count}} lần)",
+            "notSkipping": "Không bỏ qua {{segment}} (trước đó đã bỏ qua {{count}} lần)",
             "skip": "Bỏ qua {{segment}}",
             "skipToHighlight": "Chuyển đến đoạn nổi bật"
         }
@@ -167,24 +379,52 @@
     "player": {
         "playbackSpeed": {
             "title": "Tốc độ phát video",
-            "button": "Điều chỉnh tốc độ"
+            "button": "Điều chỉnh tốc độ",
+            "fixStuttering": "Khắc phục hiện tượng giật hình (1,0001x)"
         },
         "miniPlayer": "Trình phát nhỏ",
-        "pictureInPicture": "Picture-in-Picture",
-        "withTizenTube": "với TizenTube Cobalt Enhanced",
+        "pictureInPicture": "Hình trong hình",
         "share": {
             "title": "Chia sẻ",
             "button": "Chia sẻ",
             "qrCodeScanMessage": "Quét mã QR ở dưới để chia sẻ video này."
         },
-        "screenOff": "Tắt màn hình"
+        "screenOff": "Tắt màn hình",
+        "like": "Thích",
+        "queue": {
+            "title": "Video trong hàng chờ",
+            "clear": "Xoá hàng chờ"
+        },
+        "subtitles": {
+            "otherLanguages": "Ngôn ngữ khác"
+        }
     },
     "toasts": {
         "videoAddedToQueue": "Đã thêm video vào hàng chờ.",
-        "videoQueueCleared": "Hàng chờ đã được dọn sạch.",
+        "videoQueueCleared": "Đã xoá tất cả video khỏi hàng chờ.",
         "sidebarContentsUpdated": {
             "title": "Thanh điều hướng đã được cập nhật",
-            "subtitle": "Các mục ở thanh điều hướng đã được tải lại."
+            "subtitle": "Đã cập nhật các mục trên thanh điều hướng."
         }
+    },
+    "common": {
+        "back": "Quay lại",
+        "cancel": "Hủy",
+        "enable": "Bật",
+        "on": "Bật",
+        "off": "Tắt",
+        "showChecked": "Hiện các mục đã đánh dấu.",
+        "noneSelected": "Chưa chọn mục nào",
+        "selected": "Đã chọn {{count}} mục",
+        "default": "Mặc định"
+    },
+    "sidebar": {
+        "refresh": "Tải lại Trang chủ"
+    },
+    "videoMenu": {
+        "customize": "Tuỳ chỉnh trình đơn khi nhấn giữ",
+        "discover": "Nhấn giữ OK trên một video để xem các tuỳ chọn tại đây.",
+        "order": "Thứ tự trình đơn",
+        "addToQueue": "Thêm vào hàng chờ"
     }
 }

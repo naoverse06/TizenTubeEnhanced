@@ -5,88 +5,356 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "SponsorBlock iestatījumi",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Iespējot SponsorBlock",
-                    "showSBToasts": "Rādīt SponsorBlock paziņojumus"
+                    "enableSB": "Iespējot",
+                    "showSBToasts": "Paziņojumi par izlaišanu",
+                    "segmentLabels": {
+                        "sponsor": "Sponsori",
+                        "intro": "Ievads",
+                        "outro": "Noslēgums",
+                        "interaction": "Aicinājums atzīmēt ar “Patīk” un abonēt",
+                        "selfpromo": "Pašreklāma",
+                        "preview": "Ieskats vai kopsavilkums",
+                        "filler": "Atkāpes no tēmas un joki",
+                        "music_offtopic": "Daļas bez mūzikas"
+                    },
+                    "enableSBHint": "Izmantot skatītāju atzīmētos fragmentus",
+                    "behavior": "Izlaišanas veids",
+                    "behaviorHint": "Automātiski, manuāli vai tikai atzīme",
+                    "highlight": "Spilgtākā brīža poga",
+                    "highlightHint": "Pāriet uz spilgtāko brīdi",
+                    "showSBToastsHint": "Rādīt, kas izlaists automātiski",
+                    "auto": "Automātiska izlaišana",
+                    "autoHint": "Automātiski izlaist fragmentu",
+                    "manual": "Manuāla izlaišana",
+                    "manualHint": "Rādīt izlaišanas pogu",
+                    "marker": "Tikai atzīmēt",
+                    "markerHint": "Atzīmēt norises joslā"
                 }
             },
             "dearrow": {
-                "title": "DeArrow iestatījumi"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Sūtīt videoklipu ID uz SponsorBlock",
+                    "thumbnailPrivacy": "Sūtīt arī ID un kadru laika atzīmes",
+                    "description": "Kopienas ieteiktie nosaukumi un sīktēli",
+                    "originals": "Paturēt oriģinālus",
+                    "titles": "Tikai nosaukumi",
+                    "both": "Nosaukumi un sīktēli"
+                }
             },
             "misc": {
-                "title": "Dažādi iestatījumi",
+                "title": "Vispārīgi",
                 "options": {
-                    "fixUI": "Labot saskarni (UI)",
-                    "hqThumbnails": "Iespējot augstas kvalitātes sīktēlus"
+                    "fixUI": "Visas animācijas",
+                    "hqThumbnails": "Augstas kvalitātes sīktēli",
+                    "fixUISubtitle": "Lai lietotu, restartējiet lietotni",
+                    "skipProfilesOnExit": "Izejot izlaist profila izvēli",
+                    "skipProfilesOnExitHint": "Aizvērt lietotni uzreiz",
+                    "hideSignIn": "Slēpt atgādinājumu pierakstīties",
+                    "hideSignInHint": "Viesa režīmā",
+                    "profiles": "Profili palaišanas laikā",
+                    "resume": "Attiecas arī uz atgriešanos lietotnē.",
+                    "neverShow": "Nerādīt",
+                    "autoShow": "Automātiski",
+                    "alwaysShow": "Vienmēr rādīt",
+                    "noPreference": "Bez īpašas izvēles",
+                    "noReload": "Palaist bez pārlādes"
                 }
             },
             "subtitles": {
-                "title": "Subtitru iestatījumi",
+                "title": "Subtitri",
                 "options": {
-                    "showLocalSubtitle": "Rādīt vietējos subtitrus",
-                    "showHiddenSubtitles": "Rādīt slēptos subtitrus"
+                    "showLocalSubtitle": "Vietējā valoda",
+                    "showHiddenSubtitles": "Vairāk valodu",
+                    "persistCaptionStyle": "Atcerēties stilu",
+                    "showLocalSubtitleHint": "Pievienot automātiskās tulkošanas ieteikumiem",
+                    "showHiddenSubtitlesHint": "Vairāk automātiskās tulkošanas valodu",
+                    "persistCaptionStyleHint": "Saglabāt teksta lielumu un krāsu"
                 }
             },
             "videoPlayer": {
-                "title": "Video atskaņotāja iestatījumi",
+                "title": "Atskaņotājs",
                 "options": {
                     "patching": {
-                        "title": "Video atskaņotāja UI ielāpi",
+                        "title": "Atskaņotāja pogas",
                         "options": {
-                            "enableVPUIPatching": "Iespējot video atskaņotāja UI ielāpus",
-                            "showSpeedCtrlBtn": "Rādīt ātruma kontroles pogu"
-                        }
+                            "enableVPUIPatching": "Pielāgot pogas",
+                            "showSpeedCtrlBtn": "Atskaņošanas ātrums",
+                            "hidePreviousNextButtons": "Iepriekšējais un nākamais",
+                            "hideSubscribeButton": "Abonēt",
+                            "hideLikeButton": "Patīk",
+                            "hideDislikeButton": "Nepatīk",
+                            "hideSaveButton": "Saglabāt",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Jautāt MI",
+                            "enableVPUIPatchingHint": "Lai lietotu iestatījumu, restartējiet lietotni",
+                            "showSpeedCtrlBtnHint": "Pievienot vadības joslai",
+                            "mini": "Miniatskaņotāja poga",
+                            "hideSubscribeButtonHint": "Tikai neabonētiem kanāliem",
+                            "hideSuperThanksButtonHint": "Slēpj arī iepirkšanās pogu",
+                            "noButton": "Nepievienot pogu",
+                            "miniPlayer": "YouTube miniatskaņotājs",
+                            "miniPlayerHint": "Turpināt skatīties, pārlūkojot YouTube",
+                            "androidPip": "Android režīms “Attēls attēlā”",
+                            "androidPipHint": "Atskaņot virs citām lietotnēm"
+                        },
+                        "description": "Pievienot vai slēpt pogas",
+                        "hide": "Slēpjamās pogas",
+                        "hideHint": "Atlasiet slēpjamās pogas.",
+                        "gear": "Zobrata izvēlne",
+                        "screenOff": "Izslēgt ekrānu",
+                        "share": "Kopīgot",
+                        "customSpeed": "Pielāgota ātruma izvēlne",
+                        "customSpeedHint": "Aizstāt ātruma izvēlni iestatījumos"
                     },
                     "preferredVideoQuality": {
-                        "title": "Vēlamā video kvalitāte",
-                        "subtitle": "Izvēlieties vēlamo vai nākamo labāko video kvalitāti atskaņošanas sākumā"
+                        "title": "Vēlamā kvalitāte",
+                        "subtitle": "Izmantot tuvāko pieejamo kvalitāti."
                     },
                     "speedSettings": {
-                        "title": "Ātruma iestatījumu soļi",
-                        "subtitle": "Iestatiet ātruma pieauguma soļus video atskaņošanas pielāgošanai"
+                        "title": "Atskaņošanas ātruma solis",
+                        "subtitle": "Starpība starp pieejamajiem ātrumiem."
                     },
                     "preferredVideoCodec": {
-                        "title": "Vēlamais video kodeks",
-                        "subtitle": "Izvēlieties vēlamo video kodeku atskaņošanai"
+                        "title": "Vēlamais kodeks",
+                        "subtitle": "Izmantot, ja pieejams."
                     },
-                    "afr": "Automātisks kadru nomaiņas ātrums (AFR)",
+                    "afr": "Pielāgot kadru frekvenci",
                     "afrPauseDuration": {
-                        "title": "AFR pauzes ilgums",
-                        "subtitle": "Iestatiet ilgumu (sekundēs), uz kādu apturēt atskaņošanu, pielāgojot kadru nomaiņas ātrumu"
-                    }
+                        "title": "Pauze pārslēgšanās laikā",
+                        "subtitle": "Apturēt atskaņošanu, kamēr ekrāns pārslēdzas."
+                    },
+                    "seekInterval": {
+                        "title": "Pārtīšanas intervāls",
+                        "subtitle": "Iestatiet, cik tālu pārtīt ar katru kreisās vai labās bultiņas spiedienu.",
+                        "perPress": "{{count}} s ar katru spiedienu"
+                    },
+                    "codecAny": "Jebkurš",
+                    "qualityAuto": "Automātiski",
+                    "overlays": {
+                        "title": "Atskaņotāja pārklājumi",
+                        "description": "Saistītie videoklipi un beigu ekrāni",
+                        "related": "Saistītie videoklipi",
+                        "relatedHint": "Ieteikumi atskaņošanas laikā",
+                        "endCards": "Beigu ekrāna kartītes",
+                        "endCardsHint": "Saites videoklipa beigās",
+                        "paidPromo": "Norāde par apmaksātu reklāmu",
+                        "paidPromoHint": "“Ietver apmaksātu reklāmu”",
+                        "inactivity": "Vaicājums neaktivitātes laikā",
+                        "inactivityHint": "“Vai joprojām skatāties?”"
+                    },
+                    "afrHint": "Ekrāna atsvaidze atbilstoši video"
                 }
             },
             "uiSettings": {
-                "title": "Lietotāja saskarnes iestatījumi",
+                "title": "Izskats",
                 "options": {
                     "hideWatchedVideos": {
-                        "title": "Slēpt noskatītos video"
+                        "title": "Slēpt noskatītos videoklipus"
                     },
                     "screenDimming": {
-                        "title": "Ekrāna aptumšošana",
+                        "title": "Automātiska aptumšošana",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Aptumšošanas noildze"
+                                "title": "Aptumšot pēc"
                             },
                             "dimmingOpacity": {
-                                "title": "Aptumšošanas intensitāte"
-                            }
-                        }
+                                "title": "Aptumšošanas līmenis"
+                            },
+                            "description": "Aptumšot ekrānu neaktivitātes laikā"
+                        },
+                        "subtitle": "Atskaņošanas laikā ekrānu neaptumšo."
                     },
                     "launchToOnStartup": {
-                        "title": "Sākumlapa palaišanas brīdī"
+                        "title": "Pirmā lapa pēc palaišanas"
+                    },
+                    "customizeSidebar": {
+                        "title": "Sānjoslas vienumi",
+                        "subtitle": "Rādīt atzīmētos vienumus."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Sānjoslas secība",
+                        "subtitle": "Atlasiet pārvietojamo vienumu.",
+                        "moveUp": {
+                            "title": "Pārvietot augšup"
+                        },
+                        "moveDown": {
+                            "title": "Pārvietot lejup"
+                        },
+                        "addToSidebar": "Pievienot kanālu sānjoslai",
+                        "removeFromSidebar": "Noņemt kanālu no sānjoslas"
+                    },
+                    "categories": {
+                        "search": "Meklēt",
+                        "home": "Sākums",
+                        "sports": "Sports",
+                        "news": "Ziņas",
+                        "music": "Mūzika",
+                        "podcasts": "Aplādes",
+                        "moviesAndTv": "Filmas un TV",
+                        "live": "Tiešraides",
+                        "gaming": "Spēles",
+                        "subscriptions": "Abonementi",
+                        "library": "Bibliotēka",
+                        "more": "Vairāk",
+                        "searchResults": "Meklēšanas rezultāti"
+                    },
+                    "sortSubscriptionsByAlphabet": "Kārtot pēc nosaukuma",
+                    "disableChannelsOnSidebar": "Slēpt kanālus",
+                    "clock": {
+                        "title": "Pulkstenis",
+                        "options": {
+                            "enableClock": "Iespējot",
+                            "isClock12HourFormat": "12 stundu formāts",
+                            "clockShowSeconds": "Rādīt sekundes",
+                            "clockHideWhenVideoPlaying": "Slēpt atskaņotājā",
+                            "enableClockHint": "Ekrāna augšējā labajā stūrī"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Nepalielināt sīktēlus",
+                    "enableShrinkingThumbnails": "Samazināt sīktēlus",
+                    "hideVoiceSearchButton": "Slēpt mikrofona pogu",
+                    "microphoneHint": "Meklēšanas lapā",
+                    "theme": {
+                        "title": "Motīva krāsas",
+                        "description": "Sānjoslas un lapu fons",
+                        "sidebar": "Sānjosla",
+                        "main": "Galvenais ekrāns",
+                        "reset": "Atiestatīt krāsas",
+                        "resetHint": "Sānjosla un galvenais ekrāns",
+                        "resetTitle": "Atiestatīt abas krāsas?",
+                        "resetDescription": "Abiem foniem izmantot YouTube krāsas.",
+                        "nearBlack": "Gandrīz melna",
+                        "black": "Melna",
+                        "charcoal": "Ogļu pelēka",
+                        "navy": "Tumši zila",
+                        "green": "Mežzaļa",
+                        "purple": "Violeta",
+                        "red": "Vīnsarkana",
+                        "custom": "Pielāgota krāsa",
+                        "customHint": "Ievadīt krāsas kodu",
+                        "hex": "Ievadiet 6 zīmju HEX kodu",
+                        "editHint": "← → Atlasīt ciparu  ·  ↑ ↓ Mainīt ciparu",
+                        "saveHint": "OK, lai lietotu · Atpakaļ, lai atceltu"
                     }
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Enhanced atjauninātājs",
-                "versionSubtitle": "Pašreizējā versija: {{version}}",
+                "title": "TizenTube Cobalt Enhanced atjauninājumi",
+                "versionSubtitle": "Instalētā versija {{version}}",
                 "options": {
                     "checkForUpdates": "Pārbaudīt atjauninājumus",
-                    "checkForUpdatesOnStartup": "Pārbaudīt atjauninājumus palaišanas brīdī"
+                    "checkForUpdatesOnStartup": "Pārbaudīt palaišanas laikā",
+                    "dev": "Iekļaut arī pirmsizlaides versijas"
+                },
+                "label": "Atjauninājumi",
+                "updateAvailable": {
+                    "title": "Pieejams atjauninājums",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Izlaišanas datums: {{date}}",
+                "updateNow": {
+                    "title": "Lejupielādēt atjauninājumu",
+                    "subtitle": "Pēc lejupielādes Android lūgs apstiprināt instalēšanu."
+                },
+                "remindLater": {
+                    "title": "Atgādināt vēlāk",
+                    "subtitle": "Uz 24 stundām apturēt pārbaudes palaišanas laikā."
+                },
+                "upToDate": {
+                    "title": "Jums ir jaunākā versija"
+                },
+                "checkFailed": {
+                    "title": "Neizdevās pārbaudīt atjauninājumus",
+                    "subtitle": "Pārbaudiet savienojumu un versijas pieejamību, pēc tam mēģiniet vēlreiz."
+                },
+                "downloadFailed": {
+                    "title": "Neizdevās sākt lejupielādi",
+                    "subtitle": "Pagaidiet, līdz beidzas pašreizējās lejupielādes, un mēģiniet vēlreiz."
+                },
+                "downloading": {
+                    "title": "Lejupielādē atjauninājumu",
+                    "subtitle": "Lūdzu, uzgaidiet, kamēr notiek faila pārbaude."
                 }
+            },
+            "adBlock": "Slēpt reklāmas",
+            "aiChannelFilter": {
+                "title": "MI kanālu filtrs",
+                "enable": "Iespējot",
+                "description": "Šajā televizorā salīdzina kanālus ar AiSList.",
+                "warnlist": "Filtrēt arī vidējas ticamības sakritības",
+                "warnlistDescription": "Var kļūdas dēļ paslēpt kanālus.",
+                "home": "Sākums",
+                "search": "Meklēšanas rezultāti",
+                "suggestions": "Ieteikumi atskaņotājā",
+                "locations": "Papildu filtrs",
+                "locationsHelp": "Tikai abās izvēlnēs atlasītajās lapās.",
+                "privacy": "Var sūtīt videoklipu ID uz YouTube",
+                "lists": "Saraksti un statistika",
+                "credit": "AiSList izveidoja Override92 un citi autori · CC BY-NC 4.0",
+                "exceptions": "Atļautie kanāli",
+                "guide": "Atļaujiet nesen paslēptu kanālu un vēlreiz atveriet lapu.",
+                "empty": "Vēl nav paslēpts neviens kanāls",
+                "allow": "Atļaut {{name}}",
+                "remove": "Noņemt {{name}}",
+                "refresh": "Atsvaidzināt tūlīt",
+                "check": "Atlasiet, lai pārbaudītu statusu",
+                "help": "Pēc sarakstu ielādes atsvaidziniet lapu. Nezināmu autoru videoklipi paliks redzami.",
+                "last": "Pēdējā pilnā atsvaidzināšana · {{time}}",
+                "never": "Lejupielāde vēl nav pabeigta",
+                "counts": "Paslēpti 24 stundās: {{daily}} · Kopā: {{total}}",
+                "scope": "Ieskaita arī viena videoklipa atkārtotu parādīšanos.",
+                "ready": "Saraksti ir atjaunināti",
+                "off": "Filtrs nav aktīvs",
+                "loading": "Atjaunina sarakstus…",
+                "unavailable": "Saraksts nav pieejams",
+                "stale": "Atjaunināšana neizdevās · Izmanto saglabātos sarakstus",
+                "reopen": "Pēc izmaiņām vēlreiz atveriet lapu.",
+                "moderate": "Vidēja ticamība · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Rādīt vērtējumu skaitu",
+                    "privacy": "Ja ieslēgts, sūta videoklipu ID",
+                    "full": "Rādīt pilnus skaitļus",
+                    "estimate": "Atzīmju “Nepatīk” skaits ir aptuvens.",
+                    "example": "12,3 tūkst. → 12 345"
+                }
+            },
+            "time": {
+                "second": "{{count}} s",
+                "seconds": "{{count}} s",
+                "minute": "{{count}} min",
+                "minutes": "{{count}} min"
+            },
+            "restart": {
+                "title": "Restartēt",
+                "confirm": "Vai restartēt lietotni?"
+            },
+            "feed": {
+                "title": "Plūsma",
+                "hideShorts": "Slēpt Shorts",
+                "expandPreviews": "Priekšskatīt vairāk videoklipu",
+                "watched": "Noskatītā daļa procentos",
+                "over": "Vairāk par {{percent}}%",
+                "pages": "Lapas"
+            },
+            "navigation": {
+                "title": "Navigācija",
+                "itemsHint": "Izvēlieties, ko rādīt",
+                "orderHint": "Pārvietojiet vienumus augšup vai lejup",
+                "channelsHint": "Izņemot piespraustos kanālus",
+                "pinButton": "Poga “Pievienot sānjoslai”",
+                "pinHint": "Kanālu lapās",
+                "sortHint": "Attiecas uz abonementiem",
+                "hidden": "Paslēpts"
             }
+        },
+        "ttSettings": {
+            "open": "Atvērt iestatījumus"
         }
     },
     "sponsorblock": {
@@ -94,18 +362,68 @@
             "sponsor": "sponsorēts segments",
             "intro": "ievads",
             "outro": "beigas",
-            "interaction": "atgādinājums par mijiedarbību",
+            "interaction": "aicinājums atzīmēt ar “Patīk” un abonēt",
             "selfpromo": "pašreklāma",
             "preview": "kopsavilkums vai priekšskatījums",
             "filler": "novirzīšanās no tēmas",
-            "music_offtopic": "nemuzikāla daļa",
-            "poi_highlight": "izcēlums"
+            "music_offtopic": "daļa bez mūzikas"
         },
         "toasts": {
             "skipping": "Izlaiž: {{segment}}",
-            "notSkipping": "Neizlaiž {{segment}} (tika izlaists {{count}} reizes)",
-            "skip": "Izlaist {{segment}}",
-            "skipToHighlight": "Pāriet uz izcēlumu"
+            "notSkipping": "Neizlaiž: {{segment}} (iepriekšējās izlaišanas: {{count}})",
+            "skip": "Izlaist: {{segment}}",
+            "skipToHighlight": "Pāriet uz spilgtāko brīdi"
+        }
+    },
+    "common": {
+        "back": "Atpakaļ",
+        "cancel": "Atcelt",
+        "enable": "Iespējot",
+        "on": "Ieslēgts",
+        "off": "Izslēgts",
+        "showChecked": "Rādīt atzīmētos vienumus.",
+        "noneSelected": "Nekas nav atlasīts",
+        "selected": "Atlasīts: {{count}}",
+        "default": "Noklusējums"
+    },
+    "player": {
+        "like": "Patīk",
+        "playbackSpeed": {
+            "title": "Atskaņošanas ātrums",
+            "button": "Pielāgot ātrumu",
+            "fixStuttering": "Novērst raustīšanos (1,0001×)"
+        },
+        "miniPlayer": "Miniatskaņotājs",
+        "pictureInPicture": "Attēls attēlā",
+        "share": {
+            "title": "Kopīgot",
+            "button": "Kopīgot",
+            "qrCodeScanMessage": "Lai kopīgotu videoklipu, noskenējiet tālāk redzamo QR kodu."
+        },
+        "screenOff": "Izslēgt ekrānu",
+        "queue": {
+            "title": "Videoklipi rindā",
+            "clear": "Notīrīt rindu"
+        },
+        "subtitles": {
+            "otherLanguages": "Citas valodas"
+        }
+    },
+    "sidebar": {
+        "refresh": "Atsvaidzināt sākumlapu"
+    },
+    "videoMenu": {
+        "customize": "Pielāgot ilgās nospiešanas izvēlni",
+        "discover": "Nospiediet un turiet videoklipu, lai šeit redzētu pieejamās darbības.",
+        "order": "Izvēlnes secība",
+        "addToQueue": "Pievienot rindai"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videoklips pievienots rindai.",
+        "videoQueueCleared": "Videoklipu rinda notīrīta.",
+        "sidebarContentsUpdated": {
+            "title": "Sānjosla atjaunināta",
+            "subtitle": "Sānjoslas saturs ir atjaunināts."
         }
     }
 }

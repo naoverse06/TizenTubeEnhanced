@@ -7,97 +7,356 @@
     "settings": {
         "options": {
             "sponsorblock": {
-                "title": "Setări SponsorBlock",
+                "title": "SponsorBlock",
                 "options": {
-                    "enableSB": "Activează SponsorBlock",
-                    "showSBToasts": "Afișează notificări SponsorBlock"
+                    "enableSB": "Activează",
+                    "showSBToasts": "Notificări despre segmentele omise",
+                    "segmentLabels": {
+                        "sponsor": "Sponsori",
+                        "intro": "Introducere",
+                        "outro": "Final",
+                        "interaction": "Îndemnuri la apreciere și abonare",
+                        "selfpromo": "Autopromovare",
+                        "preview": "Previzualizare sau rezumat",
+                        "filler": "Digresiuni și glume",
+                        "music_offtopic": "Secțiuni fără muzică"
+                    },
+                    "enableSBHint": "Folosește segmente trimise de spectatori",
+                    "behavior": "Mod de omitere",
+                    "behaviorHint": "Automat, manual sau doar marcaj",
+                    "highlight": "Buton pentru momentul de interes",
+                    "highlightHint": "Sari la momentul de interes",
+                    "showSBToastsHint": "Arată ce s-a omis automat",
+                    "auto": "Omitere automată",
+                    "autoHint": "Omite automat segmentul",
+                    "manual": "Omitere manuală",
+                    "manualHint": "Afișează un buton de omitere",
+                    "marker": "Doar marcaj",
+                    "markerHint": "Marchează pe bara de progres"
                 }
             },
             "dearrow": {
-                "title": "Setări DeArrow"
+                "title": "DeArrow",
+                "options": {
+                    "privacy": "Trimite ID-urile videoclipurilor la SponsorBlock",
+                    "thumbnailPrivacy": "Trimite și ID-urile, și marcajele de timp ale cadrelor",
+                    "description": "Titluri și miniaturi de la comunitate",
+                    "originals": "Păstrează originalele",
+                    "titles": "Doar titlurile",
+                    "both": "Titluri și miniaturi"
+                }
             },
             "misc": {
-                "title": "Setări diverse",
+                "title": "Setări generale",
                 "options": {
-                    "fixUI": "Remediază/Corectează interfața",
-                    "hqThumbnails": "Activează miniaturile de înaltă calitate"
+                    "fixUI": "Animații complete",
+                    "hqThumbnails": "Miniaturi de calitate înaltă",
+                    "fixUISubtitle": "Repornește pentru a aplica modificările",
+                    "skipProfilesOnExit": "Omite alegerea profilului la ieșire",
+                    "skipProfilesOnExitHint": "Închide direct aplicația",
+                    "hideSignIn": "Ascunde invitația de conectare",
+                    "hideSignInHint": "În modul pentru invitați",
+                    "profiles": "Profiluri la pornire",
+                    "resume": "Se aplică și la reluarea aplicației.",
+                    "neverShow": "Nu afișa",
+                    "autoShow": "Automat",
+                    "alwaysShow": "Afișează întotdeauna",
+                    "noPreference": "Fără preferințe",
+                    "noReload": "Nu reîncărca la pornire"
                 }
             },
             "subtitles": {
-                "title": "Setări subtitrări",
+                "title": "Subtitrări",
                 "options": {
-                    "showLocalSubtitle": "Afișează subtitrarea locală",
-                    "showHiddenSubtitles": "Afișează subtitrările ascunse"
+                    "showLocalSubtitle": "Limba locală",
+                    "showHiddenSubtitles": "Mai multe limbi",
+                    "persistCaptionStyle": "Reține stilul",
+                    "showLocalSubtitleHint": "Adaugă la sugestiile de traducere automată",
+                    "showHiddenSubtitlesHint": "Mai multe opțiuni pentru traducerea automată",
+                    "persistCaptionStyleHint": "Păstrează dimensiunea și culoarea textului"
                 }
             },
             "videoPlayer": {
-                "title": "Setări player video",
+                "title": "Player video",
                 "options": {
                     "patching": {
-                        "title": "Corectează interfața player-ului video",
+                        "title": "Butoanele playerului",
                         "options": {
-                            "enableVPUIPatching": "Activează corectarea interfeței player-ului video",
-                            "showSpeedCtrlBtn": "Afișează butonul de control al vitezei"
-                        }
+                            "enableVPUIPatching": "Personalizează butoanele",
+                            "showSpeedCtrlBtn": "Viteza de redare",
+                            "hidePreviousNextButtons": "Anterior și următor",
+                            "hideSubscribeButton": "Abonează-te",
+                            "hideLikeButton": "Îmi place",
+                            "hideDislikeButton": "Nu-mi place",
+                            "hideSaveButton": "Salvează",
+                            "hideSuperThanksButton": "Super Thanks",
+                            "hideAIAskButton": "Întreabă IA",
+                            "enableVPUIPatchingHint": "Repornește pentru a aplica setarea",
+                            "showSpeedCtrlBtnHint": "Adaugă la comenzile de redare",
+                            "mini": "Buton pentru miniplayer",
+                            "hideSubscribeButtonHint": "Doar canalele la care nu te-ai abonat",
+                            "hideSuperThanksButtonHint": "Ascunde și Shopping",
+                            "noButton": "Nu adăuga niciun buton",
+                            "miniPlayer": "Miniplayer YouTube",
+                            "miniPlayerHint": "Urmărește videoclipul în timp ce navighezi pe YouTube",
+                            "androidPip": "PiP pe Android",
+                            "androidPipHint": "Redă peste alte aplicații"
+                        },
+                        "description": "Adaugă sau ascunde butoane",
+                        "hide": "Butoane de ascuns",
+                        "hideHint": "Selectează butoanele pe care vrei să le ascunzi.",
+                        "gear": "Meniul de setări",
+                        "screenOff": "Stinge ecranul",
+                        "share": "Distribuie",
+                        "customSpeed": "Meniu de viteză personalizat",
+                        "customSpeedHint": "Înlocuiește meniul pentru viteză din Setări"
                     },
                     "preferredVideoQuality": {
-                        "title": "Calitatea video preferată",
-                        "subtitle": "Alege calitatea video preferată sau următoarea cea mai bună care se aplică la începutul redării"
+                        "title": "Calitate preferată",
+                        "subtitle": "Folosește cea mai apropiată calitate disponibilă."
                     },
                     "speedSettings": {
-                        "title": "Treptele setărilor de viteză",
-                        "subtitle": "Setează treptele de viteză pentru ajustarea vitezei de redare"
+                        "title": "Pas de reglare a vitezei",
+                        "subtitle": "Diferența dintre două viteze consecutive."
                     },
                     "preferredVideoCodec": {
-                        "title": "Codec video preferat",
-                        "subtitle": "Alege codec-ul video preferat pentru redare"
+                        "title": "Codec preferat",
+                        "subtitle": "Folosește-l când este disponibil."
                     },
                     "afrPauseDuration": {
-                        "title": "Durata pauzei pentru rata de cadre automată",
-                        "subtitle": "Setează durata (în secunde) pentru pauza redării video la ajustarea ratei de cadre"
-                    }
+                        "title": "Pauză la comutare",
+                        "subtitle": "Întrerupe redarea cât timp se schimbă modul de afișare."
+                    },
+                    "seekInterval": {
+                        "title": "Salt înainte sau înapoi",
+                        "subtitle": "Alege cât să derulezi la fiecare apăsare pe săgeata stânga sau dreapta",
+                        "perPress": "{{count}} s la fiecare apăsare"
+                    },
+                    "afr": "Potrivește rata de cadre",
+                    "codecAny": "Oricare",
+                    "qualityAuto": "Automată",
+                    "overlays": {
+                        "title": "Suprapuneri în player",
+                        "description": "Videoclipuri similare, ecrane de final",
+                        "related": "Videoclipuri similare",
+                        "relatedHint": "Sugestii în timpul redării",
+                        "endCards": "Carduri pe ecranul de final",
+                        "endCardsHint": "Linkuri la sfârșitul videoclipului",
+                        "paidPromo": "Etichetă de promovare plătită",
+                        "paidPromoHint": "„Include promovare plătită”",
+                        "inactivity": "Mesaj de inactivitate",
+                        "inactivityHint": "„Încă te uiți?”"
+                    },
+                    "afrHint": "Sincronizează ecranul cu clipul"
                 }
             },
             "uiSettings": {
-                "title": "Setări interfață",
+                "title": "Aspect",
                 "options": {
                     "hideWatchedVideos": {
                         "title": "Ascunde videoclipurile vizionate"
                     },
                     "screenDimming": {
-                        "title": "Întunecarea ecranului",
+                        "title": "Reducerea automată a luminozității",
                         "options": {
                             "dimmingTimeout": {
-                                "title": "Timp de așteptare pentru întunecare"
+                                "title": "Redu luminozitatea după"
                             },
                             "dimmingOpacity": {
-                                "title": "Opacitate pentru nivelul de întunecare"
-                            }
-                        }
+                                "title": "Nivel de întunecare"
+                            },
+                            "description": "Întunecă ecranul în caz de inactivitate"
+                        },
+                        "subtitle": "Ecranul nu se întunecă în timpul redării."
                     },
                     "launchToOnStartup": {
-                        "title": "Deschidere la pornire"
+                        "title": "Pagina la pornire"
                     },
-                    "sortSubscriptionsByAlphabet": "Sortează abonamentele în ordine alfabetică",
-                    "disableChannelsOnSidebar": "Dezactivează canalele din bara laterală",
+                    "sortSubscriptionsByAlphabet": "Sortează după nume",
+                    "disableChannelsOnSidebar": "Ascunde canalele",
                     "clock": {
                         "title": "Ceas",
                         "options": {
-                            "enableClock": "Activează ceasul",
-                            "isClock12HourFormat": "Folosește formatul de 12 ore pentru ceas",
-                            "clockShowSeconds": "Afișează secundele la ceas"
+                            "enableClock": "Activează",
+                            "isClock12HourFormat": "Format de 12 ore",
+                            "clockShowSeconds": "Afișează secundele",
+                            "clockHideWhenVideoPlaying": "Ascunde în player",
+                            "enableClockHint": "În dreapta sus pe ecran"
                         }
+                    },
+                    "customizeSidebar": {
+                        "title": "Elementele barei laterale",
+                        "subtitle": "Afișează elementele bifate."
+                    },
+                    "sortSidebarContents": {
+                        "title": "Ordinea în bara laterală",
+                        "subtitle": "Selectează elementul de mutat.",
+                        "moveUp": {
+                            "title": "Mută în sus"
+                        },
+                        "moveDown": {
+                            "title": "Mută în jos"
+                        },
+                        "addToSidebar": "Adaugă canalul în bara laterală",
+                        "removeFromSidebar": "Elimină canalul din bara laterală"
+                    },
+                    "categories": {
+                        "search": "Caută",
+                        "home": "Acasă",
+                        "sports": "Sport",
+                        "news": "Știri",
+                        "music": "Muzică",
+                        "podcasts": "Podcasturi",
+                        "moviesAndTv": "Filme și TV",
+                        "live": "În direct",
+                        "gaming": "Jocuri",
+                        "subscriptions": "Abonamente",
+                        "library": "Bibliotecă",
+                        "more": "Mai multe",
+                        "searchResults": "Rezultatele căutării"
+                    },
+                    "disableEnlargingThumbnails": "Nu mări miniaturile",
+                    "enableShrinkingThumbnails": "Micșorează miniaturile",
+                    "hideVoiceSearchButton": "Ascunde butonul microfonului",
+                    "microphoneHint": "Pe pagina de căutare",
+                    "theme": {
+                        "title": "Culorile temei",
+                        "description": "Fundalul barei laterale și al paginilor",
+                        "sidebar": "Bară laterală",
+                        "main": "Ecran principal",
+                        "reset": "Resetează culorile",
+                        "resetHint": "Bara laterală și ecranul principal",
+                        "resetTitle": "Resetezi ambele culori?",
+                        "resetDescription": "Folosește culorile YouTube pentru ambele fundaluri.",
+                        "nearBlack": "Aproape negru",
+                        "black": "Negru",
+                        "charcoal": "Gri antracit",
+                        "navy": "Bleumarin",
+                        "green": "Verde-pădure",
+                        "purple": "Mov",
+                        "red": "Roșu vișiniu",
+                        "custom": "Culoare personalizată",
+                        "customHint": "Introdu un cod de culoare",
+                        "hex": "Introdu un cod hexazecimal de șase cifre",
+                        "editHint": "← → Alege cifra  ·  ↑ ↓ Schimbă cifra",
+                        "saveHint": "OK pentru a aplica · Înapoi pentru a anula"
                     }
                 }
             },
             "updater": {
-                "title": "Actualizator TizenTube Cobalt Enhanced",
-                "versionSubtitle": "Versiunea actuală: {{version}}",
+                "title": "Actualizări TizenTube Cobalt Enhanced",
+                "versionSubtitle": "Versiune instalată {{version}}",
                 "options": {
-                    "checkForUpdates": "Verifică dacă există actualizări noi",
-                    "checkForUpdatesOnStartup": "Verifică dacă există actualizări noi la pornire"
+                    "checkForUpdates": "Caută actualizări",
+                    "checkForUpdatesOnStartup": "Verifică la pornire",
+                    "dev": "Include versiunile preliminare"
+                },
+                "label": "Actualizări",
+                "updateAvailable": {
+                    "title": "Actualizare disponibilă",
+                    "subtitle": "v{{currentVersion}} → v{{latestVersion}}"
+                },
+                "releaseDate": "Data lansării: {{date}}",
+                "updateNow": {
+                    "title": "Descarcă actualizarea",
+                    "subtitle": "După descărcare, Android îți va cere să confirmi instalarea."
+                },
+                "remindLater": {
+                    "title": "Amintește-mi mai târziu",
+                    "subtitle": "Suspendă verificările la pornire timp de 24 de ore."
+                },
+                "upToDate": {
+                    "title": "Ai cea mai recentă versiune"
+                },
+                "checkFailed": {
+                    "title": "Nu s-au putut căuta actualizări",
+                    "subtitle": "Verifică conexiunea și disponibilitatea versiunii, apoi încearcă din nou."
+                },
+                "downloadFailed": {
+                    "title": "Nu s-a putut începe descărcarea",
+                    "subtitle": "Așteaptă să se termine descărcările în curs și încearcă din nou."
+                },
+                "downloading": {
+                    "title": "Se descarcă actualizarea",
+                    "subtitle": "Așteaptă să se verifice fișierul."
                 }
+            },
+            "adBlock": "Ascunde anunțurile",
+            "aiChannelFilter": {
+                "title": "Filtru pentru canale cu IA",
+                "enable": "Activează",
+                "description": "Verifică pe acest televizor dacă un canal e în AiSList.",
+                "warnlist": "Include și cazurile cu încredere medie",
+                "warnlistDescription": "Poate ascunde canale din greșeală.",
+                "home": "Acasă",
+                "search": "Rezultatele căutării",
+                "suggestions": "Sugestii în player",
+                "locations": "Filtru suplimentar",
+                "locationsHelp": "Doar pe paginile selectate în ambele meniuri.",
+                "privacy": "Poate trimite ID-urile videoclipurilor la YouTube",
+                "lists": "Liste și statistici",
+                "credit": "AiSList de Override92 și colaboratorii săi · CC BY-NC 4.0",
+                "exceptions": "Canale permise",
+                "guide": "Permite un canal ascuns recent, apoi redeschide pagina.",
+                "empty": "Încă nu s-a ascuns niciun canal",
+                "allow": "Permite {{name}}",
+                "remove": "Elimină {{name}}",
+                "refresh": "Actualizează acum",
+                "check": "Selectează pentru a verifica starea",
+                "help": "După ce se încarcă listele, reîncarcă pagina. Clipurile de pe canale necunoscute rămân vizibile.",
+                "last": "Ultima actualizare completă · {{time}}",
+                "never": "Nicio descărcare finalizată",
+                "counts": "Ascunse în 24 h: {{daily}} · Total: {{total}}",
+                "scope": "Se numără fiecare apariție a aceluiași videoclip.",
+                "ready": "Liste la zi",
+                "off": "Filtru inactiv",
+                "loading": "Se actualizează listele…",
+                "unavailable": "Listă indisponibilă",
+                "stale": "Actualizare eșuată · Se folosesc listele salvate",
+                "reopen": "Redeschide pagina după modificări.",
+                "moderate": "Încredere medie · {{status}}"
+            },
+            "ryd": {
+                "title": "Return YouTube Dislike",
+                "options": {
+                    "enable": "Arată numărul de voturi",
+                    "privacy": "Trimite ID-urile videoclipurilor când e activată",
+                    "full": "Afișează numerele fără abrevieri",
+                    "estimate": "Numărul de voturi „Nu-mi place” este estimativ.",
+                    "example": "12,3 mii → 12.345"
+                }
+            },
+            "time": {
+                "second": "{{count}} s",
+                "seconds": "{{count}} s",
+                "minute": "{{count}} minut",
+                "minutes": "{{count}} minute"
+            },
+            "restart": {
+                "title": "Repornește",
+                "confirm": "Repornești aplicația?"
+            },
+            "feed": {
+                "title": "Flux de videoclipuri",
+                "hideShorts": "Ascunde Shorts",
+                "expandPreviews": "Previzualizează mai multe videoclipuri",
+                "watched": "Procent vizionat",
+                "over": "Peste {{percent}}%",
+                "pages": "Pagini"
+            },
+            "navigation": {
+                "title": "Navigare",
+                "itemsHint": "Alege ce se afișează",
+                "orderHint": "Mută elementele în sus sau în jos",
+                "channelsHint": "Cu excepția canalelor fixate",
+                "pinButton": "Butonul „Adaugă în bara laterală”",
+                "pinHint": "Pe paginile canalelor",
+                "sortHint": "Se aplică abonamentelor",
+                "hidden": "Ascuns"
             }
+        },
+        "ttSettings": {
+            "open": "Deschide setările"
         }
     },
     "sponsorblock": {
@@ -105,18 +364,68 @@
             "sponsor": "Segment sponsorizat",
             "intro": "Introducere",
             "outro": "Final",
-            "interaction": "Reamintire de interacțiune",
-            "selfpromo": "Auto-promovare",
+            "interaction": "Îndemn la apreciere și abonare",
+            "selfpromo": "Autopromovare",
             "preview": "Rezumat sau previzualizare",
-            "filler": "Tangențe",
-            "music_offtopic": "Secțiune non-muzicală",
-            "poi_highlight": "Moment de interes"
+            "filler": "Abateri de la subiect",
+            "music_offtopic": "Secțiune fără muzică"
         },
         "toasts": {
-            "skipping": "Se omite {{segment}}",
-            "notSkipping": "Nu se omite {{segment}} (a fost omis de {{count}} ori)",
-            "skip": "Omite {{segment}}",
+            "skipping": "Omitere: {{segment}}",
+            "notSkipping": "Nu se omite: {{segment}} (omiteri anterioare: {{count}})",
+            "skip": "Omite: {{segment}}",
             "skipToHighlight": "Sari la momentul de interes"
+        }
+    },
+    "common": {
+        "back": "Înapoi",
+        "cancel": "Anulează",
+        "enable": "Activează",
+        "on": "Activat",
+        "off": "Dezactivat",
+        "showChecked": "Afișează elementele bifate.",
+        "noneSelected": "Nimic selectat",
+        "selected": "Elemente selectate: {{count}}",
+        "default": "Implicit"
+    },
+    "player": {
+        "like": "Îmi place",
+        "playbackSpeed": {
+            "title": "Viteza de redare",
+            "button": "Comenzi pentru viteză",
+            "fixStuttering": "Corectează redarea sacadată (1,0001x)"
+        },
+        "miniPlayer": "Miniplayer",
+        "pictureInPicture": "Imagine în imagine",
+        "share": {
+            "title": "Distribuie",
+            "button": "Distribuie",
+            "qrCodeScanMessage": "Scanează codul QR de mai jos pentru a distribui acest videoclip."
+        },
+        "screenOff": "Stinge ecranul",
+        "queue": {
+            "title": "Videoclipuri în lista de așteptare",
+            "clear": "Golește lista de așteptare"
+        },
+        "subtitles": {
+            "otherLanguages": "Alte limbi"
+        }
+    },
+    "sidebar": {
+        "refresh": "Reîncarcă pagina Acasă"
+    },
+    "videoMenu": {
+        "customize": "Personalizează meniul la apăsare lungă",
+        "discover": "Ține apăsat pe un videoclip ca să-i vezi opțiunile aici.",
+        "order": "Ordinea în meniu",
+        "addToQueue": "Adaugă în lista de așteptare"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Videoclip adăugat în lista de așteptare.",
+        "videoQueueCleared": "Lista de așteptare a fost golită.",
+        "sidebarContentsUpdated": {
+            "title": "Bară laterală actualizată",
+            "subtitle": "Conținutul barei laterale a fost actualizat."
         }
     }
 }
