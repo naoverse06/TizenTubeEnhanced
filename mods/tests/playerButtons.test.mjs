@@ -481,14 +481,18 @@ test('an open Short hides only Save in More and restores the original menu', asy
     assert.deepEqual(list.items, items);
 });
 
-test('an open Short keeps Comments focused when toggling Like and Ask', async () => {
+test('an open Short keeps focus on a visible button when toggling Like, Ask and Remix', async () => {
     const { configureShortsButtons } = await import('../ui/shortsButtons.js');
+    function panelButton(tag) {
+        const innertubeCommand = { showEngagementPanelEndpoint: { identifier: { tag } } };
+        return { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: { onTap: { innertubeCommand } } } } };
+    }
     const like = { reelActionBarButtonViewModel: { buttonViewModel: { likeButtonViewModel: {} } } };
     const comments = { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: {} } } };
-    const innertubeCommand = { showEngagementPanelEndpoint: { identifier: { tag: 'PAyouchat' } } };
-    const ask = { reelActionBarButtonViewModel: { buttonViewModel: { buttonViewModel: { onTap: { innertubeCommand } } } } };
-    const bar = { buttonViewModels: [like, comments, ask] };
-    const focus = { selectedIndex: 1, onSelect: index => { focus.selectedIndex = index; } };
+    const ask = panelButton('PAyouchat');
+    const remix = panelButton('engagement-panel-shorts-remix-handoff');
+    const bar = { buttonViewModels: [like, comments, ask, remix] };
+    const focus = { selectedIndex: 3, onSelect: index => { focus.selectedIndex = index; } };
     const row = {
         __instance: { select: focus.onSelect },
         querySelector: () => ({ __instance: { props: focus } })
@@ -499,9 +503,12 @@ test('an open Short keeps Comments focused when toggling Like and Ask', async ()
     };
     document.querySelectorAll = selector => selector.includes('ytlr-reel-player-overlay-renderer') ? [overlay] : [];
     configureShortsButtons(overlay.__instance.props.data);
-    assert.deepEqual(bar.buttonViewModels, [like, comments, ask]);
+    assert.deepEqual(bar.buttonViewModels, [like, comments, ask, remix]);
     configWrite('hideAIAskButton', true);
+    assert.equal(bar.buttonViewModels[focus.selectedIndex], remix);
+    configWrite('hideRemixButton', true);
     assert.deepEqual(bar.buttonViewModels, [like, comments]);
+    assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
     configWrite('hideLikeButton', true);
     assert.deepEqual(bar.buttonViewModels, [comments]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
@@ -510,5 +517,7 @@ test('an open Short keeps Comments focused when toggling Like and Ask', async ()
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
     configWrite('hideAIAskButton', false);
     assert.deepEqual(bar.buttonViewModels, [like, comments, ask]);
+    configWrite('hideRemixButton', false);
+    assert.deepEqual(bar.buttonViewModels, [like, comments, ask, remix]);
     assert.equal(bar.buttonViewModels[focus.selectedIndex], comments);
 });

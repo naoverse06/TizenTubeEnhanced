@@ -222,7 +222,7 @@ test('Shorts only hide the unsubscribed channel button when player patching is e
     }
 });
 
-test('Shorts respect the Like, Dislike, Save and Ask settings independently', () => {
+test('Shorts respect the Like, Dislike, Save, Ask and Remix settings independently', () => {
     function panelButton(tag) {
         const showEngagementPanelEndpoint = { identifier: { surface: 'ENGAGEMENT_PANEL_SURFACE_SHORTS', tag } };
         const buttonViewModel = { onTap: { innertubeCommand: { showEngagementPanelEndpoint } } };
@@ -238,7 +238,9 @@ test('Shorts respect the Like, Dislike, Save and Ask settings independently', ()
     const buttons = [like, dislike, comments, ask, save, remix];
     const buttonBar = { reelActionBarViewModel: { buttonViewModels: buttons } };
     const response = { overlay: { reelPlayerOverlayRenderer: { buttonBar } } };
-    const hideAll = { hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true, hideAIAskButton: true };
+    const hideAll = {
+        hideLikeButton: true, hideDislikeButton: true, hideSaveButton: true, hideAIAskButton: true, hideRemixButton: true
+    };
 
     for (const [settings, expected] of [
         [{}, buttons],
@@ -247,7 +249,8 @@ test('Shorts respect the Like, Dislike, Save and Ask settings independently', ()
         [{ hideLikeButton: true }, [dislike, comments, ask, save, remix]],
         [{ hideDislikeButton: true }, [like, comments, ask, save, remix]],
         [{ hideSaveButton: true }, [like, dislike, comments, ask, remix]],
-        [hideAll, [comments, remix]],
+        [{ hideRemixButton: true }, [like, dislike, comments, ask, save]],
+        [hideAll, [comments]],
         [{ ...hideAll, enablePatchingVideoPlayer: false }, buttons]
     ]) {
         const { parse } = startResponses({ enablePatchingVideoPlayer: true, ...settings });

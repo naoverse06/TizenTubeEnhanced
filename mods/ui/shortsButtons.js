@@ -37,14 +37,16 @@ export function configureShortsButtons(overlay, currentSubscription) {
     if (!Array.isArray(bar?.buttonViewModels)) return;
     if (!originalButtons.has(bar)) originalButtons.set(bar, bar.buttonViewModels);
 
-    const hideAsk = configRead('hideAIAskButton');
     bar.buttonViewModels = originalButtons.get(bar).filter(item => {
         const button = item?.reelActionBarButtonViewModel?.buttonViewModel;
         if (button?.likeButtonViewModel) return !configRead('hideLikeButton');
         if (button?.dislikeButtonViewModel) return !configRead('hideDislikeButton');
         const command = button?.buttonViewModel?.onTap?.innertubeCommand;
         if (hideSave && isSaveCommand(command)) return false;
-        return !hideAsk || command?.showEngagementPanelEndpoint?.identifier?.tag !== 'PAyouchat';
+        const tag = command?.showEngagementPanelEndpoint?.identifier?.tag;
+        if (tag === 'PAyouchat') return !configRead('hideAIAskButton');
+        if (tag === 'engagement-panel-shorts-remix-handoff') return !configRead('hideRemixButton');
+        return true;
     });
 }
 
@@ -66,7 +68,8 @@ function selectIndex(row, focus, next) {
 }
 
 configChangeEmitter.addEventListener('configChange', ({ detail }) => {
-    if (!['hideSubscribeButton', 'hideLikeButton', 'hideDislikeButton', 'hideSaveButton', 'hideAIAskButton'].includes(detail.key)) return;
+    if (!['hideSubscribeButton', 'hideLikeButton', 'hideDislikeButton',
+        'hideSaveButton', 'hideAIAskButton', 'hideRemixButton'].includes(detail.key)) return;
     for (const overlay of document.querySelectorAll('ytlr-reel-player-overlay-renderer')) {
         const data = overlay.__instance?.props?.data;
         const subscribe = data?.subscribeButtonRenderer;

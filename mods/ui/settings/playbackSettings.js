@@ -98,7 +98,8 @@ function hiddenButtons() {
         ['hideDislikeButton', 'DISLIKE'],
         ['hideSaveButton', 'BOOKMARK_BORDER'],
         ['hideSuperThanksButton', 'MONEY_HEART', 'hideSuperThanksButtonHint'],
-        ['hideAIAskButton', 'SPARK']
+        ['hideAIAskButton', 'SPARK'],
+        ['hideRemixButton', 'YOUTUBE_SHORTS_FILL_24', 'hideRemixButtonHint']
     ].map(([key, icon, hint]) => toggle(buttonLabel(key), icon, key, hint && buttonLabel(hint)));
     const count = options.filter(item => item.checked).length;
     return {

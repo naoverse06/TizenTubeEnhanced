@@ -51,6 +51,7 @@ export function createDefaultConfig() {
     hideSaveButton: false,
     hideSuperThanksButton: false,
     hideAIAskButton: false,
+    hideRemixButton: false,
     enableSpeedControlsButton: false,
     enablePatchingVideoPlayer: false,
     enableMPButton: false,

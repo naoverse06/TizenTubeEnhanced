@@ -80,25 +80,34 @@ test('Hide Previous and Next starts unchecked and saves the switch when the menu
     assert.equal(icon(), 'CHECK_BOX_OUTLINE_BLANK');
 });
 
-test('Hide Super Thanks and Hide Ask start unchecked and toggle independently', t => {
+test('Super Thanks, Ask AI and Remix start unchecked and toggle independently', t => {
     const tv = startTV(t, { enablePatchingVideoPlayer: true });
     const player = en.settings.options.videoPlayer;
     const open = () => tv.openSettings(player.title, player.options.patching.title, player.options.patching.hide);
     open();
     const thanks = 'Super Thanks';
     const ask = 'Ask AI';
+    const remix = 'Remix';
     const icon = title => tv.expectButton(title).compactLinkRenderer.secondaryIcon.iconType;
     assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
     assert.equal(icon(ask), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(remix), 'CHECK_BOX_OUTLINE_BLANK');
     tv.press(thanks);
     assert.equal(tv.saved().hideSuperThanksButton, true);
     assert.equal(tv.saved().hideAIAskButton, false);
     assert.equal(icon(thanks), 'CHECK_BOX');
     tv.press(ask);
     assert.equal(tv.saved().hideAIAskButton, true);
+    assert.equal(tv.saved().hideRemixButton, false);
+    tv.press(remix);
+    assert.equal(tv.saved().hideRemixButton, true);
     tv.press(thanks);
     open();
     assert.equal(icon(thanks), 'CHECK_BOX_OUTLINE_BLANK');
+    assert.equal(icon(ask), 'CHECK_BOX');
+    assert.equal(icon(remix), 'CHECK_BOX');
+    tv.press(remix);
+    assert.equal(tv.saved().hideRemixButton, false);
     assert.equal(icon(ask), 'CHECK_BOX');
 });
 
